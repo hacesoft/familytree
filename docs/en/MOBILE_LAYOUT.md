@@ -1,5 +1,21 @@
-# FamilyTree – mobile layout 1.1.7
+# FamilyTree on phones and tablets
 
-Desktop layout and mouse interactions are unchanged. On touch devices in portrait and landscape, the family tree gets the available screen height. A slim left **❯** tab opens the tree drawer; a slim right **⋯** tab opens a consolidated, permission-aware tools panel, including search, zoom, tree actions, research journal and settings. Panels close after choosing a tree or tapping elsewhere. The tree drawer can be resized from its right edge and remembers its width. Long names are truncated without stretching the sidebar, with their full value available as a title. One-finger pan and two-finger pinch work over people cards as well as the canvas. A quick tap opens a person's details for viewers too. Research records and the journal remain accessible with read-only permission, while editing tools remain hidden.
+On mobile devices you can navigate family trees and view people without permanently splitting the workspace. The layout adapts to the available space and may change when the device is rotated.
 
-Test portrait/landscape, short taps versus drags, read-only shares, long titles and a desktop regression before production rollout.
+## Side tabs
+
+- **❯** at the left edge opens the family tree list, which closes after a selection.
+- **⋯** at the right edge opens search, available tools, research journal and settings.
+- **👤 / 🌳 / ◎** at the workspace edge is available from the person profile and returns to navigation. Choose its side in settings. Switch between 🌳 and ◎ using the toolbar or tools menu.
+
+## Finding a person
+
+In the tree (🌳) or circle (◎), tap a person. The navigation disappears and the profile opens, showing core details, a portrait and links to relatives. Tap the navigation side tab to return to the tree or circle.
+
+In the circular chart, the selected person is the center (generation 0), with ancestor generations around them. Choose 2–6 generations. The home icon restores the starting person without switching between tree and circle or resetting the circle rotation.
+
+## Touch gestures
+
+Drag the workspace with one finger and pinch with two fingers to zoom. In the circular chart, twisting two fingers also rotates the chart and saves the angle. Optional touch card movement is off by default, so panning is not interrupted. You can resize the family tree list by dragging its outer edge.
+
+More options are described in [circular family tree navigation](CIRCULAR_ANCESTORS.md).

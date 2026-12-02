@@ -1,0 +1,161 @@
+/* 1.4.10 – společné rodičovské volby v obou formulářích; aktualizace cache. */
+/* Historie změn: 2026-11-29 / 1.4.9 – aktualizace cache názvů při přidání sourozenců. */
+/* Historie změn: 2026-11-29 / 1.4.8 – nový cache název bez změny widgetu. */
+/*
+ * @file Styly widgetu FamilyTree v přehledu Nextcloudu.
+ * Historie změn: 2026-11-29 / 1.4.6 – zachování opravy widgetu, nový cache název.
+ * 2026-11-28 / 1.4.5 – oprava přetékání textů a výšky widgetu, posouvání uvnitř karty.
+ * 2026-11-28 / 1.4.4 – sjednocení verzovaných souborů.
+ * 2026-11-23 / 1.4.0 – původní widget a schválená ikona aplikace.
+ * Maďarská notace: stylopisy neobsahují lokální programové proměnné;
+ * názvy CSS tříd a proměnných jsou stabilní identifikátory veřejného rozhraní.
+ */
+.icon-hc-familytree {
+    background-image: url('../img/app.svg') !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}
+
+/* Dashboard řídí rozměry karty; scrollovat se musí pouze její obsah. */
+.hc-ft-dashboard-root {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+.hc-ft-dashboard-widget {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 410px; /* Záložní limit i pro hostitele bez určené výšky obsahu. */
+    min-width: 0;
+    min-height: 0;
+    padding: 8px 12px 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+.hc-ft-dashboard-widget:focus-visible {
+    outline: 2px solid var(--color-primary-element);
+    outline-offset: -2px;
+}
+.hc-ft-widget-favorite {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--color-primary-element-light, var(--color-background-hover));
+    color: var(--color-main-text);
+    text-decoration: none;
+}
+.hc-ft-widget-favorite:hover,
+.hc-ft-widget-item:hover {
+    background: var(--color-background-hover);
+    text-decoration: none;
+}
+.hc-ft-widget-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    object-fit: contain;
+}
+.hc-ft-widget-favorite-text {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+.hc-ft-widget-favorite-text > span,
+.hc-ft-widget-favorite-text > strong {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.hc-ft-widget-favorite-text > span { font-size: .82em; }
+.hc-ft-widget-favorite > span:last-child { flex: 0 0 auto; }
+.hc-ft-widget-stats {
+    display: flex;
+    gap: 24px;
+    min-width: 0;
+    padding: 12px 3px 10px;
+}
+.hc-ft-widget-stats > span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.hc-ft-widget-stats b { font-size: 23px; line-height: 1.2; }
+.hc-ft-widget-stats small { font-size: .83em; }
+.hc-ft-widget-section { min-width: 0; margin: 0 0 8px; }
+.hc-ft-widget-section h3 {
+    font-size: 14px;
+    font-weight: 650;
+    margin: 4px 0 5px;
+}
+.hc-ft-widget-section p { font-size: .84em; opacity: .8; padding: 6px 2px; }
+.hc-ft-widget-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 7px 4px;
+    color: var(--color-main-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+.hc-ft-widget-item-symbol {
+    flex: 0 0 19px;
+    font-size: 17px;
+    line-height: 20px;
+}
+.hc-ft-widget-item-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+.hc-ft-widget-item-text strong {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: .92em;
+    line-height: 1.35;
+    font-weight: 600;
+}
+.hc-ft-widget-item-text small {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    max-height: 2.65em;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: .76em;
+    line-height: 1.3;
+    opacity: .86;
+}
+@media (max-width: 380px) {
+    .hc-ft-dashboard-widget { padding-inline: 8px; }
+    .hc-ft-widget-item { gap: 6px; }
+}

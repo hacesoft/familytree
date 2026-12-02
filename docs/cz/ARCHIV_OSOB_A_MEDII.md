@@ -2,7 +2,7 @@
 
 ## Zásada: propojený pohled, nikoli duplicitní import
 
-Od 1.1.0-dev7 se v **Výzkumném deníku** zobrazují přímo existující záznamy z `hc_familytree_research`, vedle nového deníku úkolů/hledání/důkazů. Ani tisíce starších tvrzení se nekopírují do `hc_familytree_research_tasks`. Jde o propojený, pouze čtecí pohled; změna v původní vrstvě se po opětovném načtení projeví. Nezakládat z informací ve výpisu automaticky nový prokázaný fakt.
+V **Výzkumném deníku** zobrazují přímo existující záznamy z `hc_familytree_research`, vedle nového deníku úkolů/hledání/důkazů. Ani tisíce starších tvrzení se nekopírují do `hc_familytree_research_tasks`. Jde o propojený, pouze čtecí pohled; změna v původní vrstvě se po opětovném načtení projeví. Nezakládat z informací ve výpisu automaticky nový prokázaný fakt.
 
 ### Identifikátory
 
@@ -21,16 +21,22 @@ Otevřít `⋯` u názvu rodokmenu → **Výzkumný deník** → **Archiv P/F/Q*
 
 **Matriky a fotografie** zobrazují média importovaná z GEDZIP jako kartičky s náhledem, názvem, zdrojem, právy a možností otevřít celý soubor. Zobrazení lokálního skenu používá chráněný endpoint `/api/research/media/{id}`. Backend nejprve ověří práva ke konkrétnímu rodokmenu, poté velikost i povolený obrázkový MIME; nenačítá soubor přes veřejnou cestu. Chybějící média se nevymýšlejí; externí zdroje zůstávají odkazy, nenačítají se automaticky jako vložené obrázky.
 
-Karta **Fotografie osob a připojené dokumenty** umožňuje přístup k URL fotografií osob a dokumentům uloženým přes Nextcloud Files. U fotografií dostupných pouze z externího webu se náhled načte **až po výslovném kliknutí** na „Načíst náhled externí fotografie“; lokální URL stejné domény lze zobrazit přímo. Externí URL nemusí představovat lokální uložený soubor. Pro budoucí plnohodnotné nahrávání nových portrétů doporučujeme vazbu přes bezpečné úložiště Nextcloudu; současné UI zde zobrazuje již evidované fotografie a dokumenty, ale nevytváří novou službu uploadu.
+Karta **Fotografie osob a připojené dokumenty** umožňuje přístup k URL fotografií osob a dokumentům uloženým přes Nextcloud Files. U fotografií dostupných pouze z externího webu se náhled načte **až po výslovném kliknutí** na „Načíst náhled externí fotografie“; lokální URL stejné domény lze zobrazit přímo. Externí URL nemusí představovat lokální uložený soubor. Nové fotografie osob lze přidávat v **Upravit osobu → Fotografie osoby**; ukládají se soukromě v úložišti aplikace.
 
 V **detailu osoby** jsou nyní u svázaných uložených skenů či portrétů přímo obrázkové náhledy; ostatní odkazy zůstávají pouze odkazy. Původní skeny ani fotografie se při prohlížení nekopírují, nemažou ani neposílají externí službě.
 
-### Export a kompatibilita v době vývoje
+### Připojené dokumenty a přístupová práva
 
-**Kompletní ZIP v2** uchovává původní výzkumné řádky, jejich ID, přílohy a všech 13 tabulek. **JSON deníku v1** nadále přenáší pouze nové úkoly, hledání a důkazy; samotné P/F/Q záznamy ani binární skeny a fotografie neobsahuje. Podrobné struktury obou formátů najdete v `FORMATY_IMPORT_EXPORT.md`. Tento vývojový přídavek nemění DB schéma ani formát zálohy. Vždy ověřit vytvoření kompletní ZIP zálohy a přístup ke skenům na NAS.
+Dokument vybraný přes **Vybrat ze Souborů** se při uložení bezpečně zkopíruje do soukromého prostoru FamilyTree pro **konkrétní rodokmen**. Vybírající uživatel musí mít právo soubor otevřít ve svých Nextcloud Files. Původní soubor se nemaže. Čtenář rodokmenu může otevřít jeho připojené dokumenty bez ohledu na to, kdo je vložil; žádný účastník tím nezíská přístup k jiným osobním souborům vlastníka.
+
+U starších odkazů na soubory mimo importní složku nebo galerii může být nutné **jednorázové schválení**: uživatel, který má k danému souboru přístup ve svých Nextcloud Files a právo upravovat rodokmen, otevře dokument ve FamilyTree, zvolí **Upravit** a **Uložit**. Tím se jeho dostupný soubor bezpečně připojí k rodokmenu. Do schválení zůstane starý soubor přístupný pouze přímo vlastníkovi jeho úložiště, nikoli ostatním čtenářům rodokmenu. Neschválené odkazy mohou zabránit úplnému exportu a předání vlastnictví; aplikace je do zálohy nevloží automaticky.
+
+### Export a kompatibilita
+
+**Kompletní ZIP v2** uchovává původní výzkumné řádky, jejich ID, přílohy a všech 13 tabulek. **JSON deníku v1** nadále přenáší pouze nové úkoly, hledání a důkazy; samotné P/F/Q záznamy ani binární skeny a fotografie neobsahuje. Podrobné struktury obou formátů najdete v `FORMATY_IMPORT_EXPORT.md`. Před přenosem rodokmenu je vhodné ověřit úplnou zálohu a dostupnost přiložených souborů.
 
 
-## Sjednocené výzkumné úkoly Q (od 1.1.0-dev7)
+## Sjednocené historické výzkumné úkoly Q
 
 Starší úkoly se mohou nacházet v tabulce importovaných záznamů `hc_familytree_research`
 (`entity_type=research`) nebo pouze v původních poznámkách osoby, kde je text jako
@@ -51,8 +57,5 @@ Starší úkoly se mohou nacházet v tabulce importovaných záznamů `hc_family
 - Statistika **Výzkumné úkoly** vyjadřuje počet fyzických databázových záznamů v nové tabulce,
   nikoliv počet historických Q projektovaných z textů. Počet v pohledu Úkoly je **logický**.
 
-Příklad: Anna Dostálová má z původního výzkumu `Q0002` a `Q0006`; pokud byly
-oba importovány do nového deníku, uvidíte po jednom záznamu každého Q.
-Dokončený `Q0003` Karla Schwarze zůstane viditelný z původních podkladů,
-i když ještě není v novém JSON deníku. Propojení dat neznamená nový matriční nález.
+Příklad: pokud se v původním archivu i novém deníku vyskytuje jednoznačně identifikovaný úkol `Q0002`, uvidíte jej jako jeden logický úkol. Jiný historický úkol zůstane dohledatelný i bez samostatného záznamu v JSON deníku. Propojení neznamená nové genealogické zjištění.
 

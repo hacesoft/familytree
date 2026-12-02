@@ -1,4 +1,4 @@
-[🇨🇿 **Česky**](03_DATA.md) | [🇬🇧 English](../en/03_DATA.md)
+[English](../en/03_DATA.md)
 
 # GEDCOM 7 / GEDZIP a výzkumné údaje
 
@@ -6,8 +6,8 @@ Aplikace přijímá FamilySearch GEDCOM 7 (`.ged`) a GEDZIP (`.gdz`). V archivu 
 
 ## Import do nového stromu
 
-1. Vytvořte prázdný rodokmen a v nabídce **⋮ → Import GEDCOM 7 / GEDZIP** vyberte soubor.
-2. Zadejte stálé označení sady, například `genealogie`, a vyberte **Importovat do prázdného stromu**.
+1. V nabídce **⋮ → Import rodokmenu / zálohy → GEDCOM 7 / GEDZIP** vyberte soubor a zvolte založení nového rodokmenu nebo import do prázdného rodokmenu.
+2. Zadejte stálé označení importní sady, například `genealogie`, a zkontrolujte cíl importu.
 3. Klikněte na **Zkontrolovat soubor**. Náhled ukáže osoby, rodiny a vztahy, události, standardní i badatelská tvrzení, prameny, citace, média, místa, úkoly, poznámky a neznámé poznámky. Zkontrolujte také konflikty a chybějící soubory.
 4. Klikněte na **Importovat zkontrolovaná data**. Aplikace znovu kontroluje SHA-256 nahraného balíčku; změněný soubor vyžaduje nový náhled.
 
@@ -23,6 +23,6 @@ Standardní `NAME`, `BIRT`, `MARR` a další opakované údaje mají vlastní z�
 
 Sdílené poznámky `@NF_…@ SNOTE` se převádějí na jednotlivá výzkumná tvrzení `Fxxxxx`, `@NP_…@ SNOTE` na katalog míst a `@NR_…@ SNOTE` na úkoly a CHECKPOINTy. Pokračování `CONT` patří k předchozímu tvrzení, dokud nezačne nové `Fxxxxx —`. Stav tvrzení, jistota, původní text, zdroj i lokátor zůstanou oddělené. Vazby `SNOTE` na osoby, rodiny, události, prameny a citace se zachovají. Neznámé `NOTE/SNOTE` jsou v **Výzkumných záznamech → Poznámky / ostatní výzkumná data** a nepřicházejí o původní text a podstrom.
 
-Při přijetí balíčku se původní `.ged`/`.gdz` ukládá beze změn do **Soubory/Rodokmen/Import/ID_stromu/**. Tento originál je podkladem pro úplnou archivaci a případný budoucí export. Aplikace zatím nevytváří plný zpětný GEDZIP export; pro zálohu si ponechte originál a zálohujte databázi i Soubory. Před instalační aktualizací se stávající osoby a výzkumné záznamy nemažou.
+Při přijetí balíčku se původní `.ged`/`.gdz` ukládá beze změn do **Soubory/Rodokmen/Import/ID_stromu/**. Originál uchovávejte jako podklad pro další přenos či obnovu. Aplikace zatím nevytváří plný zpětný GEDZIP export; pro zálohu si ponechte originál a zálohujte databázi i Soubory. 
 
-Na serveru s PHP CLI lze ověřit mapování NF/NP/NR a odmítnutí chybějícího snímku příkazem `php scripts/test-gedcom-research.php` z kořene zdrojového projektu. Instalační skript před aktivací kontroluje syntaxi všech PHP souborů na cílovém serveru.
+

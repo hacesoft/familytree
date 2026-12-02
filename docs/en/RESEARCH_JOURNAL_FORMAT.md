@@ -1,6 +1,6 @@
 # FamilyTree journal interchange format (v1)
 
-FamilyTree 1.1.0-dev7 supports **import and export** of `hc-familytree-research-journal` JSON, `formatVersion: 1`, through the selected tree's **Research Journal** dialog. This is a **research interchange**, not a full backup. Its top-level keys are `format`, `formatVersion`, `source`, optional `origin_tree`, `tasks`, `searches`, `evidence`.
+FamilyTree supports **import and export** of `hc-familytree-research-journal` JSON, `formatVersion: 1`, through the selected tree's **Research Journal** dialog. This is a **research interchange**, not a full backup. Its top-level keys are `format`, `formatVersion`, `source`, optional `origin_tree`, `tasks`, `searches`, `evidence`.
 
 Task fields: `source_id`, `title`, `status` (`planned`, `in_progress`, `waiting_verify`, `done`, `rejected`), `priority` (`low`, `normal`, `high`), `person_refs`, `hypothesis`, `next_action`. Search fields: `source_id`, `task_ref`, `query_text`, `outcome` (`unverified`, `no_result`, `candidate`, `found`, `rejected`), `source_url`, `notes`. Evidence fields: `source_id`, `task_ref`, `status` (`candidate`, `transcribed`, `rejected`), `archive`, `signature`, `source_url`, `image_number`, `transcription`, `notes`, `confidence_label`.
 

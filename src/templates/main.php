@@ -1,13 +1,24 @@
 <?php
+// Historie změn: 2026-11-29 / 1.4.10 – nový klíč cache vydání.
+// Historie změn: 2026-11-29 / 1.4.9 – aktualizace cache názvů při přidání sourozenců.
 
 declare(strict_types=1);
 
 use OCP\Util;
 
+// Historie změn: 2026-11-29 / 1.4.8 – načítání nových JS/CSS assetů.
+// Historie změn: 2026-11-29 / 1.4.7 – obnoveny cache názvy assetů.
+// Historie změn: 2026-11-29 / 1.4.6 – nový cache název stylů.
+// Historie změn: 2026-11-28 / 1.4.5 – obnovení cache názvu stylů.
+// 2026-11-28 / 1.4.4 – aktualizace načítaných souborů.
+// 2026-11-28 / 1.4.3 – aktualizace názvu assetu pro cache Nextcloudu.
+// Historie změn: 2026-11-27 / 1.4.1 – nový cache název CSS FamilyTree.
+// Historie změn: 2026-11-23 / 1.4.0 – aktualizace názvu CSS.
+// Maďarská notace: $l a $_ jsou veřejné proměnné Nextcloud templatingu.
 // Výjimka H05: $l a $_ jsou pevné proměnné poskytované šablonovým rozhraním Nextcloudu; nepřejmenovávat.
 // Záměrně pouze nezávislý Guard a CSS aplikace. Core ani hlavní JS se zde nenačítají.
 Util::addScript('hc_familytree', 'core-guard');
-Util::addStyle('hc_familytree', 'style-1.3.2-20261121');
+Util::addStyle('hc_familytree', 'style-1.4.10-20261129');
 ?>
 <div
     id="hc_familytree"

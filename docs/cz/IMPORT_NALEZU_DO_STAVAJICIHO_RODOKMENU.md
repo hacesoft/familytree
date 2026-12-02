@@ -1,4 +1,4 @@
-# Import badatelských nálezů do existujícího rodokmenu (1.1.7)
+# Import badatelských nálezů do existujícího rodokmenu
 
 Tento režim slouží k **doplnění stávajícího rodokmenu** o nově dohledané osoby, rodiče, doložené partnerské vztahy, události, archivní obrázky a položky výzkumného deníku. **Není to** obnova úplné zálohy ani běžný GEDCOM import „aktualizovat podle UID“.
 

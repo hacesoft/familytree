@@ -1,7 +1,17 @@
 <?php
+// Historie změn: 2026-11-29 / 1.4.10 – nový klíč cache vydání.
+// Historie změn: 2026-11-29 / 1.4.9 – aktualizace cache názvů při přidání sourozenců.
 declare(strict_types=1);
 /**
  * @file Kód aplikace FamilyTree pro Nextcloud.
+ * Historie změn: 2026-11-29 / 1.4.8 – obnoveny cache názvy assetů.
+ * Historie změn: 2026-11-29 / 1.4.7 – obnoveny cache názvy assetů.
+ * Historie změn: 2026-11-29 / 1.4.6 – aktualizace cache názvů.
+ * Historie změn: 2026-11-28 / 1.4.5 – nový cache název klientského skriptu.
+ * 2026-11-28 / 1.4.4 – aktualizace načítaných souborů.
+ * 2026-11-28 / 1.4.3 – aktualizace assetů po úpravě navigace.
+ * Historie změn: 2026-11-27 / 1.4.1 – aktualizace URL hlavního skriptu po vydání oprav.
+ * Historie změn: 2026-11-23 / 1.4.0 – aktualizace verzovaných zdrojů; funkční API beze změny.
  * Maďarská notace proměnných: s = string, n = int/float,
  * b = bool, a = array, o = objekt nebo hodnota mixed,
  * fn = funkce/callback, h = reference na element (převážně v JavaScriptu).
@@ -42,7 +52,7 @@ public function __construct(IRequest $oRequest, private IURLGenerator $oUrlGener
             'coreStatusUrl' => $this->oUrlGenerator->linkTo('', 'index.php/apps/hc_shared_app_core/api/v1/status'),
             'coreStyleUrl' => $this->oUrlGenerator->linkTo('hc_shared_app_core', 'css/workspace.css'),
             'coreScriptUrl' => $this->oUrlGenerator->linkTo('hc_shared_app_core', 'js/hc_shared_app_core.js'),
-            'appScriptUrl' => $this->oUrlGenerator->linkTo(Application::APP_ID, 'js/app-1.3.2-20261121.js'),
+            'appScriptUrl' => $this->oUrlGenerator->linkTo(Application::APP_ID, 'js/app-1.4.10-20261129.js'),
         ]);
     }
 }

@@ -1,4 +1,4 @@
-# FamilyTree — závazné formáty importu a exportu (1.1.0-dev7)
+# Formáty importu, exportu a zálohování FamilyTree
 
 ## Rychlý výběr formátu
 
@@ -16,7 +16,7 @@ Ve stromu: **⋯ u názvu rodokmenu → Export**, v hlavičce aplikace: **⋯ �
 Struktura:
 
 ```text
-hc-familytree-backup-YYYYMMDD-HHMMSS.zip
+Nazev_rodokmenu_DDMMRRRR_HHMM.zip
 ├── manifest.json
 ├── data.json
 └── files/
@@ -31,7 +31,7 @@ hc-familytree-backup-YYYYMMDD-HHMMSS.zip
   "formatVersion":2,
   "appId":"hc_familytree",
   "createdAt":"2026-10-30T18:00:00+00:00",
-  "sourceVersion":"1.1.0-dev7",
+  "sourceVersion":"1.4.9",
   "treeCount":1,
   "dataSha256":"<SHA-256 textu data.json>",
   "files":[]
@@ -58,7 +58,7 @@ hc_familytree_proposals
 
 Čísla SQL `id` jsou lokální; pro přenosové odkazy používat stabilní `stable_id` / původní genealogická ID. Při obnově **jako nové rodokmeny** se interní i stabilní identifikátory přemapují včetně vazeb. Jde o obnovu kopií, **ne synchronizaci ani aktualizaci existujícího stromu**. Nelze ji bezpečně použít k „doplnění pár osob“ do existujícího stromu.
 
-**Postup importu ZIP:** `⋯` v hlavičce aplikace → Import databází → Obnovit úplnou zálohu; nahrát ZIP → **Zkontrolovat zálohu** (kontroly hashů, tabulek, vazeb, oprávnění a souborů) → potvrdit vytvoření nových rodokmenů. Sdílení vyžaduje výslovný souhlas. Stará záloha s `formatVersion: 1` se ve vývojovém schématu v2 neobnovuje; jednorázový převod starých dat se provádí na původním NASu před vytvořením nové zálohy.
+**Postup importu ZIP:** `⋯` v hlavičce aplikace → Import databází → Obnovit úplnou zálohu; nahrát ZIP → **Zkontrolovat zálohu** (kontroly hashů, tabulek, vazeb, oprávnění a souborů) → potvrdit vytvoření nových rodokmenů. Sdílení vyžaduje výslovný souhlas. Stará záloha s `formatVersion: 1` se ve formátu v2 neobnovuje; Pro staré zálohy použijte podporovaný postup obnovy v původním prostředí a pak vytvořte novou úplnou zálohu.
 
 **Omezení:** databázové JSON max. 40 MiB; každý soubor max. 48 MiB; součet příloh max. 256 MiB; max. 3000 souborů. Archiv nedoplňuje soubory z externích URL. Nedostupné lokální soubory vyvolají chybu — ne tichý částečný export. ZIP může obsahovat informace o žijících osobách: nepublikovat jej a uložit šifrovaně.
 
@@ -103,13 +103,13 @@ Povolené hodnoty:
 
 Tabulka obsahuje **výzkumná tvrzení a projekce importu GEDCOM**, nikoliv seznam úkolů. Původních několik tisíc řádků se **nemigruje 1:1** do deníku: vytvořily by se falešné úkoly a duplikované nálezy. Již známé otevřené otázky a ověřitelné pokusy shrnout do samostatného deníkového JSONu (výběr ze zpráv), importovat ho pomocí náhledu. Veškerá originální tvrzení zůstávají beze změny a jsou součástí nativního ZIPu v2.
 
-## C. Struktura pro genealogické vlákno
+## C. Podklady pro genealogické bádání
 
-Závazné zadání je v `docs/cz/POKYNY_PRO_VYZKUMNE_VLAKNO.md`. Posílat **dva soubory:** čitelný Markdown a strojově importovatelný JSON deníku v1; seznam ověřených změn genealogických faktů uvést jen jako návrhy k ručnímu posouzení, nikdy jako příkaz k automatickému přepsání.
+Výsledky bádání můžete uchovávat ve dvou samostatných souborech: čitelném přehledu Markdown a strukturovaném JSONu deníku v1. Návrhy na změnu genealogických údajů nejprve ověřte v pramenech a posuďte ručně; import deníku nesmí automaticky přepisovat osoby, vztahy ani události.
 
 ## Propojení původního archivu P/F/Q a galerie
 
-Verze 1.1.0-dev7 přidává do Výzkumného deníku pouze čtecí přehled **Archiv P/F/Q** a **Matriky a fotografie**. Původní tvrzení F, osoby P, úkoly Q, katalogy S, citace, média a další položky se zobrazují přímo z výzkumné vrstvy. Do deníkového JSON v1 se *nevkládají automaticky*, protože mají jinou sémantiku. Běžný JSON není zálohou skenů, fotografií ani všech tvrzení. Úplný ZIP v2 je obsahuje podle pravidel archivu. Podrobný návod: `ARCHIV_OSOB_A_MEDII.md`.
+Výzkumný deník nabízí čtecí přehled **Archiv P/F/Q** a **Matriky a fotografie**. Původní tvrzení F, osoby P, úkoly Q, katalogy S, citace, média a další položky se zobrazují přímo z výzkumné vrstvy. Do deníkového JSON v1 se *nevkládají automaticky*, protože mají jinou sémantiku. Běžný JSON není zálohou skenů, fotografií ani všech tvrzení. Úplný ZIP v2 je obsahuje podle pravidel archivu. Podrobný návod: `ARCHIV_OSOB_A_MEDII.md`.
 
 
 ## Význam Q a rozdíl mezi úplnou zálohou a deníkem

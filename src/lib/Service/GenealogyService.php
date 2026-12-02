@@ -2,6 +2,16 @@
 declare(strict_types=1);
 /**
  * @file Kód aplikace FamilyTree pro Nextcloud.
+ * Historie změn: 2026-11-29 / 1.4.10 – obousměrné sdílení rodičů sourozenců, volitelný druhý rodič.
+ * Historie změn: 2026-11-29 / 1.4.9 – atomické vytváření sourozenců přes ověřené společné rodiče.
+ * Historie změn: 2026-11-29 / 1.4.9 – bezpečně validované a per rodokmen uložené natočení kruhu.
+ * Historie změn: 2026-11-29 / 1.4.7 – validované osobní směrování popisků po oblouku.
+ * Historie změn: 2026-11-29 / 1.4.6 – osobní volba obsazených výsečí a pastelových/generovaných barev.
+ * Historie změn: 2026-11-27 / oprava SQL COUNT pro Nextcloud 35 (dashboard).
+ * Historie změn: 2026-11-26 / bezpečnostní oprava soukromých příloh.
+ * Historie změn: 2026-11-23 / 1.4.0 test R3 – osobní výchozí obrazovka navigace/profil.
+ * Historie změn: 2026-11-23 / 1.4.0 test R2 – výchozí režim, poloha detailu a výchozí osoba zvlášť pro každý strom.
+ * Historie změn: 2026-11-23 / 1.4.0 – osobní preference kruhového pohledu.
  * Maďarská notace proměnných: s = string, n = int/float,
  * b = bool, a = array, o = objekt nebo hodnota mixed,
  * fn = funkce/callback, h = reference na element (převážně v JavaScriptu).
@@ -281,7 +291,9 @@ fn($oTree)=>(int)$oTree['id'],$this->rows('hc_familytree_trees',['owner_uid'=>$t
    if ($aTreeIds === []) return 0;
    $oQuery = $this->oDb->getQueryBuilder();
    $aParams = array_map(fn(int $nId) => $oQuery->createNamedParameter($nId),$aTreeIds);
-   $oQuery->select('COUNT(*) AS total')
+   // CZ: Nextcloud QueryBuilder musi COUNT(*) predat jako SQL funkci;
+   // prosty retezec by byl chybne ocitovan jako nazev sloupce.
+   $oQuery->selectAlias($oQuery->func()->count('*'), 'total')
     ->from('hc_familytree_people')
     ->where($oQuery->expr()->in('tree_id',$aParams));
    return (int)$oQuery->executeQuery()->fetchOne();
@@ -367,12 +379,39 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    // Do not expose inaccessible tree identifiers to other users.
    $nUser=in_array($nUser,$aAllowed,true)?$nUser:0;
    $nGlobal=in_array($nGlobal,$aAllowed,true)?$nGlobal:0;
+   // CZ: Osobní preference smí klient vidět pouze z přístupných rodokmenů.
+   $aRadialRotationAngles=[];
+   // CZ: Natočení je soukromá preference uživatele a zpřístupňuje se jen pro jeho viditelné rodokmeny.
+   foreach($aAllowed as $nAllowedTreeId){
+    $sSavedAngle=$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_rotation_'.$nAllowedTreeId,'0');
+    if(preg_match('/^(?:0|[1-9][0-9]{0,2})$/D',$sSavedAngle)&&(int)$sSavedAngle<=360)
+     $aRadialRotationAngles[(string)$nAllowedTreeId]=(int)$sSavedAngle;
+   }
+   $aRadialStartPeople=[];
+   foreach($aAllowed as $nAllowedTreeId){
+    $nSavedPersonId=(int)$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_start_person_'.$nAllowedTreeId,'0');
+    if($nSavedPersonId<=0)continue;
+    $oSavedPerson=$this->row('hc_familytree_people',$nSavedPersonId);
+    if($oSavedPerson&&(int)$oSavedPerson['tree_id']===$nAllowedTreeId)
+     $aRadialStartPeople[(string)$nAllowedTreeId]=$nSavedPersonId;
+   }
    return new DataResponse([
     'treeOrder'=>$aOrder,
     'orderLocked'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','tree_order_locked','1')!=='0',
     'userStartTreeId'=>$nUser,
     'adminStartTreeId'=>$nGlobal,
     'startTreeId'=>$nUser?:$nGlobal,
+    'viewMode'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','view_mode','classic')==='radial'?'radial':'classic',
+    'radialGenerations'=>max(2,min(6,(int)$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_generations','4'))),
+    'radialDetailSide'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_detail_side','right')==='left'?'left':'right',
+    'radialSectors'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_sectors','all')==='named'?'named':'all',
+    'radialTextMode'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_text_mode','horizontal')==='arc'?'arc':'horizontal',
+    'radialColorMode'=>in_array($this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_color_mode','original'),['original','pastel','custom'],true)?$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_color_mode','original'):'original',
+    'radialColorStart'=>preg_match('/^#[a-fA-F0-9]{6}$/D',$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_color_start','#dce8f8'))?$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_color_start','#dce8f8'):'#dce8f8',
+    'radialColorEnd'=>preg_match('/^#[a-fA-F0-9]{6}$/D',$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_color_end','#f6dfdf'))?$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_color_end','#f6dfdf'):'#f6dfdf',
+    'startupScreen'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','startup_screen','navigator')==='person'?'person':'navigator',
+    'radialRotationAngles'=>$aRadialRotationAngles,
+    'radialStartPeople'=>$aRadialStartPeople,
     'isAdmin'=>$this->oGroups->isAdmin($this->sUid),
    ]);
   }
@@ -385,7 +424,9 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if($this->sUid==='')return $this->deny();
    $aBody=$this->body();
    $aAllowed=$this->visibleTreeIds();
-   $aOrder=null;$bLocked=null;$nUser=null;
+   $aOrder=null;$bLocked=null;$nUser=null;$sViewMode=null;$nRadialGenerations=null;$sRadialDetailSide=null;$nRadialStartTree=null;$nRadialStartPerson=null;$sStartupScreen=null;
+   $sRadialSectors=null;$sRadialTextMode=null;$sRadialColorMode=null;$sRadialColorStart=null;$sRadialColorEnd=null;
+   $nRadialRotationTree=null;$nRadialRotationAngle=null;
    // Validate every supplied setting before any write (no partially applied preference updates).
    if(array_key_exists('treeOrder',$aBody)){
     if($this->oConfig->getUserValue($this->sUid,'hc_familytree','tree_order_locked','1')!=='0')
@@ -413,9 +454,92 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     $nUser=(int)$oId;
     if($nUser!==0&&!in_array($nUser,$aAllowed,true))return $this->deny();
    }
+   if(array_key_exists('viewMode',$aBody)){
+    if(!is_string($aBody['viewMode'])||!in_array($aBody['viewMode'],['classic','radial'],true))
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $sViewMode=$aBody['viewMode'];
+   }
+   if(array_key_exists('radialGenerations',$aBody)){
+    if(!is_int($aBody['radialGenerations'])||$aBody['radialGenerations']<2||$aBody['radialGenerations']>6)
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid generation count.')],400);
+    $nRadialGenerations=$aBody['radialGenerations'];
+   }
+   if(array_key_exists('startupScreen',$aBody)){
+    if(!is_string($aBody['startupScreen'])||!in_array($aBody['startupScreen'],['navigator','person'],true))
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid startup screen.')],400);
+    $sStartupScreen=$aBody['startupScreen'];
+   }
+   if(array_key_exists('radialDetailSide',$aBody)){
+    if(!is_string($aBody['radialDetailSide'])||!in_array($aBody['radialDetailSide'],['left','right'],true))
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid detail panel side.')],400);
+    $sRadialDetailSide=$aBody['radialDetailSide'];
+   }
+   // CZ: Všechny barvy a režimy ověřujeme PŘED zápisem; podvržené CSS/SVG hodnoty se neukládají.
+   if(array_key_exists('radialSectors',$aBody)){
+    if(!is_string($aBody['radialSectors'])||!in_array($aBody['radialSectors'],['all','named'],true))
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $sRadialSectors=$aBody['radialSectors'];
+   }
+   if(array_key_exists('radialTextMode',$aBody)){
+    if(!is_string($aBody['radialTextMode'])||!in_array($aBody['radialTextMode'],['horizontal','arc'],true))
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $sRadialTextMode=$aBody['radialTextMode'];
+   }
+   if(array_key_exists('radialColorMode',$aBody)){
+    if(!is_string($aBody['radialColorMode'])||!in_array($aBody['radialColorMode'],['original','pastel','custom'],true))
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $sRadialColorMode=$aBody['radialColorMode'];
+   }
+   foreach(['radialColorStart','radialColorEnd'] as $sColorField){
+    if(!array_key_exists($sColorField,$aBody))continue;
+    if(!is_string($aBody[$sColorField])||!preg_match('/^#[a-fA-F0-9]{6}$/D',$aBody[$sColorField]))
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    if($sColorField==='radialColorStart')$sRadialColorStart=strtolower($aBody[$sColorField]);
+    else $sRadialColorEnd=strtolower($aBody[$sColorField]);
+   }
+   // CZ: ID rodokmenu a úhel ukládáme společně až po úplné kontrole přístupových práv.
+   $bHasRotationTree=array_key_exists('radialRotationTreeId',$aBody);
+   $bHasRotationAngle=array_key_exists('radialRotationAngle',$aBody);
+   if($bHasRotationTree!==$bHasRotationAngle)
+    return new JSONResponse(['error'=>$this->oL10n->t('Invalid rotation angle.')],400);
+   if($bHasRotationTree){
+    $oRotationTree=$aBody['radialRotationTreeId'];$oRotationAngle=$aBody['radialRotationAngle'];
+    if(!is_int($oRotationTree)||$oRotationTree<1||!in_array($oRotationTree,$aAllowed,true)
+       ||!is_int($oRotationAngle)||$oRotationAngle<0||$oRotationAngle>360)
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid rotation angle.')],400);
+    $nRadialRotationTree=$oRotationTree;$nRadialRotationAngle=$oRotationAngle;
+   }
+   // CZ: Uložení preferované osoby je atomické: strom i osoba musí být dodány spolu.
+   $bHasRadialTree=array_key_exists('radialStartTreeId',$aBody);
+   $bHasRadialPerson=array_key_exists('radialStartPersonId',$aBody);
+   if($bHasRadialTree!==$bHasRadialPerson)
+    return new JSONResponse(['error'=>$this->oL10n->t('Invalid starting person.')],400);
+   if($bHasRadialTree){
+    $oTreeId=$aBody['radialStartTreeId'];$oPersonId=$aBody['radialStartPersonId'];
+    if(!is_int($oTreeId)||$oTreeId<1||!in_array($oTreeId,$aAllowed,true)
+       ||!is_int($oPersonId)||$oPersonId<0)
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid starting person.')],400);
+    if($oPersonId>0){
+     $oStartPerson=$this->row('hc_familytree_people',$oPersonId);
+     if(!$oStartPerson||(int)$oStartPerson['tree_id']!==$oTreeId)
+      return new JSONResponse(['error'=>$this->oL10n->t('Invalid starting person.')],400);
+    }
+    $nRadialStartTree=$oTreeId;$nRadialStartPerson=$oPersonId;
+   }
    if($aOrder!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','tree_order',json_encode($aOrder,JSON_THROW_ON_ERROR));
    if($bLocked!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','tree_order_locked',$bLocked?'1':'0');
    if($nUser!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','start_tree_id',(string)$nUser);
+   if($sViewMode!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','view_mode',$sViewMode);
+   if($nRadialGenerations!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','radial_generations',(string)$nRadialGenerations);
+   if($sRadialDetailSide!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','radial_detail_side',$sRadialDetailSide);
+   if($sStartupScreen!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','startup_screen',$sStartupScreen);
+   if($sRadialSectors!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','radial_sectors',$sRadialSectors);
+   if($sRadialTextMode!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','radial_text_mode',$sRadialTextMode);
+   if($sRadialColorMode!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','radial_color_mode',$sRadialColorMode);
+   if($sRadialColorStart!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','radial_color_start',$sRadialColorStart);
+   if($sRadialColorEnd!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','radial_color_end',$sRadialColorEnd);
+   if($nRadialStartTree!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','radial_start_person_'.$nRadialStartTree,(string)$nRadialStartPerson);
+   if($nRadialRotationTree!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','radial_rotation_'.$nRadialRotationTree,(string)$nRadialRotationAngle);
    return $this->treePreferences();
   }
 
@@ -584,6 +708,90 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    ]);
   }
   /**
+   * @brief Vrátí jen dosud neschválené lokální dokumenty rodokmenů,
+   * které aktuálnímu uživateli skutečně patří. Pouhý odkaz neautorizuje sdílení.
+   * @param ?int $nSelectedTreeId Volitelné omezení na vlastní rodokmen.
+   * @return array Položky včetně bezpečného stavu dostupnosti zdroje.
+   */
+  private function legacyAttachmentRows(?int $nSelectedTreeId):array {
+   $aOwned=$this->rows('hc_familytree_trees',['owner_uid'=>$this->sUid]);
+   if($nSelectedTreeId!==null){
+    $aOwned=array_values(array_filter($aOwned,static fn(array $aTree):bool=>(int)$aTree['id']===$nSelectedTreeId));
+    if(!$aOwned)throw new \InvalidArgumentException('Access denied.');
+   }
+   $aPending=[];
+   foreach($aOwned as $aTree){
+    $nTreeId=(int)$aTree['id'];
+    foreach($this->rows('hc_familytree_documents',['tree_id'=>$nTreeId]) as $aDoc){
+     $sPath=trim((string)($aDoc['file_path']??''));
+     if($sPath==='' || filter_var($sPath,FILTER_VALIDATE_URL)
+      || ($aDoc['document_type']??'')==='person_photo'
+      || $this->oTreeMedia->isTreeBound($nTreeId,$sPath))continue;
+     // CZ: Nikdy nepřevádět schémata URL ani galerijní cesty přes starý File picker.
+     $aProbe=$this->oTreeMedia->inspectUserSource($this->sUid,$sPath);
+     $aPending[]=[
+      'documentId'=>(int)$aDoc['id'],'treeId'=>$nTreeId,
+      'treeName'=>(string)$aTree['name'],'title'=>(string)($aDoc['title']??''),
+      'path'=>$sPath,'status'=>$aProbe['status'],
+      'size'=>$aProbe['size'],'fingerprint'=>$aProbe['fingerprint'],
+     ];
+     if(count($aPending)>1000)throw new \RuntimeException('Too many legacy attachments.');
+    }
+   }
+   return $aPending;
+  }
+
+  /**
+   * @brief V nastavení nebo před zálohou zobrazí vlastníkovi neověřené přílohy.
+   * @return Response Výhradně soukromý seznam vlastních rodokmenů.
+   */
+  public function legacyAttachments():Response {
+   if($this->sUid==='')return $this->deny();
+   $sRaw=$this->oRequest->getParam('treeId',null);
+   if($sRaw!==null && (!ctype_digit((string)$sRaw) || (int)$sRaw<1))
+    return new JSONResponse(['error'=>$this->oL10n->t('Invalid family tree.')],400);
+   try{$aPending=$this->legacyAttachmentRows($sRaw===null?null:(int)$sRaw);}
+   catch(\InvalidArgumentException){return $this->deny();}
+   catch(\Throwable){return new JSONResponse(['error'=>$this->oL10n->t('Cannot check historical attachments.')],409);}
+   return new DataResponse(['pending'=>$aPending,'count'=>count($aPending)],200,['Cache-Control'=>'private, no-store']);
+  }
+
+  /**
+   * @brief Vlastník výslovně schválí JEDEN existující dokument po kontrole
+   * jeho cesty a otisku ve vlastních Nextcloud Files. Editor nesmí schvalovat.
+   * @return Response Ověřená kopie nebo zamítnutí bez zpřístupnění soukromých Files.
+   */
+  public function approveLegacyAttachment():Response {
+   if($this->sUid==='')return $this->deny();
+   $sId=(string)$this->oRequest->getParam('documentId','');
+   $sFingerprint=(string)$this->oRequest->getParam('fingerprint','');
+   if(!ctype_digit($sId) || (int)$sId<1 || !preg_match('/^[a-f0-9]{64}$/D',$sFingerprint))
+    return new JSONResponse(['error'=>$this->oL10n->t('Invalid attachment approval.')],400);
+   $nId=(int)$sId;
+   $aDoc=$this->row('hc_familytree_documents',$nId);
+   if(!$aDoc)return new JSONResponse(['error'=>$this->oL10n->t('Document not found.')],404);
+   $nTreeId=(int)$aDoc['tree_id'];
+   $aTree=$this->row('hc_familytree_trees',$nTreeId);
+   if(!$aTree || (string)$aTree['owner_uid']!==$this->sUid)return $this->deny();
+   $sPath=trim((string)($aDoc['file_path']??''));
+   if($sPath==='' || filter_var($sPath,FILTER_VALIDATE_URL)
+    || ($aDoc['document_type']??'')==='person_photo'
+    || $this->oTreeMedia->isTreeBound($nTreeId,$sPath))
+    return new JSONResponse(['error'=>$this->oL10n->t('This attachment is already approved or cannot be approved here.')],409);
+   $aProbe=$this->oTreeMedia->inspectUserSource($this->sUid,$sPath);
+   if($aProbe['status']!=='ready' || !hash_equals((string)$aProbe['fingerprint'],$sFingerprint))
+    return new JSONResponse(['error'=>$this->oL10n->t('The attachment has changed or is no longer available. Review it again.')],409);
+   try{
+    $this->oTreeMedia->approveLegacyFromUser($nTreeId,$this->sUid,$sPath,$sFingerprint);
+    $this->oJournal->audit($nTreeId,'hc_familytree_documents',
+     (string)($aDoc['stable_id']??$nId),'approve_attachment',$this->sUid,
+     ['document_id'=>$nId],['document_id'=>$nId,'approved'=>true],
+     'Owner explicitly approved historical attachment for sharing and backup.');
+   }catch(\Throwable){return new JSONResponse(['error'=>$this->oL10n->t('The selected file is not accessible in your Nextcloud Files or cannot be approved.')],409);}
+   return new DataResponse(['ok'=>true,'documentId'=>$nId,'treeId'=>$nTreeId],200,['Cache-Control'=>'private, no-store']);
+  }
+
+  /**
  * @brief Exportuje native nativního archivu FamilyTree se zachováním identifikátorů a kontrol integrity.
  * @return Response HTTP odpověď Nextcloudu s daty nebo oznámením chyby.
  */
@@ -591,8 +799,14 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if($this->sUid==='')return $this->deny();
    $sRaw=$this->oRequest->getParam('treeId',null);
    if($sRaw!==null && (!ctype_digit((string)$sRaw) || (int)$sRaw<1))return new JSONResponse(['error'=>'Invalid family tree.'],400);
+   try{$aPending=$this->legacyAttachmentRows($sRaw===null?null:(int)$sRaw);}
+   catch(\InvalidArgumentException){return $this->deny();}
+   catch(\Throwable){return new JSONResponse(['error'=>$this->oL10n->t('Cannot check historical attachments.')],409);}
+   if($aPending!==[])
+    return new JSONResponse(['error'=>$this->oL10n->t('Review historical attachments before exporting the family tree.'),
+     'code'=>'LEGACY_ATTACHMENTS','count'=>count($aPending)],409);
    try{$oResult=$this->oNative->export($this->sUid,$sRaw===null?null:(int)$sRaw);}
-   catch(\InvalidArgumentException $oError){return new JSONResponse(['error'=>$oError->getMessage()],422);}
+   catch(\InvalidArgumentException $oError){return new JSONResponse(['error'=>$this->oL10n->t($oError->getMessage())],422);}
    return new \OCP\AppFramework\Http\DataDisplayResponse($oResult['archive'],200,[
     'Content-Type'=>'application/zip','Content-Disposition'=>ExportFilename::contentDisposition($oResult['filename']),
     'X-Content-Type-Options'=>'nosniff','Cache-Control'=>'private, no-store'
@@ -947,6 +1161,117 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    return new DataResponse($this->row('hc_familytree_people',$sChildId));
   }
   /**
+   * @brief Bezpečně propojí dva sourozence přes jednoho či dva společné rodiče.
+   * Nový záznam osoby a všechny rodičovské vazby vzniknou v jedné transakci.
+   * Neznámí rodiče se nikdy nedoplňují domněnkou, existující rodiče se nemažou.
+   * @param int $nTreeId Identifikátor rodokmenu s oprávněním editora.
+   * @return DataResponse Identifikátor sourozence a informace o nových vazbách.
+   */
+  public function createSibling(int $nTreeId): DataResponse {
+   if(!$this->can($nTreeId,true))return $this->deny();
+   $aBody=$this->body();
+   $nReference=filter_var($aBody['reference_person_id']??null,FILTER_VALIDATE_INT);
+   $oReference=$nReference!==false?$this->row('hc_familytree_people',(int)$nReference):null;
+   if(!$oReference||(int)$oReference['tree_id']!==$nTreeId)
+    return new JSONResponse(['error'=>$this->oL10n->t('Person does not belong to this family tree.')],400);
+   $aRequested=$aBody['shared_parent_ids']??null;
+   if(!is_array($aRequested)||!array_is_list($aRequested)||count($aRequested)<1||count($aRequested)>2)
+    return new JSONResponse(['error'=>$this->oL10n->t('Select one or two shared parents.')],400);
+   $aShared=[];
+   foreach($aRequested as $oRawId){
+    $nParent=filter_var($oRawId,FILTER_VALIDATE_INT);
+    if($nParent===false||$nParent<1||isset($aShared[$nParent]))
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
+    $oParent=$this->row('hc_familytree_people',$nParent);
+    if(!$oParent||(int)$oParent['tree_id']!==$nTreeId||$nParent===(int)$nReference)
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
+    $aShared[$nParent]=true;
+   }
+   $bCreate=($aBody['mode']??'existing')==='new';
+   if(!in_array($aBody['mode']??'existing',['new','existing'],true))
+    return new JSONResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
+   $nSiblingId=0;
+   $aPersonData=[];
+   if($bCreate){
+    $aInput=$aBody['person']??null;
+    if(!is_array($aInput))return new JSONResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
+    foreach(['given_name'=>255,'surname'=>255,'birth_date'=>64,'gender'=>32] as $sField=>$nLimit){
+     if(isset($aInput[$sField])&&(!is_string($aInput[$sField])||strlen($aInput[$sField])>$nLimit))
+      return new JSONResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
+    }
+    if(!in_array($aInput['gender']??'other',['male','female','other'],true))
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
+    $aPersonData=$this->personData([
+     'given_name'=>trim($aInput['given_name']??''),
+     'surname'=>trim($aInput['surname']??''),
+     'birth_date'=>trim($aInput['birth_date']??''),
+     'gender'=>$aInput['gender']??'other',
+     'is_living'=>!empty($aInput['is_living']),
+    ]);
+    if($aPersonData['given_name']===''&&$aPersonData['surname']==='')
+     return new JSONResponse(['error'=>$this->oL10n->t('Enter a first or last name.')],400);
+   }else{
+    $nExisting=filter_var($aBody['sibling_id']??null,FILTER_VALIDATE_INT);
+    $oSibling=$nExisting!==false?$this->row('hc_familytree_people',(int)$nExisting):null;
+    if(!$oSibling||(int)$oSibling['tree_id']!==$nTreeId||(int)$nExisting===(int)$nReference)
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
+    $nSiblingId=(int)$nExisting;
+    if(isset($aShared[$nSiblingId]))
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
+   }
+   // CZ: Obě osoby jsou rovnocenné. Kontrola se provádí před zápisem všech vazeb.
+   $aParentRows=$this->rows('hc_familytree_relations',['tree_id'=>$nTreeId,'type'=>'parent']);
+   $aTargets=[(int)$nReference];
+   if(!$bCreate)$aTargets[]=$nSiblingId;
+   foreach($aTargets as $nTargetId){
+    $aCurrentParents=[];
+    foreach($aParentRows as $oRelation){
+     if((int)$oRelation['person2_id']===$nTargetId)$aCurrentParents[(int)$oRelation['person1_id']]=true;
+    }
+    if(count($aCurrentParents+$aShared)>2)
+     return new JSONResponse(['error'=>$this->oL10n->t('The person already has two other parents. No existing parent was replaced.')],409);
+    // CZ: Nový rodič nesmí být cílovou osobou ani jejím potomkem.
+    $aDescendants=[$nTargetId];
+    $aVisited=[$nTargetId=>true];
+    for($nIndex=0;$nIndex<count($aDescendants);$nIndex++){
+     foreach($aParentRows as $oRelation){
+      if((int)$oRelation['person1_id']!==$aDescendants[$nIndex])continue;
+      $nChild=(int)$oRelation['person2_id'];
+      if(!isset($aVisited[$nChild])){$aVisited[$nChild]=true;$aDescendants[]=$nChild;}
+     }
+    }
+    foreach($aShared as $nParentId=>$bPresent){
+     if(isset($aVisited[$nParentId]))
+      return new JSONResponse(['error'=>$this->oL10n->t('A parent cannot be this person’s descendant.')],409);
+    }
+   }
+   $this->oDb->beginTransaction();
+   try{
+    if($bCreate){
+     $nNow=time();
+     $aPersonData+=['tree_id'=>$nTreeId,'created_at'=>$nNow,'updated_at'=>$nNow];
+     $nSiblingId=$this->insert('hc_familytree_people',$aPersonData);
+    }
+    $aAdded=[];
+    foreach([(int)$nReference,$nSiblingId] as $nTargetId){
+     foreach($aShared as $nParentId=>$bPresent){
+      $bFound=false;
+      foreach($aParentRows as $oRelation){
+       if((int)$oRelation['person1_id']===$nParentId&&(int)$oRelation['person2_id']===$nTargetId){$bFound=true;break;}
+      }
+      if($bFound)continue;
+      $this->insert('hc_familytree_relations',[
+       'tree_id'=>$nTreeId,'person1_id'=>$nParentId,'person2_id'=>$nTargetId,
+       'type'=>'parent','start_date'=>'','end_date'=>'','notes'=>'',
+      ]);
+      $aAdded[]=$nParentId;
+     }
+    }
+    $this->oDb->commit();
+   }catch(\Throwable $oError){$this->oDb->rollBack();throw $oError;}
+   return new DataResponse(['id'=>$nSiblingId,'created'=>$bCreate,'added_parent_ids'=>array_values(array_unique($aAdded)),'alreadyExisted'=>!$bCreate&&$aAdded===[]]);
+  }
+  /**
  * @brief Nastaví parents používané v GenealogyService.
  * @param int $nId Identifikátor konkrétního záznamu v databázi.
  * @return DataResponse HTTP odpověď Nextcloudu s daty nebo oznámením chyby.
@@ -1082,19 +1407,80 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  * @param int $nTreeId Identifikátor rodokmenu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function createTreeDocument(int $nTreeId):DataResponse{if(!$this->can($nTreeId,true))return $this->deny();$aB=$this->body();$oD=$this->documentData($aB);if($oD['title']===''||$oD['file_path']==='')return new JSONResponse(['error'=>$this->oL10n->t('A title and a file are required.')],400);$nNow=time();$oD+=['tree_id'=>$nTreeId,'person_id'=>null,'created_at'=>$nNow,'updated_at'=>$nNow];$nId=$this->insert('hc_familytree_documents',$oD);$this->saveDocumentLinks($nId,$nTreeId,(array)($aB['links']??[]));return new DataResponse(['document'=>$this->row('hc_familytree_documents',$nId),'links'=>$this->rows('hc_familytree_doc_links',['document_id'=>$nId])]);}
+  public function createTreeDocument(int $nTreeId):DataResponse{
+   if(!$this->can($nTreeId,true))return $this->deny();
+   $aB=$this->body();$oD=$this->documentData($aB);
+   if($oD['title']===''||$oD['file_path']==='')return new JSONResponse(['error'=>$this->oL10n->t('A title and a file are required.')],400);
+   if($oD['document_type']==='person_photo')return new JSONResponse(['error'=>$this->oL10n->t('Managed photographs may only be added through the photo gallery.')],400);
+   $oFailure=$this->approveDocumentSource($nTreeId,$oD,null);
+   if($oFailure!==null)return $oFailure;
+   $nNow=time();$oD+=['tree_id'=>$nTreeId,'person_id'=>null,'created_at'=>$nNow,'updated_at'=>$nNow];
+   $nId=$this->insert('hc_familytree_documents',$oD);
+   $this->saveDocumentLinks($nId,$nTreeId,(array)($aB['links']??[]));
+   return new DataResponse(['document'=>$this->row('hc_familytree_documents',$nId),'links'=>$this->rows('hc_familytree_doc_links',['document_id'=>$nId])]);
+  }
   /**
  * @brief Aktualizuje document používané v GenealogyService.
  * @param int $nId Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function updateDocument(int $nId):DataResponse{$oOld=$this->row('hc_familytree_documents',$nId);if(!$oOld||!$this->can((int)$oOld['tree_id'],true))return $this->deny();$aB=$this->body();if(($oOld['document_type']??'')==='person_photo'&&str_starts_with((string)($oOld['source']??''),'Rodokmen/'))return new JSONResponse(['error'=>'Use the person photo gallery to manage photographs.'],409);$oD=$this->documentData($aB);if($oD['title']===''||$oD['file_path']==='')return new JSONResponse(['error'=>$this->oL10n->t('A title and a file are required.')],400);$oD['updated_at']=time();$this->update('hc_familytree_documents',$nId,$oD);$this->saveDocumentLinks($nId,(int)$oOld['tree_id'],(array)($aB['links']??[]));return new DataResponse(['document'=>$this->row('hc_familytree_documents',$nId),'links'=>$this->rows('hc_familytree_doc_links',['document_id'=>$nId])]);}
+  public function updateDocument(int $nId):DataResponse{
+   $oOld=$this->row('hc_familytree_documents',$nId);
+   if(!$oOld||!$this->can((int)$oOld['tree_id'],true))return $this->deny();
+   $aB=$this->body();
+   if(($oOld['document_type']??'')==='person_photo'&&str_starts_with((string)($oOld['source']??''),'Rodokmen/'))return new JSONResponse(['error'=>'Use the person photo gallery to manage photographs.'],409);
+   $oD=$this->documentData($aB);
+   if($oD['title']===''||$oD['file_path']==='')return new JSONResponse(['error'=>$this->oL10n->t('A title and a file are required.')],400);
+   if($oD['document_type']==='person_photo')return new JSONResponse(['error'=>$this->oL10n->t('Managed photographs may only be added through the photo gallery.')],400);
+   $oFailure=$this->approveDocumentSource((int)$oOld['tree_id'],$oD,$oOld);
+   if($oFailure!==null)return $oFailure;
+   $oD['updated_at']=time();$this->update('hc_familytree_documents',$nId,$oD);
+   $this->saveDocumentLinks($nId,(int)$oOld['tree_id'],(array)($aB['links']??[]));
+   return new DataResponse(['document'=>$this->row('hc_familytree_documents',$nId),'links'=>$this->rows('hc_familytree_doc_links',['document_id'=>$nId])]);
+  }
   /**
  * @brief Odstraní document používané v GenealogyService.
  * @param int $nId Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
   public function deleteDocument(int $nId):DataResponse{$oD=$this->row('hc_familytree_documents',$nId);if(!$oD||!$this->can((int)$oD['tree_id'],true))return $this->deny();if(($oD['document_type']??'')==='person_photo'&&str_starts_with((string)($oD['source']??''),'Rodokmen/'))return new JSONResponse(['error'=>'Use the person photo gallery to remove photographs.'],409);$oQ=$this->oDb->getQueryBuilder();$oQ->delete('hc_familytree_doc_links')->where($oQ->expr()->eq('document_id',$oQ->createNamedParameter($nId)))->executeStatement();$this->delete('hc_familytree_documents',$nId);return new DataResponse(['ok'=>true]);}
+  /**
+   * @brief Povolí sdílení pouze kopie skutečně dostupné přihlášenému editorovi.
+   * Staré odkazy schválí jejich opětovné explicitní uložení v editoru; pouhý
+   * klientský file_path není oprávněním číst osobní Files vlastníka.
+   * @param int $nTreeId Identifikátor rodokmenu s již ověřeným právem editace.
+   * @param array $aDocument Data dokumentu, jejichž cesta bude normalizována.
+   * @param ?array $aOld Původní záznam při úpravě; null při novém dokumentu.
+   * @return ?JSONResponse Chyba vstupu nebo null při úspěšném ověření.
+   */
+  private function approveDocumentSource(int $nTreeId,array &$aDocument,?array $aOld):?JSONResponse {
+   $sPath=(string)$aDocument['file_path'];
+   if(preg_match('~^https?://~i',$sPath)===1){
+    if(!filter_var($sPath,FILTER_VALIDATE_URL))return new JSONResponse(['error'=>$this->oL10n->t('Invalid document URL.')],400);
+    return null;
+   }
+   if(preg_match('~^[a-z][a-z0-9+.-]*:~i',$sPath)===1)
+    return new JSONResponse(['error'=>$this->oL10n->t('Unsupported document URL scheme.')],400);
+   try{
+    $sPath=ltrim($sPath,'/');
+    if(!NativeArchiveFormat::safePath($sPath) || PhotoBinaryStorage::parts($sPath)!==null)
+     return new JSONResponse(['error'=>$this->oL10n->t('Invalid or reserved document path.')],400);
+    $bAlreadyAttached=false;
+    if($aOld!==null && ltrim((string)($aOld['file_path']??''),'/')===$sPath)
+     $bAlreadyAttached=true;
+    else foreach($this->rows('hc_familytree_documents',['tree_id'=>$nTreeId]) as $aKnown){
+     if(ltrim((string)($aKnown['file_path']??''),'/')===$sPath){$bAlreadyAttached=true;break;}
+    }
+    if(!$bAlreadyAttached || !$this->oTreeMedia->has($nTreeId,$sPath)){
+     // CZ: neověřenou cestu nebo nové připojení číst jen z Files editora.
+     // Pouhá znalost hashe/cesty staré AppData kopie nestačí k připojení.
+     $this->oTreeMedia->attachFromUser($nTreeId,$this->sUid,$sPath);
+    }
+    $aDocument['file_path']=$sPath;
+    return null;
+   }catch(\Throwable){return new JSONResponse(['error'=>$this->oL10n->t('The selected file is not accessible in your Nextcloud Files or cannot be approved.')],409);}
+  }
+
   /**
    * @brief Bezpečně stáhne záznamem doloženou lokální přílohu sdíleného rodokmenu.
    * @param int $nId ID dokumentu, které současně dokládá povolenou cestu.
@@ -1106,14 +1492,28 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $sPath=(string)($aDocument['file_path']??'');
    if($sPath===''||filter_var($sPath,FILTER_VALIDATE_URL))return new JSONResponse(['error'=>'Local file not found.'],404);
    $aTree=$this->row('hc_familytree_trees',(int)$aDocument['tree_id']);
+   if(!$aTree)return new JSONResponse(['error'=>'Local file not found.'],404);
    try {
-    if(PhotoBinaryStorage::parts($sPath)!==null)
+    $aPhoto=PhotoBinaryStorage::parts($sPath);
+    if($aPhoto!==null){
+     if($aPhoto['tree']!==(int)$aTree['id'] || ($aDocument['document_type']??'')!=='person_photo')
+      return new JSONResponse(['error'=>'Local file not found.'],404);
      $sBytes=$this->oPhotoFiles->read((string)$aTree['owner_uid'],$sPath);
-    else $sBytes=$this->oTreeMedia->read((int)$aTree['id'],(string)$aTree['owner_uid'],$sPath);
-   } catch(\Throwable){return new JSONResponse(['error'=>'Local file not found.'],404);}
+    }elseif($this->oTreeMedia->has((int)$aTree['id'],$sPath)){
+     // CZ: čtenáři/editory sdíleného stromu přistupují JEN k ověřené kopii.
+     $sBytes=$this->oTreeMedia->readApproved((int)$aTree['id'],$sPath);
+    }elseif(str_starts_with(ltrim($sPath,'/'),'Rodokmen/Import/'.(int)$aTree['id'].'/')
+     && NativeArchiveFormat::safePath(ltrim($sPath,'/'))){
+     // CZ: historický import má vlastní adresář s ID rodokmenu.
+     $sBytes=$this->oTreeMedia->read((int)$aTree['id'],(string)$aTree['owner_uid'],$sPath);
+    }elseif((string)$aTree['owner_uid']===$this->sUid){
+     // CZ: vlastník stále může osobně číst vlastní staré odkazy, nikoli je
+     // tím zpřístupnit sdíleným uživatelům. Schválení = editace a uložení.
+     $sBytes=$this->oTreeMedia->read((int)$aTree['id'],$this->sUid,$sPath);
+    }else return new JSONResponse(['error'=>$this->oL10n->t('This historical attachment must first be approved by the tree owner.')],404);
+   }catch(\Throwable){return new JSONResponse(['error'=>'Local file not found.'],404);}
    return $this->downloadAttachment($sBytes,$sPath);
   }
-
   /**
    * @brief Poskytne původní importní archiv jen oprávněnému uživateli daného rodokmenu.
    * @param int $nId ID rodokmenu.

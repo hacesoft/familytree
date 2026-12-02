@@ -1,4 +1,4 @@
-# Filtry výzkumného deníku (1.1.0-dev9)
+# Filtry výzkumného deníku
 
 Všechny filtry jsou pouze pohled na uložená data; **nic nemažou ani nemění**. Volby se pamatují v aktuální relaci aplikace pro konkrétní rodokmen a kartu, po změně stromu se resetují.
 

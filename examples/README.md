@@ -1,19 +1,16 @@
-# Charles IV sample family tree
+# Sample family tree – Charles IV
 
-**Language:** English · [Česky](README_CZ.md)
+**English** · [Česky](README_CZ.md)
 
-This directory is intended for a public **Charles IV sample family tree**, allowing users to try the import workflow in [FamilyTree](../README.md).
+You can practice importing genealogical data with a family tree of Charles IV. A sample GEDCOM or GEDZIP file, if available in the public project, is distributed **separately** from FamilyTree's application archives.
 
-The sample family tree file in `.ged` or `.gdz` format is published separately in this directory. If no file is listed, it has not been uploaded yet.
+## Importing genealogical data
 
-## How to import the sample tree
+1. Obtain a `.ged` or `.gdz` file from a trusted source (or use your own genealogy data).
+2. Open **FamilyTree** in Nextcloud and select **⋯ → Import family tree / backup**.
+3. Choose **GEDCOM 7 / GEDZIP** and upload the file.
+4. Review the import preview, then create a **new tree** to keep existing records unchanged.
 
-1. Once published, download the sample `.ged` or `.gdz` file from the `examples/` directory.
-2. Open **FamilyTree** in Nextcloud.
-3. Select **⋯ → Import family tree / backup**.
-4. Choose **GEDCOM 7 / GEDZIP** and upload the downloaded file.
-5. Review the import preview and choose to create a **new tree** for demonstration.
+GEDCOM and GEDZIP are exchange formats, not complete native FamilyTree backups. Historical facts in examples must be checked against primary sources.
 
-**Note:** GEDCOM/GEDZIP is a genealogy exchange format, not a complete native FamilyTree backup. Sample data is for demonstration and should not automatically be treated as historically verified.
-
-More details: [Import/export guide](../docs/en/IMPORT_EXPORT_BACKUP.md).
+[Import and export guide](../docs/en/IMPORT_EXPORT_BACKUP.md) · [Project overview](../README.md)

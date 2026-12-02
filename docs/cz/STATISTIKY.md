@@ -1,4 +1,4 @@
-# Statistiky rodokmenu (FamilyTree 1.1.0-dev7)
+# Statistiky rodokmenu
 
 - Otevři konkrétní rodokmen → **⋯ → Statistiky rodokmenu**, případně **⋯ → Výzkumný deník → Statistiky**.
 - Pro součet všech vlastních stromů otevři **⋯ u názvu aplikace → Statistiky všech mých rodokmenů**.
@@ -9,6 +9,3 @@
 - Globální přehled obsahuje pouze uživatelem **vlastněné** stromy; cizí sdílené rodokmeny nejsou připočteny.
 - Binární soubory v exportním ZIPu nejsou samostatnou databázovou tabulkou a nepřidávají se do tohoto součtu. Příslušné záznamy médií mohou být zahrnuty mezi importovanými výzkumnými záznamy.
 
-## Nasazení
-
-Vydání dev2 nemění schéma ani ZIP v2. Po úspěšné migraci z dev1 se spouští pouze aktualizace přes `install.sh`, další `migrate-research-v2.php --apply` není potřeba.

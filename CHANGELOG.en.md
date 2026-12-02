@@ -1,3 +1,61 @@
+## 1.4.10 (2026-11-29)
+- Sibling creation offers parents of both people directly in the relationship and Add sibling dialogs, including other existing people as explicit shared-parent choices.
+- One parent may remain unknown and be added later; one known shared parent alone does not establish whether siblings are full or half siblings.
+- The server validates both people, permissions, parent limits and cycles; links are stored atomically without replacing existing parents or creating fictional people.
+
+## 1.4.9 (2026-11-29)
+- Add sibling from person details: attach an existing person or create a new one using one or two known shared parents.
+- Preserve existing parent links, prevent duplicates and ancestry cycles; list siblings in profiles without changing the schema.
+
+## 1.4.8 (2026-11-29)
+
+- Rotate the circular chart with right mouse button + wheel or two-finger twist, while preserving ordinary zoom; 15° buttons and exact 0–360° entry confirmed with Enter remain.
+- Per-user, per-tree saved orientation persists across navigation and Home; both name-label modes remain readable.
+
+## 1.4.7 (2026-11-29)
+
+- Choose horizontal (default) or curved labels following the circular generation rings.
+- Home resets the selected person without switching the current tree/circle mode; Escape also preserves that mode.
+- The user-specific setting is validated server-side; tree data, backups and permissions are unchanged.
+
+## 1.4.6 (2026-11-29)
+
+- Circular ancestors can show all sectors or only sectors with named ancestors.
+- Per-generation backgrounds offer the original design, a pastel gradient, or a customizable gradient between the first and last colors.
+- Preferences are private to each Nextcloud account; records, backup formats and permissions remain unchanged.
+
+## 1.4.5 (2026-11-28)
+
+- Keep dashboard widget entries within the widget card using internal scrolling, ellipsized one-line titles and two-line metadata.
+- Preserve three recent people and three recent events; the full text remains available via hover and item links.
+- Refresh asset cache names without changing genealogical data, permissions or database schema.
+
+## 1.4.4 (2026-11-28)
+
+- Unified tree/circle controls in the toolbar and removed redundant floating person controls.
+- Keep the selected person when navigating relatives or opening circular ancestors.
+- Escape returns from the profile to preferred navigation; Home restores the configured starting person and view.
+- Security fixes and document access controls remain unchanged.
+
+## 1.4.3 (2026-11-28)
+- The circular ancestor chart now defaults to the youngest descendant generation of the tree root (generation 0), unless the user selected an explicit starting person. No arbitrary person ID determines the starting generation.
+- Person profile and detail dialog offer direct classic tree, default circle, this person’s ancestors and person-filtered research journal navigation.
+- Previous CSRF read protections, tree-scoped secure attachments and Nextcloud 35 dashboard count fix are retained.
+
+## 1.4.2 (2026-11-28)
+- Fixed direct opening of family-tree documents and import source files in Nextcloud 35 (CSRF failure). Login and tree-specific permission checks remain required.
+- Retained private tree-specific AppData copies and owner review of historical unverified paths; unrelated private Files are not automatically approved.
+
+## 1.4.1 (2026-11-27)
+- Version 1.4.1 consolidates circular navigation, tree-scoped secure attachments, owner approval before export and the dashboard SQL count fix.
+- JavaScript/CSS asset names are refreshed to invalidate browser caches. No database or archive format migration.
+- Fixed dashboard people count on Nextcloud 35: SQL aggregate is now built with QueryBuilder functions rather than a quoted column name.
+- Settings → Attachments: tree owners explicitly review older documents. Complete ZIP export guides the owner through unresolved attachments; original files stay untouched.
+- Security: tree readers receive only approved tree-scoped attachments. Editors attach files from their own accessible Nextcloud Files, not another user’s private storage. Legacy links require explicit approval before sharing, transfer or backup.
+- Restoring a native ZIP also restores tree-scoped private copies without changing the archive schema.
+- Navigation side tab switches tree/circle navigation to a person profile; personal startup, side, generations and starting-person preferences; mobile support.
+- Circular ancestors, centre switching and right-hand person details without changing genealogical records.
+
 ## 1.3.2 (2026-11-21)
 - Fixed desktop sidebar dragging and small-screen transfer dialog overflow; transfer and journal no longer close on backdrop/Escape. Tree statistics show effective user permissions and owner.
 
@@ -12,7 +70,6 @@
 - Private AppData for new photos; retains legacy owner-File reads and safe copy-on-edit of original images.
 - Native ZIP v2 backup/restore supports both photo locations and remaps paths into restored trees.
 - Shared-tree dashboard shows contributors’ recent edits and refreshes on return and at 20-second intervals; permission-isolated counts tested with different users.
-- Live Nextcloud upload, export/restore and HDS/CP21 checks remain pending.
 
 ## 1.2.1 (2026-11-18)
 - Dashboard widget: actual counts for owned and shared family trees; recent person edits and newly created events from access-checked audit history.
@@ -29,13 +86,11 @@
 - Prevent editing a person from overwriting the local portrait reference with stale form data.
 - Added safe fallback to the first stored gallery photo in the protected portrait endpoint.
 
-
 ## 1.1.9 – 2026-11-17
 
 - Per-user persistent tree order with lockable drag handles for mouse, touch and keyboard.
 - Startup tree: administrator default with a per-user override and safe fallback to an accessible tree.
 - Uses Nextcloud app/user preferences, without changes to genealogy tables or native backups.
-- NAS test candidate; UI verification and CP21/HDS publication checks remain pending.
 
 ## 1.1.8 – 2026-11-17
 
@@ -45,7 +100,6 @@
 - Prevent generic document editing from changing managed photo records; preserve legacy external photo URL support.
 - Add image upload validation (JPEG/PNG/WebP, 12 MiB originals; square JPEG preview, 4 MiB), localized controls and new browser cache keys.
 - No changes to GEDCOM 7/GEDZIP exchange formats, approved artwork or screenshot references.
-- Candidate for NAS/PubIisher testing; clean Nextcloud install, backup/restore and UI scenarios require verification before public release.
 
 ## 1.1.7 – 2026-11-17
 
@@ -97,145 +151,11 @@
 - `info.xml` references the approved `src/img/app-store.png` cover and `src/img/menu-preview.png` thumbnail through direct GitHub raw URLs, retaining the three original screenshots.
 - Approved images and icon, database schema, genealogical data, import/export formats, and runtime behavior are unchanged.
 - Updated metadata, versioned JS/CSS filenames, PHP asset references, package versions and public installation guides to 1.1.1.
-- Release requires HDS 1.2.1 / Publisher CP21 checks and signing before publication.
 
 ## 1.1.0 — 2026-11-08
 - Nextcloud App Store metadata now include the original approved `src/img/app-store.png` cover with the `src/img/menu-preview.png` thumbnail. All three original UI screenshots are retained, and URLs are checked against actual repository paths.
 
-- Completed the H05 documentation pass: Hungarian-type variable prefixes and legends across JS/PHP plus Czech function, parameter and return-value docs. Nextcloud route parameter and template variable names are preserved as required framework-contract exceptions. Independent HDS 1.2.1 / Publisher CP21 approval remains outstanding.
-- Prepared stable source 1.1.0 based on dev23; no intentional changes to genealogical data, schema or backup formats.
 - Aligned info.xml version, versioned JavaScript/CSS asset filenames and PHP references.
-- Updated public EN/CZ instructions to prefer signed Nextcloud App Store installation; `sudo sh install.sh` remains a Docker developer/tester tool.
-- Removed internal HDS/CP21 material from the public source distribution. Publisher approval and signing are still required before App Store release.
-
-## 1.1.0-dev23 — 2026-11-01
-
-- Completed 154 missing English source keys in each of the nine additional locales (1,386 translated entries). All 11 language catalogs now have 854/854 keys.
-- Synchronized the Portuguese pt_PT alias and formatted readable Nextcloud JSON/JavaScript translation files.
-- Hardened completeness regression tests; genealogical data, schema and functionality remain unchanged. Live NC35 and Publisher CP21 checks are still outstanding.
-
-## 1.1.0-dev20 — 2026-11-01
-
-- Reformatted the main JavaScript source to remove lines longer than 240 characters while preserving the cooked HTML template content. Removed the duplicated embedded English catalog; English source keys are the fallback.
-- Fixed precedence between canonical English keys and legacy Czech compatibility aliases; preserved support for old server messages.
-- Added 30 translated user-facing labels in each of the nine additional locales (270 entries), and synchronized Nextcloud JS/JSON translation catalogs.
-- Added regression tests. No changes to database schema, GEDZIP interchange, backups or stored research records.
-- Release is blocked pending 5,130 additional translations, comment review, live Nextcloud testing, certificate/signature and published screenshot URLs.
-
-## 1.1.0-dev19 — 2026-11-01
-
-- Test runner now checks syntax of every shipped JavaScript source and locale before running the existing regression suite, preventing false positives on unparsable application code.
-- Incremental, regression-verified readability improvements to the main JavaScript file and corrections to PHP return-type documentation.
-- No changes to database schema, research history, GEDZIP interchange formats, backups, or Publisher.
-- Development-only build: nine locales still require 600 real translations each, and live Nextcloud and publication checks remain pending.
-
-## 1.1.0-dev18 — 2026-11-01
-
-- Converted server-facing Czech diagnostics to canonical English source messages; legacy research identifiers and user records are preserved.
-- Added six localized safety/validation messages for all 11 supported languages.
-- Added Czech documentation for many JS/PHP methods and progressively formatted named JS functions while preserving all regression tests.
-- Development only: 600 existing translations remain missing in each of nine languages; further code-formatting and live Nextcloud 35 tests are required.
-
-## 1.1.0-dev16 — 2026-10-31
-- Localization audit across the shared 11-language set; added nine partially translated catalogs with English fallback.
-- Added translation coverage reporting and a strict full-coverage gate for public release.
-- No feature or database schema changes.
-
-## 1.1.0-dev16 — 2026-10-31
-- Document English as default and Czech as translation for all Hacesoft apps; improve native backup and server warning translations.
-
-- Czech/English localization audit of dialogs, research journal, statistics, import/export and validation errors.
-- Reliable English fallback and translation regression tests. No database migrations or new features.
-
-## 1.1.0-dev13 — 2026-10-31
-
-- Journal statistics: responsive breakdown cards with localized names, category totals and relative proportions, preserving underlying database counts.
-- Double-clicking a family tree name in the sidebar opens that tree's Research Journal (P/F/Q archive); single click selects the tree and keyboard selection is unchanged.
-- No database migration; App Store screenshots and metadata retained.
-
-### 1.1.0-dev12 — App Store screenshots (2026-10-31)
-
-Added the three supplied App Store screenshots plus the overview thumbnail unmodified. Registered absolute HTTPS screenshot URLs in app metadata, pointing to public files under the former public screenshot directory (no longer used) on the GitHub `main` branch once uploaded. No data/schema changes.
-
-## 1.1.0-dev11 — 2026-10-31
-- Removed the outdated informational “Dialogs and controls” card from application settings, without changing existing controls or stored data.
-
-### 1.1.0-dev10 — Unified import routing
-
-- GEDCOM 7 / GEDZIP now imports directly into a newly created tree; separate native backup restore remains available.
-- Support ZIP-wrapped GEDCOM (`gedcom.ged`) and clear diagnostics for wrong ZIP types.
-- Preflight validation runs before creating a tree; existing trees are never overwritten by native restore.
-
-## 1.1.0-dev9 — 2026-10-31
-- Optional toolbar record summary (off by default) and configurable, saved legend position across the app.
-- No database migration.
-
-## 1.1.0-dev9 — 2026-10-30
-- Add state filters for combined legacy/current Q tasks (all, planned, in progress, waiting for verification, done, rejected), with live counts and per-tree filter memory.
-- Search and status/outcome filters for searches, evidence and proposals, action type for audit history, plus status/verification filters in the P/F/Q archive. Filtering precedes the result limit; no data or schema changes.
-
-## 1.1.0-dev7
-- Read-only historic Q task reconciliation preflight with collision detection and zero DB writes.
-
-## 1.1.0-dev7 (2026-10-30)
-- Unified read-only legacy Q task projection and active journal task view, with person filtering and ID-legend layout fix.
-- No database or archive-format changes.
-
-## 1.1.0-dev7 (2026-10-30)
-- Searchable legacy P/F/Q source records in the Journal with provenance-preserving IDs.
-- Protected lazy image gallery for stored GEDZIP scans and portraits; source links and per-person detail previews.
-- Documentation and tests, with no database migration required.
-
-## 1.1.0-dev4 — 2026-10-30
-
-- Export výzkumného deníku do JSON v1 (úkoly, hledání a důkazy); chráněno kontrolou přístupu ke stromu.
-- Opakovaný import JSON exportu do stejného rodokmenu přeskočí existující položky; není to náhrada úplné zálohy.
-- Dokumentace úplného ZIP v2, samostatného deníku JSON v1 a badatelského vlákna.
-- Beze změn databázového schématu, úplné zálohy v2 a instalačních 16 kroků.
-
-## 1.1.0-dev4 — 2026-10-30
-- Fixed MySQL aggregate queries for statistics and missing Dashboard widget JavaScript.
-- Added a reviewed, idempotent JSON research-journal import for tasks, searches, and candidate evidence. No automatic changes to genealogy facts.
-- Database and native backup v2 unchanged; no new migration.
-
-## 1.1.0-dev4 — 2026-10-30
-- Added **Statistics** beside Change history in the Research Journal, and read-only reports for one tree or all trees owned by the user.
-- Live row counts for all 13 database tables, a final simple sum, and breakdowns by type/status without double counting.
-- Full audit history count (not limited to the 500-item preview) and owner-only scope for global totals.
-- No database schema changes, migrations or native ZIP v2 format changes. Preserves 16-step live installer.
-- Added PHP execution tests and UI/authorization regression checks.
-
-## 1.1.0-dev1 — 2026-10-30
-- Research journal (tasks, search log, evidence, proposals, history).
-- Append-only audit for ordinary manual graph edits; safe person change revert creates a new audit entry.
-- Native backup v2 includes all 13 tables and portable references. Legacy v1 import deliberately unsupported.
-- One-time developer NAS migration script with dry-run and explicit apply; no genealogical records deleted.
-- GEDCOM 7 remains an interchange format. Live NC35 deployment must still be tested.
-
-## 1.0.1-dev6 — 2026-10-30
-- Each family tree now has one ellipsis action launcher opening a floating context menu with owner/editor permission checks.
-- The header zoom shows only − / percentage / +, with mobile percentage support.
-- Fixed status clipping below sticky actions across GEDCOM, native ZIP import/export and bulk deletion dialogs.
-- Restored the native ZIP backup import UI accidentally removed in the previous UI refactor.
-- Added UI regression tests; no database migration or Shared App Core changes.
-
-## 1.0.1-dev6 — 2026-10-30
-Fixed native ZIP export, reorganized per-tree actions and global app menu, compact tabbed settings (About last), dialog focus/checkbox styling scoped to Core overlays, transactional deletion of owned trees with typed confirmation, preserved live installer progress. Locally checked; NAS visual QA pending.
-
-# Changelog
-
-# 1.0.1-dev6 — 2026-10-30
-
-- Fixed immediate NAS installer progress: 16 one-line steps are written to the original stderr while command logs remain isolated.
-- Added streaming progress and failure diagnostics tests.
-- Import/export and database model remain unchanged.
-
-# 1.0.1-dev2 — 2026-10-30
-
-- Separate Import and Export, GEDCOM 7 download and existing GEDCOM 7/GEDZIP import.
-- Versioned full FamilyTree ZIP archive for one or all owned trees, records, media, and sharing.
-- Safe preflight and restore into new trees with remapped IDs and opt-in share reactivation.
-- Live 16-step installer progress.
 
 ## 1.0.0 — 2026-10-20
 

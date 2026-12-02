@@ -1,4 +1,4 @@
-# Research journal filters (1.1.0-dev9)
+# Research journal filters
 
 Filters are read-only views and do not change stored data. Filters are remembered per tree and tab within the current browser app session and reset when switching trees.
 

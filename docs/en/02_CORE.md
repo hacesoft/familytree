@@ -1,9 +1,11 @@
 [Česky](../cz/02_CORE.md)
 
-# Shared App Core integration
+# Hacesoft Shared App Core
 
-FamilyTree 1.1.2 requires `hc_shared_app_core` version 0.18.8 or newer (contract `hc-shared-app-core-v1`, API version 1). The dependency is declared in `appinfo/hc_shared_app_core.json` and checked on startup.
+FamilyTree requires the enabled **Hacesoft Shared App Core (`hc_shared_app_core`) version 0.18.8 or newer**. A Nextcloud administrator installs and enables it from **Apps** before installing FamilyTree.
 
-The UI uses `core.layout.observe`, `core.dialogs`, `core.notifications`, `core.toolbar`, `core.picker` and `core.editor`. Person notes are stored by FamilyTree's own API. The note editor currently has no dedicated image-upload endpoint; use the document attachment workflow for images.
+Shared App Core provides common interface components such as dialogs, notifications, tools and file selection. FamilyTree manages its own family trees, people, relationships and documents, with access controlled by FamilyTree permissions.
 
-FamilyTree domain services manage people, relations, tree permissions and GEDCOM import. `l10n/` translations follow the user's Nextcloud language without rewriting stored data.
+The interface follows your Nextcloud language preferences. Changing the language never changes stored genealogical data.
+
+[Installation](01_INSTALLATION.md) · [Project overview](../../README.md)

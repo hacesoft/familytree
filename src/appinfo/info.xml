@@ -14,14 +14,15 @@
 Keep family history in your own Nextcloud instance. Create, explore and share family trees without publishing personal records to an external service.
 
 ## Features
-- Interactive family trees, people, relatives and events
+- Interactive classic and circular ancestor views (2–6 generations), siblings, relatives and events
+- Personal circular chart settings: sectors, pastel colors, text orientation and rotation
 - Photos, documents, sources, citations and research notes
 - FamilySearch GEDCOM 7 and GEDZIP import with research records
 - Access-controlled sharing and safe ownership transfer to another Nextcloud user
 - Responsive layout with multilingual interface
 
 ## Installation
-Install the signed official release from Nextcloud Apps. For developers/testers only, the source repository provides a Docker install.sh.
+Install FamilyTree through Nextcloud Apps. Read the user guides in the project repository for setup and usage.
 
 ## Requirements
 - Nextcloud 35
@@ -34,14 +35,15 @@ https://github.com/hacesoft/familytree</description>
 Správa a sdílení rodinné historie na vlastním Nextcloudu bez zveřejňování osobních záznamů na externích službách.
 
 ## Funkce
-- Interaktivní rodokmeny, osoby, příbuzenské vztahy a události
+- Klasický i kruhový rodokmen (2–6 generací), sourozenci, příbuzenské vztahy a události
+- Osobní nastavení kruhu: výseče, pastelové barvy, směr textu a natočení
 - Fotografie, dokumenty, prameny, citace a badatelské poznámky
 - Import FamilySearch GEDCOM 7 a GEDZIP
 - Sdílení s oprávněními a bezpečné předání vlastnictví jinému uživateli Nextcloudu
 - Responzivní vícejazyčné rozhraní
 
 ## Instalace
-Běžná instalace: podepsané oficiální vydání přímo přes Aplikace v Nextcloudu. Zdrojový skript install.sh je pouze pro vývojáře a testery Dockeru.
+FamilyTree nainstalujte přes Aplikace v administraci Nextcloudu. Návody k instalaci a používání najdete v projektové dokumentaci.
 
 ## Požadavky
 - Nextcloud 35
@@ -50,7 +52,7 @@ Běžná instalace: podepsané oficiální vydání přímo přes Aplikace v Nex
 ## Dokumentace
 https://github.com/hacesoft/familytree</description>
 
-    <version>1.3.2</version>
+    <version>1.4.10</version>
     <licence>AGPL-3.0-or-later</licence>
     <author homepage="https://github.com/hacesoft">hacesoft</author>
     <namespace>HcFamilyTree</namespace>

@@ -1,19 +1,16 @@
-# Vzorový rodokmen Karla IV.
+# Ukázkový rodokmen Karla IV.
 
-**Jazyk:** [English](README.md) · Česky
+**Česky** · [English](README.md)
 
-Tato složka je určena pro veřejný **ukázkový rodokmen Karla IV.**, na kterém si mohou uživatelé vyzkoušet import do aplikace [FamilyTree](../README_CZ.md).
+Import genealogických údajů si můžete vyzkoušet na rodokmenu Karla IV. Ukázkový soubor GEDCOM nebo GEDZIP, pokud je ve veřejném projektu dostupný, se distribuuje **samostatně**, mimo instalační a zdrojové archivy FamilyTree.
 
-Soubor vzorového rodokmenu ve formátu `.ged` nebo `.gdz` se zveřejňuje samostatně v této složce. Pokud jej zde ještě nevidíte, nebyl zatím přidán.
+## Import genealogických údajů
 
-## Jak ukázkový rodokmen naimportovat
+1. Získejte soubor `.ged` nebo `.gdz` z důvěryhodného zdroje (případně použijte vlastní genealogická data).
+2. Otevřete v Nextcloudu **Rodokmen** a vyberte **⋯ → Import rodokmenu / zálohy**.
+3. Zvolte **GEDCOM 7 / GEDZIP** a nahrajte soubor.
+4. Prohlédněte náhled importu a založte **nový rodokmen**, abyste nezměnili stávající údaje.
 
-1. Po jeho zveřejnění si ze složky `examples/` stáhněte ukázkový soubor `.ged` nebo `.gdz`.
-2. V Nextcloudu otevřete aplikaci **Rodokmen**.
-3. Zvolte **⋯ → Import rodokmenu / zálohy**.
-4. Vyberte **GEDCOM 7 / GEDZIP** a nahrajte stažený soubor.
-5. Před potvrzením zkontrolujte náhled importu a pro testování zvolte vytvoření **nového rodokmenu**.
+GEDCOM a GEDZIP slouží k výměně genealogických údajů, nikoli jako úplná nativní záloha FamilyTree. Historické údaje ukázek je třeba ověřovat v pramenech.
 
-**Pozor:** GEDCOM/GEDZIP je výměnný genealogický formát, nikoli úplná nativní záloha aplikace. Ukázková data slouží k demonstraci a nelze je automaticky považovat za historicky ověřená.
-
-Podrobnosti: [Import a export – český návod](../docs/cz/IMPORT_EXPORT_ZALOHA.md).
+[Import a export](../docs/cz/IMPORT_EXPORT_ZALOHA.md) · [Úvodní stránka](../README_CZ.md)

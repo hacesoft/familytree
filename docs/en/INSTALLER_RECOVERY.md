@@ -1,22 +1,16 @@
-[🇨🇿 Česky](../cz/OPRAVA_INSTALACE.md) | [🇬🇧 **English**](INSTALLER_RECOVERY.md)
+[Česky](../cz/OPRAVA_INSTALACE.md)
 
-# FamilyTree: repeatable NC35 installation
+# Installation and update troubleshooting
 
-**For developers/testers on supported Docker deployments only.** Normally install the signed release via **Nextcloud → Apps**; see [installation](01_INSTALLATION.md).
+Install and update **FamilyTree** and its required **Hacesoft Shared App Core** from **Nextcloud Administration → Apps**. See the [installation guide](01_INSTALLATION.md).
 
+If FamilyTree cannot be opened after installation:
 
-Extract the complete source package into the corresponding NAS directory, then run:
+1. Check that both apps are enabled and your Nextcloud version is supported.
+2. Reload the page, or sign out and sign in again.
+3. Ask the Nextcloud administrator to review new FamilyTree-related entries in **Administration settings → Logging**.
+4. When reporting an issue, include the error and the versions of Nextcloud and FamilyTree. Do not share passwords, API tokens or private genealogy records.
 
-```sh
-sudo sh install.sh
-```
+Before upgrading, create and verify a complete backup of your family trees. If an installation fails, the Nextcloud administrator should use the deployment's normal backup and recovery process. Do not manually delete application folders or database records.
 
-The installer checks the required database structure on every run. It may create missing tables, columns or indexes; it does not transfer rows between tables, call `migrations:migrate` or global `occ upgrade`, or delete user records. FamilyTree only adds missing tree, person, relation and document structures. Nextcloud adds its configured system prefix (`oc_` on this NAS) to the app's `hc_` names.
-
-**Interrupted installation:** On failure the script restores the previous runtime code, enabled state and stored app version, plus the cron copy when its app mount is separate. The code backup remains under `<datadirectory>/hc-core-deployment-backups/`. Additive schema changes are not reversed and existing rows remain intact. The full log is printed and the command fails. Fix the cause, then run `sudo sh install.sh` again.
-
-Retain your database backup when deploying to live data. Browser behavior, permissions and background jobs still require qualification on the NAS.
-
-## Required placement of working files
-
-`custom_apps` is exclusively for live application directories named exactly after their App IDs. Before its first `occ` call, the installer uses `scripts/custom-apps-safety.sh` to move only misnamed copies of the app being installed with a duplicate `appinfo/info.xml` to `<datadirectory>/hc-core-deployment-backups/custom-apps-quarantine/`; it does not delete them. Incoming code is checked in `/tmp`, and the installer's private working directories are cleaned up on failure. Backups remain outside `custom_apps`. The same rule applies to a separate cron application mount.
+[Report an issue](https://github.com/hacesoft/familytree/issues)

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 /**
  * @file Kód aplikace FamilyTree pro Nextcloud.
+ * Historie změn: 2026-11-26 – ověření příloh při exportu a sdílené kopie při obnově.
  * Maďarská notace proměnných: s = string, n = int/float,
  * b = bool, a = array, o = objekt nebo hodnota mixed,
  * fn = funkce/callback, h = reference na element (převážně v JavaScriptu).
@@ -115,7 +116,7 @@ fn($oTree) => (int)$oTree['id'] === $nSelectedTreeId));
             }
         }
         $oStagedPaths = [];
-        $sAddPath = static /**
+        $sAddPath = /**
  * @brief Zpracuje anonymní callback při importu, kontrole nebo převodu dat FamilyTree; vstupní data nepřepisuje bez volající operace.
  * @param int $nTreeId Vstupní hodnota $nTreeId použitá v callbacku.
  * @param string $sPath Vstupní hodnota $sPath použitá v callbacku.
@@ -123,11 +124,26 @@ fn($oTree) => (int)$oTree['id'] === $nSelectedTreeId));
  */
 function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
             $oRel = self::safeRelative($sPath);
+            if (!$this->oTreeMedia->isTreeBound($nTreeId, $oRel)) {
+                self::fail('Attachment is not associated with the exported family tree.');
+            }
             $oStagedPaths[$nTreeId][$oRel] = $oRel;
         };
         foreach ($aTables['hc_familytree_documents'] as $oDocument) {
             $sPath = (string)($oDocument['file_path'] ?? '');
-            if ($sPath !== '' && !filter_var($sPath, FILTER_VALIDATE_URL)) $sAddPath((int)$oDocument['tree_id'], $sPath);
+            if ($sPath !== '' && !filter_var($sPath, FILTER_VALIDATE_URL)) {
+                $nDocumentTreeId = (int)$oDocument['tree_id'];
+                $aPhoto = PhotoBinaryStorage::parts(ltrim($sPath, '/'));
+                if ($aPhoto !== null && $aPhoto['tree'] !== $nDocumentTreeId) {
+                    self::fail('A document photograph belongs to another family tree.');
+                }
+                if ($aPhoto === null && !$this->oTreeMedia->isTreeBound($nDocumentTreeId, $sPath)) {
+                    // CZ: před schválením nesmí záloha automaticky kopírovat
+                    // libovolný osobní soubor, jehož cestu mohl vložit editor.
+                    self::fail('A historical document must be approved by editing and saving it before export.');
+                }
+                $sAddPath($nDocumentTreeId, $sPath);
+            }
         }
         // CZ: U fotografií osoby archivovat originál i jeho upravenou variantu.
         // Sloupec source dokumentu typu person_photo drží lokální cestu k výřezu.
@@ -313,6 +329,7 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
         if (strlen($oApproved) !== 64 || !hash_equals(hash_file('sha256',$oArchive['path']), $oApproved)) self::fail('Backup has changed since preview. Verify it again.');
         $aTables = $oArchive['data']['tables'];
         $oMaps = []; $oRestored = []; $oFilesCreated = []; $oPathMaps = []; $oStableMaps=[];
+        $aRestoredAppCopies = [];
         $oOwner = $this->oRootFolder->getUserFolder($sUid);
         $oZip = new \ZipArchive();
         if ($oZip->open($oArchive['path']) !== true) self::fail('Cannot reopen the archive.');
@@ -361,10 +378,15 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                 // které nevyvolává chybné Files Versions události cizího uživatele.
                 if (PhotoBinaryStorage::parts($oDest) !== null) {
                     $this->oPhotoStorage->create($oDest, $sContent);
+                    $oFilesCreated[] = $oDest;
                 } else {
+                    // CZ: zachovat původní soubor ve Files pro kompatibilitu,
+                    // ale sdílené čtení povolit jen z ověřené AppData kopie.
                     $this->newFile($oOwner,$oDest,$sContent);
+                    $oFilesCreated[] = $oDest;
+                    $aRestoredAppCopies[] = [$oNewTree, $oDest];
+                    $this->oTreeMedia->storeCopy($oNewTree, $oDest, $sContent);
                 }
-                $oFilesCreated[] = $oDest;
                 $oPathMaps[$oSourceTree][$oOriginal] = $oDest;
             }
             foreach (['hc_familytree_people','hc_familytree_relations','hc_familytree_events','hc_familytree_documents','hc_familytree_doc_links','hc_familytree_research','hc_familytree_shares'] as $sTable) {
@@ -470,6 +492,11 @@ fn($oT)=>['id'=>$oT['treeId']],$oRestored),
                     if (PhotoBinaryStorage::parts($sPath) !== null) $this->oPhotoStorage->deleteFile($sPath);
                     else $oOwner->get($sPath)->delete();
                 } catch (\Throwable) {}
+            }
+            // CZ: neúspěšná obnova nesmí zanechat sdílené soubory v AppData.
+            foreach (array_reverse($aRestoredAppCopies) as $aCopy) {
+                try { $this->oTreeMedia->removeCopy((int)$aCopy[0], (string)$aCopy[1]); }
+                catch (\Throwable) { /* Zachovat původní výjimku obnovy. */ }
             }
             throw $oError;
         } finally { $oZip->close(); }

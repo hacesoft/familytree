@@ -7,6 +7,8 @@ declare(strict_types=1);
  * fn = funkce/callback, h = reference na element (převážně v JavaScriptu).
  * Prefixed identifiers are internal; wire-format keys, route names and public
  * Nextcloud API names are stable contractual identifiers.
+ * Historie změn: 2026-11-29 / 1.4.9 – zabezpečený endpoint pro sourozence.
+ * Historie změn: 2026-11-28 / 1.4.2 – oprava přímého GET otevření dokumentu a původního importu bez CSRF odmítnutí; kontrola přihlášení a práv zachována.
  */
 namespace OCA\HcFamilyTree\Controller;
 use OCA\HcFamilyTree\AppInfo\Application;
@@ -49,6 +51,15 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
     #[NoAdminRequired] public function trees(): DataResponse { return $this->oService->trees(); }
+    /** @brief Seznam neověřených historických příloh pouze vlastněných rodokmenů.
+     * @return Response Soukromý přehled pro vlastníka.
+     */
+    #[NoAdminRequired] public function legacyAttachments(): Response { return $this->oService->legacyAttachments(); }
+    /** @brief Výslovné potvrzení původního souboru vlastníkem rodokmenu.
+     * @return Response Výsledek autorizovaného kopírování do AppData.
+     */
+    #[NoAdminRequired] public function approveLegacyAttachment(): Response { return $this->oService->approveLegacyAttachment(); }
+
     /** @brief Načte osobní pořadí a výchozí rodokmen. @return DataResponse Nastavení uživatele. */
     #[NoAdminRequired] public function treePreferences(): DataResponse { return $this->oService->treePreferences(); }
     /** @brief Uloží pořadí, zámek a osobní úvodní strom. @return DataResponse Aktualizované nastavení. */
@@ -93,12 +104,12 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
      * @param int $id ID dokumentu.
      * @return Response Ověřená příloha.
      */
-    #[NoAdminRequired] public function documentFile(int $id): Response { return $this->oService->documentFile($id); }
+    #[NoAdminRequired] #[NoCSRFRequired] public function documentFile(int $id): Response { return $this->oService->documentFile($id); }
     /** @brief Vrátí původní GEDCOM/GEDZIP pouze oprávněnému uživateli stromu.
      * @param int $id ID rodokmenu.
      * @return Response Ověřený soubor.
      */
-    #[NoAdminRequired] public function importSourceFile(int $id): Response { return $this->oService->importSourceFile($id); }
+    #[NoAdminRequired] #[NoCSRFRequired] public function importSourceFile(int $id): Response { return $this->oService->importSourceFile($id); }
     /**
  * @brief Načte úkoly, hledání, důkazy a historii výzkumného deníku.
  * @param int $treeId Identifikátor rodokmenu.
@@ -177,6 +188,12 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
     #[NoAdminRequired] public function createChild(int $treeId): DataResponse { return $this->oService->createChild($treeId); }
+    /**
+     * @brief Přidá existujícího nebo nového sourozence pouze přes ověřené společné rodiče.
+     * @param int $treeId Identifikátor rodokmenu, k němuž má uživatel právo zápisu.
+     * @return DataResponse Vytvořená osoba a navázané rodičovské vztahy.
+     */
+    #[NoAdminRequired] public function createSibling(int $treeId): DataResponse { return $this->oService->createSibling($treeId); }
     /**
  * @brief Nastaví rodiče osoby s ověřením oprávnění.
  * @param int $id Identifikátor cílového záznamu.

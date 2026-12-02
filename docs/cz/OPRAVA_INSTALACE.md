@@ -1,22 +1,16 @@
-[🇨🇿 **Česky**](OPRAVA_INSTALACE.md) | [🇬🇧 English](../en/INSTALLER_RECOVERY.md)
+[English](../en/INSTALLER_RECOVERY.md)
 
-# Rodokmen: opakovatelná instalace na NC35
+# Potíže s instalací a aktualizací
 
-**Pouze pro vývojáře/testery se specifickým Docker prostředím.** Standardně instalujte podepsané vydání přes **Nextcloud → Aplikace**; viz [instalace](01_INSTALACE.md).
+Aplikaci **FamilyTree** a požadovaný **Hacesoft Shared App Core** instalujte a aktualizujte v administraci Nextcloudu prostřednictvím **Aplikace**. Podrobnosti jsou v [instalačním návodu](01_INSTALACE.md).
 
+Pokud FamilyTree po instalaci nelze otevřít:
 
-Po rozbalení úplného zdrojového balíčku do příslušného adresáře NAS spusťte pouze:
+1. Ověřte, že jsou obě aplikace v Nextcloudu povolené a že máte podporovanou verzi Nextcloudu.
+2. Obnovte stránku prohlížeče, případně se odhlaste a znovu přihlaste.
+3. Požádejte správce Nextcloudu, aby v **Nastavení správce → Protokolování** zkontroloval nové chyby související s FamilyTree.
+4. Při hlášení chyby přiložte její text a verzi Nextcloudu a FamilyTree. Neposílejte hesla, přístupové tokeny ani soukromé genealogické údaje.
 
-```sh
-sudo sh install.sh
-```
+Před aktualizací doporučujeme pořídit a ověřit úplnou zálohu rodokmenů. Pokud se instalace nezdaří, obnovu prostředí řeší správce Nextcloudu podle svého zálohovacího postupu. Neodstraňujte ručně aplikační složky ani databázové záznamy.
 
-Instalátor při každém spuštění ověří strukturu databáze. Může vytvořit chybějící tabulku, sloupec nebo index; nepřevádí řádky mezi tabulkami, nevolá `migrations:migrate` ani globální `occ upgrade` a nemaže uživatelské záznamy. Rodokmen doplní jen strukturu rodin, osob, vazeb a dokumentů. Nextcloud přidává k aplikačnímu názvu `hc_` svůj systémový prefix (na tomto NASu `oc_`).
-
-**Přerušená instalace:** Při chybě skript obnoví předchozí běhový kód, stav zapnutí a uloženou verzi aplikace; u samostatného svazku také kód cronu. Záloha kódu zůstane v `<datadirectory>/hc-core-deployment-backups/`. Doplněné schéma databáze se nevrací, uložené řádky zůstávají zachované. Chyba vypíše celý protokol a instalace skončí neúspěchem. Po odstranění příčiny spusťte `sudo sh install.sh` znovu.
-
-Před nasazením nad živá data ponechte existující zálohu databáze. Výsledek chování v prohlížeči, přístupová práva a funkčnost úloh ověřte na NASu; místní testy nenahrazují provozní ověření.
-
-## Závazné umístění pracovních souborů
-
-`custom_apps` je výhradně produkční adresář: obsahuje pouze živou složku přesně pojmenovanou podle App ID. Instalátor před prvním `occ` pomocí `scripts/custom-apps-safety.sh` přesune pouze chybně pojmenované kopie právě instalované aplikace s duplicitním `appinfo/info.xml` do `<datadirectory>/hc-core-deployment-backups/custom-apps-quarantine/`; nemaže je. Nový kód kontroluje v `/tmp` a při chybě uklidí své pracovní adresáře. Zálohy zůstávají mimo `custom_apps`. Stejné pravidlo platí i pro samostatný cron svazek.
+[Hlášení problémů](https://github.com/hacesoft/familytree/issues)

@@ -6,12 +6,12 @@
 
 ## Co aplikace umí
 
-- **Rodokmeny a osoby:** interaktivní zobrazení stromu, příbuzenské vztahy, životní události, poznámky a detaily osob.
+- **Rodokmeny a osoby:** klasický i kruhový rodokmen, rodiče, děti, sourozence a partnery, životní události a detaily osob.
 - **Fotografie a dokumenty:** galerie fotografií osob, ořez a otočení portrétů, pramenné dokumenty a archivní materiály.
 - **Genealogické bádání:** výzkumný deník, důkazy, citace, úkoly, vyhledávání a statistiky rodokmenů.
 - **Import a zálohování:** import GEDCOM 7 / GEDZIP, doplňování badatelských nálezů do existujících rodokmenů a úplná záloha s obnovou.
 - **Sdílení a vlastnictví:** oprávnění uživatelů a skupin Nextcloudu včetně možnosti předat rodokmen novému vlastníkovi.
-- **Osobní nastavení:** vlastní pořadí rodokmenů, volba úvodního rodokmenu a widget na nástěnce s posledními změnami.
+- **Osobní nastavení:** volba úvodního rodokmenu a osoby, barvy a natočení kruhu, widget na nástěnce s posledními změnami.
 - **Pohodlné používání:** rozhraní pro počítače i mobilní zařízení a podpora více jazyků.
 
 ## Snímky obrazovky
@@ -28,6 +28,7 @@ FamilyTree nainstalujte z [katalogu aplikací Nextcloud](https://apps.nextcloud.
 
 ## Podrobná dokumentace
 
+- [Kruhový rodokmen](docs/cz/KRUHOVY_RODOKMEN.md)
 - [Ovládání a zobrazení rodokmenu](docs/cz/ZOBRAZENI_LISTA_LEGENDA.md) · [Mobilní rozhraní](docs/cz/MOBILNI_LAYOUT.md)
 - [Fotografie osob](docs/cz/FOTOGRAFIE_OSOB.md) · [Archiv osob a médií](docs/cz/ARCHIV_OSOB_A_MEDII.md)
 - [Výzkumný deník a statistiky](docs/cz/VYZKUMNY_DENIK_OVLADANI.md) · [Filtry deníku](docs/cz/FILTRY_VYZKUMNEHO_DENIKU.md)

@@ -1,7 +1,16 @@
 <?php
+// Historie změn: 2026-11-29 / 1.4.10 – nový klíč cache vydání.
+// Historie změn: 2026-11-29 / 1.4.9 – aktualizace cache názvů při přidání sourozenců.
 declare(strict_types=1);
 /**
  * @file Registrace dashboardového widgetu FamilyTree pro Nextcloud 35.
+ * Historie změn: 2026-11-29 / 1.4.8 – obnoveny cache názvy assetů.
+ * Historie změn: 2026-11-29 / 1.4.7 – obnoveny cache názvy assetů.
+ * Historie změn: 2026-11-29 / 1.4.6 – aktualizace cache názvů.
+ * Historie změn: 2026-11-28 / 1.4.5 – nové soubory opraveného widgetu.
+ * 2026-11-28 / 1.4.4 – aktualizace načítaných souborů.
+ * 2026-11-28 / 1.4.3 – aktualizace assetů po úpravě navigace.
+ * Historie změn: 2026-11-27 / 1.4.1 – nový cache název JS/CSS dashboardového widgetu.
  * Maďarská notace: s = string, n = int, b = bool, a = array, o = objekt/mixed.
  */
 namespace OCA\HcFamilyTree\Dashboard;
@@ -57,7 +66,7 @@ final class FamilyTreeWidget implements IWidget, IIconWidget {
      * @return void
      */
     public function load(): void {
-        Util::addStyle(Application::APP_ID, 'dashboard-1.3.2-20261121');
-        Util::addScript(Application::APP_ID, 'dashboard-1.3.2-20261121');
+        Util::addStyle(Application::APP_ID, 'dashboard-1.4.10-20261129');
+        Util::addScript(Application::APP_ID, 'dashboard-1.4.10-20261129');
     }
 }
