@@ -1,3 +1,4 @@
+/* 2026-11-29 / 1.4.11 – aktualizace cache vydání. */
 /* 1.4.10 – společné rodičovské volby v obou formulářích; aktualizace cache. */
 /* 1.4.9 – výběr společných rodičů sourozence. */
 /* Historie změn: 2026-11-29 / 1.4.8 – pravé tlačítko+kolečko a dvouprsté otáčení; kompaktní rozložení. */
@@ -1245,3 +1246,43 @@
 
 .hc-familytree-form [data-ft-sibling-fields][hidden], .hc-familytree-form [data-ft-other-relation][hidden] {display:none!important}
 .hc-familytree-form [data-ft-sibling-parents] select {max-width:100%;min-width:0}
+
+
+/* 2026-12-03: Sjednocené skupiny nastavení. Bez proměnných aplikace; barvy a kontrast dědí motiv Nextcloudu. */
+.hc-app-settings-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start;min-width:0}
+.hc-app-settings-group{display:grid;gap:10px;min-width:0;padding:14px;border:1px solid var(--color-border,#777);border-radius:var(--border-radius-large,12px);background:var(--color-main-background);align-content:start;margin:0}
+.hc-app-settings-group h3{margin:0;font-size:1.04rem;line-height:1.4;font-weight:650}
+.hc-app-settings-group small,.hc-app-settings-status{font-size:.875rem;line-height:1.45;color:var(--color-text-maxcontrast);overflow-wrap:anywhere}
+.hc-app-settings-fields{display:grid;gap:8px;min-width:0}
+.hc-app-settings-fields .hc-shared-app-core-form__field{min-width:0;margin:0}
+.hc-app-settings-fields .hc-shared-app-core-form__field:not(.hc-shared-app-core-form__field--checkbox){display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.hc-app-settings-fields .hc-shared-app-core-form__field--checkbox{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:8px}
+.hc-app-settings-group .hc-shared-app-core-form__field label{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.hc-app-settings-fields select,.hc-app-settings-fields input:not([type=checkbox]){width:100%;max-width:100%;min-width:0;min-height:36px;margin:0;box-sizing:border-box}
+.hc-app-settings-group .hc-app-settings-check{display:grid!important;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:8px;margin:0;line-height:1.4;cursor:pointer}
+.hc-app-settings-group input[type=checkbox]{width:18px!important;min-width:18px!important;height:18px!important;min-height:18px!important;margin:0!important;accent-color:var(--color-primary-element,#0082c9)}
+.hc-app-settings-status:empty{display:none}
+
+
+/* 2026-12-03: Core dialog je mimo #hc_familytree; rozsah je skutečný obsah dialogu. */
+.hc-familytree-settings-dialog{display:grid;gap:12px;min-width:0;container-type:inline-size}
+.hc-familytree-settings-dialog .hc-familytree-settings-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px;border-bottom:1px solid var(--color-border)}
+.hc-familytree-settings-dialog .hc-familytree-settings-tabs button{border-radius:var(--border-radius,8px);min-height:36px;margin:0;padding:6px 12px;white-space:normal}
+.hc-familytree-settings-dialog .hc-familytree-settings-tabs button.active{background:var(--color-primary-element);color:var(--color-primary-element-text)}
+.hc-familytree-settings-dialog .hc-familytree-settings-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.hc-familytree-settings-dialog .hc-familytree-settings-panel[hidden]{display:none!important}
+.hc-familytree-settings-dialog [data-settings-panel=about],.hc-familytree-settings-dialog [data-settings-panel=touch],.hc-familytree-settings-dialog [data-settings-panel=attachments]{grid-template-columns:minmax(0,1fr)}
+.hc-familytree-settings-dialog .hc-familytree-settings-card{display:grid;align-content:start;gap:10px;min-width:0;background:var(--color-main-background);padding:14px;border:1px solid var(--color-border);border-radius:var(--border-radius-large,12px)}
+.hc-familytree-settings-dialog .hc-familytree-settings-card h3{font-size:1.04rem;font-weight:650;line-height:1.35;margin:0}
+.hc-familytree-settings-dialog .hc-familytree-settings-card h3:not(:first-child){border-top:1px solid var(--color-border);padding-top:10px;margin-top:6px}
+.hc-familytree-settings-dialog .hc-familytree-settings-card label:not(.hc-familytree-touch-option){display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;margin:0;line-height:1.4}
+.hc-familytree-settings-dialog .hc-familytree-settings-card select{display:block;width:100%;max-width:100%;min-width:0;min-height:36px;margin:0;box-sizing:border-box}
+.hc-familytree-settings-dialog .hc-familytree-settings-card .hc-familytree-touch-option{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:8px;line-height:1.4;margin:0;cursor:pointer}
+.hc-familytree-settings-dialog .hc-familytree-touch-option input{width:18px;min-width:18px;height:18px;min-height:18px;margin:1px 0 0}
+.hc-familytree-settings-dialog .hc-familytree-settings-card .hc-familytree-hint{margin:0;color:var(--color-text-maxcontrast);font-size:.84rem;line-height:1.4;overflow-wrap:anywhere}
+.hc-familytree-settings-dialog #hc-familytree-legend-reset,.hc-familytree-settings-dialog #hc-ft-open-legacy-review{justify-self:start;max-width:100%;white-space:normal;min-height:36px}
+.hc-familytree-settings-dialog .hc-ft-radial-custom-colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.hc-familytree-settings-dialog .hc-ft-radial-custom-colors[hidden]{display:none!important}
+.hc-familytree-settings-dialog .hc-ft-radial-custom-colors input[type=color]{display:block;width:100%;max-width:100%;min-height:38px;box-sizing:border-box;margin:0}
+@container (max-width:650px){.hc-familytree-settings-dialog .hc-familytree-settings-panel{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:380px){.hc-familytree-settings-dialog .hc-ft-radial-custom-colors{grid-template-columns:minmax(0,1fr)}}

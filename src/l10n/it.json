@@ -1092,6 +1092,19 @@
     "Already recorded parents": "Genitori già registrati",
     "Other people": "Altre persone",
     "Select at least one known shared parent. Leave the other unknown or add later. Existing parent links are never removed.": "Seleziona almeno un genitore comune noto. Lascia l’altro sconosciuto o aggiungilo più tardi. I legami genitoriali esistenti non vengono mai rimossi.",
-    "One known shared parent does not establish whether the siblings are full or half siblings.": "Un solo genitore comune noto non determina se siano fratelli germani o fratellastri."
+    "One known shared parent does not establish whether the siblings are full or half siblings.": "Un solo genitore comune noto non determina se siano fratelli germani o fratellastri.",
+    "Administration": "Amministrazione",
+    "Restrict About to administrators": "Riserva Informazioni agli amministratori",
+    "Saved immediately. Applies only to this application.": "Salvataggio immediato. Si applica solo a questa applicazione.",
+    "Could not save About visibility.": "Impossibile salvare la visibilità di Informazioni.",
+    "Saved. Reload the page to refresh About.": "Salvato. Ricarica la pagina per aggiornare Informazioni.",
+    "Saved.": "Salvato.",
+    "Display and navigation": "Visualizzazione e navigazione",
+    "Map appearance": "Aspetto della mappa",
+    "History chart series": "Serie del grafico storico",
+    "LINEA connection": "Connessione LINEA",
+    "Live view": "Vista in tempo reale",
+    "Navigation": "Navigazione",
+    "Map services": "Servizi cartografici"
   }
 }

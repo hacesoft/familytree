@@ -1092,6 +1092,19 @@
     "Already recorded parents": "Progenitores ya registrados",
     "Other people": "Otras personas",
     "Select at least one known shared parent. Leave the other unknown or add later. Existing parent links are never removed.": "Seleccione al menos un progenitor común conocido. Deje el otro como desconocido o añádalo más tarde. Nunca se eliminan los vínculos parentales existentes.",
-    "One known shared parent does not establish whether the siblings are full or half siblings.": "Un progenitor común conocido no determina si son hermanos de padre y madre o medio hermanos."
+    "One known shared parent does not establish whether the siblings are full or half siblings.": "Un progenitor común conocido no determina si son hermanos de padre y madre o medio hermanos.",
+    "Administration": "Administración",
+    "Restrict About to administrators": "Restringir Acerca de a los administradores",
+    "Saved immediately. Applies only to this application.": "Se guarda inmediatamente. Solo se aplica a esta aplicación.",
+    "Could not save About visibility.": "No se pudo guardar la visibilidad de Acerca de.",
+    "Saved. Reload the page to refresh About.": "Guardado. Recarga la página para actualizar Acerca de.",
+    "Saved.": "Guardado.",
+    "Display and navigation": "Visualización y navegación",
+    "Map appearance": "Aspecto del mapa",
+    "History chart series": "Series del gráfico histórico",
+    "LINEA connection": "Conexión LINEA",
+    "Live view": "Vista en directo",
+    "Navigation": "Navegación",
+    "Map services": "Servicios de mapas"
   }
 }

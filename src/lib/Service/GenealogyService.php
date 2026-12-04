@@ -2,6 +2,7 @@
 declare(strict_types=1);
 /**
  * @file Kód aplikace FamilyTree pro Nextcloud.
+ * Historie změn: 2026-11-29 / 1.4.11 – ochrana běžných rodičovských vazeb, výchozí osoby a odpojení odstraněných projekcí.
  * Historie změn: 2026-11-29 / 1.4.10 – obousměrné sdílení rodičů sourozenců, volitelný druhý rodič.
  * Historie změn: 2026-11-29 / 1.4.9 – atomické vytváření sourozenců přes ověřené společné rodiče.
  * Historie změn: 2026-11-29 / 1.4.9 – bezpečně validované a per rodokmen uložené natočení kruhu.
@@ -60,7 +61,7 @@ public function __construct(private IRequest $oRequest,private IDBConnection $oD
  * @param bool $bEdit Příznak, zda je pro operaci vyžadováno oprávnění zápisu.
  * @return bool True při splnění podmínky, jinak false.
  */
- private function can(int $nTreeId,bool $bEdit=false):bool{$oTree=$this->row('hc_familytree_trees',$nTreeId);if(!$oTree)return false;if($oTree['owner_uid']===$this->sUid)return true;$sUser=$this->oUsers->get($this->sUid);foreach($this->rows('hc_familytree_shares',['tree_id'=>$nTreeId]) as $oS){$bMatch=$oS['share_type']==='user'&&$oS['share_with']===$this->sUid;if($oS['share_type']==='group'&&$sUser){$oG=$this->oGroups->get($oS['share_with']);$bMatch=$oG?->inGroup($sUser)??false;}if($bMatch&&(!$bEdit||$oS['permission']==='edit'))return true;}return false;}
+ private function can(int $nTreeId,bool $bEdit=false):bool{if($this->sUid==='')return false;$oTree=$this->row('hc_familytree_trees',$nTreeId);if(!$oTree)return false;if($oTree['owner_uid']===$this->sUid)return true;$sUser=$this->oUsers->get($this->sUid);foreach($this->rows('hc_familytree_shares',['tree_id'=>$nTreeId]) as $oS){$bMatch=$oS['share_type']==='user'&&$oS['share_with']===$this->sUid;if($oS['share_type']==='group'&&$sUser){$oG=$this->oGroups->get($oS['share_with']);$bMatch=$oG?->inGroup($sUser)??false;}if($bMatch&&(!$bEdit||$oS['permission']==='edit'))return true;}return false;}
  /**
  * @brief Vloží záznam s trvalým ID a do append-only historie zaznamená vytvoření.
  * @param string $sTable Název databázové tabulky.
@@ -99,6 +100,13 @@ public function __construct(private IRequest $oRequest,private IDBConnection $oD
   $oBefore=$this->row($sTable,$nId);
   $oQ=$this->oDb->getQueryBuilder();$oQ->delete($sTable)->where($oQ->expr()->eq('id',$oQ->createNamedParameter($nId)))->executeStatement();
   if($oBefore && $sTable!=='hc_familytree_history')$this->oJournal->audit((int)($oBefore['tree_id']??$nId),$sTable,(string)($oBefore['stable_id']??''),'delete',$this->sUid,$oBefore,null,(string)$this->oRequest->getParam('change_reason',''));
+  // CZ: Při odstranění promítnutého záznamu zachovat původní badatelská data,
+  // ale odstranit neplatný SQL odkaz. Tím zůstává archiv obnovitelný.
+  $sKind=['hc_familytree_people'=>'persons','hc_familytree_relations'=>'relationships','hc_familytree_events'=>'events'][$sTable]??null;
+  if($oBefore&&$sKind!==null){
+   foreach($this->rows('hc_familytree_research',['tree_id'=>(int)$oBefore['tree_id'],'entity_type'=>$sKind,'native_id'=>$nId]) as $aResearch)
+    $this->update('hc_familytree_research',(int)$aResearch['id'],['native_id'=>null]);
+  }
  }
  /**
  * @brief Načte parametry aktuálního HTTP požadavku.
@@ -588,7 +596,26 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  * @param int $nId Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function updateTree(int $nId):DataResponse{if(!$this->can($nId,true))return $this->deny();$aB=$this->body();$oD=['updated_at'=>time()];foreach(['name','description','root_person_id'] as $nK)if(array_key_exists($nK,$aB))$oD[$nK]=$aB[$nK];$this->update('hc_familytree_trees',$nId,$oD);return new DataResponse($this->row('hc_familytree_trees',$nId));}
+  public function updateTree(int $nId):DataResponse {
+   if(!$this->can($nId,true))return $this->deny();
+   $aBody=$this->body();
+   $aData=['updated_at'=>time()];
+   foreach(['name','description'] as $sKey)if(array_key_exists($sKey,$aBody))$aData[$sKey]=$aBody[$sKey];
+   if(array_key_exists('root_person_id',$aBody)){
+    $oRaw=$aBody['root_person_id'];
+    // CZ: prázdná volba je přípustná i u prázdného rodokmenu.
+    if(in_array($oRaw,[null,'',0,'0'],true))$aData['root_person_id']=null;
+    else{
+     $nRoot=(is_int($oRaw)||is_string($oRaw))?filter_var($oRaw,FILTER_VALIDATE_INT):false;
+     $aRoot=$nRoot!==false&&$nRoot>0?$this->row('hc_familytree_people',$nRoot):null;
+     if(!$aRoot||(int)$aRoot['tree_id']!==$nId)
+      return new JSONResponse(['error'=>$this->oL10n->t('Person does not belong to this family tree.')],400);
+     $aData['root_person_id']=$nRoot;
+    }
+   }
+   $this->update('hc_familytree_trees',$nId,$aData);
+   return new DataResponse($this->row('hc_familytree_trees',$nId));
+  }
   /**
    * @brief Předá vlastnictví celého rodokmenu konkrétnímu existujícímu uživateli Nextcloudu.
    * Před změnou databáze nedestruktivně zajistí všechny přílohy ve společném AppData.
@@ -1356,19 +1383,63 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  * @param int $nId Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function deletePerson(int $nId):DataResponse{$oP=$this->row('hc_familytree_people',$nId);if(!$oP||!$this->can((int)$oP['tree_id'],true))return $this->deny();$this->deleteLinksFor('person',$nId);foreach($this->rows('hc_familytree_events',['person_id'=>$nId]) as $oE)$this->deleteLinksFor('event',(int)$oE['id']);foreach($this->rows('hc_familytree_relations',['tree_id'=>$oP['tree_id']]) as $oR)if((int)$oR['person1_id']===$nId||(int)$oR['person2_id']===$nId)$this->deleteLinksFor('relation',(int)$oR['id']);foreach($this->rows('hc_familytree_events',['person_id'=>$nId]) as $oEvent)$this->delete('hc_familytree_events',(int)$oEvent['id']);foreach($this->rows('hc_familytree_relations',['tree_id'=>$oP['tree_id']]) as $oRelation)if((int)$oRelation['person1_id']===$nId||(int)$oRelation['person2_id']===$nId)$this->delete('hc_familytree_relations',(int)$oRelation['id']);$this->oPhotos->removeForPerson($oP);$this->delete('hc_familytree_people',$nId);return new DataResponse(['ok'=>true]);}
+  public function deletePerson(int $nId):DataResponse{$oP=$this->row('hc_familytree_people',$nId);if(!$oP||!$this->can((int)$oP['tree_id'],true))return $this->deny();$this->deleteLinksFor('person',$nId);foreach($this->rows('hc_familytree_events',['person_id'=>$nId]) as $oE)$this->deleteLinksFor('event',(int)$oE['id']);foreach($this->rows('hc_familytree_relations',['tree_id'=>$oP['tree_id']]) as $oR)if((int)$oR['person1_id']===$nId||(int)$oR['person2_id']===$nId)$this->deleteLinksFor('relation',(int)$oR['id']);foreach($this->rows('hc_familytree_events',['person_id'=>$nId]) as $oEvent)$this->delete('hc_familytree_events',(int)$oEvent['id']);foreach($this->rows('hc_familytree_relations',['tree_id'=>$oP['tree_id']]) as $oRelation)if((int)$oRelation['person1_id']===$nId||(int)$oRelation['person2_id']===$nId)$this->delete('hc_familytree_relations',(int)$oRelation['id']);$this->oPhotos->removeForPerson($oP);foreach($this->rows('hc_familytree_documents',['tree_id'=>(int)$oP['tree_id'],'person_id'=>$nId]) as $aDocument)$this->update('hc_familytree_documents',(int)$aDocument['id'],['person_id'=>null,'updated_at'=>time()]);$aTree=$this->row('hc_familytree_trees',(int)$oP['tree_id']);if((int)($aTree['root_person_id']??0)===$nId)$this->update('hc_familytree_trees',(int)$oP['tree_id'],['root_person_id'=>null,'updated_at'=>time()]);$this->delete('hc_familytree_people',$nId);return new DataResponse(['ok'=>true]);}
   /**
  * @brief Vytvoří relation používané v GenealogyService.
  * @param int $nTreeId Identifikátor rodokmenu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function createRelation(int $nTreeId):DataResponse{if(!$this->can($nTreeId,true))return $this->deny();$aB=$this->body();$nA=(int)($aB['person1_id']??0);$oC=(int)($aB['person2_id']??0);$sType=(string)($aB['type']??'');$oPa=$this->row('hc_familytree_people',$nA);$oPb=$this->row('hc_familytree_people',$oC);if(!$nA||!$oC||$nA===$oC||!in_array($sType,['parent','partner'],true)||!$oPa||!$oPb||(int)$oPa['tree_id']!==$nTreeId||(int)$oPb['tree_id']!==$nTreeId)return new JSONResponse(['error'=>$this->oL10n->t('Invalid relationship.')],400);foreach($this->rows('hc_familytree_relations',['tree_id'=>$nTreeId,'type'=>$sType]) as $oExisting){$oSame=(int)$oExisting['person1_id']===$nA&&(int)$oExisting['person2_id']===$oC;$oReverse=$sType==='partner'&&(int)$oExisting['person1_id']===$oC&&(int)$oExisting['person2_id']===$nA;if($oSame||$oReverse){$oExisting['alreadyExisted']=true;return new DataResponse($oExisting);}}$nId=$this->insert('hc_familytree_relations',['tree_id'=>$nTreeId,'person1_id'=>$nA,'person2_id'=>$oC,'type'=>$sType,'start_date'=>(string)($aB['start_date']??''),'end_date'=>(string)($aB['end_date']??''),'notes'=>(string)($aB['notes']??'')]);$oCreated=$this->row('hc_familytree_relations',$nId);$oCreated['alreadyExisted']=false;return new DataResponse($oCreated);}
+  public function createRelation(int $nTreeId):DataResponse {
+   if(!$this->can($nTreeId,true))return $this->deny();
+   $aBody=$this->body();
+   $nFirst=(is_int($aBody['person1_id']??null)||is_string($aBody['person1_id']??null))?filter_var($aBody['person1_id'],FILTER_VALIDATE_INT):false;
+   $nSecond=(is_int($aBody['person2_id']??null)||is_string($aBody['person2_id']??null))?filter_var($aBody['person2_id'],FILTER_VALIDATE_INT):false;
+   $sType=$aBody['type']??'';
+   if(!$nFirst||!$nSecond||$nFirst<1||$nSecond<1||$nFirst===$nSecond||!in_array($sType,['parent','partner'],true))
+    return new JSONResponse(['error'=>$this->oL10n->t('Invalid relationship.')],400);
+   $aFirst=$this->row('hc_familytree_people',$nFirst);
+   $aSecond=$this->row('hc_familytree_people',$nSecond);
+   if(!$aFirst||!$aSecond||(int)$aFirst['tree_id']!==$nTreeId||(int)$aSecond['tree_id']!==$nTreeId)
+    return new JSONResponse(['error'=>$this->oL10n->t('Invalid relationship.')],400);
+   $aRelations=$this->rows('hc_familytree_relations',['tree_id'=>$nTreeId,'type'=>$sType]);
+   foreach($aRelations as $aExisting){
+    $bSame=(int)$aExisting['person1_id']===$nFirst&&(int)$aExisting['person2_id']===$nSecond;
+    $bReverse=$sType==='partner'&&(int)$aExisting['person1_id']===$nSecond&&(int)$aExisting['person2_id']===$nFirst;
+    if($bSame||$bReverse){$aExisting['alreadyExisted']=true;return new DataResponse($aExisting);}
+   }
+   if($sType==='parent'){
+    // CZ: první osoba je rodič, druhá dítě. Nepřepisujeme stávající rodiče.
+    $aParents=[];$aChildren=[];
+    foreach($aRelations as $aRelation){
+     $nParent=(int)$aRelation['person1_id'];$nChild=(int)$aRelation['person2_id'];
+     if($nChild===$nSecond)$aParents[$nParent]=true;
+     $aChildren[$nParent][]=$nChild;
+    }
+    if(count($aParents)>=2)return new JSONResponse(['error'=>$this->oL10n->t('The person already has two other parents. No existing parent was replaced.')],409);
+    // CZ: průchod grafem s evidencí navštívených uzlů; funguje i u starých cyklů.
+    $aQueue=[$nSecond];$aVisited=[$nSecond=>true];
+    for($nIndex=0;$nIndex<count($aQueue);$nIndex++){
+     foreach($aChildren[$aQueue[$nIndex]]??[] as $nChild){
+      if(!isset($aVisited[$nChild])){$aVisited[$nChild]=true;$aQueue[]=$nChild;}
+     }
+    }
+    if(isset($aVisited[$nFirst]))return new JSONResponse(['error'=>$this->oL10n->t('A parent cannot be this person’s descendant.')],409);
+   }
+   $this->oDb->beginTransaction();
+   try{
+    $nId=$this->insert('hc_familytree_relations',['tree_id'=>$nTreeId,'person1_id'=>$nFirst,'person2_id'=>$nSecond,'type'=>$sType,'start_date'=>(string)($aBody['start_date']??''),'end_date'=>(string)($aBody['end_date']??''),'notes'=>(string)($aBody['notes']??'')]);
+    $aCreated=$this->row('hc_familytree_relations',$nId);
+    $this->oDb->commit();
+   }catch(\Throwable $oError){$this->oDb->rollBack();throw $oError;}
+   $aCreated['alreadyExisted']=false;
+   return new DataResponse($aCreated);
+  }
   /**
  * @brief Odstraní relation používané v GenealogyService.
  * @param int $nId Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function deleteRelation(int $nId):DataResponse{$oR=$this->row('hc_familytree_relations',$nId);if(!$oR||!$this->can((int)$oR['tree_id'],true))return $this->deny();$this->deleteLinksFor('relation',$nId);$this->delete('hc_familytree_relations',$nId);return new DataResponse(['ok'=>true]);}
+  public function deleteRelation(int $nId):DataResponse{$oR=$this->row('hc_familytree_relations',$nId);if(!$oR||!$this->can((int)$oR['tree_id'],true))return $this->deny();$this->oDb->beginTransaction();try{$this->deleteLinksFor('relation',$nId);$this->delete('hc_familytree_relations',$nId);$this->oDb->commit();}catch(\Throwable $oError){$this->oDb->rollBack();throw $oError;}return new DataResponse(['ok'=>true]);}
   /**
  * @brief Vytvoří event používané v GenealogyService.
  * @param int $nPersonId Identifikátor osoby.
@@ -1380,7 +1451,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  * @param int $nId Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function deleteEvent(int $nId):DataResponse{$oE=$this->row('hc_familytree_events',$nId);if(!$oE||!$this->can((int)$oE['tree_id'],true))return $this->deny();$this->deleteLinksFor('event',$nId);$this->delete('hc_familytree_events',$nId);return new DataResponse(['ok'=>true]);}
+  public function deleteEvent(int $nId):DataResponse{$oE=$this->row('hc_familytree_events',$nId);if(!$oE||!$this->can((int)$oE['tree_id'],true))return $this->deny();$this->oDb->beginTransaction();try{$this->deleteLinksFor('event',$nId);$this->delete('hc_familytree_events',$nId);$this->oDb->commit();}catch(\Throwable $oError){$this->oDb->rollBack();throw $oError;}return new DataResponse(['ok'=>true]);}
  /**
  * @brief Odstraní links for používané v GenealogyService.
  * @param string $sType Vstupní parametr „type“ pro operaci deleteLinksFor.

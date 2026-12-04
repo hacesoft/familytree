@@ -1092,6 +1092,19 @@
     "Already recorded parents": "Bereits erfasste Eltern",
     "Other people": "Weitere Personen",
     "Select at least one known shared parent. Leave the other unknown or add later. Existing parent links are never removed.": "Wählen Sie mindestens einen bekannten gemeinsamen Elternteil. Lassen Sie den anderen unbekannt oder ergänzen Sie ihn später. Bestehende Elternbeziehungen werden nie gelöscht.",
-    "One known shared parent does not establish whether the siblings are full or half siblings.": "Ein bekannter gemeinsamer Elternteil allein zeigt nicht, ob es sich um Voll- oder Halbgeschwister handelt."
+    "One known shared parent does not establish whether the siblings are full or half siblings.": "Ein bekannter gemeinsamer Elternteil allein zeigt nicht, ob es sich um Voll- oder Halbgeschwister handelt.",
+    "Administration": "Administration",
+    "Restrict About to administrators": "Info auf Administratoren beschränken",
+    "Saved immediately. Applies only to this application.": "Wird sofort gespeichert. Gilt nur für diese Anwendung.",
+    "Could not save About visibility.": "Die Sichtbarkeit der App-Info konnte nicht gespeichert werden.",
+    "Saved. Reload the page to refresh About.": "Gespeichert. Laden Sie die Seite neu, um die App-Info zu aktualisieren.",
+    "Saved.": "Gespeichert.",
+    "Display and navigation": "Anzeige und Navigation",
+    "Map appearance": "Kartendarstellung",
+    "History chart series": "Datenreihen des Verlaufsdiagramms",
+    "LINEA connection": "LINEA-Verbindung",
+    "Live view": "Live-Ansicht",
+    "Navigation": "Navigation",
+    "Map services": "Kartendienste"
   }
 }

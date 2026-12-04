@@ -1,4 +1,7 @@
 <?php
+/* 2026-12-03 / 1.4.12: Stálé názvy zdrojů a aktuální závislost Core. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
+
+// Historie změn: 2026-11-29 / 1.4.11 – aktualizace cache vydání.
 // Historie změn: 2026-11-29 / 1.4.10 – nový klíč cache vydání.
 // Historie změn: 2026-11-29 / 1.4.9 – aktualizace cache názvů při přidání sourozenců.
 
@@ -18,7 +21,7 @@ use OCP\Util;
 // Výjimka H05: $l a $_ jsou pevné proměnné poskytované šablonovým rozhraním Nextcloudu; nepřejmenovávat.
 // Záměrně pouze nezávislý Guard a CSS aplikace. Core ani hlavní JS se zde nenačítají.
 Util::addScript('hc_familytree', 'core-guard');
-Util::addStyle('hc_familytree', 'style-1.4.10-20261129');
+Util::addStyle('hc_familytree', 'style');
 ?>
 <div
     id="hc_familytree"

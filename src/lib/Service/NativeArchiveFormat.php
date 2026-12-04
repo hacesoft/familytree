@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
+ * Historie změn: 2026-11-29 / 1.4.11 – ověření projekcí i při prázdné cílové tabulce.
  * @file Kód aplikace FamilyTree pro Nextcloud.
  * Maďarská notace proměnných: s = string, n = int/float,
  * b = bool, a = array, o = objekt nebo hodnota mixed,
@@ -110,7 +111,7 @@ function (string $sTable, mixed $sTargetId, mixed $nTreeId) use ($oOwnerTree): b
             }
             $oKind = (string)($oRow['entity_type'] ?? '');
             $oTarget = match ($oKind) { 'persons' => $aPeople, 'relationships' => $aRelations, 'events' => $aEvents, default => [] };
-            if ($oTarget && (!self::nullableRef($oRow['native_id'] ?? null, $oTarget) || (!empty($oRow['native_id']) && !$oSameTree(['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oKind], $oRow['native_id'], $oRow['tree_id'])))) throw new \InvalidArgumentException('Research record has invalid projection.');
+            if (in_array($oKind,['persons','relationships','events'],true) && (!self::nullableRef($oRow['native_id'] ?? null, $oTarget) || (!empty($oRow['native_id']) && !$oSameTree(['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oKind], $oRow['native_id'], $oRow['tree_id'])))) throw new \InvalidArgumentException('Research record has invalid projection.');
         }
         // v2 preserves every diary table. No v1 compatibility: only backups of the new schema are accepted.
         foreach (array_slice(self::TABLES,0,8) as $sTable) foreach ($aTables[$sTable] as $oRow) {

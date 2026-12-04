@@ -2,6 +2,7 @@
 declare(strict_types=1);
 /**
  * @file Bezpečné názvy souborů exportovaných rodokmenů FamilyTree.
+ * Historie změn: 2026-11-29 / 1.4.11 – odstranění zpětného lomítka z názvu exportu.
  * Maďarská notace: s = string, o = objekt, n = číslo.
  * Nemění obsah zálohy ani její formát; výhradně jméno souboru ke stažení.
  */
@@ -20,7 +21,7 @@ final class ExportFilename {
             throw new \InvalidArgumentException('Unsupported genealogy export extension.');
         }
         // Původní jméno (včetně české diakritiky) zachovat; mezery nahradit podtržítky.
-        $sName = preg_replace('~[<>:"/\\|?*\x00-\x1F\x7F]~u', '_', trim($sTreeName));
+        $sName = preg_replace('~[<>:"/\\|?*\x00-\x1F\x7F]~u', '_', str_replace(chr(92), '_', trim($sTreeName)));
         $sName = preg_replace('~\s+~u', '_', $sName ?? '');
         $sName = preg_replace('~_+~u', '_', $sName ?? '');
         $sName = trim((string)$sName, " ._-");

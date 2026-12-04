@@ -39,3 +39,7 @@ Install FamilyTree from the [Nextcloud App Store](https://apps.nextcloud.com/app
 ## Project
 
 [Nextcloud App Store](https://apps.nextcloud.com/apps/hc_familytree) · [Changelog](CHANGELOG.en.md) · [Report an issue](https://github.com/hacesoft/familytree/issues) · [License (AGPL-3.0-or-later)](LICENSE)
+
+### Application settings
+
+Preferences are arranged in related groups and retain their existing saved values. A Nextcloud administrator can restrict the full About card for this application alone; the default is available to everyone. This setting requires HC Shared App Core 0.20.9 or newer.

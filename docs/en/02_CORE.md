@@ -2,7 +2,7 @@
 
 # Hacesoft Shared App Core
 
-FamilyTree requires the enabled **Hacesoft Shared App Core (`hc_shared_app_core`) version 0.18.8 or newer**. A Nextcloud administrator installs and enables it from **Apps** before installing FamilyTree.
+FamilyTree requires the enabled **Hacesoft Shared App Core (`hc_shared_app_core`) version 0.20.9 or newer**. A Nextcloud administrator installs and enables it from **Apps** before installing FamilyTree.
 
 Shared App Core provides common interface components such as dialogs, notifications, tools and file selection. FamilyTree manages its own family trees, people, relationships and documents, with access controlled by FamilyTree permissions.
 

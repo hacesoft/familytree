@@ -23,6 +23,7 @@ Standardní `NAME`, `BIRT`, `MARR` a další opakované údaje mají vlastní z�
 
 Sdílené poznámky `@NF_…@ SNOTE` se převádějí na jednotlivá výzkumná tvrzení `Fxxxxx`, `@NP_…@ SNOTE` na katalog míst a `@NR_…@ SNOTE` na úkoly a CHECKPOINTy. Pokračování `CONT` patří k předchozímu tvrzení, dokud nezačne nové `Fxxxxx —`. Stav tvrzení, jistota, původní text, zdroj i lokátor zůstanou oddělené. Vazby `SNOTE` na osoby, rodiny, události, prameny a citace se zachovají. Neznámé `NOTE/SNOTE` jsou v **Výzkumných záznamech → Poznámky / ostatní výzkumná data** a nepřicházejí o původní text a podstrom.
 
-Při přijetí balíčku se původní `.ged`/`.gdz` ukládá beze změn do **Soubory/Rodokmen/Import/ID_stromu/**. Originál uchovávejte jako podklad pro další přenos či obnovu. Aplikace zatím nevytváří plný zpětný GEDZIP export; pro zálohu si ponechte originál a zálohujte databázi i Soubory. 
+Při přijetí balíčku se původní `.ged`/`.gdz` ukládá beze změn do **Soubory/Rodokmen/Import/ID_stromu/**. Originál uchovávejte jako podklad pro další přenos či obnovu. Aplikace zatím nevytváří plný zpětný GEDZIP export; pro zálohu si ponechte originál a zálohujte databázi i Soubory.
 
-
+### Odstranění importovaného záznamu
+Při smazání osoby, vztahu nebo události z rodokmenu se původní badatelský záznam zachová; odpojí se jeho vazba na odstraněnou položku. Při pozdějším výslovném importu stejného zdroje může být osoba nebo vztah znovu vytvořen, pokud jej import obsahuje. Starší neplatné odkazy se automaticky neopravují.

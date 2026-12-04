@@ -1092,6 +1092,19 @@
     "Already recorded parents": "Už evidovaní rodičia",
     "Other people": "Ostatné osoby",
     "Select at least one known shared parent. Leave the other unknown or add later. Existing parent links are never removed.": "Vyberte aspoň jedného známeho spoločného rodiča. Druhého ponechajte neznámeho alebo ho doplňte neskôr. Existujúce rodičovské väzby sa nikdy neodstraňujú.",
-    "One known shared parent does not establish whether the siblings are full or half siblings.": "Jeden známy spoločný rodič ešte neurčuje, či ide o plných alebo polovičných súrodencov."
+    "One known shared parent does not establish whether the siblings are full or half siblings.": "Jeden známy spoločný rodič ešte neurčuje, či ide o plných alebo polovičných súrodencov.",
+    "Administration": "Správa",
+    "Restrict About to administrators": "Obmedziť O aplikácii na správcov",
+    "Saved immediately. Applies only to this application.": "Ukladá sa ihneď. Platí iba pre túto aplikáciu.",
+    "Could not save About visibility.": "Viditeľnosť O aplikácii sa nepodarilo uložiť.",
+    "Saved. Reload the page to refresh About.": "Uložené. Obnovte stránku na aktualizáciu O aplikácii.",
+    "Saved.": "Uložené.",
+    "Display and navigation": "Zobrazenie a navigácia",
+    "Map appearance": "Vzhľad mapy",
+    "History chart series": "Rady grafu histórie",
+    "LINEA connection": "Pripojenie LINEA",
+    "Live view": "Živý prehľad",
+    "Navigation": "Navigácia",
+    "Map services": "Mapové služby"
   }
 }

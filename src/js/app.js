@@ -1,3 +1,6 @@
+/* 2026-12-03 / 1.4.12: Tematické nastavení a per-app About. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
+/* 2026-12-03 / 1.4.12: Stálé názvy zdrojů a aktuální závislost Core. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
+/* 2026-11-29 / 1.4.11 – aktualizace cache vydání. */
 /**
  * @file Hlavní rozhraní rodokmenu, výzkumného deníku a importů.
  * Historie změn: 2026-11-29 / 1.4.10 – výběr rodičů obou osob přímo ve formuláři, neznámý rodič.
@@ -2357,7 +2360,7 @@ const fnHtml=(aParts,...aValues)=>aParts.map(/** @h05-inline
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
 (oPart,nIndex)=>fnLoc(oPart)+(nIndex<aValues.length?aValues[nIndex]:'')).join('');
-const oCore=window.HcSharedAppCore;oCore.assertCompatible('0.18.8');const oLogger=oCore.logger;
+const oCore=window.HcSharedAppCore;oCore.assertCompatible('0.20.9');const oLogger=oCore.logger;
 const oRoot=fnValue(sAPP);if(!oRoot)throw new Error(fnTr("FamilyTree application root was not found."));
 oRoot.className='hc-familytree-app hc-shared-app-core-layout';
 oRoot.innerHTML=fnHtml`<div class="hc-shared-app-core-layout__content hc-familytree-shell">
@@ -2820,7 +2823,7 @@ function closeModal() { cleanupModal(); oDialogController?.close('application');
  */
 const fnConfirmDialog=oOptions=>oCore.dialogs.confirm(oOptions);
 oCore.about.register({id:sAPP,name:fnTr("Family Tree"),version:oRoot.dataset.appVersion,repository:'https://github.com/hacesoft/familytree',
-    releaseNotes:'https://github.com/hacesoft/familytree/releases',documentation:'https://github.com/hacesoft/familytree#readme',core:'>=0.18.8'});
+    releaseNotes:'https://github.com/hacesoft/familytree/releases',documentation:'https://github.com/hacesoft/familytree#readme',core:'>=0.20.9'});
 //*****************************************************************************
 /**
  * @brief Popíše rodokmen item v uživatelském rozhraní FamilyTree.
@@ -9315,8 +9318,76 @@ function treeSettingsPanelHtml(){
  <p class="hc-familytree-hint">${fnTr('This default is used when users have not selected their own tree and have access to the chosen tree.')}</p></div>`:''}`;
 }
 //*****************************************************************************
+
+/**
+ * CZ: Připojí výhradně administrátorskou volbu viditelnosti About této aplikace.
+ * @param {HTMLElement} hHost Cílová sekce nastavení (mimo formulář běžných voleb).
+ * @param {object} oSharedCore Veřejné rozhraní Core 0.20.9+.
+ * @param {string} sAppId Pevné ID této aplikace, nikoliv uživatelský vstup.
+ * @param {Function} fnTranslate Lokalizuje anglický klíč.
+ * @returns {Promise<void>} Načte politiku a případně vytvoří ovladač; změna ihned zapíše pouze konfiguraci této aplikace.
+ */
+async function fnMountAppAboutPreference(hHost, oSharedCore, sAppId, fnTranslate) {
+    if (!hHost || hHost.querySelector('[data-hc-about-preference]') || hHost.dataset.hcAboutLoading === '1') return;
+    hHost.dataset.hcAboutLoading = '1';
+    try {
+        const oPolicy = await oSharedCore.about.getPolicy(sAppId);
+        if (!hHost.isConnected || !oPolicy.canManage || !oPolicy.visibility) return;
+        const hSection = document.createElement('section');
+        hSection.className = 'hc-app-settings-group hc-app-about-preference';
+        hSection.dataset.hcAboutPreference = '1';
+        const hHeading = document.createElement('h3');
+        hHeading.textContent = fnTranslate('Administration');
+        const hLabel = document.createElement('label');
+        hLabel.className = 'hc-app-settings-check';
+        const hToggle = document.createElement('input');
+        hToggle.type = 'checkbox';
+        hToggle.checked = oPolicy.visibility.about === 'admin';
+        hLabel.append(hToggle, document.createTextNode(fnTranslate('Restrict About to administrators')));
+        const hHint = document.createElement('small');
+        hHint.textContent = fnTranslate('Saved immediately. Applies only to this application.');
+        const hStatus = document.createElement('div');
+        hStatus.className = 'hc-app-settings-status';
+        hStatus.setAttribute('role', 'status');
+        hSection.append(hHeading, hLabel, hHint, hStatus);
+        hHost.append(hSection);
+        /** CZ: Uloží požadovanou hodnotu přes vlastní admin endpoint; vstup: stav checkboxu; výstup: Promise<void>. Při odmítnutí vrátí checkbox, po zápisu obnoví politiku Core. */
+        hToggle.addEventListener('change', async () => {
+            const bRestricted = hToggle.checked;
+            hToggle.disabled = true;
+            hStatus.textContent = '';
+            try {
+                const oResponse = await fetch(OC.generateUrl('/apps/' + sAppId + '/api/about/visibility'), {
+                    method: 'PUT', credentials: 'same-origin', cache: 'no-store',
+                    headers: {'Content-Type': 'application/json', requesttoken: OC.requestToken},
+                    body: JSON.stringify({visibility: bRestricted ? 'admin' : 'all'})
+                });
+                if (!oResponse.ok) throw new Error('About visibility write rejected');
+                const oSaved = await oResponse.json();
+                if (oSaved.visibility !== (bRestricted ? 'admin' : 'all')) throw new Error('Unexpected About visibility response');
+            } catch (oError) {
+                hToggle.checked = !bRestricted;
+                hStatus.textContent = fnTranslate('Could not save About visibility.');
+                hToggle.disabled = false;
+                return;
+            }
+            try {
+                const oRefreshed = await oSharedCore.about.refreshPolicy(sAppId);
+                if (oRefreshed.canManage && oRefreshed.visibility) hToggle.checked = oRefreshed.visibility.about === 'admin';
+                hStatus.textContent = fnTranslate('Saved.');
+            } catch (oError) {
+                hStatus.textContent = fnTranslate('Saved. Reload the page to refresh About.');
+            } finally { hToggle.disabled = false; }
+        });
+    } catch (oError) {
+        // CZ: Při chybě čtení politiky ovladač nezpřístupňujeme.
+        console.warn('About policy unavailable', oError);
+    } finally { delete hHost.dataset.hcAboutLoading; }
+}
+
+/** CZ: Otevře nastavení rodokmenu. Vstup: žádný. Výstup: void; vytváří dialog a váže existující volby. */
 function openSettingsDialog(){openModal(fnTr("Application settings"),
-    fnHtml`<div class="hc-familytree-settings-dialog"><p>Family Tree stores private data in the Nextcloud database.</p><div class="hc-familytree-settings-tabs" role="tablist" aria-label="${
+    fnHtml`<div class="hc-familytree-settings-dialog"><div class="hc-familytree-settings-tabs" role="tablist" aria-label="${
     fnTr("Settings tabs")}"><button type="button" class="active" role="tab" aria-selected="true" data-settings-tab="display">${fnTr("Appearance")
     }</button><button type="button" role="tab" aria-selected="false" data-settings-tab="trees">${fnTr("Tree list and startup")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="attachments">${fnTr("Attachments")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="touch">${fnTr("Mobile and touch")
     }</button><button type="button" role="tab" aria-selected="false" data-settings-tab="about">${fnTr("About")
@@ -9328,8 +9399,7 @@ function openSettingsDialog(){openModal(fnTr("Application settings"),
     }</p><label class="hc-familytree-touch-option"><input id="hc-familytree-legend-drag-toggle" type="checkbox" ${bAllowLegendDrag?'checked':''}> ${
     fnTr("Allow moving the legend anywhere in the workspace")}</label><p class="hc-familytree-hint">${
     fnTr("The legend can also be placed in unused sidebar or toolbar space. Its position is saved in this browser.")}</p><button id="hc-familytree-legend-reset" type="button">${
-    fnTr("Reset legend position")}</button><p class="hc-familytree-hint">${fnTr("This setting controls verification markers on people in the tree in this browser.")
-    }</p></div><div class="hc-familytree-settings-card"><h3>${fnTr('Family navigation and person view')}</h3>
+    fnTr("Reset legend position")}</button></div><div class="hc-familytree-settings-card"><h3>${fnTr('Family navigation and person view')}</h3>
  <label>${fnTr('Default navigation')}<select id="hc-ft-default-navigation">
  <option value="classic" ${oTreePrefs.viewMode==='radial'?'':'selected'}>${fnTr('Classic tree')}</option>
  <option value="radial" ${oTreePrefs.viewMode==='radial'?'selected':''}>${fnTr('Circular ancestors')}</option></select></label>
@@ -9339,8 +9409,14 @@ function openSettingsDialog(){openModal(fnTr("Application settings"),
  <label>${fnTr('Navigation ear side')}<select id="hc-ft-detail-side">
  <option value="left" ${sRadialDetailSide==='left'?'selected':''}>${fnTr('Left')}</option>
  <option value="right" ${sRadialDetailSide==='right'?'selected':''}>${fnTr('Right')}</option></select></label>
- <label>${fnTr('Ancestor generations')}<select id="hc-ft-generation-count">${[2,3,4,5,6].map(nGeneration=>`<option value="${nGeneration}" ${nRadialGenerations===nGeneration?'selected':''}>${nGeneration}</option>`).join('')}</select></label>
+
+ </div><div class="hc-familytree-settings-card"><h3>${fnTr('Starting person for this family tree')}</h3>
+ <label>${fnTr('Starting person for this family tree')}<select id="hc-ft-starting-person">
+ <option value="0">${fnTr('Use root person')}</option>
+ ${(oState?.people||[]).slice().sort((oA,oB)=>(String(oA.surname||'')+' '+String(oA.given_name||'')).localeCompare(String(oB.surname||'')+' '+String(oB.given_name||''))).map(oPerson=>`<option value="${Number(oPerson.id)}" ${Number(oTreePrefs.radialStartPeople?.[String(nCurrent)]||0)===Number(oPerson.id)?'selected':''}>${fnEsc((String(oPerson.given_name||'')+' '+String(oPerson.surname||'')).trim())}</option>`).join('')}</select></label>
+ <p class="hc-familytree-hint">${fnTr('Choose a person in the tree or circle; the navigation closes and their profile opens. Use the side ear to return. The house icon restores the starting person.')}</p>
  </div><div class="hc-familytree-settings-card"><h3>${fnTr('Circular chart appearance')}</h3>
+ <label>${fnTr('Ancestor generations')}<select id="hc-ft-generation-count">${[2,3,4,5,6].map(nGeneration=>`<option value="${nGeneration}" ${nRadialGenerations===nGeneration?'selected':''}>${nGeneration}</option>`).join('')}</select></label>
  <label>${fnTr('Ancestor sectors')}<select id="hc-ft-radial-sectors">
  <option value="all" ${oTreePrefs.radialSectors==='named'?'':'selected'}>${fnTr('All sectors, including unknown ancestors')}</option>
  <option value="named" ${oTreePrefs.radialSectors==='named'?'selected':''}>${fnTr('Only sectors with names')}</option></select></label>
@@ -9356,11 +9432,6 @@ function openSettingsDialog(){openModal(fnTr("Application settings"),
  <label>${fnTr('First generation color')}<input id="hc-ft-radial-first-color" type="color" value="${fnEsc(oTreePrefs.radialColorStart||'#dce8f8')}"></label>
  <label>${fnTr('Last generation color')}<input id="hc-ft-radial-last-color" type="color" value="${fnEsc(oTreePrefs.radialColorEnd||'#f6dfdf')}"></label></div>
  <p class="hc-familytree-hint">${fnTr('For best readability, choose pastel shades for custom colors.')}</p>
- </div><div class="hc-familytree-settings-card"><h3>${fnTr('Starting person for this family tree')}</h3>
- <label>${fnTr('Starting person for this family tree')}<select id="hc-ft-starting-person">
- <option value="0">${fnTr('Use root person')}</option>
- ${(oState?.people||[]).slice().sort((oA,oB)=>(String(oA.surname||'')+' '+String(oA.given_name||'')).localeCompare(String(oB.surname||'')+' '+String(oB.given_name||''))).map(oPerson=>`<option value="${Number(oPerson.id)}" ${Number(oTreePrefs.radialStartPeople?.[String(nCurrent)]||0)===Number(oPerson.id)?'selected':''}>${fnEsc((String(oPerson.given_name||'')+' '+String(oPerson.surname||'')).trim())}</option>`).join('')}</select></label>
- <p class="hc-familytree-hint">${fnTr('Choose a person in the tree or circle; the navigation closes and their profile opens. Use the side ear to return. The house icon restores the starting person.')}</p>
  </div></section><section class="hc-familytree-settings-panel" data-settings-panel="trees" hidden>${treeSettingsPanelHtml()}</section><section class="hc-familytree-settings-panel" data-settings-panel="attachments" hidden>
  <div class="hc-familytree-settings-card"><h3>${fnTr('Historical attachment review')}</h3>
  <p class="hc-familytree-hint">${fnTr('Check older document links in family trees you own and explicitly approve only those that belong to the tree. Other private Nextcloud files must remain private.')}</p>
@@ -9486,7 +9557,8 @@ oBtn4=>oBtn4.onclick=/** @h05-inline
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
 ()=>fnSwitchTab(oBtn4.dataset.settingsTab));
-    oAboutController=oCore.about.mount(fnValue('hc-familytree-about'),{requiredCoreVersion:'0.18.8',heading:fnTr("About")})}
+    void fnMountAppAboutPreference(fnValue('hc-familytree-modal-body').querySelector('[data-settings-panel="trees"]'),oCore,sAPP,fnTr);
+    oAboutController=oCore.about.mount(fnValue('hc-familytree-about'),{app:{id:sAPP},heading:fnTr("About")})}
 //*****************************************************************************
 /**
  * @brief Odstraní all rodokmeny v uživatelském rozhraní FamilyTree.

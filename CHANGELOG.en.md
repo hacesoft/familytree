@@ -1,3 +1,17 @@
+## 1.4.12 (2026-12-03)
+
+- Grouped settings into responsive, clearly aligned sections; existing preference keys and saved values are unchanged.
+- Added application-specific administrator control of About using HC Shared App Core 0.20.9 or newer. The default is full About.
+- Runtime CSS and JavaScript use stable file names and Nextcloud cache invalidation. No application database schema change.
+
+## 1.4.11 (2026-11-29)
+- Adding a parent relationship rejects a third parent and ancestry cycles, preserves existing relationships and avoids duplicates.
+- A root person must belong to the same family tree. Deleting the root person clears the reference.
+- Additional authenticated-user check for tree permissions, aligned metadata and versioned assets.
+- Export file names cannot contain a backslash.
+- Deleting a person, relationship or event preserves its research record and clears its obsolete reference.
+- No database schema change or change to the sibling creation workflow.
+
 ## 1.4.10 (2026-11-29)
 - Sibling creation offers parents of both people directly in the relationship and Add sibling dialogs, including other existing people as explicit shared-parent choices.
 - One parent may remain unknown and be added later; one known shared parent alone does not establish whether siblings are full or half siblings.

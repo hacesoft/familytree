@@ -2,7 +2,7 @@
 
 # Hacesoft Shared App Core
 
-FamilyTree potřebuje aktivní aplikaci **Hacesoft Shared App Core (`hc_shared_app_core`) verze 0.18.8 nebo novější**. Správce Nextcloudu ji nainstaluje a povolí v nabídce **Aplikace** ještě před instalací FamilyTree.
+FamilyTree potřebuje aktivní aplikaci **Hacesoft Shared App Core (`hc_shared_app_core`) verze 0.20.9 nebo novější**. Správce Nextcloudu ji nainstaluje a povolí v nabídce **Aplikace** ještě před instalací FamilyTree.
 
 Shared App Core poskytuje společné prvky uživatelského rozhraní, například dialogy, oznámení, nástroje a výběr souborů. Samotné rodokmeny, osoby, vztahy a dokumenty zůstávají spravované aplikací FamilyTree a řídí se jejími přístupovými právy.
 

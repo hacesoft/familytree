@@ -1,3 +1,17 @@
+## 1.4.12 (2026-12-03)
+
+- Nastavení je rozdělené do přehledných responzivních skupin; stávající klíče a uložené hodnoty zůstávají.
+- Vlastní administrátorská volba viditelnosti About této aplikace přes HC Shared App Core 0.20.9 nebo novější. Výchozí režim je plný.
+- Stálé názvy runtime CSS/JS, invalidace cache prostředky Nextcloudu. Beze změny aplikačního databázového schématu.
+
+## 1.4.11 (2026-11-29)
+- Běžné přidávání rodičovského vztahu odmítne třetího rodiče i cyklus předků; zachovává existující vazby a neukládá duplicity.
+- Výchozí osoba musí patřit do stejného rodokmenu. Při smazání výchozí osoby se odkaz vymaže.
+- Doplňková kontrola přihlášení při ověřování přístupu k rodokmenu, sjednocení metadat a verzovaných zdrojů.
+- Názvy exportů neobsahují zpětné lomítko.
+- Při smazání osoby, vztahu nebo události se archivní badatelský záznam zachová a jeho neplatný odkaz se odpojí.
+- Databázové schéma a funkce přidávání sourozenců zůstávají beze změny.
+
 ## 1.4.10 (2026-11-29)
 - Přidávání sourozenců nabízí rodiče obou osob přímo v dialogu vztahu i v dialogu Přidat sourozence; lze vybrat také jinou existující osobu jako společného rodiče.
 - Jeden rodič může zůstat neznámý a být doplněn později; jeden známý společný rodič sám o sobě neurčuje, zda jde o plnorodé nebo polorodé sourozence.

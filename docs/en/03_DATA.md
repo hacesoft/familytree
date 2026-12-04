@@ -10,4 +10,7 @@ For a later complete package choose **Update this origin by UID** in the same tr
 
 Repeated standard `NAME`, `BIRT` and `MARR` structures remain separate variants. `FAMC.STAT CHALLENGED` is drawn with a dashed edge, while `DISPROVEN` remains evidence without an edge. Sources and citations with `PAGE`, `DATA.TEXT` and `QUAY` remain separate; `QUAY` is not a research confidence percentage. Shared standard `SNOTE` records named `NF_`, `NP_` and `NR_` are interpreted as research facts, a place catalog and tasks. Every original note text and owner link is retained, including unknown `NOTE/SNOTE`. The first standard structure may be displayed as preferred; confidence does not automatically select it.
 
-The original GEDCOM/GEDZIP is retained byte for byte for archival use. A full GEDZIP re-export is not yet available. Back up both the Nextcloud database and Files. 
+The original GEDCOM/GEDZIP is retained byte for byte for archival use. A full GEDZIP re-export is not yet available. Back up both the Nextcloud database and Files.
+
+### Deleting an imported record
+Deleting a person, relationship or event from the tree preserves the original research record but clears its link to the deleted item. A later explicit import of the same source may recreate a person or relationship that is still present in the source. Existing invalid references from older releases are not automatically repaired.

@@ -1,4 +1,7 @@
 <?php
+/* 2026-12-03 / 1.4.12: Stálé názvy zdrojů a aktuální závislost Core. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
+
+// Historie změn: 2026-11-29 / 1.4.11 – aktualizace cache vydání.
 // Historie změn: 2026-11-29 / 1.4.10 – nový klíč cache vydání.
 // Historie změn: 2026-11-29 / 1.4.9 – aktualizace cache názvů při přidání sourozenců.
 declare(strict_types=1);
@@ -66,7 +69,7 @@ final class FamilyTreeWidget implements IWidget, IIconWidget {
      * @return void
      */
     public function load(): void {
-        Util::addStyle(Application::APP_ID, 'dashboard-1.4.10-20261129');
-        Util::addScript(Application::APP_ID, 'dashboard-1.4.10-20261129');
+        Util::addStyle(Application::APP_ID, 'dashboard');
+        Util::addScript(Application::APP_ID, 'dashboard');
     }
 }

@@ -1092,6 +1092,19 @@
     "Already recorded parents": "Już zapisani rodzice",
     "Other people": "Inne osoby",
     "Select at least one known shared parent. Leave the other unknown or add later. Existing parent links are never removed.": "Wybierz co najmniej jednego znanego wspólnego rodzica. Pozostaw drugiego nieznanego lub dodaj go później. Istniejące powiązania rodzicielskie nigdy nie są usuwane.",
-    "One known shared parent does not establish whether the siblings are full or half siblings.": "Jeden znany wspólny rodzic nie rozstrzyga, czy jest to rodzeństwo pełne czy przyrodnie."
+    "One known shared parent does not establish whether the siblings are full or half siblings.": "Jeden znany wspólny rodzic nie rozstrzyga, czy jest to rodzeństwo pełne czy przyrodnie.",
+    "Administration": "Administracja",
+    "Restrict About to administrators": "Ogranicz informacje o aplikacji do administratorów",
+    "Saved immediately. Applies only to this application.": "Zapis natychmiastowy. Dotyczy tylko tej aplikacji.",
+    "Could not save About visibility.": "Nie udało się zapisać widoczności informacji o aplikacji.",
+    "Saved. Reload the page to refresh About.": "Zapisano. Odśwież stronę, aby zaktualizować informacje o aplikacji.",
+    "Saved.": "Zapisano.",
+    "Display and navigation": "Wyświetlanie i nawigacja",
+    "Map appearance": "Wygląd mapy",
+    "History chart series": "Serie wykresu historii",
+    "LINEA connection": "Połączenie LINEA",
+    "Live view": "Widok na żywo",
+    "Navigation": "Nawigacja",
+    "Map services": "Usługi mapowe"
   }
 }

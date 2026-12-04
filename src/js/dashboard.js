@@ -1,3 +1,4 @@
+/* 2026-11-29 / 1.4.11 – aktualizace cache vydání. */
 /* 2026-11-29 / 1.4.10 – aktualizace cache vydání. */
 /* Historie změn: 2026-11-29 / 1.4.9 – aktualizace cache názvů při přidání sourozenců. */
 /**

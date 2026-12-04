@@ -1092,6 +1092,19 @@
     "Already recorded parents": "Reeds geregistreerde ouders",
     "Other people": "Andere personen",
     "Select at least one known shared parent. Leave the other unknown or add later. Existing parent links are never removed.": "Selecteer minstens één bekende gemeenschappelijke ouder. Laat de andere onbekend of voeg die later toe. Bestaande ouderrelaties worden nooit verwijderd.",
-    "One known shared parent does not establish whether the siblings are full or half siblings.": "Eén bekende gemeenschappelijke ouder bepaalt niet of het volle of halfbroers en -zussen zijn."
+    "One known shared parent does not establish whether the siblings are full or half siblings.": "Eén bekende gemeenschappelijke ouder bepaalt niet of het volle of halfbroers en -zussen zijn.",
+    "Administration": "Beheer",
+    "Restrict About to administrators": "Beperk Over tot beheerders",
+    "Saved immediately. Applies only to this application.": "Wordt direct opgeslagen. Geldt alleen voor deze toepassing.",
+    "Could not save About visibility.": "De zichtbaarheid van Over kon niet worden opgeslagen.",
+    "Saved. Reload the page to refresh About.": "Opgeslagen. Herlaad de pagina om Over bij te werken.",
+    "Saved.": "Opgeslagen.",
+    "Display and navigation": "Weergave en navigatie",
+    "Map appearance": "Kaartweergave",
+    "History chart series": "Gegevensreeksen van de geschiedenisgrafiek",
+    "LINEA connection": "LINEA-verbinding",
+    "Live view": "Liveweergave",
+    "Navigation": "Navigatie",
+    "Map services": "Kaartdiensten"
   }
 }

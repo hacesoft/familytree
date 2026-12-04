@@ -1,4 +1,7 @@
 <?php
+/* 2026-12-03 / 1.4.12: Stálé názvy zdrojů a aktuální závislost Core. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
+
+// Historie změn: 2026-11-29 / 1.4.11 – aktualizace cache vydání.
 // Historie změn: 2026-11-29 / 1.4.10 – nový klíč cache vydání.
 // Historie změn: 2026-11-29 / 1.4.9 – aktualizace cache názvů při přidání sourozenců.
 declare(strict_types=1);
@@ -52,7 +55,7 @@ public function __construct(IRequest $oRequest, private IURLGenerator $oUrlGener
             'coreStatusUrl' => $this->oUrlGenerator->linkTo('', 'index.php/apps/hc_shared_app_core/api/v1/status'),
             'coreStyleUrl' => $this->oUrlGenerator->linkTo('hc_shared_app_core', 'css/workspace.css'),
             'coreScriptUrl' => $this->oUrlGenerator->linkTo('hc_shared_app_core', 'js/hc_shared_app_core.js'),
-            'appScriptUrl' => $this->oUrlGenerator->linkTo(Application::APP_ID, 'js/app-1.4.10-20261129.js'),
+            'appScriptUrl' => $this->oUrlGenerator->linkTo(Application::APP_ID, 'js/app.js'),
         ]);
     }
 }

@@ -39,3 +39,7 @@ FamilyTree nainstalujte z [katalogu aplikací Nextcloud](https://apps.nextcloud.
 ## Projekt
 
 [Nextcloud App Store](https://apps.nextcloud.com/apps/hc_familytree) · [Historie změn](CHANGELOG.cs.md) · [Nahlásit chybu](https://github.com/hacesoft/familytree/issues) · [Licence (AGPL-3.0-or-later)](LICENSE)
+
+### Nastavení aplikace
+
+Volby jsou rozdělené do tematických skupin. Nastavení konkrétní aplikace si zachovává dosavadní hodnoty. Správce Nextcloudu může samostatně omezit plnou kartu O aplikaci; výchozí režim je přístupný všem. Toto ovládání vyžaduje HC Shared App Core 0.20.9 nebo novější.

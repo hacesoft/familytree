@@ -1,6 +1,9 @@
 <?php
+/* 2026-12-03 / 1.4.12: Vlastní admin endpoint About. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
+
 return ['routes'=>[
  ['name'=>'page#index','url'=>'/','verb'=>'GET'],
+        ['name'=>'aboutPreference#save','url'=>'/api/about/visibility','verb'=>'PUT'],
  ['name'=>'genealogy#treePreferences','url'=>'/api/preferences','verb'=>'GET'],
  ['name'=>'genealogy#updateTreePreferences','url'=>'/api/preferences','verb'=>'PUT'],
  ['name'=>'genealogy#updateAdminStartTree','url'=>'/api/preferences/admin','verb'=>'PUT'],
