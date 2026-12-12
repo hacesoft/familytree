@@ -3836,6 +3836,7 @@ oOther => oRoute.lo <= oOther.hi + 28 && oRoute.hi >= oOther.lo - 28))
         oPartnersOf.set(sB, [...(oPartnersOf.get(sB) || []), sA]);
     }
     for (const { family: oFamily3, children: aChildren2, parents: aParents4, lane: nLane, parentOffsets: oParentOffsets } of aRoutes) {
+        const nFamilyStart = sMarkup.length;
         const sParentNames = oFamily3.parents.map(relationshipLabel).join(' + ');
         const sChildNames = oFamily3.children.map(relationshipLabel).join(', ');
         const bChildrenAbove = Math.max(...aChildren2.map(/** @h05-inline
@@ -3920,6 +3921,11 @@ oChild2 => oFamily3.relations.get(sId8 + '|' + oChild2)?.research_status === 'ch
             const sLabel2 = `${fnTr("Parent")}: ${relationshipLabel(sId8)} → ${sChildNames}${oUncertain ? ' · ' + fnTr("challenged link") : ''}`;
             sMarkup += svgLink(sParentPath, 'parent', sLabel2, oUncertain ? 'challenged' : '');
         }
+        // Each family's lines get a background-coloured outline underneath, so where
+        // another family's line crosses there is a visible gap instead of a junction.
+        const sFamilyPart = sMarkup.slice(nFamilyStart);
+        const sHalo = [...sFamilyPart.matchAll(/class="hc-familytree-link-line" d="([^"]*)"/g)].map(oM => oM[1]).join(' ');
+        sMarkup = sMarkup.slice(0, nFamilyStart) + `<g class="hc-familytree-family"><path class="hc-familytree-link-halo" d="${sHalo}"/>` + sFamilyPart + '</g>';
     }
     for (const oRelation6 of aPartners) {
         const oA10 = aPoints.get(String(oRelation6.person1_id)), oB10 = aPoints.get(String(oRelation6.person2_id));
@@ -3999,6 +4005,12 @@ oP16 => oP16.bottom + 24)));
     hSvg.setAttribute('height', nH);
     hSvg.style.width = nW + 'px';
     hSvg.style.height = nH + 'px';
+    // Outline colour = the background the tree is drawn on (works in light and dark themes).
+    let hBg = bCanvas2, sBg = '';
+    while (hBg && (!(sBg = getComputedStyle(hBg).backgroundColor) || sBg === 'transparent' || sBg === 'rgba(0, 0, 0, 0)'))
+        hBg = hBg.parentElement;
+    if (hBg && sBg)
+        hSvg.style.setProperty('--hc-familytree-link-halo', sBg);
     hSvg.innerHTML = familyConnections(aPoints2);
 }
 // Partner groups share a generation. A sibling group is kept together within it.

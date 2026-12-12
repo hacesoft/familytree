@@ -183,6 +183,8 @@
 .hc-familytree-connections { position: absolute; top: 0; left: 0; z-index: 1; max-width: none !important; overflow: visible; pointer-events: none; }
 .hc-familytree-connections path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .hc-familytree-link-line { pointer-events: none; }
+/* Background-coloured outline under each family's lines, so crossings read as crossings. */
+.hc-familytree-link-halo { fill: none; stroke: var(--hc-familytree-link-halo, var(--hc-familytree-paper)); stroke-width: 9; stroke-linecap: butt; pointer-events: none; }
 .hc-familytree-link.siblings .hc-familytree-link-line,
 .hc-familytree-link.branch .hc-familytree-link-line,
 .hc-familytree-link.parent .hc-familytree-link-line { stroke: #537bc9; stroke-width: 1.8; }
