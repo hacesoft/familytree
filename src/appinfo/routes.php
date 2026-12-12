@@ -1,4 +1,6 @@
 <?php
+/* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
+/* 2026-12-12 / 1.5.5 – cesty příloh deníku. */
 /* 2026-12-03 / 1.4.12: Vlastní admin endpoint About. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
 
 return ['routes'=>[
@@ -33,8 +35,12 @@ return ['routes'=>[
  ['name'=>'genealogy#createSibling','url'=>'/api/trees/{treeId}/siblings','verb'=>'POST'],
  ['name'=>'genealogy#setParents','url'=>'/api/people/{id}/parents','verb'=>'POST'],
  ['name'=>'genealogy#movePerson','url'=>'/api/people/{id}/position','verb'=>'PUT'],['name'=>'genealogy#movePeople','url'=>'/api/trees/{treeId}/positions','verb'=>'POST'],['name'=>'genealogy#resetLayout','url'=>'/api/trees/{treeId}/layout/reset','verb'=>'POST'],
+ ['name'=>'genealogy#parentLinkHistory','url'=>'/api/relationships/{id}/verification','verb'=>'GET'],
+ ['name'=>'genealogy#verifyParentLink','url'=>'/api/relationships/{id}/verification','verb'=>'PUT'],
  ['name'=>'genealogy#createRelation','url'=>'/api/trees/{treeId}/relationships','verb'=>'POST'],['name'=>'genealogy#deleteRelation','url'=>'/api/relationships/{id}','verb'=>'DELETE'],
  ['name'=>'genealogy#createEvent','url'=>'/api/people/{personId}/events','verb'=>'POST'],['name'=>'genealogy#deleteEvent','url'=>'/api/events/{id}','verb'=>'DELETE'],
+ ['name'=>'genealogy#uploadJournalAttachment','url'=>'/api/trees/{treeId}/journal/attachments','verb'=>'POST'],
+ ['name'=>'genealogy#editJournalAttachment','url'=>'/api/journal/attachments/{id}','verb'=>'PUT'],
  ['name'=>'genealogy#createTreeDocument','url'=>'/api/trees/{treeId}/documents','verb'=>'POST'],['name'=>'genealogy#updateDocument','url'=>'/api/documents/{id}','verb'=>'PUT'],['name'=>'genealogy#deleteDocument','url'=>'/api/documents/{id}','verb'=>'DELETE'],
  ['name'=>'genealogy#saveShare','url'=>'/api/trees/{treeId}/shares','verb'=>'POST'],['name'=>'genealogy#deleteShare','url'=>'/api/shares/{id}','verb'=>'DELETE'],
  ['name'=>'genealogy#previewResearchNew','url'=>'/api/import/gedcom/preview','verb'=>'POST'],

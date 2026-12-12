@@ -16,6 +16,10 @@
 
 - **Tiskové sestavy:** vektorový tisk klasického i kruhového rodokmenu, A4–A0, barevně či černobíle, PDF přes prohlížeč. Viz [návod k tisku](docs/cz/ZOBRAZENI_LISTA_LEGENDA.md#tiskové-sestavy).
 
+Rodičovské vazby lze ověřit s uvedením důvodu (rodný list, matrika, jiný dokument, osobní znalost nebo vlastní text). U osobní znalosti stačí výslovné potvrzení; u dokumentárních pramenů je nutná citace či příloha.
+
+Osobní barvy rodičovských, sourozeneckých, partnerských, společných a zpochybněných vazeb v nastavení zobrazení. Paleta se ukládá pro přihlášeného uživatele; platí také v legendě a barevném tisku. Výchozí barvy lze obnovit.
+
 ## Snímky obrazovky
 
 ![Přehled rodokmenu](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/01_1.png)
@@ -47,3 +51,16 @@ FamilyTree nainstalujte z [katalogu aplikací Nextcloud](https://apps.nextcloud.
 ### Nastavení aplikace
 
 Volby jsou rozdělené do tematických skupin. Nastavení konkrétní aplikace si zachovává dosavadní hodnoty. Správce Nextcloudu může samostatně omezit plnou kartu O aplikaci; výchozí režim je přístupný všem. Toto ovládání vyžaduje HC Shared App Core 0.20.9 nebo novější.
+
+
+### Přílohy výzkumného deníku
+
+V záložce Přílohy můžete nahrát více souborů (max. 48 MiB na soubor), např. JPG, PDF nebo tabulky. Přiřazení k úkolu, hledání či nálezu je volitelné. Název a popis lze změnit bez úpravy originálu. Bezpečné obrázky a PDF lze otevřít; ostatní typy se stahují. Soubory jsou součástí úplné ZIP zálohy, nikoli samostatného JSON exportu deníku. Odstranění položky nezajišťuje fyzické vymazání uložené kopie.
+
+Přímo v dialogu Import výzkumného deníku lze ve výchozím režimu nahrávat běžné soubory jako přílohy. Pro strukturované výzkumné záznamy zvolte režim JSON. Importované přílohy jsou zpočátku bez přiřazení a lze je přiřadit v záložce Přílohy.
+
+### Ověření rodičovských vazeb
+
+V detailu osoby v části Vztahy klikněte na tlačítko stavu vedle rodiče nebo dítěte. Ruční ověření vyžaduje zvolený důvod nebo vlastní odůvodnění a výslovné potvrzení. U osobní znalosti rodiny není nutná příloha ani citace; u ostatních důvodů je nutná příloha deníku nebo citace pramene. Ukládá se účet a datum; dřívější posouzení jsou dostupná v historii změn. Importovaná tvrzení se nepřepisují a evidované rozpory mají přednost. U dokumentárního ověření změní odebrání jediného odkazovaného dokladu bez jiné citace účinný stav na neověřený. Úplná ZIP záloha zachová posouzení i historii, samostatný JSON export deníku nikoliv.
+
+Při připojení dokumentu v detailu osoby vyberte **Nahrát z počítače** nebo **Vybrat ze Souborů**. Nový místní soubor (nejvýše 48 MiB) se uloží přímo do soukromého úložiště rodokmenu a je součástí úplné ZIP zálohy.

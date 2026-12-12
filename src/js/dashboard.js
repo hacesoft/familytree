@@ -1,3 +1,4 @@
+/* 2026-12-12 / 1.6.4 – sjednocení barevné ikony widgetu s navigací. */
 /* 2026-11-29 / 1.4.11 – aktualizace cache vydání. */
 /* 2026-11-29 / 1.4.10 – aktualizace cache vydání. */
 /* Historie změn: 2026-11-29 / 1.4.9 – aktualizace cache názvů při přidání sourozenců. */
@@ -23,10 +24,7 @@
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     })[sChar]);
     const sAppUrl = OC.generateUrl('/apps/hc_familytree/');
-    // CZ: Používáme originální schválenou ikonu, ne systémový placeholder.
-    const sIconUrl = typeof OC.filePath === 'function'
-        ? OC.filePath(sApp, 'img', 'app.svg')
-        : OC.generateUrl('/apps/hc_familytree/img/app.svg');
+
 
     /**
      * @brief Sestaví interní odkaz na povolený strom a případně osobu.
@@ -76,7 +74,7 @@
         <small>${fnEscape(oEvent.personName)} · ${fnEscape(oEvent.treeName)}${oEvent.timestamp ? ' · ' + fnEscape(fnDate(oEvent.timestamp)) : ''}${oEvent.actor ? ' · ' + fnEscape(fnTr('Added by')) + ' ' + fnEscape(oEvent.actor) : ''}</small></span>
     </a>`;
     /**
-     * @brief Vykreslí čerstvá data widgetu včetně původní ikony a oblíbeného rodokmenu.
+     * @brief Vykreslí čerstvá data widgetu včetně barevného symbolu stromu a oblíbeného rodokmenu.
      * @param {HTMLElement} hElement Kořen widgetu.
      * @param {object} oData Odpověď zabezpečeného API.
      * @returns {void} Vykreslený widget.
@@ -89,7 +87,7 @@
         const nPreviousScrollTop = hPreviousScroll?.scrollTop || 0;
         hElement.innerHTML = `<div class="hc-ft-dashboard-widget" tabindex="0">
             <a class="hc-ft-widget-favorite" href="${fnEscape(oFavorite ? fnTreeUrl(oFavorite.id) : sAppUrl)}">
-                <img src="${fnEscape(sIconUrl)}" class="hc-ft-widget-icon" alt="" aria-hidden="true">
+                <span class="hc-ft-widget-icon" aria-hidden="true">🌳</span>
                 <span class="hc-ft-widget-favorite-text"><span>${fnEscape(fnTr(oFavorite ? 'Open favorite family tree' : 'Open Family Tree'))}</span>
                 ${oFavorite ? `<strong>${fnEscape(oFavorite.name)}</strong>` : ''}</span>
                 <span aria-hidden="true">›</span>

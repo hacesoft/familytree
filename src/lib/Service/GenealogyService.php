@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-12 / 1.6.1 – osobní barvy vazeb; a pole, s text, o objekt/hodnota. */
+/* 2026-12-12 / 1.6.0 – stabilní pořadí osob a vztahů při načtení stromu; s text, a pole, b bool, o objekt/hodnota. */
+/* 2026-12-12 / 1.5.9 – přímé nahrávání dokumentů; a pole, s text, n číslo, o objekt, b bool. */
+/* 2026-12-12 / 1.5.8 – jednotné datové odpovědi včetně chyb; s text, n číslo, a pole, o objekt, b bool. */
+/* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /**
+ * 2026-12-12 / 1.5.5 – bezpečné originály a vazby příloh deníku.
  * @file Kód aplikace FamilyTree pro Nextcloud.
  * Historie změn: 2026-11-29 / 1.4.11 – ochrana běžných rodičovských vazeb, výchozí osoby a odpojení odstraněných projekcí.
  * Historie změn: 2026-11-29 / 1.4.10 – obousměrné sdílení rodičů sourozenců, volitelný druhý rodič.
@@ -42,12 +48,19 @@ class GenealogyService {
  */
 public function __construct(private IRequest $oRequest,private IDBConnection $oDb,IUserSession $oUs,private IGroupManager $oGroups,private IUserManager $oUsers,private IConfig $oConfig,private IL10N $oL10n,private ResearchImportService $oResearch,private NativeArchiveService $oNative,private ResearchJournalService $oJournal,private FamilyTreeStatisticsService $oStatistics,private ResearchJournalImportService $oJournalImport,private FindingsMergeService $oFindingsMerge,private PersonPhotoService $oPhotos,private TreeMediaStorage $oTreeMedia,private PhotoBinaryStorage $oPhotoFiles){$this->sUid=$oUs->getUser()?->getUID()??'';}
  /**
- * @brief Načte seznam databázových záznamů odpovídajících sloupcovým podmínkám.
- * @param string $sTable Název databázové tabulky.
- * @param array $aWhere Vstupní parametr „where“ pro operaci rows.
- * @return array Strukturované výsledky operace; u volitelného návratu může být null.
+ * @brief Načte řádky podle sloupcových podmínek; volitelně stabilně podle ID (pouze tabulky s ID).
+ * @param string $sTable Název interní databázové tabulky.
+ * @param array $aWhere Podmínky rovnosti pro výběr.
+ * @param bool $bOrderById Řadit vzestupně podle primárního ID, výchozí stav false.
+ * @return array Načtené řádky. Pouze čtení, žádné změny databáze.
  */
- private function rows(string $sTable,array $aWhere=[]):array{$oQ=$this->oDb->getQueryBuilder();$oQ->select('*')->from($sTable);foreach($aWhere as $nK=>$oV)$oQ->andWhere($oQ->expr()->eq($nK,$oQ->createNamedParameter($oV)));return $oQ->executeQuery()->fetchAllAssociative();}
+ private function rows(string $sTable,array $aWhere=[],bool $bOrderById=false):array {
+  $oQ=$this->oDb->getQueryBuilder();
+  $oQ->select('*')->from($sTable);
+  foreach($aWhere as $sColumn=>$oValue)$oQ->andWhere($oQ->expr()->eq($sColumn,$oQ->createNamedParameter($oValue)));
+  if($bOrderById)$oQ->orderBy('id','ASC');
+  return $oQ->executeQuery()->fetchAllAssociative();
+ }
  /**
  * @brief Vyhledá jeden záznam podle číselného ID a vrátí null, pokud neexistuje.
  * @param string $sTable Název databázové tabulky.
@@ -104,8 +117,9 @@ public function __construct(private IRequest $oRequest,private IDBConnection $oD
   // ale odstranit neplatný SQL odkaz. Tím zůstává archiv obnovitelný.
   $sKind=['hc_familytree_people'=>'persons','hc_familytree_relations'=>'relationships','hc_familytree_events'=>'events'][$sTable]??null;
   if($oBefore&&$sKind!==null){
-   foreach($this->rows('hc_familytree_research',['tree_id'=>(int)$oBefore['tree_id'],'entity_type'=>$sKind,'native_id'=>$nId]) as $aResearch)
-    $this->update('hc_familytree_research',(int)$aResearch['id'],['native_id'=>null]);
+   foreach($this->rows('hc_familytree_research',['tree_id'=>(int)$oBefore['tree_id'],'native_id'=>$nId]) as $aResearch)
+    if($aResearch['entity_type']===$sKind||($sKind==='relationships'&&$aResearch['entity_type']==='parent_verification'))
+     $this->update('hc_familytree_research',(int)$aResearch['id'],['native_id'=>null]);
   }
  }
  /**
@@ -115,9 +129,9 @@ public function __construct(private IRequest $oRequest,private IDBConnection $oD
  private function body():array{return $this->oRequest->getParams();}
  /**
  * @brief Vrátí odpověď se zamítnutím přístupu bez zpřístupnění cizích dat.
- * @return JSONResponse HTTP odpověď s výsledkem ve formátu JSON.
+ * @return DataResponse HTTP odpověď s výsledkem ve formátu JSON.
  */
- private function deny():JSONResponse{return new JSONResponse(['error'=>$this->oL10n->t('Access denied.')],403);}
+ private function deny():DataResponse{return new DataResponse(['error'=>$this->oL10n->t('Access denied.')],403);}
   /**
  * @brief Spočítá statistiky osob, vazeb a záznamů pro vybraný rodokmen.
  * @param int $nTreeId Jednoznačný identifikátor rodokmenu, k němuž se vztahuje operace.
@@ -367,7 +381,24 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
   }
 
   /**
-   * @brief Vrátí osobní pořadí a pravidla pro úvodní rodokmen (s bezpečným omezením na dostupné stromy).
+   * Vrátí ověřenou paletu vazeb aktuálního uživatele; poškozené hodnoty nahradí výchozími.
+   * @return array<string,string> Pět barev ve formátu #rrggbb. Pouze čtení konfigurace.
+   */
+  private function relationshipColors(): array {
+   $aDefaults=self::RELATIONSHIP_COLORS;
+   $oSaved=json_decode($this->oConfig->getUserValue($this->sUid,'hc_familytree','relationship_colors','{}'),true);
+   if(!is_array($oSaved))return $aDefaults;
+   foreach($aDefaults as $sKind=>$sDefault){
+    $oColor=$oSaved[$sKind]??null;
+    if(is_string($oColor)&&preg_match('/^#[a-fA-F0-9]{6}$/D',$oColor))$aDefaults[$sKind]=strtolower($oColor);
+   }
+   return $aDefaults;
+  }
+
+  private const RELATIONSHIP_COLORS=['parent'=>'#537bc9','branch'=>'#537bc9','siblings'=>'#c1802b','partner'=>'#37a574','challenged'=>'#537bc9'];
+
+  /**
+   * @brief Vrátí osobní pořadí, barvy vazeb a pravidla pro úvodní rodokmen (omezeno na dostupné stromy). Pouze čtení konfigurace.
    * @return DataResponse Uživatelská nastavení a případná nastavení administrátora.
    */
   public function treePreferences():DataResponse {
@@ -420,12 +451,13 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     'startupScreen'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','startup_screen','navigator')==='person'?'person':'navigator',
     'radialRotationAngles'=>$aRadialRotationAngles,
     'radialStartPeople'=>$aRadialStartPeople,
+    'relationshipColors'=>$this->relationshipColors(),
     'isAdmin'=>$this->oGroups->isAdmin($this->sUid),
    ]);
   }
 
   /**
-   * @brief Uloží vlastní pořadí rodokmenů, zámek a přepis úvodního stromu aktuálního uživatele.
+   * @brief Uloží validované osobní preference včetně barev vazeb aktuálního uživatele. Vstup: parametry HTTP požadavku; vedlejší účinek: zápis do jeho konfigurace.
    * @return DataResponse Nová platná uživatelská nastavení nebo chybová odpověď.
    */
   public function updateTreePreferences():DataResponse {
@@ -435,73 +467,86 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $aOrder=null;$bLocked=null;$nUser=null;$sViewMode=null;$nRadialGenerations=null;$sRadialDetailSide=null;$nRadialStartTree=null;$nRadialStartPerson=null;$sStartupScreen=null;
    $sRadialSectors=null;$sRadialTextMode=null;$sRadialColorMode=null;$sRadialColorStart=null;$sRadialColorEnd=null;
    $nRadialRotationTree=null;$nRadialRotationAngle=null;
+   $aRelationshipColors=null;
+   if(array_key_exists('relationshipColors',$aBody)){
+    $oColors=$aBody['relationshipColors'];
+    if(!is_array($oColors)||count($oColors)!==count(self::RELATIONSHIP_COLORS))
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $aRelationshipColors=[];
+    foreach(self::RELATIONSHIP_COLORS as $sKind=>$sDefault){
+     $oColor=$oColors[$sKind]??null;
+     if(!is_string($oColor)||!preg_match('/^#[a-fA-F0-9]{6}$/D',$oColor))
+      return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+     $aRelationshipColors[$sKind]=strtolower($oColor);
+    }
+   }
    // Validate every supplied setting before any write (no partially applied preference updates).
    if(array_key_exists('treeOrder',$aBody)){
     if($this->oConfig->getUserValue($this->sUid,'hc_familytree','tree_order_locked','1')!=='0')
-     return new JSONResponse(['error'=>$this->oL10n->t('Unlock tree ordering before moving family trees.')],409);
+     return new DataResponse(['error'=>$this->oL10n->t('Unlock tree ordering before moving family trees.')],409);
     if(!is_array($aBody['treeOrder'])||count($aBody['treeOrder'])>500)
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid family tree order.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid family tree order.')],400);
     $aOrder=[];
     foreach($aBody['treeOrder'] as $oId){
      if(!(is_int($oId)||is_string($oId))||!preg_match('/^[1-9][0-9]{0,11}$/',(string)$oId))
-      return new JSONResponse(['error'=>$this->oL10n->t('Invalid family tree order.')],400);
+      return new DataResponse(['error'=>$this->oL10n->t('Invalid family tree order.')],400);
      $nId=(int)$oId;
      if(!in_array($nId,$aAllowed,true)||in_array($nId,$aOrder,true))
-      return new JSONResponse(['error'=>$this->oL10n->t('Invalid family tree order.')],400);
+      return new DataResponse(['error'=>$this->oL10n->t('Invalid family tree order.')],400);
      $aOrder[]=$nId;
     }
    }
    if(array_key_exists('orderLocked',$aBody)){
-    if(!is_bool($aBody['orderLocked']))return new JSONResponse(['error'=>$this->oL10n->t('Invalid ordering lock setting.')],400);
+    if(!is_bool($aBody['orderLocked']))return new DataResponse(['error'=>$this->oL10n->t('Invalid ordering lock setting.')],400);
     $bLocked=$aBody['orderLocked'];
    }
    if(array_key_exists('userStartTreeId',$aBody)){
     $oId=$aBody['userStartTreeId'];
     if(!(is_int($oId)||is_string($oId))||!preg_match('/^(0|[1-9][0-9]{0,11})$/',(string)$oId))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid startup family tree.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid startup family tree.')],400);
     $nUser=(int)$oId;
     if($nUser!==0&&!in_array($nUser,$aAllowed,true))return $this->deny();
    }
    if(array_key_exists('viewMode',$aBody)){
     if(!is_string($aBody['viewMode'])||!in_array($aBody['viewMode'],['classic','radial'],true))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
     $sViewMode=$aBody['viewMode'];
    }
    if(array_key_exists('radialGenerations',$aBody)){
     if(!is_int($aBody['radialGenerations'])||$aBody['radialGenerations']<2||$aBody['radialGenerations']>6)
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid generation count.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid generation count.')],400);
     $nRadialGenerations=$aBody['radialGenerations'];
    }
    if(array_key_exists('startupScreen',$aBody)){
     if(!is_string($aBody['startupScreen'])||!in_array($aBody['startupScreen'],['navigator','person'],true))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid startup screen.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid startup screen.')],400);
     $sStartupScreen=$aBody['startupScreen'];
    }
    if(array_key_exists('radialDetailSide',$aBody)){
     if(!is_string($aBody['radialDetailSide'])||!in_array($aBody['radialDetailSide'],['left','right'],true))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid detail panel side.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid detail panel side.')],400);
     $sRadialDetailSide=$aBody['radialDetailSide'];
    }
    // CZ: Všechny barvy a režimy ověřujeme PŘED zápisem; podvržené CSS/SVG hodnoty se neukládají.
    if(array_key_exists('radialSectors',$aBody)){
     if(!is_string($aBody['radialSectors'])||!in_array($aBody['radialSectors'],['all','named'],true))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
     $sRadialSectors=$aBody['radialSectors'];
    }
    if(array_key_exists('radialTextMode',$aBody)){
     if(!is_string($aBody['radialTextMode'])||!in_array($aBody['radialTextMode'],['horizontal','arc'],true))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
     $sRadialTextMode=$aBody['radialTextMode'];
    }
    if(array_key_exists('radialColorMode',$aBody)){
     if(!is_string($aBody['radialColorMode'])||!in_array($aBody['radialColorMode'],['original','pastel','custom'],true))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
     $sRadialColorMode=$aBody['radialColorMode'];
    }
    foreach(['radialColorStart','radialColorEnd'] as $sColorField){
     if(!array_key_exists($sColorField,$aBody))continue;
     if(!is_string($aBody[$sColorField])||!preg_match('/^#[a-fA-F0-9]{6}$/D',$aBody[$sColorField]))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
     if($sColorField==='radialColorStart')$sRadialColorStart=strtolower($aBody[$sColorField]);
     else $sRadialColorEnd=strtolower($aBody[$sColorField]);
    }
@@ -509,31 +554,32 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $bHasRotationTree=array_key_exists('radialRotationTreeId',$aBody);
    $bHasRotationAngle=array_key_exists('radialRotationAngle',$aBody);
    if($bHasRotationTree!==$bHasRotationAngle)
-    return new JSONResponse(['error'=>$this->oL10n->t('Invalid rotation angle.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid rotation angle.')],400);
    if($bHasRotationTree){
     $oRotationTree=$aBody['radialRotationTreeId'];$oRotationAngle=$aBody['radialRotationAngle'];
     if(!is_int($oRotationTree)||$oRotationTree<1||!in_array($oRotationTree,$aAllowed,true)
        ||!is_int($oRotationAngle)||$oRotationAngle<0||$oRotationAngle>360)
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid rotation angle.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid rotation angle.')],400);
     $nRadialRotationTree=$oRotationTree;$nRadialRotationAngle=$oRotationAngle;
    }
    // CZ: Uložení preferované osoby je atomické: strom i osoba musí být dodány spolu.
    $bHasRadialTree=array_key_exists('radialStartTreeId',$aBody);
    $bHasRadialPerson=array_key_exists('radialStartPersonId',$aBody);
    if($bHasRadialTree!==$bHasRadialPerson)
-    return new JSONResponse(['error'=>$this->oL10n->t('Invalid starting person.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid starting person.')],400);
    if($bHasRadialTree){
     $oTreeId=$aBody['radialStartTreeId'];$oPersonId=$aBody['radialStartPersonId'];
     if(!is_int($oTreeId)||$oTreeId<1||!in_array($oTreeId,$aAllowed,true)
        ||!is_int($oPersonId)||$oPersonId<0)
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid starting person.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid starting person.')],400);
     if($oPersonId>0){
      $oStartPerson=$this->row('hc_familytree_people',$oPersonId);
      if(!$oStartPerson||(int)$oStartPerson['tree_id']!==$oTreeId)
-      return new JSONResponse(['error'=>$this->oL10n->t('Invalid starting person.')],400);
+      return new DataResponse(['error'=>$this->oL10n->t('Invalid starting person.')],400);
     }
     $nRadialStartTree=$oTreeId;$nRadialStartPerson=$oPersonId;
    }
+   if($aRelationshipColors!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_colors',json_encode($aRelationshipColors,JSON_THROW_ON_ERROR));
    if($aOrder!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','tree_order',json_encode($aOrder,JSON_THROW_ON_ERROR));
    if($bLocked!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','tree_order_locked',$bLocked?'1':'0');
    if($nUser!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','start_tree_id',(string)$nUser);
@@ -560,7 +606,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $aBody=$this->body();
    $oId=$aBody['adminStartTreeId']??null;
    if(!(is_int($oId)||is_string($oId))||!preg_match('/^(0|[1-9][0-9]{0,11})$/',(string)$oId))
-    return new JSONResponse(['error'=>$this->oL10n->t('Invalid startup family tree.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid startup family tree.')],400);
    $nId=(int)$oId;
    if($nId!==0&&!in_array($nId,$this->visibleTreeIds(),true))return $this->deny();
    $this->oConfig->setAppValue('hc_familytree','admin_start_tree_id',(string)$nId);
@@ -571,9 +617,9 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  * @brief Vytvoří tree pro oprávněně přístupný rodokmen.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function createTree():DataResponse{$aB=$this->body();$sName=trim((string)($aB['name']??''));if($sName==='')return new JSONResponse(['error'=>$this->oL10n->t('A name is required.')],400);$nNow=time();$nId=$this->insert('hc_familytree_trees',['owner_uid'=>$this->sUid,'name'=>$sName,'description'=>(string)($aB['description']??''),'root_person_id'=>null,'created_at'=>$nNow,'updated_at'=>$nNow]);return new DataResponse($this->row('hc_familytree_trees',$nId));}
+  public function createTree():DataResponse{$aB=$this->body();$sName=trim((string)($aB['name']??''));if($sName==='')return new DataResponse(['error'=>$this->oL10n->t('A name is required.')],400);$nNow=time();$nId=$this->insert('hc_familytree_trees',['owner_uid'=>$this->sUid,'name'=>$sName,'description'=>(string)($aB['description']??''),'root_person_id'=>null,'created_at'=>$nNow,'updated_at'=>$nNow]);return new DataResponse($this->row('hc_familytree_trees',$nId));}
   /**
- * @brief Načte vybraný rodokmen a jeho záznamy se zohledněním přístupových práv.
+ * @brief Načte rodokmen podle oprávnění; osoby a vztahy v pořadí ID. Pouze čtení.
  * @param int $nId Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
@@ -581,8 +627,8 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if(!$this->can($nId))return $this->deny();
    $oTree=$this->row('hc_familytree_trees',$nId);
    $oResearch=$this->oResearch->records($nId);
-   $aRelations=$this->oResearch->visibleRelations($this->rows('hc_familytree_relations',['tree_id'=>$nId]),$oResearch);
-   return new DataResponse(['tree'=>$oTree,'people'=>$this->rows('hc_familytree_people',['tree_id'=>$nId]),
+   $aRelations=$this->oResearch->visibleRelations($this->rows('hc_familytree_relations',['tree_id'=>$nId],true),$oResearch);
+   return new DataResponse(['tree'=>$oTree,'people'=>$this->rows('hc_familytree_people',['tree_id'=>$nId],true),
     'relationships'=>$aRelations,'events'=>$this->rows('hc_familytree_events',['tree_id'=>$nId]),
     'documents'=>$this->rows('hc_familytree_documents',['tree_id'=>$nId]),
     'documentLinks'=>$this->rows('hc_familytree_doc_links',['tree_id'=>$nId]),'research'=>$oResearch,
@@ -609,7 +655,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
      $nRoot=(is_int($oRaw)||is_string($oRaw))?filter_var($oRaw,FILTER_VALIDATE_INT):false;
      $aRoot=$nRoot!==false&&$nRoot>0?$this->row('hc_familytree_people',$nRoot):null;
      if(!$aRoot||(int)$aRoot['tree_id']!==$nId)
-      return new JSONResponse(['error'=>$this->oL10n->t('Person does not belong to this family tree.')],400);
+      return new DataResponse(['error'=>$this->oL10n->t('Person does not belong to this family tree.')],400);
      $aData['root_person_id']=$nRoot;
     }
    }
@@ -628,15 +674,15 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if(!$aTree || $this->sUid==='' || (string)$aTree['owner_uid']!==$this->sUid) return $this->deny();
    $sRecipient=trim((string)($this->body()['recipient_uid']??''));
    if($sRecipient==='' || strlen($sRecipient)>255 || preg_match('/[\x00-\x1f\x7f]/',$sRecipient))
-    return new JSONResponse(['error'=>$this->oL10n->t('Select an existing Nextcloud user.')],400);
-   if($sRecipient===$this->sUid) return new JSONResponse(['error'=>$this->oL10n->t('The new owner must be another user.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Select an existing Nextcloud user.')],400);
+   if($sRecipient===$this->sUid) return new DataResponse(['error'=>$this->oL10n->t('The new owner must be another user.')],400);
    $oRecipient=$this->oUsers->get($sRecipient);
    if(!$oRecipient || !$oRecipient->isEnabled())
-    return new JSONResponse(['error'=>$this->oL10n->t('Select an active Nextcloud user.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Select an active Nextcloud user.')],400);
    // CZ: Dvojí potvrzení ve formuláři + explicitní boolean v autentizovaném POST.
    // Heslo účtu ani uživatelský text rodokmenu po uživateli nikdy nevyžadovat.
    if(($this->body()['confirm_transfer']??false)!==true)
-    return new JSONResponse(['error'=>$this->oL10n->t('Confirm ownership transfer before continuing.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Confirm ownership transfer before continuing.')],400);
 
    // CZ: žádné soubory z osobních Files neodstraňovat ani nepřesouvat.
    // Při chybě čtení se SQL vlastnictví nemění; AppData kopie jsou nedestruktivní.
@@ -648,7 +694,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     ],$this->sUid);
     $nCopied=$this->oTreeMedia->preserve($nId,$this->sUid,$aPaths,$this->oPhotoFiles);
    } catch(\Throwable $oError) {
-    return new JSONResponse(['error'=>$this->oL10n->t('Ownership was not transferred: a linked file could not be preserved safely.')],409);
+    return new DataResponse(['error'=>$this->oL10n->t('Ownership was not transferred: a linked file could not be preserved safely.')],409);
    }
 
    $this->oDb->beginTransaction();
@@ -674,7 +720,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     return new DataResponse(['ok'=>true,'treeId'=>$nId,'newOwner'=>$sRecipient,'preservedFiles'=>$nCopied]);
    } catch(\Throwable $oError) {
     $this->oDb->rollBack();
-    return new JSONResponse(['error'=>$this->oL10n->t('Ownership transfer failed. No ownership change was saved.')],409);
+    return new DataResponse(['error'=>$this->oL10n->t('Ownership transfer failed. No ownership change was saved.')],409);
    }
   }
 
@@ -983,9 +1029,9 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  */
  public function createJournalTask(int $nTreeId):DataResponse{
   if(!$this->can($nTreeId,true))return $this->deny();$aB=$this->body();$sTitle=$this->journalText($aB,'title',255);
-  if($sTitle==='')return new JSONResponse(['error'=>'Research task title is required.'],400);
-  $sStatus=(string)($aB['status']??'planned');if(!in_array($sStatus,['planned','in_progress','waiting_verify','done','rejected'],true))return new JSONResponse(['error'=>'Invalid task status.'],400);
-  $oPriority=(string)($aB['priority']??'normal');if(!in_array($oPriority,['low','normal','high'],true))return new JSONResponse(['error'=>'Invalid priority.'],400);
+  if($sTitle==='')return new DataResponse(['error'=>'Research task title is required.'],400);
+  $sStatus=(string)($aB['status']??'planned');if(!in_array($sStatus,['planned','in_progress','waiting_verify','done','rejected'],true))return new DataResponse(['error'=>'Invalid task status.'],400);
+  $oPriority=(string)($aB['priority']??'normal');if(!in_array($oPriority,['low','normal','high'],true))return new DataResponse(['error'=>'Invalid priority.'],400);
   $nNow=time();$sUid=ResearchJournalService::uid();$nId=$this->oJournal->insert('hc_familytree_research_tasks',[
    'tree_id'=>$nTreeId,'stable_id'=>$sUid,'title'=>$sTitle,'status'=>$sStatus,'priority'=>$oPriority,
    'hypothesis'=>$this->journalText($aB,'hypothesis',12000),'next_action'=>$this->journalText($aB,'next_action',12000),
@@ -1000,8 +1046,8 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  public function updateJournalTask(int $nId):DataResponse{
   $oOld=$this->oJournal->row('hc_familytree_research_tasks',$nId);if(!$oOld||!$this->can((int)$oOld['tree_id'],true))return $this->deny();$aB=$this->body();
   $aFields=[];foreach(['title','hypothesis','next_action'] as $oF)if(array_key_exists($oF,$aB))$aFields[$oF]=$this->journalText($aB,$oF,$oF==='title'?255:12000);
-  if(isset($aFields['title'])&&$aFields['title']==='')return new JSONResponse(['error'=>'Empty task title.'],400);
-  foreach(['status'=>['planned','in_progress','waiting_verify','done','rejected'],'priority'=>['low','normal','high']] as $oF=>$bAllowed)if(array_key_exists($oF,$aB)){if(!in_array($aB[$oF],$bAllowed,true))return new JSONResponse(['error'=>'Invalid value: '.$oF],400);$aFields[$oF]=$aB[$oF];}
+  if(isset($aFields['title'])&&$aFields['title']==='')return new DataResponse(['error'=>'Empty task title.'],400);
+  foreach(['status'=>['planned','in_progress','waiting_verify','done','rejected'],'priority'=>['low','normal','high']] as $oF=>$bAllowed)if(array_key_exists($oF,$aB)){if(!in_array($aB[$oF],$bAllowed,true))return new DataResponse(['error'=>'Invalid value: '.$oF],400);$aFields[$oF]=$aB[$oF];}
   $aFields['updated_by']=$this->sUid;$aFields['updated_at']=time();$this->oJournal->update('hc_familytree_research_tasks',$nId,$aFields);
   $oRow=$this->oJournal->row('hc_familytree_research_tasks',$nId);$this->oJournal->audit((int)$oOld['tree_id'],'research_task',(string)$oOld['stable_id'],'update',$this->sUid,$oOld,$oRow);return new DataResponse($oRow);
  }
@@ -1012,11 +1058,11 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  */
  public function addSearchLog(int $nTreeId):DataResponse{
   if(!$this->can($nTreeId,true))return $this->deny();$aB=$this->body();$oQuery=$this->journalText($aB,'query_text',16000);
-  if($oQuery==='')return new JSONResponse(['error'=>'Search description is required.'],400);
-  $oOutcome=(string)($aB['outcome']??'unverified');if(!in_array($oOutcome,['unverified','no_result','candidate','found','rejected'],true))return new JSONResponse(['error'=>'Invalid search outcome.'],400);
-  $sUrl=$this->journalText($aB,'source_url',1024);if(!$this->validJournalUrl($sUrl))return new JSONResponse(['error'=>'Invalid source URL.'],400);
+  if($oQuery==='')return new DataResponse(['error'=>'Search description is required.'],400);
+  $oOutcome=(string)($aB['outcome']??'unverified');if(!in_array($oOutcome,['unverified','no_result','candidate','found','rejected'],true))return new DataResponse(['error'=>'Invalid search outcome.'],400);
+  $sUrl=$this->journalText($aB,'source_url',1024);if(!$this->validJournalUrl($sUrl))return new DataResponse(['error'=>'Invalid source URL.'],400);
   $sTaskUid=$this->journalText($aB,'task_uid',64);
-  if($sTaskUid!==''&&!$this->journalUidExists('hc_familytree_research_tasks',$nTreeId,$sTaskUid))return new JSONResponse(['error'=>'Task does not belong to this family tree.'],400);
+  if($sTaskUid!==''&&!$this->journalUidExists('hc_familytree_research_tasks',$nTreeId,$sTaskUid))return new DataResponse(['error'=>'Task does not belong to this family tree.'],400);
   $sUid=ResearchJournalService::uid();$nId=$this->oJournal->insert('hc_familytree_search_log',[
    'tree_id'=>$nTreeId,'stable_id'=>$sUid,'task_uid'=>$sTaskUid,'query_text'=>$oQuery,'source_url'=>$sUrl,
    'outcome'=>$oOutcome,'notes'=>$this->journalText($aB,'notes',16000),'actor_uid'=>$this->sUid,'created_at'=>time()]);
@@ -1039,9 +1085,9 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  */
  public function addEvidence(int $nTreeId):DataResponse{
   if(!$this->can($nTreeId,true))return $this->deny();$aB=$this->body();$sStatus=(string)($aB['status']??'candidate');
-  if(!in_array($sStatus,['candidate','transcribed','verified','rejected'],true))return new JSONResponse(['error'=>'Invalid evidence status.'],400);
-  $sUrl=$this->journalText($aB,'source_url',1024);if(!$this->validJournalUrl($sUrl))return new JSONResponse(['error'=>'Invalid archive URL.'],400);
-  $sTaskUid=$this->journalText($aB,'task_uid',64);if($sTaskUid!==''&&!$this->journalUidExists('hc_familytree_research_tasks',$nTreeId,$sTaskUid))return new JSONResponse(['error'=>'Task is not in this family tree.'],400);
+  if(!in_array($sStatus,['candidate','transcribed','verified','rejected'],true))return new DataResponse(['error'=>'Invalid evidence status.'],400);
+  $sUrl=$this->journalText($aB,'source_url',1024);if(!$this->validJournalUrl($sUrl))return new DataResponse(['error'=>'Invalid archive URL.'],400);
+  $sTaskUid=$this->journalText($aB,'task_uid',64);if($sTaskUid!==''&&!$this->journalUidExists('hc_familytree_research_tasks',$nTreeId,$sTaskUid))return new DataResponse(['error'=>'Task is not in this family tree.'],400);
   $sUid=ResearchJournalService::uid();$nId=$this->oJournal->insert('hc_familytree_evidence',[
    'tree_id'=>$nTreeId,'stable_id'=>$sUid,'task_uid'=>$sTaskUid,'status'=>$sStatus,
    'archive'=>$this->journalText($aB,'archive',255),'signature'=>$this->journalText($aB,'signature',128),
@@ -1058,15 +1104,15 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  */
  public function addProposal(int $nTreeId):DataResponse{
   if(!$this->can($nTreeId,true))return $this->deny();$aB=$this->body();
-  if(($aB['target_type']??'')!=='person')return new JSONResponse(['error'=>'Only person-detail changes can be proposed at present.'],400);
+  if(($aB['target_type']??'')!=='person')return new DataResponse(['error'=>'Only person-detail changes can be proposed at present.'],400);
   $sUid=$this->journalText($aB,'target_uid',64);$oPerson=null;
   foreach($this->rows('hc_familytree_people',['tree_id'=>$nTreeId]) as $oRow)if((string)$oRow['stable_id']===$sUid){$oPerson=$oRow;break;}
-  if(!$oPerson)return new JSONResponse(['error'=>'Target person does not exist.'],400);
+  if(!$oPerson)return new DataResponse(['error'=>'Target person does not exist.'],400);
   $sField=(string)($aB['field']??'');$bAllowed=['given_name','surname','birth_surname','birth_date','death_date','birth_place','death_place','occupation','notes'];
-  if(!in_array($sField,$bAllowed,true))return new JSONResponse(['error'=>'Disallowed proposal field.'],400);
+  if(!in_array($sField,$bAllowed,true))return new DataResponse(['error'=>'Disallowed proposal field.'],400);
   $oAfter=$this->journalText($aB,'value',$sField==='notes'?16000:255);
   $sEvidenceUid=$this->journalText($aB,'evidence_uid',64);
-  if($sEvidenceUid!==''&&!$this->journalUidExists('hc_familytree_evidence',$nTreeId,$sEvidenceUid))return new JSONResponse(['error'=>'Evidence does not belong to this family tree.'],400);
+  if($sEvidenceUid!==''&&!$this->journalUidExists('hc_familytree_evidence',$nTreeId,$sEvidenceUid))return new DataResponse(['error'=>'Evidence does not belong to this family tree.'],400);
   $oChange=[$sField=>['before'=>(string)($oPerson[$sField]??''),'after'=>$oAfter]];
   $sNewUid=ResearchJournalService::uid();$nId=$this->oJournal->insert('hc_familytree_proposals',[
    'tree_id'=>$nTreeId,'stable_id'=>$sNewUid,'target_type'=>'person','target_uid'=>$sUid,
@@ -1082,20 +1128,20 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  */
  public function reviewProposal(int $nId):DataResponse{
   $oProposal=$this->oJournal->row('hc_familytree_proposals',$nId);if(!$oProposal||!$this->can((int)$oProposal['tree_id'],true))return $this->deny();
-  $oDecision=(string)$this->oRequest->getParam('decision','');if(!in_array($oDecision,['approve','postpone','reject'],true))return new JSONResponse(['error'=>'Invalid decision.'],400);
-  if($oProposal['status']!=='pending')return new JSONResponse(['error'=>'Proposal has already been resolved.'],409);
+  $oDecision=(string)$this->oRequest->getParam('decision','');if(!in_array($oDecision,['approve','postpone','reject'],true))return new DataResponse(['error'=>'Invalid decision.'],400);
+  if($oProposal['status']!=='pending')return new DataResponse(['error'=>'Proposal has already been resolved.'],409);
   $nTreeId=(int)$oProposal['tree_id'];$aChanges=json_decode((string)$oProposal['changes_json'],true);
   $oPerson=null;foreach($this->rows('hc_familytree_people',['tree_id'=>$nTreeId]) as $oRow)if((string)$oRow['stable_id']===(string)$oProposal['target_uid']){$oPerson=$oRow;break;}
-  if(!$oPerson)return new JSONResponse(['error'=>'Person no longer exists.'],409);
+  if(!$oPerson)return new DataResponse(['error'=>'Person no longer exists.'],409);
   $oNewData=[];
-  foreach($aChanges as $sField=>$oDiff){if(!in_array($sField,['given_name','surname','birth_surname','birth_date','death_date','birth_place','death_place','occupation','notes'],true)||!is_array($oDiff)||!array_key_exists('after',$oDiff))return new JSONResponse(['error'=>'Invalid proposal.'],400);
-   if((string)($oPerson[$sField]??'')!==(string)$oDiff['before'])return new JSONResponse(['error'=>'Person has changed since the proposal. Create a new proposal.'],409);
+  foreach($aChanges as $sField=>$oDiff){if(!in_array($sField,['given_name','surname','birth_surname','birth_date','death_date','birth_place','death_place','occupation','notes'],true)||!is_array($oDiff)||!array_key_exists('after',$oDiff))return new DataResponse(['error'=>'Invalid proposal.'],400);
+   if((string)($oPerson[$sField]??'')!==(string)$oDiff['before'])return new DataResponse(['error'=>'Person has changed since the proposal. Create a new proposal.'],409);
    $oNewData[$sField]=(string)$oDiff['after'];
   }
   if($oDecision==='approve'){
    $sEvidenceUid=(string)($oProposal['evidence_uid']??'');$bVerified=false;
    foreach($this->oJournal->rows('hc_familytree_evidence',$nTreeId) as $oEv)if($oEv['stable_id']===$sEvidenceUid && $oEv['status']==='verified')$bVerified=true;
-   if(!$bVerified)return new JSONResponse(['error'=>'Approval requires linked verified evidence.'],422);
+   if(!$bVerified)return new DataResponse(['error'=>'Approval requires linked verified evidence.'],422);
   }
   $this->oDb->beginTransaction();
   try{
@@ -1114,17 +1160,17 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  */
  public function revertHistory(int $nId):DataResponse{
   $oEvent=$this->oJournal->row('hc_familytree_history',$nId);if(!$oEvent||!$this->can((int)$oEvent['tree_id'],true))return $this->deny();
-  if($oEvent['action']!=='update'||$oEvent['entity_type']!=='hc_familytree_people')return new JSONResponse(['error'=>'Only updates to person details can be reverted.'],422);
+  if($oEvent['action']!=='update'||$oEvent['entity_type']!=='hc_familytree_people')return new DataResponse(['error'=>'Only updates to person details can be reverted.'],422);
   $oBefore=json_decode((string)$oEvent['before_json'],true);$oAfter=json_decode((string)$oEvent['after_json'],true);
-  if(!is_array($oBefore)||!is_array($oAfter))return new JSONResponse(['error'=>'History record does not contain complete values.'],422);
+  if(!is_array($oBefore)||!is_array($oAfter))return new DataResponse(['error'=>'History record does not contain complete values.'],422);
   $nTarget=null;foreach($this->rows('hc_familytree_people',['tree_id'=>$oEvent['tree_id']]) as $oRow)if((string)$oRow['stable_id']===(string)$oEvent['entity_uid']){$nTarget=$oRow;break;}
-  if(!$nTarget)return new JSONResponse(['error'=>'Original person no longer exists.'],409);
+  if(!$nTarget)return new DataResponse(['error'=>'Original person no longer exists.'],409);
   $aFields=['given_name','surname','birth_surname','birth_date','death_date','birth_place','death_place','occupation','notes','gender','is_living'];$aChanges=[];
   foreach($aFields as $sField)if(($oBefore[$sField]??null)!==($oAfter[$sField]??null)){
-   if((string)($nTarget[$sField]??'')!==(string)($oAfter[$sField]??''))return new JSONResponse(['error'=>'Person values have changed; automatic reversal would be unsafe.'],409);
+   if((string)($nTarget[$sField]??'')!==(string)($oAfter[$sField]??''))return new DataResponse(['error'=>'Person values have changed; automatic reversal would be unsafe.'],409);
    $aChanges[$sField]=$oBefore[$sField];
   }
-  if(!$aChanges)return new JSONResponse(['error'=>'Record has no reversible values.'],422);
+  if(!$aChanges)return new DataResponse(['error'=>'Record has no reversible values.'],422);
   $this->oDb->beginTransaction();try{$this->update('hc_familytree_people',(int)$nTarget['id'],$aChanges);$this->oJournal->audit((int)$oEvent['tree_id'],'hc_familytree_people',(string)$oEvent['entity_uid'],'revert',$this->sUid,$nTarget,$this->row('hc_familytree_people',(int)$nTarget['id']),'Revert history #'.$nId);$this->oDb->commit();}catch(\Throwable $oE){$this->oDb->rollBack();throw $oE;}
   return new DataResponse(['ok'=>true]);
  }
@@ -1139,7 +1185,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  * @param int $nTreeId Identifikátor rodokmenu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function createPerson(int $nTreeId):DataResponse{if(!$this->can($nTreeId,true))return $this->deny();$aB=$this->body();if(trim((string)($aB['given_name']??''))===''&&trim((string)($aB['surname']??''))==='')return new JSONResponse(['error'=>$this->oL10n->t('Enter a first or last name.')],400);$oD=$this->personData($aB)+['tree_id'=>$nTreeId,'created_at'=>time(),'updated_at'=>time()];$nId=$this->insert('hc_familytree_people',$oD);$oTree=$this->row('hc_familytree_trees',$nTreeId);if(empty($oTree['root_person_id']))$this->update('hc_familytree_trees',$nTreeId,['root_person_id'=>$nId,'updated_at'=>time()]);return new DataResponse($this->row('hc_familytree_people',$nId));}
+  public function createPerson(int $nTreeId):DataResponse{if(!$this->can($nTreeId,true))return $this->deny();$aB=$this->body();if(trim((string)($aB['given_name']??''))===''&&trim((string)($aB['surname']??''))==='')return new DataResponse(['error'=>$this->oL10n->t('Enter a first or last name.')],400);$oD=$this->personData($aB)+['tree_id'=>$nTreeId,'created_at'=>time(),'updated_at'=>time()];$nId=$this->insert('hc_familytree_people',$oD);$oTree=$this->row('hc_familytree_trees',$nTreeId);if(empty($oTree['root_person_id']))$this->update('hc_familytree_trees',$nTreeId,['root_person_id'=>$nId,'updated_at'=>time()]);return new DataResponse($this->row('hc_familytree_people',$nId));}
   /**
  * @brief Aktualizuje person používané v GenealogyService.
  * @param int $nId Identifikátor cílového záznamu.
@@ -1150,7 +1196,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if(!$oP||!$this->can((int)$oP['tree_id'],true))return $this->deny();
    $oD=$this->personData($this->body());
    if(trim($oD['given_name'])===''&&trim($oD['surname'])==='')
-    return new JSONResponse(['error'=>$this->oL10n->t('Enter a first or last name.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Enter a first or last name.')],400);
    // CZ: Uložený hlavní portrét spravuje výhradně PhotoController. Starý otevřený
    // formulář nesmí po změně fotografie smazat nebo vrátit původní lokální cestu.
    $sCurrentPhoto=(string)($oP['photo_url']??'');
@@ -1172,10 +1218,10 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if(!$this->can($nTreeId,true))return $this->deny();
    $aB=$this->body();$oFirst=(int)($aB['parent1_id']??0);$oSecond=(int)($aB['parent2_id']??0);
    $oParent=$this->row('hc_familytree_people',$oFirst);
-   if(!$oParent||(int)$oParent['tree_id']!==$nTreeId||$oSecond===$oFirst)return new JSONResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
-   if($oSecond){$oOther=$this->row('hc_familytree_people',$oSecond);if(!$oOther||(int)$oOther['tree_id']!==$nTreeId)return new JSONResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);}
+   if(!$oParent||(int)$oParent['tree_id']!==$nTreeId||$oSecond===$oFirst)return new DataResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
+   if($oSecond){$oOther=$this->row('hc_familytree_people',$oSecond);if(!$oOther||(int)$oOther['tree_id']!==$nTreeId)return new DataResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);}
    $aData=$this->personData($aB);
-   if(trim($aData['given_name'])===''&&trim($aData['surname'])==='')return new JSONResponse(['error'=>$this->oL10n->t('Enter a first or last name.')],400);
+   if(trim($aData['given_name'])===''&&trim($aData['surname'])==='')return new DataResponse(['error'=>$this->oL10n->t('Enter a first or last name.')],400);
    $nNow=time();$aData+=['tree_id'=>$nTreeId,'created_at'=>$nNow,'updated_at'=>$nNow];
    $this->oDb->beginTransaction();
    try{
@@ -1200,34 +1246,34 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $nReference=filter_var($aBody['reference_person_id']??null,FILTER_VALIDATE_INT);
    $oReference=$nReference!==false?$this->row('hc_familytree_people',(int)$nReference):null;
    if(!$oReference||(int)$oReference['tree_id']!==$nTreeId)
-    return new JSONResponse(['error'=>$this->oL10n->t('Person does not belong to this family tree.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Person does not belong to this family tree.')],400);
    $aRequested=$aBody['shared_parent_ids']??null;
    if(!is_array($aRequested)||!array_is_list($aRequested)||count($aRequested)<1||count($aRequested)>2)
-    return new JSONResponse(['error'=>$this->oL10n->t('Select one or two shared parents.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Select one or two shared parents.')],400);
    $aShared=[];
    foreach($aRequested as $oRawId){
     $nParent=filter_var($oRawId,FILTER_VALIDATE_INT);
     if($nParent===false||$nParent<1||isset($aShared[$nParent]))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
     $oParent=$this->row('hc_familytree_people',$nParent);
     if(!$oParent||(int)$oParent['tree_id']!==$nTreeId||$nParent===(int)$nReference)
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
     $aShared[$nParent]=true;
    }
    $bCreate=($aBody['mode']??'existing')==='new';
    if(!in_array($aBody['mode']??'existing',['new','existing'],true))
-    return new JSONResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
    $nSiblingId=0;
    $aPersonData=[];
    if($bCreate){
     $aInput=$aBody['person']??null;
-    if(!is_array($aInput))return new JSONResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
+    if(!is_array($aInput))return new DataResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
     foreach(['given_name'=>255,'surname'=>255,'birth_date'=>64,'gender'=>32] as $sField=>$nLimit){
      if(isset($aInput[$sField])&&(!is_string($aInput[$sField])||strlen($aInput[$sField])>$nLimit))
-      return new JSONResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
+      return new DataResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
     }
     if(!in_array($aInput['gender']??'other',['male','female','other'],true))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
     $aPersonData=$this->personData([
      'given_name'=>trim($aInput['given_name']??''),
      'surname'=>trim($aInput['surname']??''),
@@ -1236,15 +1282,15 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
      'is_living'=>!empty($aInput['is_living']),
     ]);
     if($aPersonData['given_name']===''&&$aPersonData['surname']==='')
-     return new JSONResponse(['error'=>$this->oL10n->t('Enter a first or last name.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Enter a first or last name.')],400);
    }else{
     $nExisting=filter_var($aBody['sibling_id']??null,FILTER_VALIDATE_INT);
     $oSibling=$nExisting!==false?$this->row('hc_familytree_people',(int)$nExisting):null;
     if(!$oSibling||(int)$oSibling['tree_id']!==$nTreeId||(int)$nExisting===(int)$nReference)
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid sibling selection.')],400);
     $nSiblingId=(int)$nExisting;
     if(isset($aShared[$nSiblingId]))
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
    }
    // CZ: Obě osoby jsou rovnocenné. Kontrola se provádí před zápisem všech vazeb.
    $aParentRows=$this->rows('hc_familytree_relations',['tree_id'=>$nTreeId,'type'=>'parent']);
@@ -1256,7 +1302,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
      if((int)$oRelation['person2_id']===$nTargetId)$aCurrentParents[(int)$oRelation['person1_id']]=true;
     }
     if(count($aCurrentParents+$aShared)>2)
-     return new JSONResponse(['error'=>$this->oL10n->t('The person already has two other parents. No existing parent was replaced.')],409);
+     return new DataResponse(['error'=>$this->oL10n->t('The person already has two other parents. No existing parent was replaced.')],409);
     // CZ: Nový rodič nesmí být cílovou osobou ani jejím potomkem.
     $aDescendants=[$nTargetId];
     $aVisited=[$nTargetId=>true];
@@ -1269,7 +1315,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     }
     foreach($aShared as $nParentId=>$bPresent){
      if(isset($aVisited[$nParentId]))
-      return new JSONResponse(['error'=>$this->oL10n->t('A parent cannot be this person’s descendant.')],409);
+      return new DataResponse(['error'=>$this->oL10n->t('A parent cannot be this person’s descendant.')],409);
     }
    }
    $this->oDb->beginTransaction();
@@ -1308,11 +1354,11 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if(!$oChild||!$this->can((int)$oChild['tree_id'],true))return $this->deny();
    $nTreeId=(int)$oChild['tree_id'];$aBody=$this->body();
    $oFirst=(int)($aBody['parent1_id']??0);$oSecond=(int)($aBody['parent2_id']??0);
-   if($oFirst===0||$oFirst===$oSecond)return new JSONResponse(['error'=>$this->oL10n->t('Choose one or two different parents.')],400);
+   if($oFirst===0||$oFirst===$oSecond)return new DataResponse(['error'=>$this->oL10n->t('Choose one or two different parents.')],400);
    foreach([$oFirst,$oSecond] as $nParentId){
     if(!$nParentId)continue;
     $oParent=$this->row('hc_familytree_people',$nParentId);
-    if($nParentId===$nId||!$oParent||(int)$oParent['tree_id']!==$nTreeId)return new JSONResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
+    if($nParentId===$nId||!$oParent||(int)$oParent['tree_id']!==$nTreeId)return new DataResponse(['error'=>$this->oL10n->t('Invalid parent.')],400);
    }
    $aRelations=$this->rows('hc_familytree_relations',['tree_id'=>$nTreeId,'type'=>'parent']);
    $aDescendants=[$nId];
@@ -1323,7 +1369,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
      if(!in_array($oNext,$aDescendants,true))$aDescendants[]=$oNext;
     }
    }
-   if(in_array($oFirst,$aDescendants,true)||($oSecond&&in_array($oSecond,$aDescendants,true)))return new JSONResponse(['error'=>$this->oL10n->t('A parent cannot be this person’s descendant.')],400);
+   if(in_array($oFirst,$aDescendants,true)||($oSecond&&in_array($oSecond,$aDescendants,true)))return new DataResponse(['error'=>$this->oL10n->t('A parent cannot be this person’s descendant.')],400);
    $oWanted=array_filter([$oFirst,$oSecond]);
    $this->oDb->beginTransaction();
    try{
@@ -1355,16 +1401,16 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
   public function movePeople(int $nTreeId):DataResponse{
    if(!$this->can($nTreeId,true))return $this->deny();
    $aPositions=$this->body()['positions']??null;
-   if(!is_array($aPositions)||!array_is_list($aPositions)||count($aPositions)<2||count($aPositions)>5000)return new JSONResponse(['error'=>$this->oL10n->t('Invalid person selection.')],400);
+   if(!is_array($aPositions)||!array_is_list($aPositions)||count($aPositions)<2||count($aPositions)>5000)return new DataResponse(['error'=>$this->oL10n->t('Invalid person selection.')],400);
    $bValid=[];
    foreach($aPositions as $oItem){
-    if(!is_array($oItem)||!isset($oItem['id'],$oItem['x'],$oItem['y']))return new JSONResponse(['error'=>$this->oL10n->t('Invalid person position.')],400);
+    if(!is_array($oItem)||!isset($oItem['id'],$oItem['x'],$oItem['y']))return new DataResponse(['error'=>$this->oL10n->t('Invalid person position.')],400);
     $nId=filter_var($oItem['id']??null,FILTER_VALIDATE_INT);
     $nX=filter_var($oItem['x']??null,FILTER_VALIDATE_INT);
     $nY=filter_var($oItem['y']??null,FILTER_VALIDATE_INT);
-    if($nId===false||$nId<1||$nX===false||$nY===false||abs($nX)>100000||abs($nY)>100000||isset($bValid[$nId]))return new JSONResponse(['error'=>$this->oL10n->t('Invalid person position.')],400);
+    if($nId===false||$nId<1||$nX===false||$nY===false||abs($nX)>100000||abs($nY)>100000||isset($bValid[$nId]))return new DataResponse(['error'=>$this->oL10n->t('Invalid person position.')],400);
     $oPerson=$this->row('hc_familytree_people',$nId);
-    if(!$oPerson||(int)$oPerson['tree_id']!==$nTreeId)return new JSONResponse(['error'=>$this->oL10n->t('Person does not belong to this family tree.')],400);
+    if(!$oPerson||(int)$oPerson['tree_id']!==$nTreeId)return new DataResponse(['error'=>$this->oL10n->t('Person does not belong to this family tree.')],400);
     $bValid[$nId]=['x'=>$nX,'y'=>$nY];
    }
    $this->oDb->beginTransaction();
@@ -1396,11 +1442,11 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $nSecond=(is_int($aBody['person2_id']??null)||is_string($aBody['person2_id']??null))?filter_var($aBody['person2_id'],FILTER_VALIDATE_INT):false;
    $sType=$aBody['type']??'';
    if(!$nFirst||!$nSecond||$nFirst<1||$nSecond<1||$nFirst===$nSecond||!in_array($sType,['parent','partner'],true))
-    return new JSONResponse(['error'=>$this->oL10n->t('Invalid relationship.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid relationship.')],400);
    $aFirst=$this->row('hc_familytree_people',$nFirst);
    $aSecond=$this->row('hc_familytree_people',$nSecond);
    if(!$aFirst||!$aSecond||(int)$aFirst['tree_id']!==$nTreeId||(int)$aSecond['tree_id']!==$nTreeId)
-    return new JSONResponse(['error'=>$this->oL10n->t('Invalid relationship.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid relationship.')],400);
    $aRelations=$this->rows('hc_familytree_relations',['tree_id'=>$nTreeId,'type'=>$sType]);
    foreach($aRelations as $aExisting){
     $bSame=(int)$aExisting['person1_id']===$nFirst&&(int)$aExisting['person2_id']===$nSecond;
@@ -1415,7 +1461,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
      if($nChild===$nSecond)$aParents[$nParent]=true;
      $aChildren[$nParent][]=$nChild;
     }
-    if(count($aParents)>=2)return new JSONResponse(['error'=>$this->oL10n->t('The person already has two other parents. No existing parent was replaced.')],409);
+    if(count($aParents)>=2)return new DataResponse(['error'=>$this->oL10n->t('The person already has two other parents. No existing parent was replaced.')],409);
     // CZ: průchod grafem s evidencí navštívených uzlů; funguje i u starých cyklů.
     $aQueue=[$nSecond];$aVisited=[$nSecond=>true];
     for($nIndex=0;$nIndex<count($aQueue);$nIndex++){
@@ -1423,7 +1469,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
       if(!isset($aVisited[$nChild])){$aVisited[$nChild]=true;$aQueue[]=$nChild;}
      }
     }
-    if(isset($aVisited[$nFirst]))return new JSONResponse(['error'=>$this->oL10n->t('A parent cannot be this person’s descendant.')],409);
+    if(isset($aVisited[$nFirst]))return new DataResponse(['error'=>$this->oL10n->t('A parent cannot be this person’s descendant.')],409);
    }
    $this->oDb->beginTransaction();
    try{
@@ -1434,7 +1480,59 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $aCreated['alreadyExisted']=false;
    return new DataResponse($aCreated);
   }
-  /**
+  /** @brief Načte auditní historii ověření jedné vazby i pro režim pouze ke čtení.
+  * @param int $nId ID rodičovské vazby. @return DataResponse Chronologická historie posouzení.
+  */
+ public function parentLinkHistory(int $nId):DataResponse {
+  $aRelation=$this->row('hc_familytree_relations',$nId);
+  if(!$aRelation||$aRelation['type']!=='parent'||!$this->can((int)$aRelation['tree_id']))return $this->deny();
+  $nTreeId=(int)$aRelation['tree_id'];
+  $aRows=$this->rows('hc_familytree_research',['tree_id'=>$nTreeId,'origin_key'=>'local_parent_verification','entity_type'=>'parent_verification','native_id'=>$nId]);
+  if(!$aRows)return new DataResponse([]);
+  $aHistory=[];
+  foreach($this->rows('hc_familytree_history',['tree_id'=>$nTreeId,'entity_type'=>'hc_familytree_research','entity_uid'=>$aRows[0]['stable_id']]) as $aRow){
+   $aAfter=json_decode((string)($aRow['after_json']??''),true);
+   $aPayload=json_decode((string)($aAfter['payload_json']??''),true);
+   if(is_array($aPayload))$aHistory[]=['id'=>(int)$aRow['id'],'actor_uid'=>$aRow['actor_uid'],'created_at'=>(int)$aRow['created_at'],'verification'=>$aPayload];
+  }
+  // Audit je v původním pořadí databázových ID, i když několik změn proběhlo ve stejné sekundě.
+  usort($aHistory,static /** @brief Seřadí události od nejnovější. @return int Pořadí. */ fn(array $aLeft,array $aRight):int=>$aRight['id']<=>$aLeft['id']);
+  return new DataResponse($aHistory);
+ }
+ /** @brief Uloží ruční ověření rodičovské vazby s důkazem a auditní historií, bez změny importovaných tvrzení.
+  * @param int $nId ID rodičovské vazby. @return DataResponse Výsledek nebo lokalizovaná chyba.
+  */
+ public function verifyParentLink(int $nId):DataResponse {
+  $aRelation=$this->row('hc_familytree_relations',$nId);
+  if(!$aRelation||!$this->can((int)$aRelation['tree_id'],true))return $this->deny();
+  $nTreeId=(int)$aRelation['tree_id'];
+  if($aRelation['type']!=='parent'||!preg_match('/^[a-f0-9]{32}$/D',(string)($aRelation['stable_id']??'')))return new DataResponse(['error'=>$this->oL10n->t('Only parent links can be verified here.')],400);
+  $aBody=$this->body();
+  $nDocumentId=$aBody['document_id']??null;
+  $aDocument=null;
+  if(!in_array($nDocumentId,[null,'',0,'0'],true)){
+   if(!NativeArchiveFormat::validId($nDocumentId))return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
+   $aDocument=$this->row('hc_familytree_documents',(int)$nDocumentId);
+   if(!$aDocument||(int)$aDocument['tree_id']!==$nTreeId||$aDocument['document_type']!=='journal_attachment'||!$this->oTreeMedia->has($nTreeId,(string)$aDocument['file_path']))
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
+  }
+  try {$aData=ParentLinkVerification::prepare($aBody,$aDocument,$this->sUid,time());}
+  catch(\InvalidArgumentException $oError){return new DataResponse(['error'=>$this->oL10n->t($oError->getMessage())],400);}
+  // Původní tvrzení z importu jsou oddělená; aktuální ruční posouzení má vlastní unikátní klíč.
+  $aKey=['tree_id'=>$nTreeId,'origin_key'=>'local_parent_verification','entity_type'=>'parent_verification','external_id'=>(string)$aRelation['stable_id']];
+  $this->oDb->beginTransaction();
+  try {
+   $aExisting=$this->rows('hc_familytree_research',$aKey);
+   $aRow=$aExisting[0]??null;
+   if($aRow&&((int)$aRow['native_id']!==$nId))throw new \RuntimeException('Verification identity mismatch');
+   $aChange=['native_id'=>$nId,'payload_json'=>ResearchJournalService::json($aData)];
+   if($aRow){$this->update('hc_familytree_research',(int)$aRow['id'],$aChange);}
+   else {$this->insert('hc_familytree_research',$aKey+$aChange+['media_path'=>'']);}
+   $this->oDb->commit();
+  }catch(\Throwable $oError){$this->oDb->rollBack();throw $oError;}
+  return new DataResponse(['ok'=>true,'verification'=>$aData]);
+ }
+ /**
  * @brief Odstraní relation používané v GenealogyService.
  * @param int $nId Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
@@ -1469,10 +1567,76 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  * @brief Uloží document links používané v GenealogyService.
  * @param int $nDocumentId Identifikátor příslušného záznamu.
  * @param int $nTreeId Identifikátor rodokmenu.
- * @param array $aLinks Vstupní parametr „links“ pro operaci saveDocumentLinks.
+ * @param array $aLinks Seznam vazeb dokumentu.
+ * @param bool $bJournal Povolí pouze typy vazeb deníku.
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
- private function saveDocumentLinks(int $nDocumentId,int $nTreeId,array $aLinks):void{$oQ=$this->oDb->getQueryBuilder();$oQ->delete('hc_familytree_doc_links')->where($oQ->expr()->eq('document_id',$oQ->createNamedParameter($nDocumentId)))->executeStatement();foreach($aLinks as $oLink){$sType=(string)($oLink['type']??'');$nTarget=(int)($oLink['id']??0);$sTable=['person'=>'hc_familytree_people','event'=>'hc_familytree_events','relation'=>'hc_familytree_relations'][$sType]??'';$oRow=$sTable?$this->row($sTable,$nTarget):null;if(!$oRow||(int)$oRow['tree_id']!==$nTreeId)continue;$this->insert('hc_familytree_doc_links',['document_id'=>$nDocumentId,'tree_id'=>$nTreeId,'link_type'=>$sType,'target_id'=>$nTarget]);}}
+ private function saveDocumentLinks(int $nDocumentId,int $nTreeId,array $aLinks,bool $bJournal=false):void{$oQ=$this->oDb->getQueryBuilder();$oQ->delete('hc_familytree_doc_links')->where($oQ->expr()->eq('document_id',$oQ->createNamedParameter($nDocumentId)))->executeStatement();foreach($aLinks as $oLink){$sType=(string)($oLink['type']??'');if($bJournal!==in_array($sType,['task','search','evidence'],true))continue;$nTarget=(int)($oLink['id']??0);$sTable=['person'=>'hc_familytree_people','event'=>'hc_familytree_events','relation'=>'hc_familytree_relations','task'=>'hc_familytree_research_tasks','search'=>'hc_familytree_search_log','evidence'=>'hc_familytree_evidence'][$sType]??'';$oRow=$sTable?$this->row($sTable,$nTarget):null;if(!$oRow||(int)$oRow['tree_id']!==$nTreeId)continue;$this->insert('hc_familytree_doc_links',['document_id'=>$nDocumentId,'tree_id'=>$nTreeId,'link_type'=>$sType,'target_id'=>$nTarget]);}}
+  /** @brief Ověří volitelnou vazbu přílohy na existující záznam stejného rodokmenu.
+   * @param int $nTreeId ID rodokmenu. @param array $aBody Vstup formuláře.
+   * @return array|null Seznam platných vazeb, nebo null pro neplatnou vazbu; bez zápisu.
+   */
+  private function journalAttachmentLinks(int $nTreeId,array $aBody):?array {
+   $sTarget=(string)($aBody['target']??'');
+   if($sTarget==='')return [];
+   if(!preg_match('/^(task|search|evidence):([1-9][0-9]{0,17})$/D',$sTarget,$aMatch))return null;
+   $sTable=['task'=>'hc_familytree_research_tasks','search'=>'hc_familytree_search_log','evidence'=>'hc_familytree_evidence'][$aMatch[1]];
+   $nTarget=(int)$aMatch[2];$aRow=$this->row($sTable,$nTarget);
+   return $aRow && (int)$aRow['tree_id']===$nTreeId ? [['type'=>$aMatch[1],'id'=>$nTarget]] : null;
+  }
+  /** @brief Přijme originál souboru do soukromých AppData a zapíše dokument a vazbu atomicky.
+   * @param int $nTreeId ID rodokmenu. @return DataResponse Nový dokument nebo chyba.
+   */
+  public function uploadJournalAttachment(int $nTreeId):DataResponse {
+   if(!$this->can($nTreeId,true))return $this->deny();
+   $aBody=$this->body();$aLinks=$this->journalAttachmentLinks($nTreeId,$aBody);
+   if($aLinks===null)return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
+   $aUpload=$this->oRequest->getUploadedFile('attachment');
+   if(!is_array($aUpload)||($aUpload['error']??-1)!==UPLOAD_ERR_OK||!is_uploaded_file((string)($aUpload['tmp_name']??'')))
+    return new DataResponse(['error'=>$this->oL10n->t('Attachment upload failed.')],400);
+   $sName=basename(str_replace(chr(92),'/',(string)($aUpload['name']??'')));
+   $sName=preg_replace('/[\x00-\x1f\x7f]/u','',$sName)??'';
+   if($sName===''||$sName==='.'||$sName==='..'||strlen($sName)>240)
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment filename.')],400);
+   $nLimit=48*1024*1024;
+   if((int)($aUpload['size']??0)>$nLimit)return new DataResponse(['error'=>$this->oL10n->t('Attachment exceeds the 48 MiB limit.')],413);
+   $sBytes=file_get_contents($aUpload['tmp_name'],false,null,0,$nLimit+1);
+   if($sBytes===false||strlen($sBytes)>$nLimit)return new DataResponse(['error'=>$this->oL10n->t('Attachment exceeds the 48 MiB limit.')],413);
+   $sPath='Rodokmen/Denik/'.bin2hex(random_bytes(16)).'/'.$sName;
+   $bTransaction=false;
+   try {
+    $this->oTreeMedia->storeCopy($nTreeId,$sPath,$sBytes);
+    $this->oDb->beginTransaction();$bTransaction=true;
+    $nId=$this->insert('hc_familytree_documents',[
+     'tree_id'=>$nTreeId,'person_id'=>null,'title'=>mb_substr($sName,0,255),'document_type'=>'journal_attachment',
+     'file_path'=>$sPath,'mime_type'=>(new \finfo(FILEINFO_MIME_TYPE))->buffer($sBytes)?:'application/octet-stream',
+     'description'=>$this->journalText($aBody,'description',12000),'created_at'=>time(),'updated_at'=>time()]);
+    $this->saveDocumentLinks($nId,$nTreeId,$aLinks,true);
+    $this->oDb->commit();$bTransaction=false;
+    return new DataResponse(['id'=>$nId],201);
+   }catch(\Throwable){
+    if($bTransaction)$this->oDb->rollBack();
+    try{$this->oTreeMedia->removeCopy($nTreeId,$sPath);}catch(\Throwable){}
+    return new DataResponse(['error'=>$this->oL10n->t('Attachment upload failed.')],500);
+   }
+  }
+  /** @brief Změní název, popis a vazbu přílohy bez přepisování souboru.
+   * @param int $nId ID dokumentu. @return DataResponse Výsledek transakce.
+   */
+  public function editJournalAttachment(int $nId):DataResponse {
+   $aOld=$this->row('hc_familytree_documents',$nId);
+   if(!$aOld||$aOld['document_type']!=='journal_attachment'||!$this->can((int)$aOld['tree_id'],true))return $this->deny();
+   $nTreeId=(int)$aOld['tree_id'];$aBody=$this->body();$aLinks=$this->journalAttachmentLinks($nTreeId,$aBody);
+   if($aLinks===null)return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
+   $sTitle=$this->journalText($aBody,'title',255);
+   if($sTitle==='')return new DataResponse(['error'=>$this->oL10n->t('A name is required.')],400);
+   $this->oDb->beginTransaction();
+   try {
+    $this->update('hc_familytree_documents',$nId,['title'=>$sTitle,'description'=>$this->journalText($aBody,'description',12000),'updated_at'=>time()]);
+    $this->saveDocumentLinks($nId,$nTreeId,$aLinks,true);$this->oDb->commit();
+    return new DataResponse(['ok'=>true]);
+   }catch(\Throwable){$this->oDb->rollBack();return new DataResponse(['error'=>$this->oL10n->t('Cannot save attachment.')],500);}
+  }
   /**
  * @brief Vytvoří tree document pro oprávněně přístupný rodokmen.
  * @param int $nTreeId Identifikátor rodokmenu.
@@ -1480,15 +1644,88 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  */
   public function createTreeDocument(int $nTreeId):DataResponse{
    if(!$this->can($nTreeId,true))return $this->deny();
-   $aB=$this->body();$oD=$this->documentData($aB);
-   if($oD['title']===''||$oD['file_path']==='')return new JSONResponse(['error'=>$this->oL10n->t('A title and a file are required.')],400);
-   if($oD['document_type']==='person_photo')return new JSONResponse(['error'=>$this->oL10n->t('Managed photographs may only be added through the photo gallery.')],400);
+   $aB=$this->body();
+   if(array_key_exists('document_data',$aB))
+    return $this->createUploadedDocument($nTreeId,$aB);
+   $oD=$this->documentData($aB);
+   if($oD['title']===''||$oD['file_path']==='')return new DataResponse(['error'=>$this->oL10n->t('A title and a file are required.')],400);
+   if($oD['document_type']==='journal_attachment')return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
+   if($oD['document_type']==='person_photo')return new DataResponse(['error'=>$this->oL10n->t('Managed photographs may only be added through the photo gallery.')],400);
    $oFailure=$this->approveDocumentSource($nTreeId,$oD,null);
    if($oFailure!==null)return $oFailure;
    $nNow=time();$oD+=['tree_id'=>$nTreeId,'person_id'=>null,'created_at'=>$nNow,'updated_at'=>$nNow];
    $nId=$this->insert('hc_familytree_documents',$oD);
    $this->saveDocumentLinks($nId,$nTreeId,(array)($aB['links']??[]));
    return new DataResponse(['document'=>$this->row('hc_familytree_documents',$nId),'links'=>$this->rows('hc_familytree_doc_links',['document_id'=>$nId])]);
+  }
+  /**
+   * @brief Uloží nový dokument nahraný z počítače přímo do soukromého úložiště rodokmenu.
+   * @param int $nTreeId Rodokmen s již ověřeným právem editace.
+   * @param array $aBody Multipart parametry; document_data obsahuje JSON metadat a vazeb.
+   * @return DataResponse Vytvořený dokument nebo lokalizovaná chyba bez částečného zápisu.
+   */
+  private function createUploadedDocument(int $nTreeId,array $aBody):DataResponse {
+   $sMetadata=$aBody['document_data']??null;
+   if(!is_string($sMetadata)||strlen($sMetadata)>262144)
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid document data.')],400);
+   try{$aData=json_decode($sMetadata,true,32,JSON_THROW_ON_ERROR);}catch(\JsonException){$aData=null;}
+   if(!is_array($aData)||!empty($aData['file_path'])||!is_array($aData['links']??null)||!$aData['links'])
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid document data.')],400);
+   foreach(['title'=>255,'document_type'=>64,'document_date'=>32,'place'=>255,'archive'=>255,'signature'=>255,'source'=>1024,'description'=>12000] as $sField=>$nMax){
+    $sValue=$aData[$sField]??'';
+    if(!is_string($sValue)||preg_match_all('/./us',$sValue)>$nMax)
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid document data.')],400);
+   }
+   unset($aData['mime_type'],$aData['file_path']);
+   $aData['file_path']='';$aData['mime_type']='';
+   $aDocument=$this->documentData($aData);
+   if($aDocument['title']===''||in_array($aDocument['document_type'],['journal_attachment','person_photo'],true))
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid document data.')],400);
+   $aLinks=[];
+   foreach($aData['links'] as $aLink){
+    if(!is_array($aLink)||!is_string($aLink['type']??null)||!NativeArchiveFormat::validId($aLink['id']??null))
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
+    $sType=$aLink['type'];$nTarget=(int)$aLink['id'];
+    $sTable=['person'=>'hc_familytree_people','event'=>'hc_familytree_events','relation'=>'hc_familytree_relations'][$sType]??null;
+    $aTarget=$sTable===null?null:$this->row($sTable,$nTarget);
+    if(!$aTarget||(int)$aTarget['tree_id']!==$nTreeId)
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
+    $aLinks[$sType.':'.$nTarget]=['type'=>$sType,'id'=>$nTarget];
+   }
+   $aUpload=$this->oRequest->getUploadedFile('attachment');
+   if(is_array($aUpload)&&in_array($aUpload['error']??null,[UPLOAD_ERR_INI_SIZE,UPLOAD_ERR_FORM_SIZE],true))
+    return new DataResponse(['error'=>$this->oL10n->t('Attachment exceeds the 48 MiB limit.')],413);
+   if(!is_array($aUpload)||($aUpload['error']??-1)!==UPLOAD_ERR_OK||!is_uploaded_file((string)($aUpload['tmp_name']??'')))
+    return new DataResponse(['error'=>$this->oL10n->t('Attachment upload failed.')],400);
+   $sName=basename(str_replace(chr(92),'/',(string)($aUpload['name']??'')));
+   $sName=preg_replace('/[\x00-\x1f\x7f]/u','',$sName)??'';
+   if($sName===''||$sName==='.'||$sName==='..'||strlen($sName)>240)
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment filename.')],400);
+   $nLimit=48*1024*1024;
+   if((int)($aUpload['size']??0)>$nLimit)return new DataResponse(['error'=>$this->oL10n->t('Attachment exceeds the 48 MiB limit.')],413);
+   $sBytes=file_get_contents($aUpload['tmp_name'],false,null,0,$nLimit+1);
+   if($sBytes===false||$sBytes==='')return new DataResponse(['error'=>$this->oL10n->t('Attachment upload failed.')],400);
+   if(strlen($sBytes)>$nLimit)return new DataResponse(['error'=>$this->oL10n->t('Attachment exceeds the 48 MiB limit.')],413);
+   $sPath='Rodokmen/Dokumenty/'.bin2hex(random_bytes(16)).'/'.$sName;
+   if(!NativeArchiveFormat::safePath($sPath))return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment filename.')],400);
+   $aDocument['file_path']=$sPath;
+   $aDocument['mime_type']=(new \finfo(FILEINFO_MIME_TYPE))->buffer($sBytes)?:'application/octet-stream';
+   $bTransaction=false;
+   try{
+    $this->oTreeMedia->storeCopy($nTreeId,$sPath,$sBytes);
+    $this->oDb->beginTransaction();$bTransaction=true;
+    $aDocument+=['tree_id'=>$nTreeId,'person_id'=>null,'created_at'=>time(),'updated_at'=>time()];
+    $nId=$this->insert('hc_familytree_documents',$aDocument);
+    $this->saveDocumentLinks($nId,$nTreeId,array_values($aLinks));
+    $aResult=['document'=>$this->row('hc_familytree_documents',$nId),'links'=>$this->rows('hc_familytree_doc_links',['document_id'=>$nId])];
+    if(!$aResult['document']||count($aResult['links'])!==count($aLinks))throw new \RuntimeException('Document links changed during upload.');
+    $this->oDb->commit();$bTransaction=false;
+    return new DataResponse($aResult,201);
+   }catch(\Throwable){
+    if($bTransaction)$this->oDb->rollBack();
+    try{$this->oTreeMedia->removeCopy($nTreeId,$sPath);}catch(\Throwable){}
+    return new DataResponse(['error'=>$this->oL10n->t('Attachment upload failed.')],500);
+   }
   }
   /**
  * @brief Aktualizuje document používané v GenealogyService.
@@ -1499,10 +1736,12 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $oOld=$this->row('hc_familytree_documents',$nId);
    if(!$oOld||!$this->can((int)$oOld['tree_id'],true))return $this->deny();
    $aB=$this->body();
-   if(($oOld['document_type']??'')==='person_photo'&&str_starts_with((string)($oOld['source']??''),'Rodokmen/'))return new JSONResponse(['error'=>'Use the person photo gallery to manage photographs.'],409);
+   if(($oOld['document_type']??'')==='journal_attachment')return $this->deny();
+   if(($oOld['document_type']??'')==='person_photo'&&str_starts_with((string)($oOld['source']??''),'Rodokmen/'))return new DataResponse(['error'=>'Use the person photo gallery to manage photographs.'],409);
    $oD=$this->documentData($aB);
-   if($oD['title']===''||$oD['file_path']==='')return new JSONResponse(['error'=>$this->oL10n->t('A title and a file are required.')],400);
-   if($oD['document_type']==='person_photo')return new JSONResponse(['error'=>$this->oL10n->t('Managed photographs may only be added through the photo gallery.')],400);
+   if($oD['title']===''||$oD['file_path']==='')return new DataResponse(['error'=>$this->oL10n->t('A title and a file are required.')],400);
+   if($oD['document_type']==='journal_attachment')return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
+   if($oD['document_type']==='person_photo')return new DataResponse(['error'=>$this->oL10n->t('Managed photographs may only be added through the photo gallery.')],400);
    $oFailure=$this->approveDocumentSource((int)$oOld['tree_id'],$oD,$oOld);
    if($oFailure!==null)return $oFailure;
    $oD['updated_at']=time();$this->update('hc_familytree_documents',$nId,$oD);
@@ -1514,7 +1753,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  * @param int $nId Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function deleteDocument(int $nId):DataResponse{$oD=$this->row('hc_familytree_documents',$nId);if(!$oD||!$this->can((int)$oD['tree_id'],true))return $this->deny();if(($oD['document_type']??'')==='person_photo'&&str_starts_with((string)($oD['source']??''),'Rodokmen/'))return new JSONResponse(['error'=>'Use the person photo gallery to remove photographs.'],409);$oQ=$this->oDb->getQueryBuilder();$oQ->delete('hc_familytree_doc_links')->where($oQ->expr()->eq('document_id',$oQ->createNamedParameter($nId)))->executeStatement();$this->delete('hc_familytree_documents',$nId);return new DataResponse(['ok'=>true]);}
+  public function deleteDocument(int $nId):DataResponse{$oD=$this->row('hc_familytree_documents',$nId);if(!$oD||!$this->can((int)$oD['tree_id'],true))return $this->deny();if(($oD['document_type']??'')==='person_photo'&&str_starts_with((string)($oD['source']??''),'Rodokmen/'))return new DataResponse(['error'=>'Use the person photo gallery to remove photographs.'],409);$oQ=$this->oDb->getQueryBuilder();$oQ->delete('hc_familytree_doc_links')->where($oQ->expr()->eq('document_id',$oQ->createNamedParameter($nId)))->executeStatement();$this->delete('hc_familytree_documents',$nId);return new DataResponse(['ok'=>true]);}
   /**
    * @brief Povolí sdílení pouze kopie skutečně dostupné přihlášenému editorovi.
    * Staré odkazy schválí jejich opětovné explicitní uložení v editoru; pouhý
@@ -1522,20 +1761,20 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    * @param int $nTreeId Identifikátor rodokmenu s již ověřeným právem editace.
    * @param array $aDocument Data dokumentu, jejichž cesta bude normalizována.
    * @param ?array $aOld Původní záznam při úpravě; null při novém dokumentu.
-   * @return ?JSONResponse Chyba vstupu nebo null při úspěšném ověření.
+   * @return ?DataResponse Chyba vstupu nebo null při úspěšném ověření.
    */
-  private function approveDocumentSource(int $nTreeId,array &$aDocument,?array $aOld):?JSONResponse {
+  private function approveDocumentSource(int $nTreeId,array &$aDocument,?array $aOld):?DataResponse {
    $sPath=(string)$aDocument['file_path'];
    if(preg_match('~^https?://~i',$sPath)===1){
-    if(!filter_var($sPath,FILTER_VALIDATE_URL))return new JSONResponse(['error'=>$this->oL10n->t('Invalid document URL.')],400);
+    if(!filter_var($sPath,FILTER_VALIDATE_URL))return new DataResponse(['error'=>$this->oL10n->t('Invalid document URL.')],400);
     return null;
    }
    if(preg_match('~^[a-z][a-z0-9+.-]*:~i',$sPath)===1)
-    return new JSONResponse(['error'=>$this->oL10n->t('Unsupported document URL scheme.')],400);
+    return new DataResponse(['error'=>$this->oL10n->t('Unsupported document URL scheme.')],400);
    try{
     $sPath=ltrim($sPath,'/');
     if(!NativeArchiveFormat::safePath($sPath) || PhotoBinaryStorage::parts($sPath)!==null)
-     return new JSONResponse(['error'=>$this->oL10n->t('Invalid or reserved document path.')],400);
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid or reserved document path.')],400);
     $bAlreadyAttached=false;
     if($aOld!==null && ltrim((string)($aOld['file_path']??''),'/')===$sPath)
      $bAlreadyAttached=true;
@@ -1549,7 +1788,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     }
     $aDocument['file_path']=$sPath;
     return null;
-   }catch(\Throwable){return new JSONResponse(['error'=>$this->oL10n->t('The selected file is not accessible in your Nextcloud Files or cannot be approved.')],409);}
+   }catch(\Throwable){return new DataResponse(['error'=>$this->oL10n->t('The selected file is not accessible in your Nextcloud Files or cannot be approved.')],409);}
   }
 
   /**
@@ -1573,6 +1812,8 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     }elseif($this->oTreeMedia->has((int)$aTree['id'],$sPath)){
      // CZ: čtenáři/editory sdíleného stromu přistupují JEN k ověřené kopii.
      $sBytes=$this->oTreeMedia->readApproved((int)$aTree['id'],$sPath);
+    }elseif(($aDocument['document_type']??'')==='journal_attachment'){
+     return new JSONResponse(['error'=>$this->oL10n->t('Attachment file is missing.')],404);
     }elseif(str_starts_with(ltrim($sPath,'/'),'Rodokmen/Import/'.(int)$aTree['id'].'/')
      && NativeArchiveFormat::safePath(ltrim($sPath,'/'))){
      // CZ: historický import má vlastní adresář s ID rodokmenu.
@@ -1583,7 +1824,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
      $sBytes=$this->oTreeMedia->read((int)$aTree['id'],$this->sUid,$sPath);
     }else return new JSONResponse(['error'=>$this->oL10n->t('This historical attachment must first be approved by the tree owner.')],404);
    }catch(\Throwable){return new JSONResponse(['error'=>'Local file not found.'],404);}
-   return $this->downloadAttachment($sBytes,$sPath);
+   return $this->downloadAttachment($sBytes,$sPath,(string)$this->oRequest->getParam('download','')==='1');
   }
   /**
    * @brief Poskytne původní importní archiv jen oprávněnému uživateli daného rodokmenu.
@@ -1605,13 +1846,14 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    * @brief Stáhne pouze omezený soubor; HTML a aktivní obsah se nikdy nezobrazují inline.
    * @param string $sBytes Ověřené bajty přílohy.
    * @param string $sPath Původní název souboru.
+   * @param bool $bForceDownload Vynutí stažení místo náhledu.
    * @return Response Datová odpověď s bezpečnými hlavičkami.
    */
-  private function downloadAttachment(string $sBytes,string $sPath):Response {
+  private function downloadAttachment(string $sBytes,string $sPath,bool $bForceDownload=false):Response {
    if(strlen($sBytes)>48*1024*1024)return new JSONResponse(['error'=>'File exceeds the supported limit.'],413);
    $sMime=(new \finfo(FILEINFO_MIME_TYPE))->buffer($sBytes)?:'application/octet-stream';
    $aInline=['image/jpeg','image/png','image/gif','image/webp','application/pdf'];
-   $bInline=in_array($sMime,$aInline,true);
+   $bInline=!$bForceDownload&&in_array($sMime,$aInline,true);
    $sFile=basename($sPath);
    return new DataDisplayResponse($sBytes,200,[
     'Content-Type'=>$bInline?$sMime:'application/octet-stream',
@@ -1626,7 +1868,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  * @param int $nTreeId Identifikátor rodokmenu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-  public function saveShare(int $nTreeId):DataResponse{$oT=$this->row('hc_familytree_trees',$nTreeId);if(!$oT||$oT['owner_uid']!==$this->sUid)return $this->deny();$aB=$this->body();$sType=(string)($aB['share_type']??'user');$oWith=(string)($aB['share_with']??'');$bValid=$sType==='user'?$this->oUsers->userExists($oWith):($sType==='group'&&$this->oGroups->groupExists($oWith));if($oWith===''||!$bValid)return new JSONResponse(['error'=>$this->oL10n->t('Invalid user or group.')],400);$oPermission=($aB['permission']??'view')==='edit'?'edit':'view';foreach($this->rows('hc_familytree_shares',['tree_id'=>$nTreeId]) as $oShare)if($oShare['share_type']===$sType&&$oShare['share_with']===$oWith){$this->update('hc_familytree_shares',(int)$oShare['id'],['permission'=>$oPermission]);return new DataResponse($this->row('hc_familytree_shares',(int)$oShare['id']));}$nId=$this->insert('hc_familytree_shares',['tree_id'=>$nTreeId,'share_type'=>$sType,'share_with'=>$oWith,'permission'=>$oPermission]);return new DataResponse($this->row('hc_familytree_shares',$nId));}
+  public function saveShare(int $nTreeId):DataResponse{$oT=$this->row('hc_familytree_trees',$nTreeId);if(!$oT||$oT['owner_uid']!==$this->sUid)return $this->deny();$aB=$this->body();$sType=(string)($aB['share_type']??'user');$oWith=(string)($aB['share_with']??'');$bValid=$sType==='user'?$this->oUsers->userExists($oWith):($sType==='group'&&$this->oGroups->groupExists($oWith));if($oWith===''||!$bValid)return new DataResponse(['error'=>$this->oL10n->t('Invalid user or group.')],400);$oPermission=($aB['permission']??'view')==='edit'?'edit':'view';foreach($this->rows('hc_familytree_shares',['tree_id'=>$nTreeId]) as $oShare)if($oShare['share_type']===$sType&&$oShare['share_with']===$oWith){$this->update('hc_familytree_shares',(int)$oShare['id'],['permission'=>$oPermission]);return new DataResponse($this->row('hc_familytree_shares',(int)$oShare['id']));}$nId=$this->insert('hc_familytree_shares',['tree_id'=>$nTreeId,'share_type'=>$sType,'share_with'=>$oWith,'permission'=>$oPermission]);return new DataResponse($this->row('hc_familytree_shares',$nId));}
   /**
  * @brief Odstraní share používané v GenealogyService.
  * @param int $nId Identifikátor cílového záznamu.

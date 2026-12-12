@@ -1,3 +1,4 @@
+/* 2026-12-12 / 1.6.4 – barevná ikona v Dashboardu. */
 /* 2026-11-29 / 1.4.11 – aktualizace cache vydání. */
 /* 1.4.10 – společné rodičovské volby v obou formulářích; aktualizace cache. */
 /* Historie změn: 2026-11-29 / 1.4.9 – aktualizace cache názvů při přidání sourozenců. */
@@ -11,11 +12,37 @@
  * Maďarská notace: stylopisy neobsahují lokální programové proměnné;
  * názvy CSS tříd a proměnných jsou stabilní identifikátory veřejného rozhraní.
  */
-.icon-hc-familytree {
-    background-image: url('../img/app.svg') !important;
-    background-size: contain !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
+/* 2026-12-12 / 1.6.4 – barevný strom stejně jako v navigaci a About. */
+/* Záhlaví klasického widgetu používá iconClass, seznam widgetů používá iconUrl.
+ * Omezíme změnu na vlastní třídu nebo přesné ID položky FamilyTree. */
+#app-dashboard .panel--header > h2 > .icon-hc-familytree,
+.panel-hc_familytree label > .icon-hc-familytree,
+.panel-hc_familytree label:has(> img)::before,
+.hc-ft-widget-icon {
+    display: inline-grid !important;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    background: none !important;
+    mask: none !important;
+    -webkit-mask: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", emoji, sans-serif;
+    font-variant-emoji: emoji;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: 1;
+}
+#app-dashboard .panel--header > h2 > .icon-hc-familytree::before,
+.panel-hc_familytree label > .icon-hc-familytree::before,
+.panel-hc_familytree label:has(> img)::before {
+    content: "🌳";
+}
+.panel-hc_familytree label > img {
+    display: none !important;
 }
 
 /* Dashboard řídí rozměry karty; scrollovat se musí pouze její obsah. */
@@ -68,7 +95,7 @@
     width: 36px;
     height: 36px;
     flex: 0 0 36px;
-    object-fit: contain;
+    font-size: 28px;
 }
 .hc-ft-widget-favorite-text {
     flex: 1 1 0;

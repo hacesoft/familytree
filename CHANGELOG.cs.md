@@ -1,3 +1,43 @@
+## 1.6.4 (2026-12-12)
+
+- Stejný barevný symbol stromu v záhlaví widgetu, výběru widgetů a odkazu na oblíbený rodokmen. Instalační ikona zůstává beze změny.
+
+## 1.6.3 (2026-12-12)
+
+- Podpora barevného symbolu stromu také v alternativních postranních nabídkách s obrazovou ikonou. About a instalační SVG beze změny.
+
+## 1.6.2 (2026-12-12)
+
+- Stejný barevný symbol stromu v levé liště, nabídce Nextcloudu a kartě O aplikaci. Instalační SVG, kredity a ostatní aplikace zůstávají beze změny.
+
+## 1.6.1 (2026-12-12)
+
+- Osobní barvy rodičovských, sourozeneckých, partnerských, společných a zpochybněných vazeb v nastavení zobrazení. Paleta se ukládá pro přihlášeného uživatele; platí také v legendě a barevném tisku. Výchozí barvy lze obnovit.
+
+## 1.6.0 (2026-12-12)
+
+- Stabilní pořadí osob a vztahů při načítání rodokmenu. Přímé sourozenecké spojnice jsou odlišeny oranžově v grafu, legendě i barevném tisku; rodičovské zůstávají modré. Uložené pozice ani genealogická data se nemění. Podněty: pagingred (#3, #7).
+
+## 1.5.9 (2026-12-12)
+
+- Dokumenty lze připojit přímo z počítače (do 48 MiB) nebo ze Souborů Nextcloudu. Originál se ukládá do soukromého úložiště rodokmenu a vazby zůstávají součástí úplné zálohy.
+
+## 1.5.8 (2026-12-12)
+
+- Opraveny typy serverových chybových odpovědí. Ověření rodičovské vazby nabízí přednastavené důvody, volitelnou poznámku a osobní znalost rodiny bez nutnosti přílohy či citace.
+
+## 1.5.7 (2026-12-12)
+
+- Ruční ověření rodičovské vazby s citací či přílohou deníku, potvrzením, odůvodněním a historií změn. Zachování importovaných tvrzení a úplné ZIP zálohy.
+
+## 1.5.6 (2026-12-12)
+
+- Import výzkumného deníku přijímá běžné soubory jako přílohy; původní import JSON je samostatný režim.
+
+## 1.5.5 (2026-12-12)
+
+- Výzkumný deník: přílohy libovolného typu do 48 MiB, volitelné přiřazení k úkolu, hledání nebo nálezu, editace popisu a úplná ZIP záloha.
+
 ## 1.5.4 (2026-12-12)
 
 - Opraven popisek měřítka tisku ve všech jazycích, aby nedocházelo k nesprávnému rozpoznání formátovacích parametrů.
@@ -151,12 +191,12 @@
 
 - Mobilní zobrazení na výšku i na šířku používá dvě malá výsuvná ouška, úspornou nabídku všech nástrojů, nastavitelnou šířku postranního panelu a opravené dotykové ovládání osob a rodokmenu. Čtenáři mají přístup k deníku. PC rozložení zůstává beze změny.
 
-- Screenshoty jsou nyní externě v kořenové složce `screenshot/` GitHubu a nejsou v běhové instalaci ani distribuovaných ZIPech. Metadata používají `screenshot/01.png` až `03.png`.
+- Screenshoty jsou nyní externě v kořenové složce `screenshot/` GitHubu a nejsou v běhové instalaci ani distribuovaných ZIPech. Metadata odkazují na veřejné screenshoty.
 - Beze změn rodokmenu, deníku, importu nálezů a databázového schématu.
 
 ## 1.1.5 – 2026-11-10
 
-- Nové názvy URL screenshotů (`01.png`, `02.png`, `03.png`) kvůli obnovení cache App Storu; obrazová data i schválené ikony jsou beze změny.
+- Nové názvy URL screenshotů (externí URL screenshotů) kvůli obnovení cache App Storu; obrazová data i schválené ikony jsou beze změny.
 - Hlavní screenshot je také vlastním náhledem karty, bez malého loga.
 - Bez změn ve slučovacím importu, datech a schématu.
 

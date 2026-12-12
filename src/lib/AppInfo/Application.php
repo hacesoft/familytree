@@ -2,6 +2,7 @@
 declare(strict_types=1);
 /**
  * @file Kód aplikace FamilyTree pro Nextcloud.
+ * Historie změn: 2026-12-12 / 1.6.2 – barevná ikona v nabídce Nextcloudu.
  * Maďarská notace proměnných: s = string, n = int/float,
  * b = bool, a = array, o = objekt nebo hodnota mixed,
  * fn = funkce/callback, h = reference na element (převážně v JavaScriptu).
@@ -10,6 +11,8 @@ declare(strict_types=1);
  */
 namespace OCA\HcFamilyTree\AppInfo;
 use OCA\HcFamilyTree\Dashboard\FamilyTreeWidget;
+use OCA\HcFamilyTree\Listener\NavigationStyleListener;
+use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
@@ -22,11 +25,14 @@ final class Application extends App implements IBootstrap {
  */
 public function __construct() { parent::__construct(self::APP_ID); }
     /**
- * @brief Zaregistruje widget rodokmenu do rozhraní Nextcloudu při registraci aplikace.
+ * @brief Zaregistruje widget rodokmenu a posluchač pro barevnou ikonu v nabídce Nextcloudu.
  * @param IRegistrationContext $oContext Vstupní parametr „context“ pro operaci register.
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
-    public function register(IRegistrationContext $oContext): void { $oContext->registerDashboardWidget(FamilyTreeWidget::class); }
+    public function register(IRegistrationContext $oContext): void {
+        $oContext->registerDashboardWidget(FamilyTreeWidget::class);
+        $oContext->registerEventListener(BeforeTemplateRenderedEvent::class, NavigationStyleListener::class);
+    }
     /**
  * @brief Dokončí inicializaci aplikace v bootovací fázi Nextcloudu.
  * @param IBootContext $oContext Vstupní parametr „context“ pro operaci boot.

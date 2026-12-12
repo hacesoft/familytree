@@ -1,5 +1,7 @@
 # Ovládací lišta, legenda a vztahy
 
+Přímé vodorovné spojnice sourozenců jsou oranžové, rodičovské větve modré a partnerské spojnice zelené. Stejné barvy používá legenda i barevný tisk. Černobílý tisk barvy převádí na jednotnou tmavou barvu. Uložené pozice karet se nemění.
+
 V nabídce aplikace ⋯ → **Nastavení → Zobrazení** lze nastavit:
 
 - **Zobrazit přehled osob, vztahů a větví v horní liště**: výchozí stav vypnuto. V liště se po zapnutí objeví počty osob, zobrazených vztahů a větví a dostupné počty importních sad či výzkumných variant. Původní překryvné počítadlo v ploše stromu je skryto.
@@ -27,3 +29,8 @@ Otevřete klasický nebo kruhový rodokmen a zvolte **Tiskové sestavy** v levé
 Volba **Automaticky oříznout prázdné místo** je ve výchozím stavu vypnutá. Po zapnutí přizpůsobí výřez skutečnému obsahu grafu bez odstranění osob, spojů nebo zobrazených popisků. Vypnutím obnovíte původní rozložení. Okraje stránky lze nastavit od 0 do 40 mm a velikost grafu od 25 do 100 % dostupné plochy. Volby se projeví ihned v náhledu; platí pro aktuální tiskový dialog. Formát papíru se nemění. U fyzické tiskárny dodržte její minimální tisknutelné okraje.
 
 Zvolte **Tisk / uložit PDF** a použijte tiskový dialog prohlížeče (pro soubor vyberte Uložit jako PDF). Nastavte stejný formát papíru, vypněte záhlaví/zápatí prohlížeče a použijte měřítko 100 %, pokud je k dispozici. Ovladač tiskárny může formát přepsat. Pokud se tiskové okno neotevře, povolte vyskakovací okna pro svůj Nextcloud. Pomocné tiskové okno se po ukončení nebo zrušení tisku automaticky zavře, pokud prohlížeč oznámí ukončení tisku. Pokud prohlížeč tuto událost nepodporuje, zavřete okno ručně. Data se neodesílají do žádné externí služby. Tato verze tiskne jeden list; vícelistový tisk, karty osob a rodinné sestavy dosud nejsou součástí.
+
+## Barvy vazeb
+
+Osobní barvy rodičovských, sourozeneckých, partnerských, společných a zpochybněných vazeb v nastavení zobrazení. Paleta se ukládá pro přihlášeného uživatele; platí také v legendě a barevném tisku. Výchozí barvy lze obnovit.
+Vyberte barvy a klikněte na Uložit; Obnovit výchozí barvy uloží výchozí paletu okamžitě. Zpochybněné vazby zůstávají přerušované. Černobílý tisk ani barvy kruhového rodokmenu se nemění.

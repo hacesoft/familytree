@@ -16,6 +16,10 @@
 
 - **Print reports:** vector printing of classic and circular trees, A4–A0, color or black and white, and PDF via the browser. See [printing instructions](docs/en/TOOLBAR_LEGEND_LAYOUT.md#print-reports).
 
+Parent links can be verified with a reason (birth certificate, register entry, other document, personal knowledge or custom text). Personal knowledge requires explicit confirmation; documentary sources require a citation or attachment.
+
+Personal colors for parent links, sibling links, partnerships, shared branches and challenged links in Appearance settings. The palette is saved per signed-in user and applies to the legend and color printing. Defaults can be restored.
+
 ## Screenshots
 
 ![Family tree overview](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/01_1.png)
@@ -47,3 +51,16 @@ Install FamilyTree from the [Nextcloud App Store](https://apps.nextcloud.com/app
 ### Application settings
 
 Preferences are arranged in related groups and retain their existing saved values. A Nextcloud administrator can restrict the full About card for this application alone; the default is available to everyone. This setting requires HC Shared App Core 0.20.9 or newer.
+
+
+### Research journal attachments
+
+Use the Attachments tab to upload multiple files (up to 48 MiB per file), such as JPG, PDF or spreadsheets. Linking to a task, search or finding is optional. Edit the title and description without changing the original bytes. Supported images and PDFs can be opened; other types are downloaded. Files are included in full ZIP backups, not in the journal-only JSON export. Removing an entry does not guarantee physical deletion of the stored copy.
+
+The Import research journal dialog also accepts ordinary files directly in the default attachment mode. Select the JSON mode for structured research records. Imported files are initially unassigned and can be linked later in the Attachments tab.
+
+### Parent link verification
+
+In the person details, under Relationships, select the status button beside a parent or child. A manually verified link requires a reason preset or custom reason and explicit confirmation. Personal knowledge of the family needs no attachment or citation; other reasons require a journal attachment or source citation. The account and date are recorded, and previous assessments remain available in Change history. Imported assertions are not overwritten; disputes retain precedence. For documentary verification, removing the only referenced attachment without another citation makes the manual status unverified. Full ZIP backups retain the review and history, whereas journal-only JSON export does not.
+
+When attaching a document in a person’s profile, choose **Upload from computer** or **Choose from Files**. A new local file (up to 48 MiB) is stored directly in private tree storage and included in full ZIP backups.

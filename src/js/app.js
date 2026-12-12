@@ -1,3 +1,10 @@
+/* 2026-12-12 / 1.6.1 – osobní paleta vazeb, legenda a tisk; s text, a pole, o objekt, h DOM, b bool, fn funkce. */
+/* 2026-12-12 / 1.6.0 – barevné rozlišení přímých sourozeneckých spojnic v grafu i tisku; s text, b bool, n číslo, a pole, o objekt, h DOM, fn funkce. */
+/* 2026-12-12 / 1.5.9 – dokumenty z počítače; h DOM, o objekt, a pole, n číslo, s text, b bool, fn funkce. */
+/* 2026-12-12 / 1.5.8 – předvolby ověření a osobní znalost; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
+/* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
+/* 2026-12-12 / 1.5.6 – běžné soubory přímo v importu deníku; h DOM, o objekt, a pole, n číslo, s řetězec, b bool, fn funkce. */
+/* 2026-12-12 / 1.5.5 – přílohy výzkumného deníku; h DOM, o objekt, a pole, n číslo, s řetězec, b bool, fn funkce. */
 /* 2026-12-12 / 1.5.4 – popisek měřítka bez nejednoznačného printf parametru. Předpony: h DOM, o objekt, a pole, n číslo, s řetězec, b bool, fn funkce. */
 /* 2026-12-04 / 1.5.3 – pomocná tisková karta se zavře po ukončení systémového tisku. Předpony: h DOM, o objekt, a pole, n číslo, s řetězec, b bool, fn funkce. */
 /* 2026-12-04 / 1.5.2 – tisk skutečných karet, volitelný ořez a tisk v levé nabídce rodokmenu. Předpony: h DOM, o objekt, a pole, n číslo, s řetězec, b bool, fn funkce. */
@@ -1123,6 +1130,28 @@ const oLegacyKeyMap=/* LEGACY_KEYS_START */{
   "⬇ Export": "⬇ Export"
 }/* LEGACY_KEYS_END */;
 const oCzechCatalog=/* CS_CATALOG_START */{
+  "Relationship colors": "Barvy vazeb",
+  "Personal colors apply to the classic tree, legend and color printing.": "Osobní barvy platí pro klasický strom, legendu a barevný tisk.",
+  "Restore default colors": "Obnovit výchozí barvy",
+
+  "File source": "Zdroj souboru",
+  "Upload from computer": "Nahrát z počítače",
+  "Invalid document data.": "Neplatné údaje dokumentu.",
+
+  "Import files as attachments": "Importovat soubory jako přílohy",
+  "Files are stored as attachments without changing research records.": "Soubory se uloží jako přílohy, aniž by se změnily výzkumné záznamy.",
+  "Select files.": "Vyberte soubory.",
+  "Import files": "Importovat soubory",
+  "Invalid attachment target.": "Neplatný cílový záznam přílohy.",
+  "Attachment upload failed.": "Nahrávání přílohy se nezdařilo.",
+  "Invalid attachment filename.": "Neplatný název souboru přílohy.",
+  "Attachment exceeds the 48 MiB limit.": "Příloha překračuje limit 48 MiB.",
+  "Cannot save attachment.": "Přílohu nelze uložit.",
+  "No attachments yet.": "Zatím žádné přílohy.",
+  "Add files": "Přidat soubory",
+  "Maximum 48 MiB per file.": "Nejvýše 48 MiB na soubor.",
+  "Link to journal entry": "Přiřadit k záznamu deníku",
+  "Remove attachment from the journal?": "Odstranit přílohu z deníku?",
   " cannot be started": " nelze spustit",
   " Check the new tree before retrying; the app does not delete it automatically.": " Zkontrolujte vytvořený rodokmen před opakováním; aplikace nic automaticky nemaže.",
   "Update this dataset by UID": "Aktualizovat tuto sadu podle UID",
@@ -2292,6 +2321,30 @@ const oCzechCatalog=/* CS_CATALOG_START */{
   "Show generation and branch labels": "Zobrazit označení generací a větví",
   "Unavailable photos are replaced with avatars.": "Nedostupné fotografie jsou nahrazeny avatary.",
   "Reset to defaults": "Obnovit výchozí hodnoty"
+,
+  "Parent link verification": "Ověření rodičovské vazby",
+  "Sourced link": "Doloženo pramenem",
+  "Source type": "Typ pramene",
+  "Primary source": "Primární pramen",
+  "Secondary source": "Sekundární pramen",
+  "Family testimony": "Rodinné svědectví",
+  "Register signature": "Signatura matriky",
+  "Journal attachment": "Příloha výzkumného deníku",
+  "Verification reason": "Odůvodnění ověření",
+  "Last reviewed by": "Naposledy posoudil/a",
+  "I have checked the evidence and confirm this parent link.": "Zkontroloval/a jsem důkazy a potvrzuji tuto rodičovskou vazbu.",
+  "A source citation or journal attachment is required.": "Je vyžadována citace pramene nebo příloha výzkumného deníku.",
+  "Explicit confirmation and a reason are required to verify a link.": "K ověření vazby je nutné výslovné potvrzení a odůvodnění.",
+  "Invalid verification data.": "Neplatné údaje ověření.",
+  "Only parent links can be verified here.": "Zde lze ověřovat pouze rodičovské vazby.",
+  "Verification basis": "Důvod ověření",
+  "Birth certificate inspected": "Rodný list",
+  "Register entry inspected": "Záznam z matriky",
+  "Other document inspected": "Jiný dokument",
+  "Personal knowledge of the family": "Osobní znalost rodiny",
+  "Custom reason": "Vlastní odůvodnění",
+  "Additional note (optional)": "Doplňující poznámka (nepovinná)",
+  "Personal knowledge may be confirmed without an attachment or citation. Other sources require a citation or journal attachment.": "Osobní znalost lze potvrdit bez přílohy nebo citace. U ostatních pramenů je nutná citace nebo příloha deníku."
 }/* CS_CATALOG_END */;
 /**
  * @brief Přeloží anglický klíč podle aktivního jazyka a použije anglický fallback.
@@ -2570,6 +2623,82 @@ oE=>{if(oE.key==='Escape'&&oSidebar.classList.contains('is-open')){oE.preventDef
 let aTrees=[],oState=null,nCurrent=0,bSelected=null,oToolbarController=null,bSelectionMode=false;
 // CZ: Osobní pořadí, zámek a úvodní rodokmen jsou uložené na serveru Nextcloud pro každý účet.
 let oTreePrefs={treeOrder:[],orderLocked:true,userStartTreeId:0,adminStartTreeId:0,startTreeId:0,isAdmin:false,radialSectors:'all',radialTextMode:'horizontal',radialColorMode:'original',radialColorStart:'#dce8f8',radialColorEnd:'#f6dfdf',radialRotationAngles:{}};
+// RELATIONSHIP_COLORS_START
+const oDefaultRelationshipColors=Object.freeze({parent:'#537bc9',branch:'#537bc9',siblings:'#c1802b',partner:'#37a574',challenged:'#537bc9'});
+/**
+ * Ověří barvy z uživatelské konfigurace. @param {object} oColors Uložená paleta.
+ * @returns {object} Úplná bezpečná paleta, bez změny vstupu.
+ */
+function normalizeRelationshipColors(oColors){
+ const oResult={...oDefaultRelationshipColors};
+ for(const sKind of Object.keys(oResult)){
+  const oColor=oColors?.[sKind];
+  if(typeof oColor==='string'&&/^#[a-fA-F0-9]{6}$/.test(oColor))oResult[sKind]=oColor.toLowerCase();
+ }
+ return oResult;
+}
+/**
+ * Změní barvy živého SVG a legendy přes CSS proměnné.
+ * @param {object} oColors Paleta uživatele. @returns {void} Mění pouze styly kořene aplikace.
+ */
+function applyRelationshipColors(oColors){
+ const oPalette=normalizeRelationshipColors(oColors);
+ for(const [sKind,sColor] of Object.entries(oPalette))oRoot.style.setProperty('--hc-ft-link-'+sKind,sColor);
+}
+/**
+ * Vybere barvu konkrétní spojnice včetně přednosti zpochybněné vazby.
+ * @param {Element} hGroup Skupina SVG spojnice. @param {object} oColors Paleta.
+ * @returns {string} Barva pro vektorový tisk.
+ */
+function relationshipPrintColor(hGroup,oColors){
+ const oPalette=normalizeRelationshipColors(oColors);
+ for(const sKind of ['challenged','partner','siblings','branch'])if(hGroup.classList.contains(sKind))return oPalette[sKind];
+ return oPalette.parent;
+}
+/**
+ * Vytvoří samostatnou sekci osobní palety.
+ * @param {object} oColors Aktuální preference. @returns {string} Bezpečné HTML dialogu.
+ */
+function relationshipColorsPanel(oColors){
+ const oPalette=normalizeRelationshipColors(oColors);
+ const aFields=[['parent','Parent link'],['branch','Shared child-parent branch'],['siblings','Siblings'],['partner','Partnership'],['challenged','Challenged parent link']];
+ const aControls=[];
+ for(const [sKind,sLabel] of aFields){
+  aControls.push(`<label><span>${fnEsc(fnTr(sLabel))}</span><input type="color" data-ft-relationship-color="${sKind}" value="${oPalette[sKind]}"></label>`);
+ }
+ return `<div class="hc-familytree-settings-card"><h3>${fnEsc(fnTr('Relationship colors'))}</h3><fieldset id="hc-ft-relationship-colors" class="hc-ft-relationship-colors"><div class="hc-ft-relationship-color-fields">${aControls.join('')}</div><p class="hc-familytree-hint">${fnEsc(fnTr('Personal colors apply to the classic tree, legend and color printing.'))}</p><div class="hc-ft-relationship-color-actions"><button type="button" data-ft-color-save>${fnEsc(fnTr('Save'))}</button><button type="button" data-ft-color-reset>${fnEsc(fnTr('Restore default colors'))}</button></div></fieldset></div>`;
+}
+/**
+ * Zapojí uložení a obnovu osobních barev. @param {HTMLElement} hPanel Ovládací sekce.
+ * @returns {void} Váže události; po úspěšném PUT změní osobní konfiguraci a styly.
+ */
+function bindRelationshipColors(hPanel){
+ if(!hPanel)return;
+ const aControls=[...hPanel.querySelectorAll('[data-ft-relationship-color]')];
+ /**
+  * Uloží celou paletu jedním požadavkem; při chybě ponechá uživatelský návrh k opakování.
+  * @param {object} oColors Nové barvy. @returns {Promise<void>} Zápis a aktualizace zobrazení.
+  */
+ async function saveColors(oColors){
+  hPanel.disabled=true;
+  try{
+   const oUpdated=await fnApi('/api/preferences',{method:'PUT',body:JSON.stringify({relationshipColors:normalizeRelationshipColors(oColors)})});
+   oTreePrefs.relationshipColors=normalizeRelationshipColors(oUpdated.relationshipColors);
+   applyRelationshipColors(oTreePrefs.relationshipColors);
+   for(const hControl of aControls)hControl.value=oTreePrefs.relationshipColors[hControl.dataset.ftRelationshipColor];
+   fnToast(fnTr('View preference saved.'),'success');
+  }catch(oError){fnToast(fnTr('Could not save view preference.')+' '+oError.message,'error');}
+  finally{hPanel.disabled=false;}
+ }
+ /** Uloží vybrané barvy. Vstup: hodnoty ovladačů. Výstup: příslib zápisu. */
+ hPanel.querySelector('[data-ft-color-save]').onclick=()=>{
+  const oColors={};for(const hControl of aControls)oColors[hControl.dataset.ftRelationshipColor]=hControl.value;
+  return saveColors(oColors);
+ };
+ /** Obnoví a uloží výchozí paletu. Vstup: žádný. Výstup: příslib zápisu. */
+ hPanel.querySelector('[data-ft-color-reset]').onclick=()=>saveColors(oDefaultRelationshipColors);
+}
+// RELATIONSHIP_COLORS_END
 // CZ: Pohled a počet generací jsou osobní preference ukládané na serveru Nextcloudu.
 let bRadialView=false,nRadialGenerations=4,nRadialCenterId=0,sRadialDetailSide='right',bViewPreferenceInitialized=false;
 let nRadialRotationAngle=0,oRadialRightWheelGesture=null;
@@ -2895,8 +3024,8 @@ function capturePrintChart(){
  // Vygenerovat spoje ze stejné geometrie jako živý strom; nezahrnovat hitboxy a interaktivní prvky.
  drawConnections();
  for(const hPath of hCanvas.querySelectorAll('.hc-familytree-link-line')){
-  const hGroup=hPath.parentElement,bPartner=hGroup.classList.contains('partner'),bChallenged=hGroup.classList.contains('challenged');
-  const hLine=printSvg('path',{d:hPath.getAttribute('d'),fill:'none',stroke:bPartner?'#37a574':'#537bc9','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'});
+  const hGroup=hPath.parentElement,bChallenged=hGroup.classList.contains('challenged');
+  const hLine=printSvg('path',{d:hPath.getAttribute('d'),fill:'none',stroke:relationshipPrintColor(hGroup,oTreePrefs.relationshipColors),'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'});
   if(bChallenged)hLine.setAttribute('stroke-dasharray','7 6');
   hLinks.append(hLine);
   try{const oBounds=hPath.getBBox();nLeft=Math.min(nLeft,oBounds.x);nTop=Math.min(nTop,oBounds.y);nRight=Math.max(nRight,oBounds.x+oBounds.width);nBottom=Math.max(nBottom,oBounds.y+oBounds.height);}catch(oError){/* Karty již stanovují bezpečný rozsah. */}
@@ -3247,7 +3376,7 @@ function renderTreeList(){
  */
 async function loadTrees(){
  const [aLoaded,oPrefs]=await Promise.all([fnApi('/api/trees'),fnApi('/api/preferences')]);
- aTrees=aLoaded;oTreePrefs=oPrefs;
+ aTrees=aLoaded;oTreePrefs=oPrefs;applyRelationshipColors(oTreePrefs.relationshipColors);
  if(nCurrent&&!oRadialRightWheelGesture)nRadialRotationAngle=radialRotationForCurrentTree();
  if(!bViewPreferenceInitialized){bRadialView=oPrefs.viewMode==='radial';bViewPreferenceInitialized=true;}
  nRadialGenerations=Math.max(2,Math.min(6,Number(oPrefs.radialGenerations)||4));
@@ -3545,35 +3674,24 @@ function years(oP3) { /**
  * @returns {unknown} Výsledek uvedené operace nebo informace o jejím dokončení.
  */
 const fnY = oS4 => oS4 ? String(oS4).match(/\d{4}/)?.[0] || oS4 : ''; return [fnY(oP3.birth_date), fnY(oP3.death_date)].filter(Boolean).join('–'); }
-//*****************************************************************************
-/**
- * @brief Zpracuje důkaz v uživatelském rozhraní FamilyTree.
- * @param {number} nId7 Vstupní hodnota id; význam odpovídá zpracovávanému prvku nebo stavu.
- * @returns {unknown} Hodnota použitá volající částí rozhraní.
+/** @brief Najde aktuální ruční posouzení vazby, oddělené od původního importu.
+ * @param {number} nRelationId ID rodičovské vazby. @returns {object|null} Ruční posouzení.
  */
-function relationshipEvidence(nId7) {
-    const aParents = oState.relationships.filter(/** @h05-inline
- * @brief Rozhodne, zda záznam splňuje podmínku a má zůstat ve výsledku.
- * @param {unknown} oRelation2 Hodnota oRelation2 předaná callbacku.
- * @returns {boolean} Výsledná hodnota nebo dokončení callbacku.
+function parentLinkReview(nRelationId){
+    const oRow=researchRows('parent_verification').find(/** @h05-inline @brief Najde místní posouzení vazby. @returns {boolean} Shoda. */
+        oItem=>+oItem.native_id===+nRelationId&&oItem.origin_key==='local_parent_verification');
+    return oRow?.data||null;
+}
+/** @brief Vyhodnotí jednotlivou vazbu, přičemž importovaný rozpor má přednost.
+ * @param {number} nRelationId ID vazby. @returns {string} Účinný stav.
  */
-oRelation2 => oRelation2.type === 'parent' && +oRelation2.person2_id === +nId7);
-    if (!aParents.length)
-        return { kind: 'none', symbol: '·', label: fnTr("No parents are entered in this tree") };
-    const aStatus = aParents.map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oRelation3 Hodnota oRelation3 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-oRelation3 => {
+function parentLinkStatus(nRelationId){
         const aRecords = researchRows('relationships').filter(/** @h05-inline
  * @brief Rozhodne, zda záznam splňuje podmínku a má zůstat ve výsledku.
  * @param {unknown} oRow Hodnota oRow předaná callbacku.
  * @returns {boolean} Výsledná hodnota nebo dokončení callbacku.
  */
-oRow => +oRow.native_id === +oRelation3.id && !oRow.data.absent_in_current_file);
-        if (!aRecords.length)
-            return 'unverified';
+oRow => +oRow.native_id === +nRelationId && !oRow.data.absent_in_current_file);
         const aValues2 = aRecords.map(/** @h05-inline
  * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
  * @param {unknown} oRow2 Hodnota oRow2 předaná callbacku.
@@ -3592,6 +3710,18 @@ sValue3 => ['challenged', 'disproven', 'conflict'].some(/** @h05-inline
  */
 sWord => sValue3.includes(sWord))))
             return 'challenged';
+        const oManual=parentLinkReview(nRelationId);
+        if(oManual){
+            if(oManual.status==='challenged')return 'challenged';
+            if(oManual.status==='unverified')return 'unverified';
+            if(!['verified','cited'].includes(oManual.status))return 'unverified';
+            const bCitation=!!safeSourceUrl(oManual.source_url||'')||!!(oManual.archive&&oManual.signature&&oManual.image_number);
+            const bDocument=(oState.documents||[]).some(/** @h05-inline @brief Ověří, že důkaz stále existuje v deníku. @returns {boolean} Platnost odkazu. */
+                oDoc=>+oDoc.id===+oManual.document_id&&oDoc.document_type==='journal_attachment');
+            const bPersonal=oManual.status==='verified'&&oManual.reason_code==='personal_knowledge'&&oManual.source_type==='family';
+            return bCitation||bDocument||bPersonal?oManual.status:'unverified';
+        }
+        if(!aRecords.length)return 'unverified';
         if (aValues2.every(/** @h05-inline
  * @brief Ověří podmínku pro jednotlivý prvek kontrolované kolekce.
  * @param {string} sValue4 Hodnota sValue4 předaná callbacku.
@@ -3609,7 +3739,122 @@ sValue4 => sValue4 === 'proven' || sValue4.startsWith('confirmed_primary')))
             (!!oRow3.data.source_id && (aValues2[nIndex2].startsWith('confirmed_') || aValues2[nIndex2] === 'cited'))))
             return 'cited';
         return 'unverified';
-    });
+
+}
+/** @brief Vrátí lokalizovanou značku a stav jedné rodičovské vazby.
+ * @param {number} nRelationId ID vazby. @returns {string} Popis stavu.
+ */
+function parentLinkStatusLabel(nRelationId){
+    const sStatus=parentLinkStatus(nRelationId);
+    const aLabels={verified:['★','Verified'],cited:['◇','Sourced link'],unverified:['?','Unverified'],challenged:['!','Parent link is disputed']};
+    return aLabels[sStatus][0]+' '+fnTr(aLabels[sStatus][1]);
+}
+/** @brief Zobrazí ověření vztahu, výběr dokladu deníku a serverem uložené údaje o posouzení.
+ * @param {number} nRelationId ID vazby. @param {number} nPersonId Návrat do detailu osoby.
+ * @returns {void} Otevře dialog.
+ */
+function parentLinkVerificationForm(nRelationId,nPersonId){
+    const aReasons=[['custom','Custom reason'],['birth_certificate','Birth certificate inspected'],['register_record','Register entry inspected'],['other_document','Other document inspected'],['personal_knowledge','Personal knowledge of the family']];
+    const oRelation=oState.relationships.find(/** @h05-inline @brief Najde rodičovskou vazbu. @returns {boolean} Shoda. */
+        oItem=>+oItem.id===+nRelationId&&oItem.type==='parent');
+    if(!oRelation)return;
+    const nTreeId=nCurrent,bEdit=!!oState.canEdit,oReview=parentLinkReview(nRelationId)||{};
+    const sStatus=oReview.status||parentLinkStatus(nRelationId),sType=oReview.source_type||'primary';
+    const aStatuses=[['unverified','Unverified'],['cited','Sourced link'],['verified','Verified'],['challenged','Parent link is disputed']];
+    const aTypes=[['primary','Primary source'],['secondary','Secondary source'],['family','Family testimony'],['other','Other']];
+    const aDocuments=(oState.documents||[]).filter(/** @h05-inline @brief Vybere přílohy deníku tohoto stromu. @returns {boolean} Shoda typu. */
+        oDoc=>oDoc.document_type==='journal_attachment');
+    const sOptions=aDocuments.map(/** @h05-inline @brief Vytvoří bezpečnou možnost přílohy. @returns {string} HTML volby. */
+        oDoc=>`<option value="${Number(oDoc.id)}" ${+oDoc.id===+oReview.document_id?'selected':''}>${fnEsc(oDoc.title)}</option>`).join('');
+    const bMissing=!!oReview.document_title&&!aDocuments.some(/** @h05-inline @brief Ověří dostupnost dřívější přílohy. @returns {boolean} Shoda. */
+        oDoc=>+oDoc.id===+oReview.document_id);
+    const hBody=openModal(fnTr('Parent link verification'),`<form class="hc-familytree-journal-form" data-parent-review>
+      <p><b>${fnEsc(relationshipLabel(oRelation.person1_id))} → ${fnEsc(relationshipLabel(oRelation.person2_id))}</b></p>
+      <p>${fnEsc(parentLinkStatusLabel(nRelationId))}</p>
+      ${oReview.reviewed_by?`<p>${fnEsc(fnTr('Last reviewed by'))}: ${fnEsc(oReview.reviewed_by)} · ${fnEsc(new Date(Number(oReview.reviewed_at)*1000).toLocaleString())}</p>`:''}
+      ${bMissing?`<p>${fnEsc(fnTr('Attachment file is missing.'))} ${fnEsc(oReview.document_title)}</p>`:''}
+      <fieldset class="hc-familytree-parent-review-fields" ${bEdit?'':'disabled'}>
+      <label>${fnEsc(fnTr('Verification status'))}<select name="status">${aStatuses.map(/** @h05-inline @brief Vytvoří volbu stavu. @returns {string} HTML. */
+        aItem=>`<option value="${aItem[0]}" ${sStatus===aItem[0]?'selected':''}>${fnEsc(fnTr(aItem[1]))}</option>`).join('')}</select></label>
+      <label>${fnEsc(fnTr('Source type'))}<select name="source_type">${aTypes.map(/** @h05-inline @brief Vytvoří volbu typu pramene. @returns {string} HTML. */
+        aItem=>`<option value="${aItem[0]}" ${sType===aItem[0]?'selected':''}>${fnEsc(fnTr(aItem[1]))}</option>`).join('')}</select></label>
+      <label>${fnEsc(fnTr('Source URL'))}<input name="source_url" type="url" maxlength="1024" value="${fnEsc(oReview.source_url||'')}"></label>
+      <label>${fnEsc(fnTr('Archive'))}<input name="archive" maxlength="255" value="${fnEsc(oReview.archive||'')}"></label>
+      <label>${fnEsc(fnTr('Register signature'))}<input name="signature" maxlength="128" value="${fnEsc(oReview.signature||'')}"></label>
+      <label>${fnEsc(fnTr('Image number'))}<input name="image_number" maxlength="64" value="${fnEsc(oReview.image_number||'')}"></label>
+      <label>${fnEsc(fnTr('Journal attachment'))}<select name="document_id"><option value="">—</option>${sOptions}</select></label>
+      <p data-review-document-open></p>
+      <label>${fnEsc(fnTr('Verification basis'))}<select name="reason_code">${aReasons.map(/** @h05-inline @brief Vytvoří lokalizovanou předvolbu důvodu. @returns {string} HTML. */
+        aItem=>`<option value="${aItem[0]}" ${(oReview.reason_code||'custom')===aItem[0]?'selected':''}>${fnEsc(fnTr(aItem[1]))}</option>`).join('')}</select></label>
+      <label><span data-review-reason-label>${fnEsc(fnTr(!oReview.reason_code||oReview.reason_code==='custom'?'Verification reason':'Additional note (optional)'))}</span><textarea name="reason" maxlength="4000">${fnEsc(oReview.reason||'')}</textarea></label>
+      <label data-review-confirm><input name="confirmed" type="checkbox"> ${fnEsc(fnTr('I have checked the evidence and confirm this parent link.'))}</label>
+      </fieldset>
+      <p>${fnEsc(fnTr('Personal knowledge may be confirmed without an attachment or citation. Other sources require a citation or journal attachment.'))} ${fnEsc(fnTr('Explicit confirmation and a reason are required to verify a link.'))}</p>
+      <details data-review-history><summary>${fnEsc(fnTr('Change history'))}</summary><div data-review-history-content></div></details>
+      <p data-review-error role="status" aria-live="polite"></p>
+      <div class="hc-familytree-form-actions"><button type="button" data-review-back>${fnEsc(fnTr('Cancel'))}</button>${bEdit?`<button type="submit" class="primary">${fnEsc(fnTr('Save'))}</button>`:''}</div></form>`,{closeOnBackdrop:false});
+    const hForm=hBody.querySelector('[data-parent-review]'),hError=hForm.querySelector('[data-review-error]');
+    hForm.querySelector('[data-review-back]').onclick=/** @h05-inline @brief Vrátí detail osoby. @returns {void} Návrat. */
+        ()=>personDetail(nPersonId);
+    const fnDocumentLink=/** @h05-inline @brief Aktualizuje chráněný odkaz na právě vybraný důkaz. @returns {void} Změna odkazu. */()=>{
+        const hTarget=hForm.querySelector('[data-review-document-open]');hTarget.replaceChildren();
+        const oDoc=aDocuments.find(/** @h05-inline @brief Najde zvolenou přílohu. @returns {boolean} Shoda. */oItem=>+oItem.id===+hForm.elements.document_id.value);
+        if(oDoc){const hLink=document.createElement('a');hLink.href=documentFileUrl(oDoc);hLink.target='_blank';hLink.rel='noopener noreferrer';hLink.textContent=fnTr('Open')+' – '+oDoc.title;hTarget.append(hLink);}
+    };
+    hForm.elements.document_id.onchange=fnDocumentLink;fnDocumentLink();
+    const hHistory=hForm.querySelector('[data-review-history]'),hHistoryContent=hForm.querySelector('[data-review-history-content]');
+    hHistory.ontoggle=/** @h05-inline @brief Načte historii posouzení jen po rozbalení. @returns {Promise<void>} Dokončení. */async ()=>{
+        if(!hHistory.open)return;
+        try{
+            const aHistory=await fnApi('/api/relationships/'+nRelationId+'/verification');
+            hHistoryContent.innerHTML=aHistory.map(/** @h05-inline @brief Vykreslí historii stavu a pramene. @returns {string} HTML. */
+                oEntry=>{const oData=oEntry.verification||{},aStatus=aStatuses.find(/** @h05-inline @brief Najde popisek stavu. @returns {boolean} Shoda. */aItem=>aItem[0]===oData.status);
+                return `<article class="hc-familytree-journal-item"><b>${fnEsc(fnTr(aStatus?.[1]||'Unverified'))}</b><small>${fnEsc(oEntry.actor_uid)} · ${fnEsc(new Date(Number(oEntry.created_at)*1000).toLocaleString())}</small><p>${fnEsc(oData.reason_code&&oData.reason_code!=='custom'?fnTr(aReasons.find(/** @h05-inline @brief Najde popisek důvodu. @returns {boolean} Shoda. */aItem=>aItem[0]===oData.reason_code)?.[1]||'Custom reason'):'')}${oData.reason_code&&oData.reason_code!=='custom'&&oData.reason?' · ':''}${fnEsc(oData.reason||'')}</p><p>${fnEsc([oData.archive,oData.signature,oData.image_number,oData.source_url,oData.document_title].filter(Boolean).join(' · '))}</p></article>`;
+                }).join('')||'—';
+        }catch(oError){hHistoryContent.textContent=oError.message;}
+    };
+    if(!bEdit)return;
+    const fnRequired=/** @h05-inline @brief Nastaví potvrzení a odůvodnění podle vybraného stavu. @returns {void} Změna formuláře. */()=>{
+        const bVerified=hForm.elements.status.value==='verified';
+        hForm.querySelector('[data-review-confirm]').hidden=!bVerified;
+        hForm.elements.confirmed.required=bVerified;
+        const bCustom=hForm.elements.reason_code.value==='custom';
+        hForm.elements.reason.required=bVerified&&bCustom;
+        hForm.querySelector('[data-review-reason-label]').textContent=fnTr(bCustom?'Verification reason':'Additional note (optional)');
+    };
+    hForm.elements.status.onchange=fnRequired;
+    hForm.elements.reason_code.onchange=/** @h05-inline @brief Nastaví typ osobního svědectví a povinnost poznámky. @returns {void} Aktualizace formuláře. */()=>{
+        if(hForm.elements.reason_code.value==='personal_knowledge')hForm.elements.source_type.value='family';
+        else if(['birth_certificate','register_record'].includes(hForm.elements.reason_code.value))hForm.elements.source_type.value='primary';
+        fnRequired();
+    };fnRequired();
+    hForm.onsubmit=/** @h05-inline @brief Odešle ruční posouzení a obnoví značky z nového serverového stavu. @returns {Promise<void>} Dokončení uložení. */async oEvent=>{
+        oEvent.preventDefault();if(!hForm.reportValidity()||nCurrent!==nTreeId)return;
+        const oData=Object.fromEntries(new FormData(hForm));oData.confirmed=hForm.elements.confirmed.checked;
+        const hButton=hForm.querySelector('[type=submit]');hButton.disabled=true;hError.textContent='';
+        try{await fnApi('/api/relationships/'+nRelationId+'/verification',{method:'PUT',body:JSON.stringify(oData)});
+            if(nCurrent===nTreeId){await selectTree(nTreeId);if(hBody.isConnected&&nCurrent===nTreeId)personDetail(nPersonId);}}
+        catch(oError){hError.textContent=oError.message;hButton.disabled=false;}
+    };
+}
+
+//*****************************************************************************
+/**
+ * @brief Zpracuje důkaz v uživatelském rozhraní FamilyTree.
+ * @param {number} nId7 Vstupní hodnota id; význam odpovídá zpracovávanému prvku nebo stavu.
+ * @returns {unknown} Hodnota použitá volající částí rozhraní.
+ */
+function relationshipEvidence(nId7) {
+    const aParents = oState.relationships.filter(/** @h05-inline
+ * @brief Rozhodne, zda záznam splňuje podmínku a má zůstat ve výsledku.
+ * @param {unknown} oRelation2 Hodnota oRelation2 předaná callbacku.
+ * @returns {boolean} Výsledná hodnota nebo dokončení callbacku.
+ */
+oRelation2 => oRelation2.type === 'parent' && +oRelation2.person2_id === +nId7);
+    if (!aParents.length)
+        return { kind: 'none', symbol: '·', label: fnTr("No parents are entered in this tree") };
+    const aStatus=aParents.map(/** @h05-inline @brief Vyhodnotí rodičovské vazby. @returns {string} Stav. */
+        oRelation=>parentLinkStatus(Number(oRelation.id)));
     if (aStatus.includes('challenged'))
         return { kind: 'challenged', symbol: '!', label: fnTr("Parent link is disputed") };
     if (aStatus.every(/** @h05-inline
@@ -3689,9 +3934,9 @@ function svgLink(sPath3, sKind, sLabel, oExtra = '') {
 }
 //*****************************************************************************
 /**
- * @brief Zpracuje connections v uživatelském rozhraní FamilyTree.
- * @param {unknown} aPoints Vstupní hodnota points; význam odpovídá zpracovávanému prvku nebo stavu.
- * @returns {unknown} Hodnota použitá volající částí rozhraní.
+ * @brief Vytvoří SVG spojnice rodin z aktuálních pozic karet. Přímé sourozenecké úseky jsou odlišeny od rodičovských větví.
+ * @param {Map} aPoints Mapa ID osob na souřadnice a rozměry karet.
+ * @returns {string} SVG značky spojnic; nemění pozice, data ani stav.
  */
 function familyConnections(aPoints) {
     const oByChild = new Map(), aPartners = [];
@@ -3878,9 +4123,8 @@ sId7 => aPoints.get(String(sId7)).cx + (oParentOffsets.get(sId7) || 0)).sort(/**
  */
 (oA9, oB9) => oA9 - oB9);
         const nParentCenter = (aParentAnchors[0] + aParentAnchors.at(-1)) / 2;
-        // The cards themselves join a sibling row. Connect the side ports at their
-        // vertical centers and drop the shared stem through a gap between cards.
-        const oAlignedSiblings = aChildren2.length > 1 && aChildren2.every(/** @h05-inline
+        // Přímé sourozenecké úseky mají vlastní barvu; společný svislý úsek zůstává rodičovskou větví.
+        const bAlignedSiblings = aChildren2.length > 1 && aChildren2.every(/** @h05-inline
  * @brief Ověří podmínku pro jednotlivý prvek kontrolované kolekce.
  * @param {unknown} oP11 Hodnota oP11 předaná callbacku.
  * @returns {boolean} Výsledná hodnota nebo dokončení callbacku.
@@ -3894,15 +4138,16 @@ oP11 => Math.abs(oP11.cy - aChildren2[0].cy) < 1) &&
  */
 (oP12, nIndex4) => oP12.left > aChildren2[nIndex4].right);
         const nGapIndex = Math.floor((aChildren2.length - 1) / 2);
-        const nBranchX = oAlignedSiblings ? (aChildren2[nGapIndex].right + aChildren2[nGapIndex + 1].left) / 2 : nChildCenter;
-        const sChildSegments = oAlignedSiblings ?
+        const nBranchX = bAlignedSiblings ? (aChildren2[nGapIndex].right + aChildren2[nGapIndex + 1].left) / 2 : nChildCenter;
+        const sSiblingSegments = bAlignedSiblings ?
             aChildren2.slice(1).map(/** @h05-inline
  * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
  * @param {unknown} oP13 Hodnota oP13 předaná callbacku.
  * @param {number} nIndex5 Hodnota nIndex5 předaná callbacku.
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
-(oP13, nIndex5) => `M ${aChildren2[nIndex5].right} ${oP13.cy} H ${oP13.left}`).join(' ') + ` M ${nBranchX} ${aChildren2[0].cy} V ${nChildY}` :
+(oP13, nIndex5) => `M ${aChildren2[nIndex5].right} ${oP13.cy} H ${oP13.left}`).join(' ') : '';
+        const sChildSegments = bAlignedSiblings ? `M ${nBranchX} ${aChildren2[0].cy} V ${nChildY}` :
             aChildren2.map(/** @h05-inline
  * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
  * @param {unknown} oP14 Hodnota oP14 předaná callbacku.
@@ -3910,7 +4155,8 @@ oP11 => Math.abs(oP11.cy - aChildren2[0].cy) < 1) &&
  */
 oP14 => `M ${oP14.cx} ${bChildrenAbove ? oP14.bottom : oP14.top} V ${nChildY}`).join(' ') +
                 (aChildren2.length > 1 ? ` M ${aChildren2[0].cx} ${nChildY} H ${aChildren2.at(-1).cx}` : '');
-        sMarkup += svgLink(sChildSegments, 'siblings', aChildren2.length > 1 ? `${fnTr("Siblings")}: ${sChildNames}. ${fnTr("Shared parents")}: ${sParentNames}` :
+        if(sSiblingSegments)sMarkup += svgLink(sSiblingSegments, 'siblings', `${fnTr("Siblings")}: ${sChildNames}. ${fnTr("Shared parents")}: ${sParentNames}`);
+        sMarkup += svgLink(sChildSegments, 'branch', aChildren2.length > 1 ? `${fnTr("Siblings")}: ${sChildNames}. ${fnTr("Shared parents")}: ${sParentNames}` :
             `${fnTr("Child")}: ${sChildNames}. ${fnTr("Parents")}: ${sParentNames}`);
         const bAligned = Math.abs(nBranchX - nParentCenter) < 1;
         sMarkup += svgLink(`M ${nBranchX} ${nChildY} V ${nParentY}${bAligned ? '' : ` H ${nParentCenter}`}`, 'branch', `${fnTr("Parent-child branch")}: ${sParentNames} → ${sChildNames}`);
@@ -7625,7 +7871,7 @@ oR55=>fnHtml`<div class="hc-familytree-row"><span>${oR55.type==='parent'?(+oR55.
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
 ()=>{const nX21=byId(+oR55.person1_id===nId27?oR55.person2_id:oR55.person1_id);return nX21?(nX21.given_name+' '+nX21.surname):''})())}</b><small>${docsFor('relation',oR55.id).length} ${fnTr("documents")
-    }</small></span>${oState.canEdit?fnHtml`<button data-del-rel="${oR55.id}">×</button>`:''}</div>`).join('')||fnLoc("<p>No relationships yet.</p>")}${
+    }</small></span>${oR55.type==='parent'?`<button type="button" data-parent-review-id="${Number(oR55.id)}" title="${fnEsc(fnTr('Parent link verification'))}">${fnEsc(parentLinkStatusLabel(Number(oR55.id)))}</button>`:''}${oState.canEdit?fnHtml`<button data-del-rel="${oR55.id}">×</button>`:''}</div>`).join('')||fnLoc("<p>No relationships yet.</p>")}${
     `<h4>${fnEsc(fnTr('Siblings'))}</h4>`+
     (aSiblings.length?aSiblings.map(/** @h05-inline
      * @brief Vytvoří odkaz na sourozence ze stejných rodičovských vazeb.
@@ -7671,7 +7917,7 @@ nX22=>fnHtml`<div class="hc-familytree-row"><span><b>${
  * @param {unknown} oE21 Hodnota oE21 předaná callbacku.
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
-async oE21=>{const hSibling=oE21.target.closest('[data-open-sibling]');if(hSibling)return personDetail(Number(hSibling.dataset.openSibling));if(oE21.target.closest('[data-person-open-tasks]'))return openResearchJournal('tasks',nId27);const hEdit=oE21.target.closest('[data-edit-doc]');
+async oE21=>{const hReview=oE21.target.closest('[data-parent-review-id]');if(hReview)return parentLinkVerificationForm(Number(hReview.dataset.parentReviewId),nId27);const hSibling=oE21.target.closest('[data-open-sibling]');if(hSibling)return personDetail(Number(hSibling.dataset.openSibling));if(oE21.target.closest('[data-person-open-tasks]'))return openResearchJournal('tasks',nId27);const hEdit=oE21.target.closest('[data-edit-doc]');
     if(hEdit)return docForm(oP32,oState.documents.find(/** @h05-inline
  * @brief Vyhledá první záznam splňující danou podmínku.
  * @param {number} nX23 Hodnota nX23 předaná callbacku.
@@ -8078,6 +8324,7 @@ function docForm(oP37,oDoc3=null){oDoc3=oDoc3||{};const oLinked=new Set(oDoc3.id
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
 nX31=>nX31.link_type+':'+nX31.target_id):['person:'+oP37.id]);
+    const nDocumentTree=nCurrent;
     openModal(oDoc3.id?fnTr("Edit document"):fnTr("Attach document"),
     fnHtml`<form id="hc-familytree-doc-form" class="hc-familytree-form"><div class="hc-familytree-grid"><label>Name<input name="title" value="${fnEsc(oDoc3.title)
     }" required></label><label>Type<select name="document_type">${['Rodný list','Oddací list','Úmrtní list','Křestní list','Sčítání lidu','Matrika','Fotografie','Dopis',
@@ -8090,8 +8337,8 @@ sX2=>fnHtml`<option value="${fnEsc(sX2)}" ${oDoc3.document_type===sX2?'selected'
     }</select></label><label>Document date<input name="document_date" value="${fnEsc(oDoc3.document_date)}"></label><label>Place<input name="place" value="${fnEsc(oDoc3.place)
     }"></label><label>Archive<input name="archive" value="${fnEsc(oDoc3.archive)}"></label><label>Archive reference<input name="signature" value="${fnEsc(oDoc3.signature)
     }"></label><label>Source / link<input name="source" value="${fnEsc(oDoc3.source)}"></label><label>MIME type<input name="mime_type" value="${fnEsc(oDoc3.mime_type)
-    }" placeholder="application/pdf"></label></div><label>File in Nextcloud<div class="hc-familytree-file-line"><input id="hc-familytree-file-path" name="file_path" value="${fnEsc(oDoc3.file_path)
-    }" placeholder="/Rodokmen/Dokumenty/list.pdf" required><button type="button" id="hc-familytree-pick-file">Choose from Files</button></div></label><label>Description<textarea name="description">${
+    }" placeholder="application/pdf"></label></div>${oDoc3.id?'':`<label>${fnEsc(fnTr('File source'))}<select id="hc-familytree-doc-source"><option value="computer">${fnEsc(fnTr('Upload from computer'))}</option><option value="nextcloud">${fnEsc(fnTr('Choose from Files'))}</option></select></label><div id="hc-familytree-doc-local"><label>${fnEsc(fnTr('Upload from computer'))}<input type="file" id="hc-familytree-doc-upload"></label><p class="hc-familytree-hint">${fnEsc(fnTr('Maximum 48 MiB per file.'))}</p></div>`}<div id="hc-familytree-doc-remote"><label>File in Nextcloud<div class="hc-familytree-file-line"><input id="hc-familytree-file-path" name="file_path" value="${fnEsc(oDoc3.file_path)
+    }" placeholder="/Rodokmen/Dokumenty/list.pdf" required><button type="button" id="hc-familytree-pick-file">Choose from Files</button></div></label></div><label>Description<textarea name="description">${
     fnEsc(oDoc3.description)}</textarea></label><fieldset class="hc-familytree-links"><legend>Link to people</legend>${
     oState.people.map(/** @h05-inline
  * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
@@ -8114,8 +8361,29 @@ nX33=>fnHtml`<label><input type="checkbox" data-link="event" value="${nX33.id}" 
  */
 nX34=>fnHtml`<label><input type="checkbox" data-link="relation" value="${nX34.id}" ${oLinked.has('relation:'+nX34.id)?'checked':''}> ${
     nX34.type==='partner'?fnTr("Union"):fnTr("Parent-child relationship")}: ${fnEsc(relationName(nX34))}</label>`).join('')||fnLoc("<p>Create a partnership first.</p>")
-    }</fieldset><p class="hc-familytree-hint">${fnEsc(fnTr("The selected file is copied to this family tree. The original remains in Nextcloud Files."))}</p>\
+    }</fieldset><p id="hc-familytree-doc-remote-hint" class="hc-familytree-hint">${fnEsc(fnTr("The selected file is copied to this family tree. The original remains in Nextcloud Files."))}</p>\
 <div class="hc-familytree-form-actions"><button type="button" data-close>Cancel</button><button class="primary">Save document</button></div></form>`);
+    const hForm=fnValue('hc-familytree-doc-form'),hSource=fnValue('hc-familytree-doc-source'),hUpload=fnValue('hc-familytree-doc-upload'),hPath=fnValue('hc-familytree-file-path'),hMime=hForm.elements.mime_type,hTitle=hForm.elements.title;
+    /** @brief Přepne zdroj souboru, povinná pole a popisek typu. @returns {void} Stav formuláře. */
+    const fnRefreshDocumentSource=()=>{
+      const bLocal=hSource?.value==='computer';
+      fnValue('hc-familytree-doc-remote').hidden=bLocal;
+      fnValue('hc-familytree-doc-remote-hint').hidden=bLocal;
+      hPath.required=!bLocal;hPath.disabled=bLocal;hMime.readOnly=bLocal;
+      if(hUpload){fnValue('hc-familytree-doc-local').hidden=!bLocal;hUpload.required=bLocal;hUpload.disabled=!bLocal;}
+      hMime.value=bLocal?(hUpload.files[0]?.type||''):'';
+    };
+    if(hSource){
+      hSource.onchange=fnRefreshDocumentSource;
+      /** @brief Doplní název a informativní MIME typ vybraného souboru. @returns {void} Stav formuláře. */
+      hUpload.onchange=()=>{
+        const oFile=hUpload.files[0];
+        if(oFile&&oFile.size>48*1024*1024){hUpload.value='';fnToast(fnTr('Attachment exceeds the 48 MiB limit.'),'warning');}
+        else if(oFile&&!hTitle.value.trim())hTitle.value=oFile.name;
+        fnRefreshDocumentSource();
+      };
+      fnRefreshDocumentSource();
+    }
     fnValue('hc-familytree-pick-file').onclick=/** @h05-inline
  * @brief Zpracuje událost přiřazenou příslušnému ovládacímu prvku.
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
@@ -8125,7 +8393,7 @@ nX34=>fnHtml`<label><input type="checkbox" data-link="relation" value="${nX34.id
  * @param {string} sPath5 Hodnota sPath5 předaná callbacku.
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
-sPath5=>{if(sPath5)fnValue('hc-familytree-file-path').value=Array.isArray(sPath5)?
+sPath5=>{if(sPath5&&hForm.isConnected&&(!hSource||hSource.value==='nextcloud'))hPath.value=Array.isArray(sPath5)?
     sPath5[0]:sPath5},false,null,true)}else fnToast(fnTr("File picker is unavailable; enter the path manually."),'error')};fnValue('hc-familytree-doc-form').onsubmit=/** @h05-inline
  * @brief Zpracuje událost přiřazenou příslušnému ovládacímu prvku.
  * @param {unknown} oE26 Hodnota oE26 předaná callbacku.
@@ -8138,8 +8406,26 @@ async oE26=>{oE26.preventDefault();
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
 nX35=>({type:nX35.dataset.link,id:+nX35.value}));
-    if(!oD7.links.length)return fnToast(fnTr("Link the document to at least one person, event, or union."),'error');await fnApi(oDoc3.id?'/api/documents/'+oDoc3.id:'/api/trees/'+nCurrent+'/documents',
-    {method:oDoc3.id?'PUT':'POST',body:JSON.stringify(oD7)});await selectTree(nCurrent);personDetail(+oP37.id)}}
+    if(!oD7.links.length)return fnToast(fnTr("Link the document to at least one person, event, or union."),'error');
+    if(nCurrent!==nDocumentTree)return;
+    let oBody=JSON.stringify(oD7);
+    if(hSource?.value==='computer'){
+      const oFile=hUpload.files[0];
+      if(!oFile)return fnToast(fnTr('Select files.'),'warning');
+      if(oFile.size>48*1024*1024)return fnToast(fnTr('Attachment exceeds the 48 MiB limit.'),'warning');
+      const oUpload=new FormData();delete oD7.file_path;delete oD7.mime_type;
+      oUpload.append('document_data',JSON.stringify(oD7));oUpload.append('attachment',oFile,oFile.name);oBody=oUpload;
+    }
+    const hButton=hForm.querySelector('button.primary'),sOriginal=hButton.textContent;
+    if(hButton.disabled)return;hButton.disabled=true;hButton.textContent=fnTr('Saving…');
+    let bSaved=false;
+    try{
+      await fnApi(oDoc3.id?'/api/documents/'+oDoc3.id:'/api/trees/'+nDocumentTree+'/documents',{method:oDoc3.id?'PUT':'POST',body:oBody});
+      bSaved=true;
+      if(nCurrent===nDocumentTree&&hForm.isConnected){await selectTree(nDocumentTree);if(nCurrent===nDocumentTree)personDetail(+oP37.id);}
+    }catch(oError){fnToast(oError.message,'error');}
+    finally{hButton.disabled=bSaved;hButton.textContent=sOriginal;}
+    }}
 //*****************************************************************************
 /**
  * @brief Zpracuje edit v uživatelském rozhraní FamilyTree.
@@ -8866,7 +9152,7 @@ async()=>{
 
 // Výzkumný deník je oddělen od genealogických faktů. Kandidáti nikdy nemění rodokmen automaticky.
 let sLastJournalTab='archive';
-const oJournalTabNames={archive:'Archiv P/F/Q',media:'Matriky a fotografie',tasks:'Úkoly',searches:'Deník hledání',evidence:'Nálezy a důkazy',proposals:'Návrhy a rozpory',history:'Historie změn',statistics:'Statistiky'};
+const oJournalTabNames={archive:'Archiv P/F/Q',media:'Matriky a fotografie',attachments:'Attachments',tasks:'Úkoly',searches:'Deník hledání',evidence:'Nálezy a důkazy',proposals:'Návrhy a rozpory',history:'Historie změn',statistics:'Statistiky'};
 const oJournalStatusNames={planned:'Plánováno',in_progress:'Probíhá',waiting_verify:'Čeká na ověření',done:'Hotovo',rejected:'Zamítnuto',no_result:'Nenalezeno',unverified:'Neověřeno',
     candidate:'Kandidát',found:'Nalezeno',transcribed:'Přepsáno',verified:'Ověřeno',pending:'Čeká na schválení',approved:'Schváleno',postponed:'Odloženo'};
 /**
@@ -9456,60 +9742,96 @@ async function exportResearchJournalFile(){
 }
 //*****************************************************************************
 /**
- * @brief Importuje výzkum výzkumný deník soubor v uživatelském rozhraní FamilyTree.
- * @returns {Promise<unknown>} Hodnota použitá volající částí rozhraní.
+ * @brief Otevře společný import originálních příloh a strukturovaných JSON záznamů deníku.
+ * @returns {Promise<void>} Vytvoří dialog; síťové zápisy probíhají až po potvrzení.
  */
 async function importResearchJournalFile(){
  if(!nCurrent||!oState?.canEdit)return;
- const nTreeId11=nCurrent,oTreeName=currentTreeName();
- openModal(fnTr("Import research journal")+' · '+oTreeName,fnHtml`<div class="hc-familytree-journal-import hc-familytree-transfer-dialog">
- <p>${fnTr("Imports only research tasks, searches, and candidate evidence. People, relationships, events, and existing assertions are not modified.")}</p>
- <label>${fnTr("Research journal file (JSON)")}<input id="hc-familytree-journal-import-file" type="file" accept=".json,application/json"></label>
- <p class="hc-familytree-hint">${fnTr("Preview comes first. Re-importing the same source safely skips existing entries. Imported evidence cannot automatically become verified.")}</p>
+ const nTreeId=nCurrent,sTreeName=currentTreeName();
+ const hBody=openModal(fnTr('Import research journal')+' · '+sTreeName,fnHtml`<div class="hc-familytree-journal-import hc-familytree-transfer-dialog">
+ <label>${fnEsc(fnTr('Type'))}<select id="hc-familytree-journal-import-mode"><option value="files">${fnEsc(fnTr('Import files as attachments'))}</option><option value="json">${fnEsc(fnTr('Research journal file (JSON)'))}</option></select></label>
+ <p id="hc-familytree-journal-import-intro"></p>
+ <label><span id="hc-familytree-journal-import-label">${fnEsc(fnTr('Add files'))}</span><input id="hc-familytree-journal-import-file" type="file" multiple></label>
+ <p id="hc-familytree-journal-import-hint" class="hc-familytree-hint"></p>
  <div id="hc-familytree-journal-import-status" class="hc-familytree-transfer-status" role="status" aria-live="polite"></div>
- <div class="hc-familytree-form-actions"><button type="button" data-close>${fnTr("Cancel")}</button><button type="button" id="hc-familytree-journal-import-preview">${fnTr("Preview file")
-    }</button><button type="button" id="hc-familytree-journal-import-apply" class="primary" disabled>${fnTr("Import reviewed records")}</button></div></div>`);
- const hInput=fnValue('hc-familytree-journal-import-file'),sStatus5=fnValue('hc-familytree-journal-import-status'),hPreviewButton2=fnValue('hc-familytree-journal-import-preview'),hApplyButton=fnValue('hc-familytree-journal-import-apply');
- let oApproved3=null;
- hInput.onchange=/** @h05-inline
- * @brief Zpracuje událost přiřazenou příslušnému ovládacímu prvku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-()=>{oApproved3=null;hApplyButton.disabled=true;sStatus5.textContent=''};
- hPreviewButton2.onclick=/** @h05-inline
- * @brief Zpracuje událost přiřazenou příslušnému ovládacímu prvku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-async()=>{
-  const oFile4=hInput.files?.[0];
-  if(!oFile4)return sStatus5.textContent=fnTr("Select a JSON file.");
-  if(oFile4.size>1024*1024||oFile4.size<2)return sStatus5.textContent=fnTr("File must be at most 1 MiB.");
-  hPreviewButton2.disabled=true;sStatus5.textContent=fnTr("Checking research journal…");
+ <div class="hc-familytree-form-actions"><button type="button" data-close>${fnEsc(fnTr('Cancel'))}</button><button type="button" id="hc-familytree-journal-import-preview">${fnEsc(fnTr('Preview file'))}</button><button type="button" id="hc-familytree-journal-import-apply" class="primary" disabled>${fnEsc(fnTr('Import files'))}</button></div></div>`,{closeOnBackdrop:false,closeOnEscape:false});
+ const hMode=hBody.querySelector('#hc-familytree-journal-import-mode'),hInput=hBody.querySelector('#hc-familytree-journal-import-file'),hStatus=hBody.querySelector('#hc-familytree-journal-import-status'),hPreview=hBody.querySelector('#hc-familytree-journal-import-preview'),hApply=hBody.querySelector('#hc-familytree-journal-import-apply');
+ const hIntro=hBody.querySelector('#hc-familytree-journal-import-intro'),hLabel=hBody.querySelector('#hc-familytree-journal-import-label'),hHint=hBody.querySelector('#hc-familytree-journal-import-hint');
+ let oApproved=null,bBusy=false;
+ /** @brief Ověří, že dialog stále patří otevřenému rodokmenu. @returns {boolean} Platnost kontextu, bez vedlejších účinků. */
+ function fnActive(){return hBody.isConnected&&nCurrent===nTreeId&&Boolean(oState?.canEdit);}
+ /** @brief Změní dostupnost ovládání během požadavku. @param {boolean} bValue Probíhá síťová operace. @returns {void} Mění stav prvků. */
+ function fnBusy(bValue){bBusy=bValue;hMode.disabled=bValue;hInput.disabled=bValue;hPreview.disabled=bValue;hApply.disabled=bValue||!oApproved;}
+ /** @brief Zobrazí seznam souborů a jejich velikosti, bez zápisu na server. @returns {void} Mění náhled a schválenou dávku. */
+ function fnPreviewFiles(){
+  oApproved=null;hStatus.replaceChildren();hApply.disabled=true;
+  const aFiles=Array.from(hInput.files||[]);if(!aFiles.length){hStatus.textContent=fnTr('Select files.');return;}
+  const hList=document.createElement('ul');let bValid=true;
+  for(const oFile of aFiles){const hItem=document.createElement('li');hItem.textContent=oFile.name+' · '+(oFile.size/1048576).toFixed(2)+' MiB';
+   if(oFile.size>48*1048576){bValid=false;hItem.textContent+=' — '+fnTr('Attachment exceeds the 48 MiB limit.');}hList.append(hItem);}
+  hStatus.append(hList);if(bValid){oApproved={mode:'files',files:aFiles};hApply.disabled=false;}
+ }
+ /** @brief Přepne typ importu a zruší předchozí výběr. @returns {void} Aktualizuje formulář. */
+ function fnMode(){
+  const bJson=hMode.value==='json';oApproved=null;hInput.value='';hInput.multiple=!bJson;
+  if(bJson)hInput.accept='.json,application/json';else hInput.removeAttribute('accept');
+  hLabel.textContent=fnTr(bJson?'Research journal file (JSON)':'Add files');
+  hIntro.textContent=fnTr(bJson?'Imports only research tasks, searches, and candidate evidence. People, relationships, events, and existing assertions are not modified.':'Files are stored as attachments without changing research records.');
+  hHint.textContent=fnTr(bJson?'Preview comes first. Re-importing the same source safely skips existing entries. Imported evidence cannot automatically become verified.':'Maximum 48 MiB per file.');
+  hPreview.hidden=!bJson;hApply.textContent=fnTr(bJson?'Import reviewed records':'Import files');hStatus.replaceChildren();fnBusy(false);
+ }
+ /** @brief Zkontroluje JSON na serveru a uloží potvrzovací otisk. @returns {Promise<void>} Síťový náhled, bez importu. */
+ async function fnPreviewJson(){
+  if(bBusy||!fnActive()||hMode.value!=='json')return;
+  oApproved=null;hApply.disabled=true;const oFile=hInput.files?.[0];
+  if(!oFile){hStatus.textContent=fnTr('Select a JSON file.');return;}
+  if(oFile.size>1048576||oFile.size<2){hStatus.textContent=fnTr('File must be at most 1 MiB.');return;}
+  fnBusy(true);hStatus.textContent=fnTr('Checking research journal…');
   try{
-   const oDocumentData2=JSON.parse(await oFile4.text());
-   if(!oDocumentData2||typeof oDocumentData2!=='object'||Array.isArray(oDocumentData2))throw Error(fnTr("File is not a valid JSON object."));
-   const oResult5=await fnApi('/api/trees/'+nTreeId11+'/journal/import/preview',{method:'POST',body:JSON.stringify({document:oDocumentData2})});
-   oApproved3={document:oDocumentData2,sha256:oResult5.sha256,file: oFile4};
-   sStatus5.innerHTML=fnHtml`<strong>${fnTr("Source collection")}: ${fnEsc(oResult5.source)}</strong><p>${fnTr("New")}: ${Number(oResult5.total_new)||0} · ${fnTr("Already present")}: ${
-    Number(oResult5.total_existing)||0}</p><p>${fnTr("Tasks")}: +${Number(oResult5.counts.tasks.new)||0} / ${Number(oResult5.counts.tasks.existing)||0} · ${fnTr("Searches")}: +${
-    Number(oResult5.counts.searches.new)||0} / ${Number(oResult5.counts.searches.existing)||0} · ${fnTr("Evidence")}: +${Number(oResult5.counts.evidence.new)||0} / ${
-    Number(oResult5.counts.evidence.existing)||0}</p><p>${fnEsc(oResult5.warning)}</p>`;
-   hApplyButton.disabled=!(Number(oResult5.total_new)>0);
-  }catch(oError24){oApproved3=null;sStatus5.textContent=oError24.message||fnTr("The import file is invalid.");hApplyButton.disabled=true}
-  finally{hPreviewButton2.disabled=false}
- };
- hApplyButton.onclick=/** @h05-inline
- * @brief Zpracuje událost přiřazenou příslušnému ovládacímu prvku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-async()=>{
-  if(!oApproved3||hInput.files?.[0]!==oApproved3.file)return;
-  hApplyButton.disabled=true;sStatus5.textContent=fnTr("Importing reviewed research entries…");
+   const oDocument=JSON.parse(await oFile.text());
+   if(!oDocument||typeof oDocument!=='object'||Array.isArray(oDocument))throw Error(fnTr('File is not a valid JSON object.'));
+   const oResult=await fnApi('/api/trees/'+nTreeId+'/journal/import/preview',{method:'POST',body:JSON.stringify({document:oDocument})});
+   if(!fnActive())return;
+   if(Number(oResult.total_new)>0)oApproved={mode:'json',document:oDocument,sha256:oResult.sha256,file:oFile};
+   hStatus.innerHTML=fnHtml`<strong>${fnEsc(fnTr('Source collection'))}: ${fnEsc(oResult.source)}</strong><p>${fnEsc(fnTr('New'))}: ${Number(oResult.total_new)||0} · ${fnEsc(fnTr('Already present'))}: ${Number(oResult.total_existing)||0}</p><p>${fnEsc(fnTr('Tasks'))}: +${Number(oResult.counts.tasks.new)||0} / ${Number(oResult.counts.tasks.existing)||0} · ${fnEsc(fnTr('Searches'))}: +${Number(oResult.counts.searches.new)||0} / ${Number(oResult.counts.searches.existing)||0} · ${fnEsc(fnTr('Evidence'))}: +${Number(oResult.counts.evidence.new)||0} / ${Number(oResult.counts.evidence.existing)||0}</p><p>${fnEsc(oResult.warning)}</p>`;
+  }catch(oError){oApproved=null;hStatus.textContent=oError.message||fnTr('The import file is invalid.');}finally{fnBusy(false);}
+ }
+ /** @brief Nahraje schválenou dávku jako samostatné originály a obnoví seznam příloh. @param {Array<File>} aFiles Vybrané soubory. @returns {Promise<void>} Síťové zápisy; chyby jednotlivých souborů zůstanou v dialogu. */
+ async function fnImportFiles(aFiles){
+  let nSaved=0;const aErrors=[];
+  for(const oFile of aFiles){
+   if(!fnActive())break;
+   hStatus.textContent=fnTr('Import files')+' · '+(nSaved+aErrors.length+1)+' / '+aFiles.length;
+   const oData=new FormData();oData.append('attachment',oFile,oFile.name);oData.append('target','');oData.append('description','');
+   try{await fnApi('/api/trees/'+nTreeId+'/journal/attachments',{method:'POST',body:oData});nSaved++;}
+   catch(oError){aErrors.push(oFile.name+': '+oError.message);}
+  }
+  // CZ: Obnoví data i po částečném úspěchu. Opakování dávky nikdy není automatické.
+  if(nCurrent===nTreeId&&nSaved){try{const oFresh=await fnApi('/api/trees/'+nTreeId);if(nCurrent===nTreeId){oState.documents=oFresh.documents;oState.documentLinks=oFresh.documentLinks;}}
+   catch(oError){aErrors.push(fnTr('The import was saved, but the tree could not be refreshed: ')+oError.message);}}
+  if(!fnActive())return;
+  hInput.value='';hStatus.textContent=fnTr('Saved.')+' · '+nSaved+' / '+aFiles.length;
+  if(aErrors.length){const hList=document.createElement('ul');for(const sError of aErrors){const hItem=document.createElement('li');hItem.textContent=sError;hList.append(hItem);}hStatus.append(hList);return;}
+  fnToast(fnTr('Saved.')+' · '+nSaved,'success');await openResearchJournal('attachments');
+ }
+ /** @brief Provede právě schválený import JSON nebo originálů. @returns {Promise<void>} Mění data výhradně přes autorizované API. */
+ async function fnApply(){
+  if(bBusy||!fnActive()||!oApproved||oApproved.mode!==hMode.value)return;
+  const oImport=oApproved;
+  if(oImport.mode==='json'&&hInput.files?.[0]!==oImport.file)return;
+  if(oImport.mode==='files'&&(hInput.files.length!==oImport.files.length||oImport.files.some((oFile,nIndex)=>hInput.files[nIndex]!==oFile)))return;
+  oApproved=null;fnBusy(true);
   try{
-   const oResult6=await fnApi('/api/trees/'+nTreeId11+'/journal/import/apply',{method:'POST',body:JSON.stringify({document:oApproved3.document,preview_sha256:oApproved3.sha256})});
-   closeModal();fnToast(fnTr("New entries imported: ")+oResult6.total_new, 'success');await openResearchJournal('tasks');
-  }catch(oError25){sStatus5.textContent=oError25.message||fnTr("Import failed.");hApplyButton.disabled=false}
- };
+   if(oImport.mode==='files'){await fnImportFiles(oImport.files);return;}
+   hStatus.textContent=fnTr('Importing reviewed research entries…');
+   const oResult=await fnApi('/api/trees/'+nTreeId+'/journal/import/apply',{method:'POST',body:JSON.stringify({document:oImport.document,preview_sha256:oImport.sha256})});
+   if(fnActive()){closeModal();fnToast(fnTr('New entries imported: ')+oResult.total_new,'success');await openResearchJournal('tasks');}
+  }catch(oError){hStatus.textContent=oError.message||fnTr('Import failed.');}
+  finally{fnBusy(false);}
+ }
+ /** @brief Při změně výběru zneplatní staré potvrzení a zobrazí seznam příloh. @returns {void} Aktualizuje dialog. */
+ function fnSelection(){oApproved=null;hApply.disabled=true;hStatus.replaceChildren();if(hMode.value==='files')fnPreviewFiles();}
+ hMode.onchange=fnMode;hInput.onchange=fnSelection;hPreview.onclick=fnPreviewJson;hApply.onclick=fnApply;fnMode();
 }
 //*****************************************************************************
 /**
@@ -9554,6 +9876,89 @@ async()=>{
 }
 //*****************************************************************************
 /**
+ * @brief Sestaví seznam cílů přílohy v daném deníku, bez změny stavu.
+ * @param {object} oJournal Úkoly, hledání a nálezy. @returns {Array} Volby cíle.
+ */
+function journalAttachmentTargets(oJournal){
+ const aTargets=[{value:'',label:fnTr('Unassigned')}];
+ for(const oTask of oJournal.tasks)aTargets.push({value:'task:'+oTask.id,label:fnTr('Research tasks')+' · '+oTask.title});
+ for(const oSearch of oJournal.searches)aTargets.push({value:'search:'+oSearch.id,label:fnTr('Search log')+' · '+String(oSearch.query_text||'').slice(0,100)});
+ for(const oEvidence of oJournal.evidence)aTargets.push({value:'evidence:'+oEvidence.id,label:fnTr('Archive finding')+' · '+[oEvidence.archive,oEvidence.signature,oEvidence.image_number].filter(Boolean).join(' · ')+' #'+oEvidence.id});
+ return aTargets;
+}
+/**
+ * @brief Vykreslí přílohy s volbou záznamu, náhledem a formulářem pro hromadný výběr.
+ * @param {object} oJournal Data deníku. @returns {string} HTML bez změny stavu.
+ */
+function journalAttachmentsView(oJournal){
+ const aTargets=journalAttachmentTargets(oJournal),aDocs=(oState.documents||[]).filter(oDoc=>oDoc.document_type==='journal_attachment');
+ const sOptions=aTargets.map(oTarget=>`<option value="${fnEsc(oTarget.value)}">${fnEsc(oTarget.label)}</option>`).join('');
+ const aRows=[];
+ for(const oDoc of aDocs){
+  const oLink=(oState.documentLinks||[]).find(oLink=>+oLink.document_id===+oDoc.id&&['task','search','evidence'].includes(oLink.link_type));
+  const sTarget=oLink?oLink.link_type+':'+oLink.target_id:'',sLabel=aTargets.find(oTarget=>oTarget.value===sTarget)?.label||fnTr('Unassigned');
+  const sUrl=fnEsc(OC.generateUrl('/apps/'+sAPP+'/api/documents/'+Number(oDoc.id)+'/file')),bPreview=['image/jpeg','image/png','image/gif','image/webp','application/pdf'].includes(oDoc.mime_type);
+  aRows.push(fnHtml`<article class="hc-familytree-journal-item"><div class="hc-familytree-journal-item-head"><strong>${fnEsc(oDoc.title)}</strong><small>${fnEsc(oDoc.mime_type||'')}</small></div><p>${fnEsc(oDoc.description||'')}</p><small>${fnEsc(sLabel)}</small>
+   <div class="hc-familytree-journal-actions">${bPreview?`<a href="${sUrl}" target="_blank" rel="noopener noreferrer">${fnEsc(fnTr('Open'))}</a>`:''}<a href="${sUrl}?download=1">${fnEsc(fnTr('Download file'))}</a>
+   ${oState.canEdit?`<button type="button" data-journal-attachment-edit="${Number(oDoc.id)}">${fnEsc(fnTr('Edit'))}</button><button type="button" data-journal-attachment-remove="${Number(oDoc.id)}">${fnEsc(fnTr('Remove'))}</button>`:''}</div></article>`);
+ }
+ return fnHtml`<div class="hc-familytree-journal-content"><div class="hc-familytree-journal-list">${aRows.join('')||`<p>${fnEsc(fnTr('No attachments yet.'))}</p>`}</div>
+ ${oState.canEdit?fnHtml`<form data-journal-attachment-form class="hc-familytree-journal-form"><h3>${fnEsc(fnTr('Add files'))}</h3>
+ <label>${fnEsc(fnTr('Add files'))}<input type="file" name="attachment" multiple required></label><p class="hc-familytree-hint">${fnEsc(fnTr('Maximum 48 MiB per file.'))}</p>
+ <label>${fnEsc(fnTr('Link to journal entry'))}<select name="target">${sOptions}</select></label>
+ <label>${fnEsc(fnTr('Description'))}<textarea name="description" maxlength="12000"></textarea></label>
+ <button class="primary" type="submit">${fnEsc(fnTr('Add files'))}</button></form>`:''}</div>`;
+}
+/**
+ * @brief Naváže akce příloh. Nahrává jednotlivé originály, při částečném neúspěchu obnoví seznam.
+ * @param {HTMLElement} hBody Dialog. @param {object} oJournal Data deníku.
+ * @param {number} nTreeId Zachycený rodokmen. @returns {void} Mění rozhraní a volá API.
+ */
+function activateJournalAttachments(hBody,oJournal,nTreeId){
+ const hForm=hBody.querySelector('[data-journal-attachment-form]');
+ const hStatus=hBody.querySelector('#hc-familytree-journal-status');
+ /** @brief Obnoví data a dialog, pouze pokud je stále otevřen tentýž rodokmen. @returns {Promise<void>} Načtení stavu. */
+ async function fnReload(){
+  if(nCurrent!==nTreeId)return;
+  const oFresh=await fnApi('/api/trees/'+nTreeId);
+  if(nCurrent!==nTreeId)return;
+  oState.documents=oFresh.documents;oState.documentLinks=oFresh.documentLinks;
+  if(hBody.isConnected&&sLastJournalTab==='attachments')await openResearchJournal('attachments');
+ }
+ if(hForm)hForm.onsubmit=async function(oEvent){
+  oEvent.preventDefault();const hButton=hForm.querySelector('button[type="submit"]');hButton.disabled=true;
+  const aFiles=Array.from(hForm.elements.attachment.files),sTarget=hForm.elements.target.value,sDescription=hForm.elements.description.value;const aErrors=[];let nSaved=0;
+  for(const oFile of aFiles){
+   if(nCurrent!==nTreeId)break;
+   if(oFile.size>48*1024*1024){aErrors.push(oFile.name+': '+fnTr('Attachment exceeds the 48 MiB limit.'));continue;}
+   const oData=new FormData();oData.append('attachment',oFile,oFile.name);oData.append('target',sTarget);oData.append('description',sDescription);
+   try{await fnApi('/api/trees/'+nTreeId+'/journal/attachments',{method:'POST',body:oData});nSaved++;}
+   catch(oError){aErrors.push(oFile.name+': '+oError.message);}
+  }
+  try{await fnReload();if(nSaved)fnToast(fnTr('Saved.')+' · '+nSaved,'success');}
+  catch(oError){aErrors.push(oError.message);}
+  if(aErrors.length)fnToast(aErrors.join('\n'),'error');hButton.disabled=false;
+ };
+ for(const hButton of hBody.querySelectorAll('[data-journal-attachment-remove]'))hButton.onclick=async function(){
+  if(!await fnConfirmDialog({title:fnTr('Remove document from the family tree?'),message:fnTr('Remove attachment from the journal?'),confirmLabel:fnTr('Remove'),cancelLabel:fnTr('Cancel'),danger:true}))return;
+  hButton.disabled=true;try{await fnApi('/api/documents/'+Number(hButton.dataset.journalAttachmentRemove),{method:'DELETE'});await fnReload();}catch(oError){hStatus.textContent=oError.message;hButton.disabled=false;}
+ };
+ for(const hButton of hBody.querySelectorAll('[data-journal-attachment-edit]'))hButton.onclick=function(){
+  const oDoc=(oState.documents||[]).find(oItem=>+oItem.id===+hButton.dataset.journalAttachmentEdit);if(!oDoc)return;
+  const oLink=(oState.documentLinks||[]).find(oLink=>+oLink.document_id===+oDoc.id&&['task','search','evidence'].includes(oLink.link_type));
+  const sTarget=oLink?oLink.link_type+':'+oLink.target_id:'';
+  const sOptions=journalAttachmentTargets(oJournal).map(oTarget=>`<option value="${fnEsc(oTarget.value)}" ${oTarget.value===sTarget?'selected':''}>${fnEsc(oTarget.label)}</option>`).join('');
+  const hEdit=openModal(fnTr('Edit'),fnHtml`<form data-journal-attachment-edit-form class="hc-familytree-journal-form"><label>${fnEsc(fnTr('Name'))}<input name="title" required maxlength="255" value="${fnEsc(oDoc.title)}"></label><label>${fnEsc(fnTr('Description'))}<textarea name="description" maxlength="12000">${fnEsc(oDoc.description||'')}</textarea></label><label>${fnEsc(fnTr('Link to journal entry'))}<select name="target">${sOptions}</select></label><div class="hc-familytree-form-actions"><button type="button" data-journal-attachment-back>${fnEsc(fnTr('Cancel'))}</button><button type="submit" class="primary">${fnEsc(fnTr('Save'))}</button></div><p role="status" data-journal-attachment-error></p></form>`);
+  hEdit.querySelector('[data-journal-attachment-back]').onclick=()=>openResearchJournal('attachments');
+  const hEditForm=hEdit.querySelector('[data-journal-attachment-edit-form]');
+  hEditForm.onsubmit=async function(oEvent){oEvent.preventDefault();const hSave=hEditForm.querySelector('button[type="submit"]');hSave.disabled=true;
+   try{await fnApi('/api/journal/attachments/'+oDoc.id,{method:'PUT',body:JSON.stringify(fnFormData(hEditForm))});await fnReload();if(nCurrent===nTreeId&&hEdit.isConnected)await openResearchJournal('attachments');}
+   catch(oError){hEdit.querySelector('[data-journal-attachment-error]').textContent=oError.message;hSave.disabled=false;}
+  };
+ };
+}
+
+/**
  * @brief Otevře výzkum výzkumný deník v uživatelském rozhraní FamilyTree.
  * @param {unknown} oTab9 Vstupní hodnota tab; význam odpovídá zpracovávanému prvku nebo stavu.
  * @param {number} nPersonId3 Vstupní hodnota personId; význam odpovídá zpracovávanému prvku nebo stavu.
@@ -9569,7 +9974,8 @@ async function openResearchJournal(oTab9=sLastJournalTab,nPersonId3=0){
   if(sLastJournalTab==='statistics')oStat2=await fnApi('/api/trees/'+nTreeId13+'/statistics');
   else if(!bIsLegacy)oJournal8=await fnApi('/api/trees/'+nTreeId13+'/journal');
  }catch(oError28){fnToast(oError28.message,'error');return}
- const oDisplay=bIsLegacy?legacyJournalView(sLastJournalTab):(sLastJournalTab==='statistics'?statisticsContent(oStat2):
+ if(nCurrent!==nTreeId13)return;
+ const oDisplay=sLastJournalTab==='attachments'?journalAttachmentsView(oJournal8):bIsLegacy?legacyJournalView(sLastJournalTab):(sLastJournalTab==='statistics'?statisticsContent(oStat2):
     fnHtml`<div class="hc-familytree-journal-content"><div class="hc-familytree-journal-list">${journalRows(sLastJournalTab,oJournal8)}</div>${journalFormFor(sLastJournalTab,oJournal8)}</div>`);
  const oBody6=openModal(fnTr("Research journal")+' · '+currentTreeName(),fnHtml`<div class="hc-familytree-journal"><div class="hc-familytree-journal-tabs" role="tablist">${
     Object.entries(oJournalTabNames).map(/** @h05-inline
@@ -9579,12 +9985,13 @@ async function openResearchJournal(oTab9=sLastJournalTab,nPersonId3=0){
  */
 ([sKey20,sLabel10])=>fnHtml`<button type="button" role="tab" data-journal-tab="${sKey20}" aria-selected="${sKey20===sLastJournalTab?'true':'false'}" class="${
     sKey20===sLastJournalTab?'active':''}">${fnTr(sLabel10)}</button>`).join('')}</div><div class="hc-familytree-journal-import-control">${
-    oState.canEdit?fnHtml`<button type="button" id="hc-familytree-journal-import-open">⬆ ${fnTr("Import research journal (JSON)")}</button>`:''
+    oState.canEdit?fnHtml`<button type="button" id="hc-familytree-journal-import-open">⬆ ${fnTr("Import research journal")}</button>`:''
     }<button type="button" id="hc-familytree-journal-export-open">⬇ ${fnTr("Export research journal (JSON)")}</button></div>${oDisplay
     }<div id="hc-familytree-journal-status" class="hc-familytree-transfer-status" role="status" aria-live="polite"></div></div>`,{closeOnBackdrop:false,closeOnEscape:false});
  if(bIsLegacy){activateLegacyJournal(oBody6,sLastJournalTab);if(nPersonId3){const hPicker=oBody6.querySelector('[data-legacy-person]');hPicker.value=String(nPersonId3);hPicker.dispatchEvent(new Event('change'))}}
  if(sLastJournalTab==='tasks')activateJournalTaskBrowser(oBody6,nPersonId3);
- if(!bIsLegacy&&sLastJournalTab!=='tasks'&&sLastJournalTab!=='statistics')activateJournalRecords(oBody6,sLastJournalTab,oJournal8);
+ if(sLastJournalTab==='attachments')activateJournalAttachments(oBody6,oJournal8,nTreeId13);
+ if(!bIsLegacy&&sLastJournalTab!=='attachments'&&sLastJournalTab!=='tasks'&&sLastJournalTab!=='statistics')activateJournalRecords(oBody6,sLastJournalTab,oJournal8);
  const hErrorStatus2=oBody6.querySelector('#hc-familytree-journal-status');
  oBody6.querySelectorAll('[data-journal-tab]').forEach(/** @h05-inline
  * @brief Zpracuje jeden prvek kolekce při průchodu záznamy.
@@ -9750,7 +10157,7 @@ function openSettingsDialog(){openModal(fnTr("Application settings"),
     }</p><label class="hc-familytree-touch-option"><input id="hc-familytree-legend-drag-toggle" type="checkbox" ${bAllowLegendDrag?'checked':''}> ${
     fnTr("Allow moving the legend anywhere in the workspace")}</label><p class="hc-familytree-hint">${
     fnTr("The legend can also be placed in unused sidebar or toolbar space. Its position is saved in this browser.")}</p><button id="hc-familytree-legend-reset" type="button">${
-    fnTr("Reset legend position")}</button></div><div class="hc-familytree-settings-card"><h3>${fnTr('Family navigation and person view')}</h3>
+    fnTr("Reset legend position")}</button></div>${relationshipColorsPanel(oTreePrefs.relationshipColors)}<div class="hc-familytree-settings-card"><h3>${fnTr('Family navigation and person view')}</h3>
  <label>${fnTr('Default navigation')}<select id="hc-ft-default-navigation">
  <option value="classic" ${oTreePrefs.viewMode==='radial'?'':'selected'}>${fnTr('Classic tree')}</option>
  <option value="radial" ${oTreePrefs.viewMode==='radial'?'selected':''}>${fnTr('Circular ancestors')}</option></select></label>
@@ -9840,6 +10247,7 @@ for(const [sControlId,sProperty] of [['hc-ft-radial-sectors','radialSectors'],['
  };
 }
 
+bindRelationshipColors(fnValue('hc-ft-relationship-colors'));
 const hLegacyReview=fnValue('hc-ft-open-legacy-review');
  if(hLegacyReview)hLegacyReview.onclick=()=>showLegacyApprovalDialog();
 const hOrderSetting=fnValue('hc-familytree-order-setting');

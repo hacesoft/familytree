@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /**
+ * 2026-12-12 / 1.5.5 – nahrávání a úprava příloh deníku.
  * @file Kód aplikace FamilyTree pro Nextcloud.
  * Maďarská notace proměnných: s = string, n = int/float,
  * b = bool, a = array, o = objekt nebo hodnota mixed,
@@ -241,6 +243,14 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
  * @param int $id Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
+    /** @brief Načte historii ověření rodičovské vazby.
+     * @param int $id ID vazby podle API. @return DataResponse Auditní záznamy.
+     */
+    #[NoAdminRequired] public function parentLinkHistory(int $id): DataResponse { return $this->oService->parentLinkHistory($id); }
+    /** @brief Uloží ruční ověření konkrétní rodičovské vazby.
+     * @param int $id ID vazby podle API. @return DataResponse Stav uložení.
+     */
+    #[NoAdminRequired] public function verifyParentLink(int $id): DataResponse { return $this->oService->verifyParentLink($id); }
     #[NoAdminRequired] public function deleteRelation(int $id): DataResponse { return $this->oService->deleteRelation($id); }
     /**
  * @brief Přidá životní událost k osobě.
@@ -259,6 +269,14 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
  * @param int $treeId Identifikátor rodokmenu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
+    /** @brief Nahraje přílohu deníku z formuláře; zapisuje pouze při právu editace.
+     * @param int $treeId ID rodokmenu. @return DataResponse Výsledek uložení.
+     */
+    #[NoAdminRequired] public function uploadJournalAttachment(int $treeId): DataResponse { return $this->oService->uploadJournalAttachment($treeId); }
+    /** @brief Upraví popis a přiřazení přílohy; nemění její bajty.
+     * @param int $id ID dokumentu. @return DataResponse Výsledek zápisu.
+     */
+    #[NoAdminRequired] public function editJournalAttachment(int $id): DataResponse { return $this->oService->editJournalAttachment($id); }
     #[NoAdminRequired] public function createTreeDocument(int $treeId): DataResponse { return $this->oService->createTreeDocument($treeId); }
     /**
  * @brief Upraví metadata a vazby existujícího dokumentu.

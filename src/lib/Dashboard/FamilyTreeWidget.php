@@ -1,4 +1,5 @@
 <?php
+/* 2026-12-12 / 1.6.4: Webové záhlaví používá barevný symbol; URL ikony pro klienty API zůstává zachována. */
 /* 2026-12-03 / 1.4.12: Stálé názvy zdrojů a aktuální závislost Core. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
 
 // Historie změn: 2026-11-29 / 1.4.11 – aktualizace cache vydání.
@@ -46,7 +47,7 @@ final class FamilyTreeWidget implements IWidget, IIconWidget {
     /** @brief Nastaví výchozí pozici widgetu v Dashboardu. @return int */
     public function getOrder(): int { return 20; }
 
-    /** @brief Vrátí CSS třídu schválené ikony widgetu. @return string */
+    /** @brief Vrátí CSS třídu barevného symbolu stromu ve webovém widgetu. @return string */
     public function getIconClass(): string { return 'icon-hc-familytree'; }
 
     /**

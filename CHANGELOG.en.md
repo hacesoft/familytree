@@ -1,3 +1,43 @@
+## 1.6.4 (2026-12-12)
+
+- Use the same color tree symbol in the Dashboard widget header, widget selector and favorite-tree shortcut. The installation icon remains unchanged.
+
+## 1.6.3 (2026-12-12)
+
+- Support the color tree symbol in alternative sidebar app menus with image icons. About and the approved installation SVG are unchanged.
+
+## 1.6.2 (2026-12-12)
+
+- Use the same native color tree symbol in the sidebar, Nextcloud app menu and About identity. The approved installation SVG, credits and other applications are unchanged.
+
+## 1.6.1 (2026-12-12)
+
+- Personal colors for parent links, sibling links, partnerships, shared branches and challenged links in Appearance settings. The palette is saved per signed-in user and applies to the legend and color printing. Defaults can be restored.
+
+## 1.6.0 (2026-12-12)
+
+- Stable ordering of people and relationships when loading a tree. Direct sibling lines are distinguished in orange in the chart, legend and colour print; parent links remain blue. Saved positions and genealogy data are unchanged. Suggestions: pagingred (#3, #7).
+
+## 1.5.9 (2026-12-12)
+
+- Attach documents directly from a computer (up to 48 MiB) or from Nextcloud Files. Original files are stored in private tree storage and included in full backups.
+
+## 1.5.8 (2026-12-12)
+
+- Fixed server error response types. Parent-link verification offers reason presets, optional notes and personal knowledge of the family without requiring an attachment or citation.
+
+## 1.5.7 (2026-12-12)
+
+- Manual parent-link verification with a citation or journal attachment, explicit confirmation, reason and change history. Imported assertions and full ZIP backup are preserved.
+
+## 1.5.6 (2026-12-12)
+
+- Research journal import accepts ordinary files as attachments; structured JSON import remains a separate mode.
+
+## 1.5.5 (2026-12-12)
+
+- Research journal: general attachments up to 48 MiB, optional links to tasks, searches or evidence, editable descriptions and full ZIP backup.
+
 ## 1.5.4 (2026-12-12)
 
 - Fixed the print scale label in all locales to avoid ambiguous format placeholders.
@@ -158,7 +198,7 @@
 
 ## 1.1.5 — 2026-11-10
 
-- New version-specific screenshot URLs (`01.png`, `02.png`, `03.png`) to request fresh Nextcloud App Store cache keys, preserving the exact image bytes.
+- New version-specific screenshot URLs (external screenshot URLs) to request fresh Nextcloud App Store cache keys, preserving the exact image bytes.
 - The first real UI screenshot now also serves as its own `small-thumbnail` for the catalog card.
 - Publish the three new files to GitHub `main` and verify their public URLs before registering the signed release; public gallery rendering remains independently unverified.
 - No changes to research findings import, the data schema, or approved icons.

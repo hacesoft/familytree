@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-12 / 1.5.8 – validace volitelného kódu odůvodnění; s text, n číslo, a pole, o objekt, b bool. */
+/* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /**
  * Historie změn: 2026-11-29 / 1.4.11 – ověření projekcí i při prázdné cílové tabulce.
+ * 2026-12-12 / 1.5.5 – validace vazeb příloh deníku v záloze.
  * @file Kód aplikace FamilyTree pro Nextcloud.
  * Maďarská notace proměnných: s = string, n = int/float,
  * b = bool, a = array, o = objekt nebo hodnota mixed,
@@ -101,17 +104,41 @@ function (string $sTable, mixed $sTargetId, mixed $nTreeId) use ($oOwnerTree): b
         }
         foreach ($aTables['hc_familytree_doc_links'] as $oRow) {
             $sType = $oRow['link_type'] ?? '';
-            $oTargets = ['person' => $aPeople, 'event' => $aEvents, 'relation' => $aRelations];
+            $oTargets = ['person' => $aPeople, 'event' => $aEvents, 'relation' => $aRelations, 'task'=>($aIds['hc_familytree_research_tasks']??[]), 'search'=>($aIds['hc_familytree_search_log']??[]), 'evidence'=>($aIds['hc_familytree_evidence']??[])];
             if (!self::nullableRef($oRow['document_id'] ?? null, $aDocuments, false) || !isset($oTargets[$sType])
-                || !self::nullableRef($oRow['target_id'] ?? null, $oTargets[$sType], false) || !$oSameTree('hc_familytree_documents', $oRow['document_id'], $oRow['tree_id']) || !$oSameTree(['person'=>'hc_familytree_people','event'=>'hc_familytree_events','relation'=>'hc_familytree_relations'][$sType], $oRow['target_id'], $oRow['tree_id'])) throw new \InvalidArgumentException('Invalid document link.');
+                || !self::nullableRef($oRow['target_id'] ?? null, $oTargets[$sType], false) || !$oSameTree('hc_familytree_documents', $oRow['document_id'], $oRow['tree_id']) || !$oSameTree(['person'=>'hc_familytree_people','event'=>'hc_familytree_events','relation'=>'hc_familytree_relations','task'=>'hc_familytree_research_tasks','search'=>'hc_familytree_search_log','evidence'=>'hc_familytree_evidence'][$sType], $oRow['target_id'], $oRow['tree_id'])) throw new \InvalidArgumentException('Invalid document link.');
         }
+        $aRelationRows=array_column($aTables['hc_familytree_relations'],null,'id');
+        $aDocumentRows=array_column($aTables['hc_familytree_documents'],null,'id');
+        $aReviewKeys=[];
         foreach ($aTables['hc_familytree_research'] as $oRow) {
             if (!isset($oRow['payload_json']) || !is_string($oRow['payload_json']) || !is_array(json_decode($oRow['payload_json'], true))) {
                 throw new \InvalidArgumentException('Corrupted research JSON in backup.');
             }
             $oKind = (string)($oRow['entity_type'] ?? '');
-            $oTarget = match ($oKind) { 'persons' => $aPeople, 'relationships' => $aRelations, 'events' => $aEvents, default => [] };
-            if (in_array($oKind,['persons','relationships','events'],true) && (!self::nullableRef($oRow['native_id'] ?? null, $oTarget) || (!empty($oRow['native_id']) && !$oSameTree(['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oKind], $oRow['native_id'], $oRow['tree_id'])))) throw new \InvalidArgumentException('Research record has invalid projection.');
+            $oTarget = match ($oKind) { 'persons' => $aPeople, 'relationships', 'parent_verification' => $aRelations, 'events' => $aEvents, default => [] };
+            if (in_array($oKind,['persons','relationships','events','parent_verification'],true) && (!self::nullableRef($oRow['native_id'] ?? null, $oTarget) || (!empty($oRow['native_id']) && !$oSameTree(['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','parent_verification'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oKind], $oRow['native_id'], $oRow['tree_id'])))) throw new \InvalidArgumentException('Research record has invalid projection.');
+            if($oKind==='parent_verification'){
+                $aVerification=json_decode($oRow['payload_json'],true);
+                $nRelation=$oRow['native_id']??null;
+                $aRelation=$nRelation===null?null:($aRelationRows[$nRelation]??null);
+                $nDocument=$aVerification['document_id']??null;
+                if($nDocument!==null&&!self::validId($nDocument))throw new \InvalidArgumentException('Invalid verification data.');
+                $aDocument=$nDocument===null?null:($aDocumentRows[$nDocument]??null);
+                $sKey=(string)$oRow['tree_id'].'/'.(string)($oRow['external_id']??'');
+                if(($oRow['origin_key']??'')!=='local_parent_verification'||isset($aReviewKeys[$sKey])||
+                    ($aRelation!==null&&(($aRelation['type']??'')!=='parent'||$aRelation['stable_id']!==($oRow['external_id']??'')))||
+                    ($aDocument!==null&&(!$oSameTree('hc_familytree_documents',$nDocument,$oRow['tree_id'])||($aDocument['document_type']??'')!=='journal_attachment'))||
+                    !in_array($aVerification['status']??null,['unverified','cited','verified','challenged'],true))throw new \InvalidArgumentException('Invalid verification data.');
+                $sReasonCode=$aVerification['reason_code']??'custom';
+                if(!in_array($sReasonCode,['custom','birth_certificate','register_record','other_document','personal_knowledge'],true)||
+                    ($sReasonCode==='personal_knowledge'&&($aVerification['source_type']??null)!=='family'))
+                    throw new \InvalidArgumentException('Invalid verification data.');
+                $aReviewKeys[$sKey]=true;
+                // Smazaný doklad je přípustný: historie zůstane, aktivní odkaz se při obnově zruší.
+                foreach(['source_type','source_url','archive','signature','image_number','reason','document_title','reviewed_by'] as $sField)
+                    if(!is_string($aVerification[$sField]??null))throw new \InvalidArgumentException('Invalid verification data.');
+            }
         }
         // v2 preserves every diary table. No v1 compatibility: only backups of the new schema are accepted.
         foreach (array_slice(self::TABLES,0,8) as $sTable) foreach ($aTables[$sTable] as $oRow) {
@@ -177,6 +204,7 @@ function (string $sTable, mixed $sTargetId, mixed $nTreeId) use ($oOwnerTree): b
         }
         foreach ($aTables['hc_familytree_documents'] as $oDoc) {
             $oP = trim((string)($oDoc['file_path'] ?? ''));
+            if (($oDoc['document_type']??'')==='journal_attachment' && (!self::safePath($oP) || filter_var($oP,FILTER_VALIDATE_URL) || !isset($oPaths[$oDoc['tree_id']][$oP]))) throw new \InvalidArgumentException('Attachment file is missing.');
             if ($oP !== '' && !filter_var($oP, FILTER_VALIDATE_URL) && !isset($oPaths[$oDoc['tree_id']][ltrim($oP,'/')])) {
                 throw new \InvalidArgumentException('The document file is missing from the backup: ' . $oP);
             }

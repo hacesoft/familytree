@@ -1,3 +1,7 @@
+/* 2026-12-12 / 1.6.2 – stejný barevný symbol stromu v levé liště a About; bez lokálních typových proměnných. */
+/* 2026-12-12 / 1.6.1 – osobní barvy spojnic a responzivní nastavení. CSS bez typových lokálních proměnných. */
+/* 2026-12-12 / 1.6.0 – odlišení sourozeneckých spojnic a jejich legendy; CSS bez typových lokálních proměnných. */
+/* 2026-12-12 / 1.5.7 – responzivní formulář ověření vazby; bez lokálních typových proměnných. */
 /* 2026-12-04 / 1.5.2 – styly volitelných tiskových prvků; CSS bez lokálních typových proměnných. */
 /* 2026-11-29 / 1.4.11 – aktualizace cache vydání. */
 /* 1.4.10 – společné rodičovské volby v obou formulářích; aktualizace cache. */
@@ -183,11 +187,11 @@
 .hc-familytree-connections { position: absolute; top: 0; left: 0; z-index: 1; max-width: none !important; overflow: visible; pointer-events: none; }
 .hc-familytree-connections path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .hc-familytree-link-line { pointer-events: none; }
-.hc-familytree-link.siblings .hc-familytree-link-line,
-.hc-familytree-link.branch .hc-familytree-link-line,
-.hc-familytree-link.parent .hc-familytree-link-line { stroke: #537bc9; stroke-width: 1.8; }
-.hc-familytree-link.partner .hc-familytree-link-line { stroke: #37a574; stroke-width: 1.8; }
-.hc-familytree-link.challenged .hc-familytree-link-line { stroke: #537bc9; stroke-dasharray: 7 6; }
+.hc-familytree-link.siblings .hc-familytree-link-line { stroke: var(--hc-ft-link-siblings,#c1802b); stroke-width: 1.8; }
+.hc-familytree-link.branch .hc-familytree-link-line { stroke: var(--hc-ft-link-branch,#537bc9); stroke-width: 1.8; }
+.hc-familytree-link.parent .hc-familytree-link-line { stroke: var(--hc-ft-link-parent,#537bc9); stroke-width: 1.8; }
+.hc-familytree-link.partner .hc-familytree-link-line { stroke: var(--hc-ft-link-partner,#37a574); stroke-width: 1.8; }
+.hc-familytree-link.challenged .hc-familytree-link-line { stroke: var(--hc-ft-link-challenged,#537bc9); stroke-dasharray: 7 6; }
 .hc-familytree-link-hit { stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: help; }
 .hc-familytree-link:hover .hc-familytree-link-line,
 .hc-familytree-link:focus-within .hc-familytree-link-line { stroke-width: 3.2; }
@@ -264,11 +268,11 @@
 .hc-familytree-legend div { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
 .hc-familytree-legend small { display: block; line-height: 1.4; opacity: .8; }
 .hc-familytree-legend-line { display: inline-block; flex: 0 0 33px; border-top: 2px solid; }
-.hc-familytree-legend-line.siblings { border-color: #537bc9; }
-.hc-familytree-legend-line.branch { border-color: #537bc9; }
-.hc-familytree-legend-line.parent { border-top-width: 2px; border-color: #537bc9; }
-.hc-familytree-legend-line.partner { border-color: #37a574; }
-.hc-familytree-legend-line.challenged { border-color: #537bc9; border-top-style: dashed; }
+.hc-familytree-legend-line.siblings { border-color: var(--hc-ft-link-siblings,#c1802b); }
+.hc-familytree-legend-line.branch { border-color: var(--hc-ft-link-branch,#537bc9); }
+.hc-familytree-legend-line.parent { border-top-width: 2px; border-color: var(--hc-ft-link-parent,#537bc9); }
+.hc-familytree-legend-line.partner { border-color: var(--hc-ft-link-partner,#37a574); }
+.hc-familytree-legend-line.challenged { border-color: var(--hc-ft-link-challenged,#537bc9); border-top-style: dashed; }
 .hc-familytree-selection-status:not([hidden]) ~ .hc-familytree-legend:not(.is-moved) { bottom: 66px; }
 .hc-familytree-marquee { position: absolute; z-index: 5; border: 1px solid #1269ad; background: #1269ad30; pointer-events: none; }
 .hc-familytree-marquee[hidden] { display: none !important; }
@@ -1310,3 +1314,37 @@
 .hc-ft-print-layout>label select{width:100%;min-width:0}
 .hc-ft-print-hint[hidden]{display:none!important}
 .hc-ft-print-dialog .hc-familytree-form-actions{flex-wrap:wrap}
+
+:where(.hc-familytree-app, .hc-familytree-core-dialog-body) .hc-familytree-parent-review-fields {display:grid;gap:12px;min-width:0;border:0;padding:0;margin:0;}
+:where(.hc-familytree-app, .hc-familytree-core-dialog-body) .hc-familytree-parent-review-fields [data-review-confirm]:not([hidden]) {display:flex;align-items:flex-start;gap:8px;}
+:where(.hc-familytree-app, .hc-familytree-core-dialog-body) .hc-familytree-parent-review-fields [data-review-confirm] input {width:auto;flex:none;}
+:where(.hc-familytree-app, .hc-familytree-core-dialog-body) [data-review-history-content] {overflow-wrap:anywhere;}
+:where(.hc-familytree-app, .hc-familytree-core-dialog-body) .hc-familytree-row > [data-parent-review-id] {flex:0 1 auto;min-width:0;max-width:48%;white-space:normal;overflow-wrap:anywhere;}
+
+.hc-familytree-settings-dialog .hc-ft-relationship-colors{border:0;padding:0;margin:0;min-inline-size:0;display:grid;gap:12px}
+.hc-familytree-settings-dialog .hc-ft-relationship-color-fields{display:grid;gap:8px;min-width:0}
+.hc-familytree-settings-dialog .hc-ft-relationship-color-fields label:not(.hc-familytree-touch-option){grid-template-columns:minmax(0,1fr) 64px;align-items:center;gap:8px;overflow-wrap:anywhere}
+.hc-familytree-settings-dialog .hc-ft-relationship-color-fields input[type=color]{width:64px;min-width:0;height:36px;margin:0;box-sizing:border-box}
+.hc-familytree-settings-dialog .hc-ft-relationship-color-actions{display:flex;flex-wrap:wrap;gap:8px}
+.hc-familytree-settings-dialog .hc-ft-relationship-color-actions button{white-space:normal;max-width:100%;margin:0}
+
+/* About je vlastněný Core; měníme pouze identitu FamilyTree, nikoliv kredity či režim viditelnosti. */
+#hc_familytree .hc-familytree-logo,
+#hc-familytree-about .hc-shared-app-core-about__identity::before {
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", emoji, sans-serif;
+    font-variant-emoji: emoji;
+    font-weight: normal;
+}
+#hc-familytree-about .hc-shared-app-core-about__identity > img {
+    display: none;
+}
+#hc-familytree-about .hc-shared-app-core-about__identity::before {
+    content: "🌳";
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    flex: none;
+    font-size: 36px;
+    line-height: 1;
+}

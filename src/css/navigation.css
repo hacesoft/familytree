@@ -1,0 +1,61 @@
+/* 2026-12-12 / 1.6.2 – barevná ikona FamilyTree v nabídce Nextcloud 35.
+ * Bez lokálních typových proměnných. Používáme stejný nativní symbol jako levá lišta.
+ * Selektory jsou omezené na přesnou cestu aplikace, nikoli název či jazyk menu.
+ * Při změně DOM Nextcloudu zůstane funkční původní navigační položka.
+ */
+/* Zrušit vnější masku pouze nad ikonou FamilyTree v záhlaví. */
+.app-menu__current-app-icon:has(> .app-menu__current-app-glyph[style*="/hc_familytree/"]) {
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+/* V menu dlaždic je identifikátorem skutečná navigační cesta aplikace. */
+.app-menu__current-app-glyph[style*="/hc_familytree/"],
+.app-item:is([href$="/apps/hc_familytree"], [href*="/apps/hc_familytree/"], [href*="/apps/hc_familytree?"]) .app-icon__img {
+    mask: none !important;
+    -webkit-mask: none !important;
+    background: none !important;
+    display: grid;
+    place-items: center;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", emoji, sans-serif;
+    font-variant-emoji: emoji;
+    font-weight: normal;
+    line-height: 1;
+}
+.app-menu__current-app-glyph[style*="/hc_familytree/"]::before {
+    content: "🌳";
+    font-size: calc(var(--default-grid-baseline, 4px) * 5);
+}
+.app-item:is([href$="/apps/hc_familytree"], [href*="/apps/hc_familytree/"], [href*="/apps/hc_familytree?"]) .app-icon__img::before {
+    content: "🌳";
+    font-size: var(--app-icon-icon-size, 28px);
+}
+
+/* 2026-12-12 / 1.6.3 – podpora alternativní postranní nabídky.
+ * Pouze navigační odkaz na FamilyTree s obrazovou ikonou. Původní odkaz,
+ * popisek, obsluha kliknutí a položky ostatních aplikací zůstávají zachovány.
+ */
+:is(#side-menu, .side-menu, .side-menu-apps, .side-menu-app, #appmenu, #app-menu, #nc-sidebar, .nc-sidebar, nav, [role="navigation"])
+a:is([href$="/apps/hc_familytree"], [href$="/apps/hc_familytree/"], [href*="/apps/hc_familytree/?"], [href*="/apps/hc_familytree?"]):has(img):not(:has(.app-icon__img))::before {
+    content: "🌳";
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin-inline-end: 8px;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", emoji, sans-serif;
+    font-variant-emoji: emoji;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 1;
+    filter: none !important;
+    mask: none !important;
+    -webkit-mask: none !important;
+    vertical-align: middle;
+}
+:is(#side-menu, .side-menu, .side-menu-apps, .side-menu-app, #appmenu, #app-menu, #nc-sidebar, .nc-sidebar, nav, [role="navigation"])
+a:is([href$="/apps/hc_familytree"], [href$="/apps/hc_familytree/"], [href*="/apps/hc_familytree/?"], [href*="/apps/hc_familytree?"]):has(img):not(:has(.app-icon__img)) :is(.side-menu-app-icon, .app-menu-entry__icon):has(img),
+:is(#side-menu, .side-menu, .side-menu-apps, .side-menu-app, #appmenu, #app-menu, #nc-sidebar, .nc-sidebar, nav, [role="navigation"])
+a:is([href$="/apps/hc_familytree"], [href$="/apps/hc_familytree/"], [href*="/apps/hc_familytree/?"], [href*="/apps/hc_familytree?"]):not(:has(.app-icon__img)) img {
+    display: none !important;
+}

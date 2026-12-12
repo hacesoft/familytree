@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /**
+ * 2026-12-12 / 1.5.5 – obnova vazeb příloh až po záznamech deníku.
  * @file Kód aplikace FamilyTree pro Nextcloud.
  * Historie změn: 2026-11-26 – ověření příloh při exportu a sdílené kopie při obnově.
  * Maďarská notace proměnných: s = string, n = int/float,
@@ -367,6 +369,9 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                     $oDest = 'Rodokmen/Fotografie/' . $oNewTree . '/'
                         . $oStableMaps[$oSourceTree][$aPhotoMatch[2]] . '/'
                         . $aPhotoMatch[3] . '/' . $aPhotoMatch[4];
+                } elseif (str_starts_with($oOriginal,'Rodokmen/Denik/')) {
+                    // CZ: Zachovat původní jméno a bezpečný samostatný adresář.
+                    $oDest = 'Rodokmen/Denik/' . hash('sha256',$oOriginal) . '/' . basename($oOriginal);
                 } elseif (str_starts_with($oOriginal,$sPrefix)) {
                     $oDest = 'Rodokmen/Import/' . $oNewTree . '/' . substr($oOriginal,strlen($sPrefix));
                 } else {
@@ -412,7 +417,7 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                     $oMaps[$sTable][$oOld] = $this->insert($sTable,$oRow);
                 }
             }
-            foreach (['hc_familytree_relations','hc_familytree_events','hc_familytree_documents','hc_familytree_doc_links','hc_familytree_research'] as $sTable) {
+            foreach (['hc_familytree_relations','hc_familytree_events','hc_familytree_documents','hc_familytree_research'] as $sTable) {
                 foreach ($aTables[$sTable] as $oRow) {
                     $oOld = (int)$oRow['id']; $oOldTree=(int)$oRow['tree_id'];
                     unset($oRow['id']); $oRow['tree_id']=$oMaps['hc_familytree_trees'][$oOldTree];
@@ -433,13 +438,14 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                             if ($sPortrait !== '' && isset($oPathMaps[$oOldTree][ltrim($sPortrait,'/')]))
                                 $oRow['source'] = $oPathMaps[$oOldTree][ltrim($sPortrait,'/')];
                         }
-                    } elseif ($sTable==='hc_familytree_doc_links') {
-                        $oRow['document_id']=$oMaps['hc_familytree_documents'][$oRow['document_id']];
-                        $oTarget=['person'=>'hc_familytree_people','event'=>'hc_familytree_events','relation'=>'hc_familytree_relations'][$oRow['link_type']];
-                        $oRow['target_id']=$oMaps[$oTarget][$oRow['target_id']];
                     } elseif ($sTable==='hc_familytree_research') {
-                        $oKind=['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oRow['entity_type']]??null;
+                        $oKind=['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','parent_verification'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oRow['entity_type']]??null;
                         if ($oKind && !empty($oRow['native_id'])) $oRow['native_id']=$oMaps[$oKind][$oRow['native_id']];
+                        if($oRow['entity_type']==='parent_verification'){
+                            $aVerification=json_decode((string)$oRow['payload_json'],true,512,JSON_THROW_ON_ERROR);
+                            $oRow['payload_json']=ResearchJournalService::json(ParentLinkVerification::restoreDocument($aVerification,$oMaps['hc_familytree_documents']??[]));
+                            $oRow['external_id']=$oStableMaps[$oOldTree][$oRow['external_id']]??$oRow['stable_id'];
+                        }
                         $sPath=(string)($oRow['media_path']??'');
                         if ($sPath!=='') $oRow['media_path']=$oPathMaps[$oOldTree][ltrim($sPath,'/')];
                     }
@@ -459,6 +465,17 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                     // References to tasks/evidence/proposals are fixed in the second pass.
                     $oMaps[$sTable][(int)$oOriginal['id']]=$this->insert($sTable,$oRow);
                 }
+            }
+            // CZ: Vazby dokumentů až po vytvoření osob i všech záznamů deníku.
+            foreach ($aTables['hc_familytree_doc_links'] as $aLink) {
+                $nOld=(int)$aLink['id'];$nOldTree=(int)$aLink['tree_id'];unset($aLink['id']);
+                $aLink['tree_id']=$oMaps['hc_familytree_trees'][$nOldTree];
+                $sOldStable=(string)$aLink['stable_id'];$aLink['stable_id']=ResearchJournalService::uid();
+                $oStableMaps[$nOldTree][$sOldStable]=$aLink['stable_id'];
+                $aLink['document_id']=$oMaps['hc_familytree_documents'][$aLink['document_id']];
+                $sTarget=['person'=>'hc_familytree_people','event'=>'hc_familytree_events','relation'=>'hc_familytree_relations','task'=>'hc_familytree_research_tasks','search'=>'hc_familytree_search_log','evidence'=>'hc_familytree_evidence'][$aLink['link_type']];
+                $aLink['target_id']=$oMaps[$sTarget][$aLink['target_id']];
+                $oMaps['hc_familytree_doc_links'][$nOld]=$this->insert('hc_familytree_doc_links',$aLink);
             }
             // Resolve cross-record stable references once all rows have been inserted.
             foreach (['hc_familytree_search_log'=>['task_uid'], 'hc_familytree_evidence'=>['task_uid'],
