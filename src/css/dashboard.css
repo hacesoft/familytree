@@ -12,7 +12,7 @@
  * názvy CSS tříd a proměnných jsou stabilní identifikátory veřejného rozhraní.
  */
 .icon-hc-familytree {
-    background-image: url('../img/app.svg') !important;
+    background-image: url('../img/app-color.svg') !important;
     background-size: contain !important;
     background-repeat: no-repeat !important;
     background-position: center !important;

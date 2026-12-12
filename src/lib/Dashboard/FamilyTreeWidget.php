@@ -55,7 +55,7 @@ final class FamilyTreeWidget implements IWidget, IIconWidget {
      */
     public function getIconUrl(): string {
         return $this->oUrl->getAbsoluteURL(
-            $this->oUrl->imagePath(Application::APP_ID, 'app.svg')
+            $this->oUrl->imagePath(Application::APP_ID, 'app-color.svg')
         );
     }
 

@@ -25,8 +25,8 @@
     const sAppUrl = OC.generateUrl('/apps/hc_familytree/');
     // CZ: Používáme originální schválenou ikonu, ne systémový placeholder.
     const sIconUrl = typeof OC.filePath === 'function'
-        ? OC.filePath(sApp, 'img', 'app.svg')
-        : OC.generateUrl('/apps/hc_familytree/img/app.svg');
+        ? OC.filePath(sApp, 'img', 'app-color.svg')
+        : OC.generateUrl('/apps/hc_familytree/img/app-color.svg');
 
     /**
      * @brief Sestaví interní odkaz na povolený strom a případně osobu.
