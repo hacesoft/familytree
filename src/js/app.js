@@ -3827,6 +3827,14 @@ oOther => oRoute.lo <= oOther.hi + 28 && oRoute.hi >= oOther.lo - 28))
 (oRoute3, nIndex3) => oRoute3.parentOffsets.set(sId6, (nIndex3 - (oUses.length - 1) / 2) * 18));
     }
     let sMarkup = '';
+    // Lookups for the sibling-line check below.
+    const oIdOfPoint = new Map([...aPoints].map(([sId, oPt]) => [oPt, String(sId)]));
+    const oPartnersOf = new Map();
+    for (const oRelP of aPartners) {
+        const sA = String(oRelP.person1_id), sB = String(oRelP.person2_id);
+        oPartnersOf.set(sA, [...(oPartnersOf.get(sA) || []), sB]);
+        oPartnersOf.set(sB, [...(oPartnersOf.get(sB) || []), sA]);
+    }
     for (const { family: oFamily3, children: aChildren2, parents: aParents4, lane: nLane, parentOffsets: oParentOffsets } of aRoutes) {
         const sParentNames = oFamily3.parents.map(relationshipLabel).join(' + ');
         const sChildNames = oFamily3.children.map(relationshipLabel).join(', ');
@@ -3878,40 +3886,25 @@ sId7 => aPoints.get(String(sId7)).cx + (oParentOffsets.get(sId7) || 0)).sort(/**
  */
 (oA9, oB9) => oA9 - oB9);
         const nParentCenter = (aParentAnchors[0] + aParentAnchors.at(-1)) / 2;
-        // The cards themselves join a sibling row. Connect the side ports at their
-        // vertical centers and drop the shared stem through a gap between cards.
-        const oAlignedSiblings = aChildren2.length > 1 && aChildren2.every(/** @h05-inline
- * @brief Ověří podmínku pro jednotlivý prvek kontrolované kolekce.
- * @param {unknown} oP11 Hodnota oP11 předaná callbacku.
- * @returns {boolean} Výsledná hodnota nebo dokončení callbacku.
- */
-oP11 => Math.abs(oP11.cy - aChildren2[0].cy) < 1) &&
-            aChildren2.slice(1).every(/** @h05-inline
- * @brief Ověří podmínku pro jednotlivý prvek kontrolované kolekce.
- * @param {unknown} oP12 Hodnota oP12 předaná callbacku.
- * @param {number} nIndex4 Hodnota nIndex4 předaná callbacku.
- * @returns {boolean} Výsledná hodnota nebo dokončení callbacku.
- */
-(oP12, nIndex4) => oP12.left > aChildren2[nIndex4].right);
-        const nGapIndex = Math.floor((aChildren2.length - 1) / 2);
-        const nBranchX = oAlignedSiblings ? (aChildren2[nGapIndex].right + aChildren2[nGapIndex + 1].left) / 2 : nChildCenter;
-        const sChildSegments = oAlignedSiblings ?
-            aChildren2.slice(1).map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oP13 Hodnota oP13 předaná callbacku.
- * @param {number} nIndex5 Hodnota nIndex5 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-(oP13, nIndex5) => `M ${aChildren2[nIndex5].right} ${oP13.cy} H ${oP13.left}`).join(' ') + ` M ${nBranchX} ${aChildren2[0].cy} V ${nChildY}` :
-            aChildren2.map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oP14 Hodnota oP14 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-oP14 => `M ${oP14.cx} ${bChildrenAbove ? oP14.bottom : oP14.top} V ${nChildY}`).join(' ') +
-                (aChildren2.length > 1 ? ` M ${aChildren2[0].cx} ${nChildY} H ${aChildren2.at(-1).cx}` : '');
-        sMarkup += svgLink(sChildSegments, 'siblings', aChildren2.length > 1 ? `${fnTr("Siblings")}: ${sChildNames}. ${fnTr("Shared parents")}: ${sParentNames}` :
+        // Bus style: every child drops to a rail and one stem runs from the parents'
+        // centre (straight when the parents are centred over the children).
+        const nBranchX = Math.max(aChildren2[0].cx, Math.min(aChildren2.at(-1).cx, nParentCenter));
+        const sChildSegments = aChildren2.map(oP14 => `M ${oP14.cx} ${bChildrenAbove ? oP14.bottom : oP14.top} V ${nChildY}`).join(' ') +
+            (aChildren2.length > 1 ? ` M ${aChildren2[0].cx} ${nChildY} H ${aChildren2.at(-1).cx}` : '');
+        sMarkup += svgLink(sChildSegments, 'branch', aChildren2.length > 1 ? `${fnTr("Siblings")}: ${sChildNames}. ${fnTr("Shared parents")}: ${sParentNames}` :
             `${fnTr("Child")}: ${sChildNames}. ${fnTr("Parents")}: ${sParentNames}`);
+        // Neighbouring siblings are also joined card to card - but never behind anyone
+        // other than these two siblings and their partners.
+        if (aChildren2.length > 1) {
+            const sSiblingLine = aChildren2.slice(1).map((oSib, nSib) => {
+                const oPrevSib = aChildren2[nSib];
+                const oAllowed = new Set([oIdOfPoint.get(oSib), oIdOfPoint.get(oPrevSib)].flatMap(sId => [sId, ...(oPartnersOf.get(sId) || [])]));
+                const bBlocked = [...aPoints].some(([sId, oPt]) => !oAllowed.has(String(sId)) && oPt.top < oSib.cy && oPt.bottom > oSib.cy && oPt.left < oSib.left && oPt.right > oPrevSib.right);
+                return !bBlocked && Math.abs(oSib.cy - oPrevSib.cy) < 1 && oSib.left > oPrevSib.right ? `M ${oPrevSib.right} ${oSib.cy} H ${oSib.left}` : '';
+            }).filter(Boolean).join(' ');
+            if (sSiblingLine)
+                sMarkup += svgLink(sSiblingLine, 'siblings', `${fnTr("Siblings")}: ${sChildNames}. ${fnTr("Shared parents")}: ${sParentNames}`);
+        }
         const bAligned = Math.abs(nBranchX - nParentCenter) < 1;
         sMarkup += svgLink(`M ${nBranchX} ${nChildY} V ${nParentY}${bAligned ? '' : ` H ${nParentCenter}`}`, 'branch', `${fnTr("Parent-child branch")}: ${sParentNames} → ${sChildNames}`);
         for (const sId8 of oFamily3.parents) {
