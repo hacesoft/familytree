@@ -47,7 +47,7 @@ public function __construct(private IRequest $oRequest,private IDBConnection $oD
  * @param array $aWhere Vstupní parametr „where“ pro operaci rows.
  * @return array Strukturované výsledky operace; u volitelného návratu může být null.
  */
- private function rows(string $sTable,array $aWhere=[]):array{$oQ=$this->oDb->getQueryBuilder();$oQ->select('*')->from($sTable);foreach($aWhere as $nK=>$oV)$oQ->andWhere($oQ->expr()->eq($nK,$oQ->createNamedParameter($oV)));return $oQ->executeQuery()->fetchAllAssociative();}
+ private function rows(string $sTable,array $aWhere=[],bool $bById=false):array{$oQ=$this->oDb->getQueryBuilder();$oQ->select('*')->from($sTable);foreach($aWhere as $nK=>$oV)$oQ->andWhere($oQ->expr()->eq($nK,$oQ->createNamedParameter($oV)));if($bById)$oQ->orderBy('id','ASC');return $oQ->executeQuery()->fetchAllAssociative();}
  /**
  * @brief Vyhledá jeden záznam podle číselného ID a vrátí null, pokud neexistuje.
  * @param string $sTable Název databázové tabulky.
@@ -581,8 +581,8 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if(!$this->can($nId))return $this->deny();
    $oTree=$this->row('hc_familytree_trees',$nId);
    $oResearch=$this->oResearch->records($nId);
-   $aRelations=$this->oResearch->visibleRelations($this->rows('hc_familytree_relations',['tree_id'=>$nId]),$oResearch);
-   return new DataResponse(['tree'=>$oTree,'people'=>$this->rows('hc_familytree_people',['tree_id'=>$nId]),
+   $aRelations=$this->oResearch->visibleRelations($this->rows('hc_familytree_relations',['tree_id'=>$nId],true),$oResearch);
+   return new DataResponse(['tree'=>$oTree,'people'=>$this->rows('hc_familytree_people',['tree_id'=>$nId],true),
     'relationships'=>$aRelations,'events'=>$this->rows('hc_familytree_events',['tree_id'=>$nId]),
     'documents'=>$this->rows('hc_familytree_documents',['tree_id'=>$nId]),
     'documentLinks'=>$this->rows('hc_familytree_doc_links',['tree_id'=>$nId]),'research'=>$oResearch,
