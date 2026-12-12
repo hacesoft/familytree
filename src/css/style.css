@@ -1,3 +1,4 @@
+/* 2026-12-04 / 1.5.2 – styly volitelných tiskových prvků; CSS bez lokálních typových proměnných. */
 /* 2026-11-29 / 1.4.11 – aktualizace cache vydání. */
 /* 1.4.10 – společné rodičovské volby v obou formulářích; aktualizace cache. */
 /* 1.4.9 – výběr společných rodičů sourozence. */
@@ -1286,3 +1287,26 @@
 .hc-familytree-settings-dialog .hc-ft-radial-custom-colors input[type=color]{display:block;width:100%;max-width:100%;min-height:38px;box-sizing:border-box;margin:0}
 @container (max-width:650px){.hc-familytree-settings-dialog .hc-familytree-settings-panel{grid-template-columns:minmax(0,1fr)}}
 @container (max-width:380px){.hc-familytree-settings-dialog .hc-ft-radial-custom-colors{grid-template-columns:minmax(0,1fr)}}
+
+/* 2026-12-04 / 1.5.0 – tiskové sestavy. CSS identifikátory nejsou programové proměnné. */
+.hc-ft-print-dialog {display:grid;gap:12px;min-width:0}
+.hc-ft-print-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.hc-ft-print-fields label {display:grid;gap:5px;min-width:0}
+.hc-ft-print-fields select {width:100%;min-width:0}
+.hc-ft-print-preview {display:grid;place-items:center;min-width:0;background:var(--color-background-dark,#777);padding:12px;border:1px solid var(--color-border,#777);border-radius:8px}
+.hc-ft-print-preview>svg {display:block;width:auto;max-width:100%;height:auto;max-height:58vh;background:#fff;box-shadow:0 2px 6px #0003}
+.hc-ft-print-warning {padding:8px;border-inline-start:3px solid #d88a21;margin:0}
+.hc-ft-print-warning[hidden]{display:none!important}
+.hc-ft-print-dialog .hc-familytree-form-actions {margin:0;padding:8px 0;min-width:0;box-sizing:border-box}
+
+/* 2026-12-04 / 1.5.1 – seskupené nastavení ořezu a rozměrů tisku. CSS bez programových proměnných. */
+.hc-ft-print-layout {min-inline-size:0;display:grid;gap:8px;margin:0;padding:10px 12px;border:1px solid var(--color-border,#777);border-radius:8px}
+.hc-ft-print-layout legend {padding:0 6px;font-weight:600}
+.hc-ft-print-crop {display:flex;align-items:center;gap:8px;min-width:0}
+.hc-ft-print-layout .hc-ft-print-fields input {width:100%;min-width:0;box-sizing:border-box}
+.hc-ft-print-hint {margin:0;color:var(--color-text-maxcontrast,#777);font-size:.9em}
+
+.hc-ft-print-layout>label:not(.hc-ft-print-crop){display:grid;gap:5px;min-width:0}
+.hc-ft-print-layout>label select{width:100%;min-width:0}
+.hc-ft-print-hint[hidden]{display:none!important}
+.hc-ft-print-dialog .hc-familytree-form-actions{flex-wrap:wrap}

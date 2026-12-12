@@ -1,3 +1,27 @@
+## 1.5.4 (2026-12-12)
+
+- Fixed the print scale label in all locales to avoid ambiguous format placeholders.
+- Updated external App Store and documentation screenshot links without bundling images.
+
+## 1.5.3 (2026-12-04)
+
+- The temporary print tab closes automatically after the browser print dialog ends, including cancellation; the main tree and its preview stay open. Printed layout is unchanged.
+
+## 1.5.2 (2026-12-04)
+
+- Print reports moved from the top toolbar to the left tree tools menu (⋯); also available in the mobile menu.
+- Classic printing preserves card appearance, photos and avatars, verification marks and generation/branch labels. Optional simplified style. Automatic cropping is off by default.
+
+## 1.5.1 (2026-12-04)
+
+- Optional automatic cropping of empty chart space, manual margins (0–40 mm) and chart size (25–100%); shared preview and print layout, without changing paper size or data.
+
+## 1.5.0 (2026-12-04)
+
+- Added print reports for the current classic family tree and circular ancestor chart: vector preview, A4–A0, portrait or landscape, color or black and white.
+- Print or save PDF through the browser; the entire chart is fitted to a single sheet. Warns when text may be too small. No server upload or changes to family tree data.
+- The first printing release uses names and life years (classic chart), without photographs; circular charts retain the current generation, color and rotation settings.
+
 ## 1.4.12 (2026-12-03)
 
 - Grouped settings into responsive, clearly aligned sections; existing preference keys and saved values are unchanged.

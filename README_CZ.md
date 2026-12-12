@@ -14,13 +14,17 @@
 - **Osobní nastavení:** volba úvodního rodokmenu a osoby, barvy a natočení kruhu, widget na nástěnce s posledními změnami.
 - **Pohodlné používání:** rozhraní pro počítače i mobilní zařízení a podpora více jazyků.
 
+- **Tiskové sestavy:** vektorový tisk klasického i kruhového rodokmenu, A4–A0, barevně či černobíle, PDF přes prohlížeč. Viz [návod k tisku](docs/cz/ZOBRAZENI_LISTA_LEGENDA.md#tiskové-sestavy).
+
 ## Snímky obrazovky
 
-![Přehled rodokmenu](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/01.png)
+![Přehled rodokmenu](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/01_1.png)
 
 ![Výzkumný deník](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/02.png)
 
 ![Matriky a fotografie](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/03.png)
+
+![Další pohled na aplikaci](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/20.png)
 
 ## Jak začít
 

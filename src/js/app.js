@@ -1,3 +1,8 @@
+/* 2026-12-12 / 1.5.4 – popisek měřítka bez nejednoznačného printf parametru. Předpony: h DOM, o objekt, a pole, n číslo, s řetězec, b bool, fn funkce. */
+/* 2026-12-04 / 1.5.3 – pomocná tisková karta se zavře po ukončení systémového tisku. Předpony: h DOM, o objekt, a pole, n číslo, s řetězec, b bool, fn funkce. */
+/* 2026-12-04 / 1.5.2 – tisk skutečných karet, volitelný ořez a tisk v levé nabídce rodokmenu. Předpony: h DOM, o objekt, a pole, n číslo, s řetězec, b bool, fn funkce. */
+/* 2026-12-04 / 1.5.1 – volitelný ořez grafu, okraje a měřítko tisku. Předpony: o objekt, h prvek, n číslo, a pole, b bool, s řetězec, fn funkce. */
+/* 2026-12-04 / 1.5.0 – vektorové tiskové sestavy, pouze lokální výstup. Předpony: o objekt, h prvek, n číslo, a pole, b bool, s řetězec, fn funkce. */
 /* 2026-12-03 / 1.4.12: Tematické nastavení a per-app About. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
 /* 2026-12-03 / 1.4.12: Stálé názvy zdrojů a aktuální závislost Core. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
 /* 2026-11-29 / 1.4.11 – aktualizace cache vydání. */
@@ -2256,7 +2261,37 @@ const oCzechCatalog=/* CS_CATALOG_START */{
   "Already recorded parents": "Již evidovaní rodiče",
   "Other people": "Ostatní osoby",
   "Select at least one known shared parent. Leave the other unknown or add later. Existing parent links are never removed.": "Vyberte alespoň jednoho známého společného rodiče. Druhého ponechte neznámého nebo jej doplňte později. Dosavadní rodičovské vazby se nikdy nemažou.",
-  "One known shared parent does not establish whether the siblings are full or half siblings.": "Jeden známý společný rodič ještě neurčuje, zda jde o plnorodé nebo polorodé sourozence."
+  "One known shared parent does not establish whether the siblings are full or half siblings.": "Jeden známý společný rodič ještě neurčuje, zda jde o plnorodé nebo polorodé sourozence.",
+  "Print reports": "Tiskové sestavy",
+  "Print family tree": "Tisk rodokmenu",
+  "Print / save PDF": "Tisk / uložit PDF",
+  "Paper size": "Formát papíru",
+  "Page orientation": "Orientace stránky",
+  "Landscape": "Na šířku",
+  "Portrait orientation": "Na výšku",
+  "Print colors": "Barevnost tisku",
+  "Color": "Barevně",
+  "Black and white": "Černobíle",
+  "The entire current view is fitted onto one sheet.": "Celý aktuální pohled se přizpůsobí jednomu listu.",
+  "Text may be too small. Select a larger paper size.": "Písmo může být příliš malé. Vyberte větší formát papíru.",
+  "There are no people to print.": "Nejsou žádné osoby k tisku.",
+  "The print window could not be opened. Allow pop-ups and try again.": "Tiskové okno se nepodařilo otevřít. Povolte vyskakovací okna a zkuste to znovu."
+,
+  "Page layout": "Rozložení stránky",
+  "Automatically crop empty space": "Automaticky oříznout prázdné místo",
+  "Page margins (mm)": "Okraje stránky (mm)",
+  "Chart size (percent of available area)": "Velikost rodokmenu (procenta dostupné plochy)",
+  "Cropping keeps all visible people and connections. Paper size stays unchanged.": "Ořez zachová všechny zobrazené osoby a spoje. Formát papíru se nemění."
+,
+  "Tree appearance": "Vzhled rodokmenu",
+  "Print style": "Styl tisku",
+  "Appearance as in the app": "Vzhled jako v aplikaci",
+  "Simplified print style": "Zjednodušený tiskový vzhled",
+  "Show photos and avatars": "Zobrazit fotografie a avatary",
+  "Show verification marks": "Zobrazit značky ověření",
+  "Show generation and branch labels": "Zobrazit označení generací a větví",
+  "Unavailable photos are replaced with avatars.": "Nedostupné fotografie jsou nahrazeny avatary.",
+  "Reset to defaults": "Obnovit výchozí hodnoty"
 }/* CS_CATALOG_END */;
 /**
  * @brief Přeloží anglický klíč podle aktivního jazyka a použije anglický fallback.
@@ -2713,6 +2748,321 @@ oEvent=>{
   oEvent.preventDefault();void travelLayoutHistory(oDirection2);
  }
 });
+// PRINT_REPORTS_START
+const oPrintPaperSizes=Object.freeze({A4:[210,297],A3:[297,420],A2:[420,594],A1:[594,841],A0:[841,1189]});
+let oPrintMeasureContext=null;
+/**
+ * Vytvoří SVG prvek s pevnými atributy a bezpečným textem.
+ * @param {string} sTag Název SVG prvku z kódu. @param {object} oAttrs Atributy.
+ * @param {string} sText Volitelný text. @returns {SVGElement} Nový prvek; bez síťových či DB operací.
+ */
+function printSvg(sTag,oAttrs={},sText=''){
+ const hSvg=document.createElementNS('http://www.w3.org/2000/svg',sTag);
+ for(const [sKey,oValue] of Object.entries(oAttrs))hSvg.setAttribute(sKey,String(oValue));
+ if(sText)hSvg.textContent=sText;
+ return hSvg;
+}
+/**
+ * Vytvoří jednořádkový popisek; dlouhý text zůstane celý, pouze se přizpůsobí šířce.
+ * @param {string} sText Text osoby či nadpisu. @param {object} oAttrs SVG atributy.
+ * @param {number} nWidth Dostupná šířka. @returns {SVGElement} Text bez změn dat.
+ */
+function printText(sText,oAttrs,nWidth){
+ const hText=printSvg('text',oAttrs,String(sText??''));
+ const oContext=oPrintMeasureContext||(oPrintMeasureContext=document.createElement('canvas').getContext('2d'));
+ if(oContext){
+  oContext.font=`${oAttrs['font-weight']||400} ${oAttrs['font-size']||14}px Arial`;
+  if(oContext.measureText(hText.textContent).width>nWidth){hText.setAttribute('textLength',String(nWidth));hText.setAttribute('lengthAdjust','spacingAndGlyphs');}
+ }
+ return hText;
+}
+/**
+ * Změří skutečný obsah tiskového SVG v jeho vlastních souřadnicích, včetně popisků.
+ * @param {SVGElement} hChart Hotový tiskový graf. @returns {object|null} Rozsah s ochranným okrajem.
+ * Vedlejší účinky: dočasně připojí kopii SVG mimo viditelnou plochu; vždy ji odstraní.
+ */
+function measurePrintBounds(hChart){
+ const hMeasure=hChart.cloneNode(true);
+ hMeasure.setAttribute('font-family','Arial, sans-serif');
+ hMeasure.setAttribute('aria-hidden','true');
+ hMeasure.style.cssText='position:fixed;left:-100000px;top:0;visibility:hidden;pointer-events:none;';
+ document.body.append(hMeasure);
+ try{
+  const oBox=hMeasure.getBBox(),nPad=8;
+  if(![oBox.x,oBox.y,oBox.width,oBox.height].every(Number.isFinite)||oBox.width<=0||oBox.height<=0)return null;
+  return {nX:oBox.x-nPad,nY:oBox.y-nPad,nWidth:oBox.width+2*nPad,nHeight:oBox.height+2*nPad};
+ }catch(oError){return null;}finally{hMeasure.remove();}
+}
+/**
+ * Vloží již načtený portrét do soukromého SVG jako samostatný obrázek; nevyžaduje síť.
+ * @param {HTMLImageElement|null} hPhoto Obrázek živé karty.
+ * @returns {string} PNG data URL nebo prázdný řetězec při nedostupnosti/omezení CORS. Pouze paměť.
+ */
+function printPortrait(hPhoto){
+ if(!hPhoto?.complete||!hPhoto.naturalWidth||!hPhoto.naturalHeight)return '';
+ try{
+  const hBuffer=document.createElement('canvas'),nRatio=Math.min(1,256/Math.max(hPhoto.naturalWidth,hPhoto.naturalHeight));
+  hBuffer.width=Math.max(1,Math.round(hPhoto.naturalWidth*nRatio));hBuffer.height=Math.max(1,Math.round(hPhoto.naturalHeight*nRatio));
+  hBuffer.getContext('2d').drawImage(hPhoto,0,0,hBuffer.width,hBuffer.height);
+  return hBuffer.toDataURL('image/png');
+ }catch(oError){return '';}
+}
+/**
+ * Vykreslí kartu v původních souřadnicích s portrétem, stavem ověření a plnými texty.
+ * @param {HTMLElement} hCard Živá karta. @param {object} oPerson Data osoby.
+ * @param {object} oBox Souřadnice karty. @param {boolean} bRoot Kořenová osoba.
+ * @returns {object} Vektorová skupina a příznak nedostupného portrétu; bez změn živého DOM.
+ */
+function printOriginalCard(hCard,oPerson,oBox,bRoot){
+ const {nX,nY,nW,nH}=oBox,hGroup=printSvg('g',{'data-print-card':'original'}),oStyle=getComputedStyle(hCard);
+ const nRadius=Math.min(nH/2,parseFloat(oStyle.borderRadius)||12),nBorder=parseFloat(oStyle.borderTopWidth)||2;
+ hGroup.append(printSvg('rect',{x:nX,y:nY,width:nW,height:nH,rx:nRadius,fill:'#fff',stroke:bRoot?'#47705a':'#d6d6cb','stroke-width':nBorder}));
+ const nPad=Math.min(9,nW/10),nAvatar=Math.min(52,nH-2*nPad,nW/3),nAx=nX+nPad,nAy=nY+(nH-nAvatar)/2;
+ const hAvatar=printSvg('g',{'data-print-avatar':'true'}),hPhoto=hCard.querySelector('img'),sPhoto=printPortrait(hPhoto);
+ hAvatar.append(printSvg('circle',{cx:nAx+nAvatar/2,cy:nAy+nAvatar/2,r:nAvatar/2,fill:'#ecebe4',stroke:'none'}));
+ if(sPhoto)hAvatar.append(printSvg('image',{x:nAx,y:nAy,width:nAvatar,height:nAvatar,href:sPhoto,preserveAspectRatio:'xMidYMid meet'}));
+ else hAvatar.append(printSvg('text',{x:nAx+nAvatar/2,y:nAy+nAvatar*.70,'text-anchor':'middle','font-size':Math.min(28,nAvatar*.55)},hCard.querySelector('.hc-familytree-avatar')?.textContent|| (oPerson.gender==='female'?'👩':oPerson.gender==='male'?'👨':'👤')));
+ hGroup.append(hAvatar);
+ const hName=hCard.querySelector('strong'),hYears=hCard.querySelector('small'),hBadge=hCard.querySelector('.hc-familytree-evidence-badge');
+ const nFont=parseFloat(hName?getComputedStyle(hName).fontSize:'14')||14,nSmall=parseFloat(hYears?getComputedStyle(hYears).fontSize:'12')||12;
+ const nTextX=nAx+nAvatar+10,nTextY=nY+nH/2-3,nBadge=18,nBadgeX=nX+nW-nPad-nBadge/2;
+ const sName=(String(oPerson.given_name||'')+' '+String(oPerson.surname||'')).trim()||fnTr('Unknown person');
+ const hText=printSvg('g',{'data-print-text':'true','data-full-x':nX+nPad,'data-photo-x':nTextX,'data-right':nX+nW-nPad});
+ hText.append(printText(sName,{x:nTextX,y:nTextY,fill:'#222','font-size':nFont,'font-weight':700,'data-print-name':'true'},Math.max(1,nX+nW-nPad-nTextX-(hBadge?23:0))),printText(String(years(oPerson)||oPerson.birth_place||''),{x:nTextX,y:nTextY+nSmall+6,fill:'#666','font-size':nSmall},Math.max(1,nX+nW-nPad-nTextX)));
+ hGroup.append(hText);
+ if(hBadge){
+  const oBadgeStyle=getComputedStyle(hBadge),hMark=printSvg('g',{'data-print-badge':'true'});
+  hMark.append(printSvg('circle',{cx:nBadgeX,cy:nTextY-4,r:nBadge/2,fill:oBadgeStyle.backgroundColor,stroke:'none'}),printSvg('text',{x:nBadgeX,y:nTextY,'text-anchor':'middle','font-size':13,'font-weight':700,fill:oBadgeStyle.color},hBadge.textContent));hGroup.append(hMark);
+ }
+ return {hGroup,bMissing:!!hPhoto&&!sPhoto};
+}
+/**
+ * Zachytí aktuální kruh nebo celý klasický strom v souřadnicích nezávislých na zoomu.
+ * @returns {object|null} Soukromý vektorový snímek v paměti. Pouze čtení; žádné nové požadavky ani zápisy dat.
+ */
+function capturePrintChart(){
+ if(!oState?.people?.length)return null;
+ const hCanvas=fnValue('hc-familytree-canvas'),hRadial=hCanvas.querySelector('.hc-ft-radial-svg');
+ if(bRadialView){
+  if(!hRadial)return null;
+  const hChart=hRadial.cloneNode(true),oView=hRadial.viewBox.baseVal;
+  // Předejít kolizím ID textPath mezi živým kruhem a náhledem.
+  for(const hId of hChart.querySelectorAll('[id]'))hId.id='hc-ft-print-'+hId.id;
+  for(const hTextPath of hChart.querySelectorAll('textPath')){
+   const sHref=hTextPath.getAttribute('href')||'';
+   if(sHref.startsWith('#'))hTextPath.setAttribute('href','#hc-ft-print-'+sHref.slice(1));
+  }
+  const bColored=hRadial.dataset.colors!=='original';
+  let nSector=0;
+  for(const hGroup of hChart.querySelectorAll('.hc-ft-radial-sector,.hc-ft-radial-center')){
+   const bCenter=hGroup.classList.contains('hc-ft-radial-center'),bUnknown=hGroup.classList.contains('is-unknown');
+   nSector++;
+   const hShape=hGroup.querySelector(bCenter?'circle':'path');
+   const sFill=bColored?hGroup.style.getPropertyValue('--hc-radial-fill').trim():bCenter?'#436b53':bUnknown?'#eff0ec':nSector%2?'#dfece5':'#ebf2e9';
+   const sInk=bColored?hGroup.style.getPropertyValue('--hc-radial-text').trim():bCenter?'#ffffff':'#203a30';
+   hShape.setAttribute('fill',sFill||'#ebf2e9');hShape.setAttribute('stroke',bCenter?'#254834':bUnknown?'#dce1db':'#c1cfbf');hShape.setAttribute('stroke-width',bCenter?'3':'2');
+   hGroup.removeAttribute('style');hGroup.removeAttribute('tabindex');hGroup.removeAttribute('role');
+   for(const hText of hGroup.querySelectorAll('text')){
+    hText.setAttribute('fill',sInk||'#203a30');hText.setAttribute('font-weight',bCenter&&!hText.classList.contains('hc-ft-radial-years')?'700':'600');
+    if(bCenter)hText.setAttribute('font-size',hText.classList.contains('hc-ft-radial-years')?'12':'15');
+   }
+  }
+  // Odstranit třídy živého rozhraní, které by v náhledu mohly přepsat barvy či velikosti.
+  for(const hNode of hChart.querySelectorAll('[class]'))hNode.removeAttribute('class');
+  hChart.removeAttribute('class');hChart.removeAttribute('style');
+  return {hChart,nWidth:oView.width,nHeight:oView.height,oCrop:measurePrintBounds(hChart),nFont:11,sSubtitle:fnTr('Circular ancestors')+' · '+nRadialGenerations+' '+fnTr('Generations')};
+ }
+ const hChart=printSvg('svg'),hLinks=printSvg('g'),hCards=printSvg('g',{'data-print-simple':'true'}),hOriginal=printSvg('g',{'data-print-original':'true'}),hLabels=printSvg('g',{'data-print-labels':'true'});
+ let nMissingPhotos=0;
+ const oCanvasRect=hCanvas.getBoundingClientRect(),nZoom=nTreeZoom;
+ if(!Number.isFinite(nZoom)||nZoom<=0)return null;
+ let nLeft=Infinity,nTop=Infinity,nRight=-Infinity,nBottom=-Infinity;
+ const oPeople=new Map();for(const oPerson of oState.people)oPeople.set(Number(oPerson.id),oPerson);
+ for(const hCard of hCanvas.querySelectorAll('.hc-familytree-person[data-person]')){
+  const oPerson=oPeople.get(Number(hCard.dataset.person));if(!oPerson)continue;
+  const oRect=hCard.getBoundingClientRect(),nX=(oRect.left-oCanvasRect.left)/nZoom,nY=(oRect.top-oCanvasRect.top)/nZoom,nW=oRect.width/nZoom,nH=oRect.height/nZoom;
+  if(![nX,nY,nW,nH].every(Number.isFinite)||nW<=0||nH<=0)continue;
+  nLeft=Math.min(nLeft,nX);nTop=Math.min(nTop,nY);nRight=Math.max(nRight,nX+nW);nBottom=Math.max(nBottom,nY+nH);
+  const bRoot=Number(oPerson.id)===Number(oState.tree.root_person_id);
+  const oOriginal=printOriginalCard(hCard,oPerson,{nX,nY,nW,nH},bRoot);hOriginal.append(oOriginal.hGroup);if(oOriginal.bMissing)nMissingPhotos++;
+  hCards.append(printSvg('rect',{x:nX,y:nY,width:nW,height:nH,rx:9,fill:'#fff',stroke:bRoot?'#47705a':'#777', 'stroke-width':bRoot?3:1.5}));
+  const sGiven=String(oPerson.given_name||''),sSurname=String(oPerson.surname||''),sName=(sGiven+' '+sSurname).trim();
+  const oText={x:nX+10,fill:'#202020','font-size':14,'font-weight':700};
+  hCards.append(printText(sName||fnTr('Unknown person'),{...oText,y:nY+25},nW-20));
+  hCards.append(printText(String(years(oPerson)||oPerson.birth_place||''),{x:nX+10,y:nY+49,fill:'#333','font-size':12},nW-20));
+ }
+ if(!Number.isFinite(nLeft))return null;
+ // Vygenerovat spoje ze stejné geometrie jako živý strom; nezahrnovat hitboxy a interaktivní prvky.
+ drawConnections();
+ for(const hPath of hCanvas.querySelectorAll('.hc-familytree-link-line')){
+  const hGroup=hPath.parentElement,bPartner=hGroup.classList.contains('partner'),bChallenged=hGroup.classList.contains('challenged');
+  const hLine=printSvg('path',{d:hPath.getAttribute('d'),fill:'none',stroke:bPartner?'#37a574':'#537bc9','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'});
+  if(bChallenged)hLine.setAttribute('stroke-dasharray','7 6');
+  hLinks.append(hLine);
+  try{const oBounds=hPath.getBBox();nLeft=Math.min(nLeft,oBounds.x);nTop=Math.min(nTop,oBounds.y);nRight=Math.max(nRight,oBounds.x+oBounds.width);nBottom=Math.max(nBottom,oBounds.y+oBounds.height);}catch(oError){/* Karty již stanovují bezpečný rozsah. */}
+ }
+ // Popisky a jemné generační linky přebírají skutečné pozice; neprodlužují se do prázdné plochy.
+ for(const hLine of hCanvas.querySelectorAll('.hc-familytree-generation-line')){
+  const nY=(hLine.getBoundingClientRect().top-oCanvasRect.top)/nZoom;
+  if(Number.isFinite(nY))hLabels.append(printSvg('path',{d:`M ${nLeft} ${nY} H ${nRight}`,fill:'none',stroke:'#d6d6cb','stroke-width':1,'stroke-dasharray':'4 5'}));
+ }
+ for(const hLabel of hCanvas.querySelectorAll('.hc-familytree-graph-label')){
+  const oRect=hLabel.getBoundingClientRect(),nX=(oRect.left-oCanvasRect.left)/nZoom,nY=(oRect.top-oCanvasRect.top)/nZoom,nW=oRect.width/nZoom,nH=oRect.height/nZoom;
+  if(![nX,nY,nW,nH].every(Number.isFinite)||nW<=0||nH<=0)continue;
+  nLeft=Math.min(nLeft,nX);nTop=Math.min(nTop,nY);nRight=Math.max(nRight,nX+nW);nBottom=Math.max(nBottom,nY+nH);
+  hLabels.append(printSvg('rect',{x:nX,y:nY,width:nW,height:nH,fill:'#fff',stroke:'none'}),printText(hLabel.textContent,{x:nX+5,y:nY+nH*.78,fill:'#666b62','font-size':11},Math.max(1,nW-10)));
+ }
+ const nPadding=12,nWidth=Math.ceil(nRight-nLeft+2*nPadding),nHeight=Math.ceil(nBottom-nTop+2*nPadding);
+ hChart.setAttribute('viewBox',`${nLeft-nPadding} ${nTop-nPadding} ${nWidth} ${nHeight}`);hChart.append(hLabels,hLinks,hOriginal,hCards);
+ return {hChart,nWidth,nHeight,bClassic:true,nMissingPhotos,oCrop:{nX:nLeft-8,nY:nTop-8,nWidth:nRight-nLeft+16,nHeight:nBottom-nTop+16},nFont:12,sSubtitle:fnTr('Classic tree')+' · '+oState.people.length+' '+fnTr('people')};
+}
+/**
+ * Sestaví jeden list s volitelným ořezem grafu, okraji a měřítkem.
+ * @param {object} oSnapshot Vektorový snímek a název. @param {object} oOptions Formát, orientace, barvy, ořez, okraj v mm a měřítko v procentech.
+ * @returns {object} SVG list a odhad velikosti písma; bez změny snímku nebo dat.
+ */
+function createPrintPage(oSnapshot,oOptions){
+ const aSize=oPrintPaperSizes[oOptions.sPaper]||oPrintPaperSizes.A4;
+ const bLandscape=oOptions.sOrientation==='landscape',nPaperW=aSize[bLandscape?1:0],nPaperH=aSize[bLandscape?0:1];
+ const nUnits=4,nW=nPaperW*nUnits,nH=nPaperH*nUnits,nHeader=70;
+ const nMarginMm=Number.isFinite(oOptions.nMarginMm)?Math.max(0,Math.min(40,oOptions.nMarginMm)):10;
+ const nPercent=Number.isFinite(oOptions.nPercent)?Math.max(25,Math.min(100,oOptions.nPercent)):100;
+ const hChart=oSnapshot.hChart.cloneNode(true);
+ if(oSnapshot.bClassic){
+  const bSimple=oOptions.sStyle==='simple',bPhotos=oOptions.bPhotos!==false,bBadges=oOptions.bBadges!==false;
+  hChart.querySelector(bSimple?'[data-print-original]':'[data-print-simple]')?.remove();
+  if(oOptions.bGenerations===false)hChart.querySelector('[data-print-labels]')?.remove();
+  for(const hCard of hChart.querySelectorAll('[data-print-card]')){
+   if(!bPhotos)hCard.querySelector('[data-print-avatar]')?.remove();
+   if(!bBadges)hCard.querySelector('[data-print-badge]')?.remove();
+   const hText=hCard.querySelector('[data-print-text]'),nX=Number(bPhotos?hText.dataset.photoX:hText.dataset.fullX),nRight=Number(hText.dataset.right);
+   for(const hLine of hText.querySelectorAll('text')){
+    const nReserve=hLine.hasAttribute('data-print-name')&&hCard.querySelector('[data-print-badge]')?23:0;
+    hLine.setAttribute('x',String(nX));hLine.removeAttribute('textLength');hLine.removeAttribute('lengthAdjust');
+    const hNew=printText(hLine.textContent,Object.fromEntries(Array.from(hLine.attributes,hAttr=>[hAttr.name,hAttr.value])),Math.max(1,nRight-nX-nReserve));hLine.replaceWith(hNew);
+   }
+  }
+ }
+ const nMargin=nMarginMm*nUnits,oCrop=oOptions.bCrop?(oSnapshot.bClassic?measurePrintBounds(hChart)||oSnapshot.oCrop:oSnapshot.oCrop):null;
+ const nContentW=oCrop?oCrop.nWidth:oSnapshot.nWidth,nContentH=oCrop?oCrop.nHeight:oSnapshot.nHeight;
+ const nScale=Math.min((nW-2*nMargin)/nContentW,(nH-2*nMargin-nHeader)/nContentH)*nPercent/100;
+ const nChartW=nContentW*nScale,nChartH=nContentH*nScale;
+ const hPage=printSvg('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:`0 0 ${nW} ${nH}`,width:nPaperW+'mm',height:nPaperH+'mm','font-family':'Arial, sans-serif',role:'img','aria-label':oSnapshot.sTitle});
+ hPage.append(printSvg('rect',{width:nW,height:nH,fill:'#fff'}),printText(oSnapshot.sTitle,{x:nMargin,y:nMargin+23,fill:'#202020','font-size':23,'font-weight':700},nW-2*nMargin),printText(oSnapshot.sSubtitle,{x:nMargin,y:nMargin+48,fill:'#555','font-size':15},nW-2*nMargin));
+ if(oCrop)hChart.setAttribute('viewBox',`${oCrop.nX} ${oCrop.nY} ${oCrop.nWidth} ${oCrop.nHeight}`);
+ hChart.setAttribute('x',String((nW-nChartW)/2));hChart.setAttribute('y',String(nMargin+nHeader+(nH-2*nMargin-nHeader-nChartH)/2));
+ hChart.setAttribute('width',String(nChartW));hChart.setAttribute('height',String(nChartH));
+ if(oOptions.bMono){
+  for(const hShape of hChart.querySelectorAll('rect,circle,path')){
+   if(hShape.closest('defs'))continue;
+   if(hShape.getAttribute('fill')!=='none')hShape.setAttribute('fill','#fff');
+   hShape.setAttribute('stroke','#333');
+  }
+  for(const hText of hChart.querySelectorAll('text'))hText.setAttribute('fill','#111');
+  if(oSnapshot.bClassic){
+   const hDefs=printSvg('defs'),hFilter=printSvg('filter',{id:'hc-ft-print-gray','color-interpolation-filters':'sRGB'});
+   hFilter.append(printSvg('feColorMatrix',{type:'saturate',values:'0'}));hDefs.append(hFilter);hChart.prepend(hDefs);
+   for(const hAvatar of hChart.querySelectorAll('[data-print-avatar]'))hAvatar.setAttribute('filter','url(#hc-ft-print-gray)');
+  }
+ }
+ hPage.append(hChart);
+ return {hPage,nPaperW,nPaperH,nFontPt:oSnapshot.nFont*nScale/nUnits*72/25.4};
+}
+/**
+ * Vytvoří oddělené lokální tiskové okno, otevře systémový dialog tisku a po jeho ukončení zavře pouze pomocné okno.
+ * @param {object} oPage Hotový list. @returns {boolean} Zda se okno otevřelo; bez odesílání dat na server.
+ */
+function openPrintWindow(oPage){
+ const oWindow=window.open('','_blank');if(!oWindow)return false;
+ try{
+  oWindow.opener=null;
+  /** Zavře pouze pomocné okno po ukončení nebo zrušení tisku; bez časového limitu. @returns {void} Nemění hlavní aplikaci ani její data. */
+  oWindow.addEventListener('afterprint',()=>{if(!oWindow.closed)oWindow.close();},{once:true});
+  const hDoc=oWindow.document;hDoc.title=oPage.hPage.getAttribute('aria-label')||fnTr('Print family tree');
+  hDoc.documentElement.lang=sAppLanguage;
+  const hStyle=hDoc.createElement('style');
+  hStyle.textContent=`@page {size:${oPage.nPaperW}mm ${oPage.nPaperH}mm;margin:0} html,body{margin:0;padding:0;background:#eee} body{font-family:Arial,sans-serif;color:#222} .hc-ft-print-sheet{width:${oPage.nPaperW}mm;height:${oPage.nPaperH}mm;background:#fff;margin:16px auto} .hc-ft-print-sheet>svg{display:block;width:100%;height:100%} .hc-ft-print-controls{padding:10px;text-align:center} button{padding:8px 16px} @media print{html,body{background:#fff;margin:0}.hc-ft-print-controls{display:none!important}.hc-ft-print-sheet{margin:0;width:100%;height:calc(${oPage.nPaperH}mm - 1mm);overflow:hidden;break-inside:avoid}.hc-ft-print-sheet>svg{width:100%;height:100%} *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}`;
+  hDoc.head.append(hStyle);
+  const hControls=hDoc.createElement('div');hControls.className='hc-ft-print-controls';
+  const hButton=hDoc.createElement('button');hButton.type='button';hButton.textContent=fnTr('Print / save PDF');
+  /** Spustí systémový tisk. @returns {void} Otevře tiskový dialog v odděleném okně. */
+  hButton.addEventListener('click',()=>oWindow.print());hControls.append(hButton);
+  const hSheet=hDoc.createElement('div');hSheet.className='hc-ft-print-sheet';hSheet.append(hDoc.importNode(oPage.hPage,true));hDoc.body.replaceChildren(hControls,hSheet);
+  oWindow.focus();
+  /** Po vykreslení listu spustí tisk; tlačítko je záložní ovládání, pokud prohlížeč automatický tisk neotevře. @returns {void} Bez síťových operací. */
+  const aImages=Array.from(oPage.hPage.querySelectorAll('image'));
+  if(!aImages.length)oWindow.requestAnimationFrame(()=>{if(!oWindow.closed)oWindow.print();});
+  else{
+   const aReady=[];
+   for(const hImage of aImages){const hLoader=new oWindow.Image();hLoader.src=hImage.getAttribute('href');aReady.push(hLoader.decode());}
+   /** Po dekódování portrétů vytiskne list; při chybě zůstává ruční tlačítko. @returns {void} */
+   Promise.allSettled(aReady).then(()=>{if(!oWindow.closed)oWindow.requestAnimationFrame(()=>{if(!oWindow.closed)oWindow.print();});});
+  }
+  return true;
+ }catch(oError){oWindow.close();return false;}
+}
+/**
+ * Otevře sdílený dialog Core s náhledem tisku aktuálního pohledu.
+ * @returns {void} Lokální náhled a tisk; nepřepisuje preference ani databázi.
+ */
+function openPrintReports(){
+ const oSnapshot=capturePrintChart();
+ if(!oSnapshot){fnToast(fnTr('There are no people to print.'),'warning');return;}
+ oSnapshot.sTitle=currentTreeName();
+ const hBody=openModal(fnTr('Print reports'),`<div class="hc-ft-print-dialog">
+ <div class="hc-ft-print-fields">
+ <label>${fnEsc(fnTr('Paper size'))}<select data-print-paper><option>A4</option><option>A3</option><option>A2</option><option>A1</option><option>A0</option></select></label>
+ <label>${fnEsc(fnTr('Page orientation'))}<select data-print-orientation><option value="landscape">${fnEsc(fnTr('Landscape'))}</option><option value="portrait">${fnEsc(fnTr('Portrait orientation'))}</option></select></label>
+ <label>${fnEsc(fnTr('Print colors'))}<select data-print-color><option value="color">${fnEsc(fnTr('Color'))}</option><option value="mono">${fnEsc(fnTr('Black and white'))}</option></select></label>
+ </div>${oSnapshot.bClassic?`<fieldset class="hc-ft-print-layout"><legend>${fnEsc(fnTr('Tree appearance'))}</legend>
+ <label>${fnEsc(fnTr('Print style'))}<select data-print-style><option value="original">${fnEsc(fnTr('Appearance as in the app'))}</option><option value="simple">${fnEsc(fnTr('Simplified print style'))}</option></select></label>
+ <label class="hc-ft-print-crop"><input type="checkbox" data-print-photos checked>${fnEsc(fnTr('Show photos and avatars'))}</label>
+ <label class="hc-ft-print-crop"><input type="checkbox" data-print-badges checked>${fnEsc(fnTr('Show verification marks'))}</label>
+ <label class="hc-ft-print-crop"><input type="checkbox" data-print-generations checked>${fnEsc(fnTr('Show generation and branch labels'))}</label>
+ <p class="hc-ft-print-hint" data-print-photo-warning hidden>${fnEsc(fnTr('Unavailable photos are replaced with avatars.'))}</p></fieldset>`:''}<fieldset class="hc-ft-print-layout"><legend>${fnEsc(fnTr('Page layout'))}</legend>
+ <label class="hc-ft-print-crop"><input type="checkbox" data-print-crop>${fnEsc(fnTr('Automatically crop empty space'))}</label>
+ <div class="hc-ft-print-fields">
+ <label>${fnEsc(fnTr('Page margins (mm)'))}<input type="number" min="0" max="40" step="1" value="10" data-print-margin></label>
+ <label>${fnEsc(fnTr('Chart size (percent of available area)'))}<input type="number" min="25" max="100" step="1" value="100" data-print-scale></label>
+ </div><p class="hc-ft-print-hint">${fnEsc(fnTr('Cropping keeps all visible people and connections. Paper size stays unchanged.'))}</p>
+ </fieldset><p>${fnEsc(fnTr('The entire current view is fitted onto one sheet.'))}</p>
+ <p class="hc-ft-print-warning" data-print-warning role="status" hidden></p>
+ <div class="hc-ft-print-preview" data-print-preview></div>
+ <div class="hc-familytree-form-actions"><button type="button" data-print-reset>${fnEsc(fnTr('Reset to defaults'))}</button><button type="button" data-print-close>${fnEsc(fnTr('Close'))}</button><button type="button" class="primary" data-print-submit>${fnEsc(fnTr('Print / save PDF'))}</button></div></div>`,{closeOnBackdrop:false});
+ let oPage=null;
+ /** Přepočítá náhled po změně voleb. @returns {void} Změní pouze DOM dialogu. */
+ function refreshPrintPreview(){
+  const hMargin=hBody.querySelector('[data-print-margin]'),hScale=hBody.querySelector('[data-print-scale]');
+  const hStyle=hBody.querySelector('[data-print-style]'),hPhotos=hBody.querySelector('[data-print-photos]'),hBadges=hBody.querySelector('[data-print-badges]'),hPhotoWarning=hBody.querySelector('[data-print-photo-warning]');
+  const bSimple=hStyle?.value==='simple';if(hPhotos)hPhotos.disabled=bSimple;if(hBadges)hBadges.disabled=bSimple;
+  if(hPhotoWarning)hPhotoWarning.hidden=bSimple||!hPhotos.checked||!oSnapshot.nMissingPhotos;
+  oPage=createPrintPage(oSnapshot,{sStyle:hStyle?.value,bPhotos:hPhotos?.checked,bBadges:hBadges?.checked,bGenerations:hBody.querySelector('[data-print-generations]')?.checked,sPaper:hBody.querySelector('[data-print-paper]').value,sOrientation:hBody.querySelector('[data-print-orientation]').value,bMono:hBody.querySelector('[data-print-color]').value==='mono',bCrop:hBody.querySelector('[data-print-crop]').checked,nMarginMm:hMargin.valueAsNumber,nPercent:hScale.valueAsNumber});
+  const hPreview=hBody.querySelector('[data-print-preview]');hPreview.replaceChildren(oPage.hPage);const hWarning=hBody.querySelector('[data-print-warning]');
+  hWarning.hidden=oPage.nFontPt>=7;hWarning.textContent=fnTr('Text may be too small. Select a larger paper size.');
+ }
+ for(const hControl of hBody.querySelectorAll('select,input[type=checkbox]'))hControl.addEventListener('change',refreshPrintPreview);
+ for(const hNumber of hBody.querySelectorAll('input[type=number]')){
+  hNumber.addEventListener('input',refreshPrintPreview);
+  /** Normalizuje ruční vstup po dokončení editace. @param {Event} oEvent Změna pole. @returns {void} Pouze lokální DOM a náhled. */
+  hNumber.addEventListener('change',oEvent=>{
+   const hInput=oEvent.currentTarget,nFallback=hInput.hasAttribute('data-print-margin')?10:100;
+   hInput.value=String(Number.isFinite(hInput.valueAsNumber)?Math.round(Math.max(Number(hInput.min),Math.min(Number(hInput.max),hInput.valueAsNumber))):nFallback);
+   refreshPrintPreview();
+  });
+ }
+ /** Obnoví výchozí volby pouze v dialogu. @returns {void} Nemění uložené preference. */
+ hBody.querySelector('[data-print-reset]').addEventListener('click',()=>{
+  for(const hSelect of hBody.querySelectorAll('select'))hSelect.selectedIndex=0;
+  for(const hCheck of hBody.querySelectorAll('input[type=checkbox]'))hCheck.checked=!hCheck.hasAttribute('data-print-crop');
+  hBody.querySelector('[data-print-margin]').value='10';hBody.querySelector('[data-print-scale]').value='100';refreshPrintPreview();
+ });
+ hBody.querySelector('[data-print-close]').addEventListener('click',closeModal);
+ /** Otevře tisk vybraného listu. @returns {void} Případně zobrazí varování blokování okna. */
+ hBody.querySelector('[data-print-submit]').addEventListener('click',()=>{if(!openPrintWindow(oPage))fnToast(fnTr('The print window could not be opened. Allow pop-ups and try again.'),'warning');});
+ refreshPrintPreview();
+}
+// PRINT_REPORTS_END
+
 /**
  * @brief Vytvoří seznam dostupných akcí v liště aplikace.
  * @returns {unknown} Výsledek uvedené operace nebo informace o jejím dokončení.
@@ -2848,6 +3198,7 @@ function treeActionMenu(oTree2){
   bOwner?'<button type="button" role="menuitem" data-tree-tool="transfer">↗ '+fnTr("Transfer family tree ownership")+'</button>':'',
   bCanEdit?'<button type="button" role="menuitem" data-tree-tool="import">⬆ '+fnTr("Import into this family tree")+'</button>':'',
   '<button type="button" role="menuitem" data-tree-tool="export">⬇ '+fnTr("Export this family tree")+'</button>',
+  '<button type="button" role="menuitem" data-tree-tool="print">🖨 '+fnTr("Print reports")+'</button>',
   '<button type="button" role="menuitem" data-tree-tool="research">🔎 '+fnTr("Research records")+'</button>',
   '<button type="button" role="menuitem" data-tree-tool="journal">📖 '+fnTr("Research journal")+'</button>',
   '<button type="button" role="menuitem" data-tree-tool="statistics">📊 '+fnTr("Tree statistics")+'</button>',
@@ -5225,7 +5576,7 @@ oR7=>!oR7.native_id).length,oImports=researchRows('package').length;
  * @returns {Promise<unknown>} Hodnota použitá volající částí rozhraní.
  */
 async function runTreeAction(nTreeId4,sAction){if(nTreeId4&&nTreeId4!==nCurrent)await selectTree(nTreeId4);if(sAction==='edit')return treeEdit();if(sAction==='share')return shares();if(sAction==='transfer')return transferTreeOwnership();
-    if(sAction==='import')return showImportChoice();if(sAction==='export')return showExportChoice('current');if(sAction==='research')return openResearchJournal('archive');
+    if(sAction==='import')return showImportChoice();if(sAction==='export')return showExportChoice('current');if(sAction==='print')return openPrintReports();if(sAction==='research')return openResearchJournal('archive');
     if(sAction==='journal')return openResearchJournal();if(sAction==='statistics')return openResearchJournal('statistics');if(sAction==='delete')return deleteTree();if(sAction==='reflow')return reflowTree()}
 //*****************************************************************************
 /**

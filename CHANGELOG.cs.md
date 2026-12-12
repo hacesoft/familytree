@@ -1,3 +1,27 @@
+## 1.5.4 (2026-12-12)
+
+- Opraven popisek měřítka tisku ve všech jazycích, aby nedocházelo k nesprávnému rozpoznání formátovacích parametrů.
+- Aktualizovány externí screenshoty App Storu a dokumentace, bez obrázků v balíčku.
+
+## 1.5.3 (2026-12-04)
+
+- Pomocná tisková karta se automaticky zavře po ukončení systémového dialogu tisku (i při zrušení); hlavní rodokmen a jeho náhled zůstávají otevřené. Vzhled tisku se nemění.
+
+## 1.5.2 (2026-12-04)
+
+- Tiskové sestavy přesunuty z horní lišty do levé nabídky nástrojů rodokmenu (⋯); dostupné i v mobilní nabídce.
+- Klasický tisk zachovává vzhled karet, fotografie a avatary, značky ověření a označení generací a větví. Volitelný zjednodušený styl. Automatický ořez je ve výchozím stavu vypnutý.
+
+## 1.5.1 (2026-12-04)
+
+- Volitelný automatický ořez prázdného prostoru grafu, ruční okraje 0–40 mm a velikost 25–100 %; společný náhled i tisk, bez změny formátu papíru či dat.
+
+## 1.5.0 (2026-12-04)
+
+- Tiskové sestavy aktuálního klasického a kruhového rodokmenu: vektorový náhled, A4–A0, na výšku či šířku, barevně nebo černobíle.
+- Tisk či uložení PDF přes prohlížeč; celý graf na jednom listu, upozornění na malé písmo. Bez odesílání dat na server a bez změn rodokmenu.
+- První verze tisku klasického stromu používá jména a roky života bez fotografií; kruh zachovává aktuální generace, barvy a natočení.
+
 ## 1.4.12 (2026-12-03)
 
 - Nastavení je rozdělené do přehledných responzivních skupin; stávající klíče a uložené hodnoty zůstávají.

@@ -14,13 +14,17 @@
 - **Personal workspace:** choose your starting tree and person, customize circular generations, colors and rotation, and follow recent changes in the dashboard widget.
 - **Everyday use:** responsive layout for desktop and mobile devices, with a multilingual interface.
 
+- **Print reports:** vector printing of classic and circular trees, A4–A0, color or black and white, and PDF via the browser. See [printing instructions](docs/en/TOOLBAR_LEGEND_LAYOUT.md#print-reports).
+
 ## Screenshots
 
-![Family tree overview](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/01.png)
+![Family tree overview](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/01_1.png)
 
 ![Research journal](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/02.png)
 
 ![Records and photographs](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/03.png)
+
+![Additional application view](https://raw.githubusercontent.com/hacesoft/familytree/main/screenshot/20.png)
 
 ## Getting started
 
