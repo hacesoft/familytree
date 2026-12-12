@@ -188,8 +188,12 @@
 .hc-familytree-link.siblings .hc-familytree-link-line,
 .hc-familytree-link.branch .hc-familytree-link-line,
 .hc-familytree-link.parent .hc-familytree-link-line { stroke: #537bc9; stroke-width: 1.8; }
+/* Siblings have their own colour; the whole parent-child line (rail, stem, parent links) is one colour. */
+.hc-familytree-link.siblings .hc-familytree-link-line { stroke: #e0912f; }
+.hc-familytree-link.branch .hc-familytree-link-line,
+.hc-familytree-link.parent .hc-familytree-link-line { stroke: #4f8fe0; }
 .hc-familytree-link.partner .hc-familytree-link-line { stroke: #37a574; stroke-width: 1.8; }
-.hc-familytree-link.challenged .hc-familytree-link-line { stroke: #537bc9; stroke-dasharray: 7 6; }
+.hc-familytree-link.challenged .hc-familytree-link-line { stroke: #4f8fe0; stroke-dasharray: 7 6; }
 .hc-familytree-link-hit { stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: help; }
 .hc-familytree-link:hover .hc-familytree-link-line,
 .hc-familytree-link:focus-within .hc-familytree-link-line { stroke-width: 3.2; }
@@ -266,11 +270,11 @@
 .hc-familytree-legend div { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
 .hc-familytree-legend small { display: block; line-height: 1.4; opacity: .8; }
 .hc-familytree-legend-line { display: inline-block; flex: 0 0 33px; border-top: 2px solid; }
-.hc-familytree-legend-line.siblings { border-color: #537bc9; }
-.hc-familytree-legend-line.branch { border-color: #537bc9; }
-.hc-familytree-legend-line.parent { border-top-width: 2px; border-color: #537bc9; }
+.hc-familytree-legend-line.siblings { border-color: #e0912f; }
+.hc-familytree-legend-line.branch { border-color: #4f8fe0; }
+.hc-familytree-legend-line.parent { border-top-width: 2px; border-color: #4f8fe0; }
 .hc-familytree-legend-line.partner { border-color: #37a574; }
-.hc-familytree-legend-line.challenged { border-color: #537bc9; border-top-style: dashed; }
+.hc-familytree-legend-line.challenged { border-color: #4f8fe0; border-top-style: dashed; }
 .hc-familytree-selection-status:not([hidden]) ~ .hc-familytree-legend:not(.is-moved) { bottom: 66px; }
 .hc-familytree-marquee { position: absolute; z-index: 5; border: 1px solid #1269ad; background: #1269ad30; pointer-events: none; }
 .hc-familytree-marquee[hidden] { display: none !important; }

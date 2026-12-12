@@ -800,6 +800,7 @@ const oLegacyKeyMap=/* LEGACY_KEYS_START */{
   "Součet příloh překračuje limit úplné zálohy.": "Total attachments exceed the complete backup limit.",
   "Společná událost {item} má další zobrazení u druhé osoby; ověřte je ve výzkumných údajích.": "Shared event {item} also appears for another person; review it in the research records.",
   "Společná větev dětí a rodičů": "Shared child-parent branch",
+  "Spojnice rodič–dítě": "Parent–child line",
   "Společní rodiče": "Shared parents",
   "Spouštím aplikaci…": "Starting app…",
   "Srovnat": "Arrange",
@@ -1860,6 +1861,7 @@ const oCzechCatalog=/* CS_CATALOG_START */{
   "Total attachments exceed the complete backup limit.": "Součet příloh překračuje limit úplné zálohy.",
   "Shared event {item} also appears for another person; review it in the research records.": "Společná událost {item} má další zobrazení u druhé osoby; ověřte je ve výzkumných údajích.",
   "Shared child-parent branch": "Společná větev dětí a rodičů",
+  "Parent–child line": "Spojnice rodič–dítě",
   "Shared parents": "Společní rodiče",
   "Starting app…": "Spouštím aplikaci…",
   "Arrange": "Srovnat",
@@ -2436,7 +2438,7 @@ oRoot.innerHTML=fnHtml`<div class="hc-shared-app-core-layout__content hc-familyt
 <div id="hc-familytree-tree-status" class="hc-familytree-tree-status" role="status"></div>\
 <div id="hc-familytree-selection-status" class="hc-familytree-selection-status" hidden><span></span><button id="hc-familytree-clear-selection" type="button">Clear selection\
 </button></div><details class="hc-familytree-legend"><summary>Relationship legend</summary><div><span class="hc-familytree-legend-line siblings"></span> Siblings</div><div>\
-<span class="hc-familytree-legend-line branch"></span> Shared child-parent branch</div><div><span class="hc-familytree-legend-line parent"></span> Parent link</div><div>\
+<span class="hc-familytree-legend-line branch"></span> Parent–child line</div><div>\
 <span class="hc-familytree-legend-line partner"></span> Partnership</div><div><span class="hc-familytree-legend-line challenged"></span> Challenged parent link</div>\
 <small>Hover over a line to see the people and their relationship.</small></details><div id="hc-familytree-marquee" class="hc-familytree-marquee" hidden></div></div></main>
 </div><div id="hc-familytree-tree-menu" class="hc-familytree-popover hc-familytree-tree-popover" role="menu" aria-label="${fnTr("Family tree tools")
@@ -2896,7 +2898,8 @@ function capturePrintChart(){
  drawConnections();
  for(const hPath of hCanvas.querySelectorAll('.hc-familytree-link-line')){
   const hGroup=hPath.parentElement,bPartner=hGroup.classList.contains('partner'),bChallenged=hGroup.classList.contains('challenged');
-  const hLine=printSvg('path',{d:hPath.getAttribute('d'),fill:'none',stroke:bPartner?'#37a574':'#537bc9','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'});
+  const bSiblings=hGroup.classList.contains('siblings');
+  const hLine=printSvg('path',{d:hPath.getAttribute('d'),fill:'none',stroke:bPartner?'#37a574':bSiblings?'#e0912f':'#4f8fe0','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'});
   if(bChallenged)hLine.setAttribute('stroke-dasharray','7 6');
   hLinks.append(hLine);
   try{const oBounds=hPath.getBBox();nLeft=Math.min(nLeft,oBounds.x);nTop=Math.min(nTop,oBounds.y);nRight=Math.max(nRight,oBounds.x+oBounds.width);nBottom=Math.max(nBottom,oBounds.y+oBounds.height);}catch(oError){/* Karty již stanovují bezpečný rozsah. */}
