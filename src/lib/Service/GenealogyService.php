@@ -414,6 +414,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
   private const RELATIONSHIP_MONO=['parent'=>'solid','branch'=>'solid','siblings'=>'dash','partner'=>'dashdot','challenged'=>'dot'];
   private const RELATIONSHIP_STYLES=['solid','dash','dot','dashdot','dashdotdot'];
   private const RELATIONSHIP_CROSSINGS=['classic','gap','arc','dot'];
+  private const LAYOUT_MODES=['classic','couples'];
 
   /** Vrátí osobní styly čar pro tisk; neplatná data nahradí výchozími. @return array<string,string> Styly. */
   private function relationshipMono(): array {
@@ -491,6 +492,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     'verificationColors'=>$this->verificationColors(),
     'relationshipMono'=>$this->relationshipMono(),
     'relationshipCrossing'=>$this->relationshipCrossing(),
+    'layoutMode'=>in_array($this->oConfig->getUserValue($this->sUid,'hc_familytree','layout_mode','classic'),self::LAYOUT_MODES,true)?$this->oConfig->getUserValue($this->sUid,'hc_familytree','layout_mode','classic'):'classic',
     'showGuideShortcuts'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','show_guide_shortcuts','1')!=='0',
     'isAdmin'=>$this->oGroups->isAdmin($this->sUid),
    ]);
@@ -536,7 +538,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
      $aRelationshipColors[$sKind]=strtolower($oColor);
     }
    }
-   $aRelationshipMono=null;$sRelationshipCrossing=null;
+   $aRelationshipMono=null;$sRelationshipCrossing=null;$sLayoutMode=null;
    if(array_key_exists('relationshipMono',$aBody)){
     $oMono=$aBody['relationshipMono'];
     if(!is_array($oMono)||count($oMono)!==count(self::RELATIONSHIP_MONO))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
@@ -550,6 +552,10 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if(array_key_exists('relationshipCrossing',$aBody)){
     if(!in_array($aBody['relationshipCrossing'],self::RELATIONSHIP_CROSSINGS,true))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
     $sRelationshipCrossing=$aBody['relationshipCrossing'];
+   }
+   if(array_key_exists('layoutMode',$aBody)){
+    if(!in_array($aBody['layoutMode'],self::LAYOUT_MODES,true))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $sLayoutMode=$aBody['layoutMode'];
    }
    // Validate every supplied setting before any write (no partially applied preference updates).
    if(array_key_exists('treeOrder',$aBody)){
@@ -653,6 +659,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if($bShowGuideShortcuts!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','show_guide_shortcuts',$bShowGuideShortcuts?'1':'0');
    if($aRelationshipMono!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_mono',json_encode($aRelationshipMono,JSON_THROW_ON_ERROR));
    if($sRelationshipCrossing!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_crossing',$sRelationshipCrossing);
+   if($sLayoutMode!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','layout_mode',$sLayoutMode);
    if($aVerificationColors!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','verification_colors',json_encode($aVerificationColors,JSON_THROW_ON_ERROR));
    if($aRelationshipColors!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_colors',json_encode($aRelationshipColors,JSON_THROW_ON_ERROR));
    if($aOrder!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','tree_order',json_encode($aOrder,JSON_THROW_ON_ERROR));
