@@ -26,3 +26,7 @@ A historical link to a personal Nextcloud Files path does **not** by itself prov
 For each document, the review shows its family tree, title, original file path and availability in your own Nextcloud Files. **Select only files that genuinely belong to that family tree**, then explicitly approve the selection. FamilyTree copies the file into private tree-scoped application storage; it never changes the original. A reader or shared editor cannot approve the tree owner's private files. Editors can still attach new documents from files to which they have authorized access.
 
 If a linked source is missing, invalid or too large, correct or replace the document attachment manually; there is no automatic approval in that case. When a **complete ZIP backup** detects unapproved historical links, it opens the same review. Once all required items are resolved, the export can proceed. Incomplete files are not silently omitted from a full backup. GEDCOM is an interchange format and does not provide access to personal files.
+
+## Privacy of GEDCOM exports
+
+A `.ged` export is a text interchange file containing people, visible relationships, life events, names, dates, places, occupations and notes. It does not embed birth or marriage certificate files, photos, the research journal or full verification history. Records of living people and children are not automatically anonymized; notes may contain sensitive details. Review the export before sharing. For complete backups use native ZIP and keep it in secure storage.

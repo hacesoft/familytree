@@ -1,3 +1,9 @@
+/* 2026-12-13 / 1.6.11 – úplná příručka, osobní viditelnost a samostatná legenda křížení; s text, a pole, o objekt, h DOM, b bool, n číslo. */
+/* 2026-12-13 / 1.6.10 – místní příručka, kontextová nápověda, kompaktní mobilní nástroje; s text, a pole, o objekt, h DOM, b bool, fn funkce. */
+/* 2026-12-12 / 1.6.8 – ověření partnerství v detailu, grafu a tisku; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
+/* 2026-12-12 / 1.6.7 – výběr svědka a stav ověření; a pole, s text, n číslo, b bool, o objekt, h DOM, fn funkce. */
+/* 2026-12-12 / 1.6.6 – výběr existujícího dokladu pro ověření; a pole, s text, n číslo, b bool, o objekt, h DOM, fn funkce. */
+/* 2026-12-12 / 1.6.5 – větvení, křížení a černobílý tisk; s text, a pole, o objekt, h DOM, n číslo, b bool, fn funkce. */
 /* 2026-12-12 / 1.6.1 – osobní paleta vazeb, legenda a tisk; s text, a pole, o objekt, h DOM, b bool, fn funkce. */
 /* 2026-12-12 / 1.6.0 – barevné rozlišení přímých sourozeneckých spojnic v grafu i tisku; s text, b bool, n číslo, a pole, o objekt, h DOM, fn funkce. */
 /* 2026-12-12 / 1.5.9 – dokumenty z počítače; h DOM, o objekt, a pole, n číslo, s text, b bool, fn funkce. */
@@ -1130,1221 +1136,1255 @@ const oLegacyKeyMap=/* LEGACY_KEYS_START */{
   "⬇ Export": "⬇ Export"
 }/* LEGACY_KEYS_END */;
 const oCzechCatalog=/* CS_CATALOG_START */{
-  "Relationship colors": "Barvy vazeb",
-  "Personal colors apply to the classic tree, legend and color printing.": "Osobní barvy platí pro klasický strom, legendu a barevný tisk.",
-  "Restore default colors": "Obnovit výchozí barvy",
-
-  "File source": "Zdroj souboru",
-  "Upload from computer": "Nahrát z počítače",
-  "Invalid document data.": "Neplatné údaje dokumentu.",
-
-  "Import files as attachments": "Importovat soubory jako přílohy",
-  "Files are stored as attachments without changing research records.": "Soubory se uloží jako přílohy, aniž by se změnily výzkumné záznamy.",
-  "Select files.": "Vyberte soubory.",
-  "Import files": "Importovat soubory",
-  "Invalid attachment target.": "Neplatný cílový záznam přílohy.",
-  "Attachment upload failed.": "Nahrávání přílohy se nezdařilo.",
-  "Invalid attachment filename.": "Neplatný název souboru přílohy.",
-  "Attachment exceeds the 48 MiB limit.": "Příloha překračuje limit 48 MiB.",
-  "Cannot save attachment.": "Přílohu nelze uložit.",
-  "No attachments yet.": "Zatím žádné přílohy.",
-  "Add files": "Přidat soubory",
-  "Maximum 48 MiB per file.": "Nejvýše 48 MiB na soubor.",
-  "Link to journal entry": "Přiřadit k záznamu deníku",
-  "Remove attachment from the journal?": "Odstranit přílohu z deníku?",
-  " cannot be started": " nelze spustit",
   " Check the new tree before retrying; the app does not delete it automatically.": " Zkontrolujte vytvořený rodokmen před opakováním; aplikace nic automaticky nemaže.",
-  "Update this dataset by UID": "Aktualizovat tuto sadu podle UID",
-  "Updated:": "Aktualizováno:",
-  "Current journal": "Aktuální deník",
-  "Current database record counts": "Aktuální počty databázových záznamů",
-  "Currently open family tree:": "Aktuálně otevřený rodokmen:",
-  "Currently open tree: people, relationships, events and notes. This is not a complete backup.": "Aktuálně otevřený strom: osoby, vztahy, události a poznámky. Není to úplná záloha.",
-  "The app cannot continue because Shared App Core is missing, disabled, or incompatible.": "Aplikace nemůže pokračovat, protože Shared App Core není nainstalované, povolené nebo neodpovídá.",
-  "the app": "Aplikaci",
+  " cannot be started": " nelze spustit",
+  "A disputed parent link takes precedence. Otherwise a question mark takes precedence over a sourced mark. A star by a name requires all entered parent links to be verified; mixed evidence uses the neutral star.": "Sporná rodičovská vazba má přednost. Jinak má otazník přednost před kosočtvercem. Hvězdička u jména vyžaduje ověření všech evidovaných rodičovských vazeb; při různých druzích důkazů je neutrální.",
+  "A document photograph belongs to another family tree.": "Fotografie dokumentu patří k jinému rodokmenu.",
+  "A dot on a branch is an actual junction, not a verification mark.": "Tečka na větvi označuje skutečné spojení čar, nikoli ověření.",
+  "A file with the same name already exists with different contents.": "Soubor stejného jména už existuje s jiným obsahem.",
+  "A historical document must be approved by editing and saving it before export.": "Starší dokument je před exportem nutné schválit jeho úpravou a uložením.",
+  "A link to the existing file is saved. Removing this document does not delete the original file.": "Ukládá se odkaz na existující soubor. Smazání dokumentu z rodokmenu původní soubor nesmaže.",
+  "A name is required.": "Název je povinný.",
+  "A new import requires an empty family tree. Select update by UID for this dataset.": "Nový import vyžaduje prázdný rodokmen. Pro tuto sadu zvolte aktualizaci podle UID.",
+  "A new tree is created only after the file passes validation and you confirm the import. Updates match records by UID and do not automatically delete missing records.": "Nový rodokmen se vytvoří teprve po úspěšné kontrole souboru a po vašem potvrzení importu. Při aktualizaci se údaje porovnávají podle UID; nepřítomné záznamy se automaticky nemažou.",
+  "A parent cannot be this person’s descendant.": "Rodič nemůže být potomkem této osoby.",
+  "A person has more than two visible parents. GEDCOM export would lose links.": "Některá osoba má více než dva zobrazené rodiče. GEDCOM export by ztratil vazby.",
+  "A source citation or attached document is required.": "Je vyžadována citace pramene nebo připojený dokument.",
+  "A source citation or journal attachment is required.": "Je vyžadována citace pramene nebo příloha výzkumného deníku.",
+  "A title and a file are required.": "Název a soubor jsou povinné.",
+  "About": "O aplikaci",
+  "Access and ownership": "Přístup a vlastnictví",
+  "Access denied.": "Přístup byl odepřen.",
+  "Access granted through": "Přístup udělen přes",
+  "Action": "Akce",
+  "Action type": "Typ akce",
+  "Actual size": "Skutečná velikost",
+  "Add": "Přidat",
+  "Add another person first.": "Nejdříve přidejte další osobu.",
+  "Add at least one known parent to this person before linking a sibling.": "Nejdříve této osobě přiřaďte alespoň jednoho známého rodiče.",
+  "Add child": "Přidat dítě",
+  "Add event": "Přidat událost",
+  "Add evidence": "Přidat důkaz",
+  "Add files": "Přidat soubory",
+  "Add finding or evidence": "Přidat nález nebo důkaz",
+  "Add person": "Přidat osobu",
+  "Add relationship": "Přidat vztah",
+  "Add selected user or group": "Přidat vybraného uživatele nebo skupinu",
+  "Add sibling": "Přidat sourozence",
+  "Add task": "Přidat úkol",
+  "Added by": "Přidal(a)",
+  "Additional note (optional)": "Doplňující poznámka (nepovinná)",
+  "Administration": "Správa",
+  "Administrator default": "Výchozí nastavení správce",
+  "Administrator default saved.": "Výchozí nastavení správce bylo uloženo.",
+  "All displayed parent links are verified": "Všechny zobrazené rodičovské vazby jsou ověřené",
+  "All historical attachments are approved.": "Všechny starší přílohy jsou schválené.",
+  "All internal records of your family trees, research variants, sharing records, local files and their checksums.": "Všechny interní záznamy vlastních rodokmenů, výzkumné varianty, sdílení, lokální soubory a jejich kontrolní součty.",
+  "All my family trees": "Všechny moje rodokmeny",
+  "All my family trees (complete database)": "Všechny moje rodokmeny (úplná databáze)",
+  "All people, relationships, events, and document links will be removed.": "Budou odstraněny všechny osoby, vztahy, události a odkazy na dokumenty.",
+  "All persons": "Všechny osoby",
+  "All sectors, including unknown ancestors": "Všechny výseče včetně neznámých předků",
+  "All statuses": "Všechny stavy",
+  "All types": "Všechny typy",
+  "Allow moving the legend anywhere in the workspace": "Povolit přesouvání legendy po celé pracovní oblasti",
+  "Allow rearranging family trees": "Povolit přesouvání rodokmenů",
+  "Already present": "Již existují",
+  "Already recorded parents": "Již evidovaní rodiče",
+  "An ordinary ZIP can be imported as GEDZIP if it contains GEDCOM 7 in a root-level gedcom.ged file. Arbitrary ZIP archives are not supported.": "Běžný ZIP lze otevřít jako GEDZIP, pokud obsahuje GEDCOM 7 v souboru gedcom.ged. Libovolné archivy ZIP podporované nejsou.",
+  "Ancestor generations": "Počet generací předků",
+  "Ancestor sectors": "Výseče předků",
+  "Appearance": "Zobrazení",
+  "Appearance as in the app": "Vzhled jako v aplikaci",
+  "Application menu": "Nabídka aplikace",
+  "Application settings": "Nastavení aplikace",
+  "Approval requires linked verified evidence.": "Schválení vyžaduje navázaný ověřený důkaz.",
+  "Approval will modify person data. Linked verified evidence is required.": "Potvrzením se změní údaje osoby. Ověřený důkaz je povinný.",
+  "Approve (verified evidence required)": "Schválit (vyžaduje ověřený důkaz)",
+  "Approve selected attachments": "Schválit vybrané přílohy",
+  "Approved": "Schváleno",
+  "Approved attachments": "Schválené přílohy",
   "Archive": "Archiv",
-  "Cannot reopen the archive.": "Archiv nelze znovu otevřít.",
+  "Archive P/F/Q": "Archiv P/F/Q",
   "Archive contains a duplicate path.": "Archiv obsahuje duplicitní cestu.",
   "Archive contains an unsafe path.": "Archiv obsahuje nebezpečnou cestu.",
   "Archive contains too many files.": "Archiv obsahuje příliš mnoho souborů.",
-  "Archive P/F/Q": "Archiv P/F/Q",
+  "Archive contents exceed the size limit.": "Obsah archivu překračuje velikostní limit.",
   "Archive exceeds the size limit.": "Archiv překračuje velikostní limit.",
-  "Cannot open ZIP archive.": "Archiv ZIP nelze otevřít.",
   "Archive finding": "Archivní nález",
+  "Archive reference": "Signatura",
   "Archived person records": "Archivní údaje osoby",
+  "Arrange": "Srovnat",
   "Arrange cards automatically": "Automaticky srovnat karty",
   "Arrange cards automatically?": "Automaticky srovnat karty?",
-  "Research claims": "Badatelská tvrzení",
-  "research claims": "badatelská tvrzení",
-  "Research claims F": "Badatelská tvrzení F",
-  "of research claims": "badatelských tvrzení",
-  "The package must be smaller than 64 MB.": "Balíček musí být menší než 64 MB.",
-  "Package does not contain the referenced file: ": "Balíček neobsahuje odkazovaný soubor: ",
-  "No second parent": "Bez druhého rodiče",
-  "No evidence – draft only": "Bez důkazu – pouze koncept",
-  "No notes": "Bez poznámek",
-  "No assigned task": "Bez přiřazeného úkolu",
-  "Unspecified status": "Bez uvedeného stavu",
-  "Unspecified type": "Bez uvedeného typu",
-  "Unchanged:": "Beze změny:",
-  "All people, relationships, events, and document links will be removed.": "Budou odstraněny všechny osoby, vztahy, události a odkazy na dokumenty.",
-  "Residence": "Bydliště",
-  [
-    "An ordinary ZIP can be imported as GEDZIP if it contains GEDCOM 7 in a root-level " +
-    "gedcom.ged file. Arbitrary ZIP archives are not supported."
-  ]: (
-    "Běžný ZIP lze otevřít jako GEDZIP, pokud obsahuje GEDCOM 7 v souboru gedcom.ged. Libovolné " +
-    "archivy ZIP podporované nejsou."
-  ),
-  "C – citations": "C – citace",
-  "Total records (simple sum)": "Celkem položek (prostý součet)",
-  "Entire tree": "Celý strom",
-  "Import path is not a directory.": "Cesta k importu není složka.",
-  "Local media file is missing: ": "Chybí místní soubor média: ",
-  "Missing or invalid table: ": "Chybí nebo je neplatná tabulka ",
-  "Missing or invalid source_id in ": "Chybí nebo je neplatné source_id v ",
-  "Missing reciprocal FAMC link for ": "Chybí obousměrný odkaz FAMC u ",
-  "Missing reciprocal FAMS link for ": "Chybí obousměrný odkaz FAMS u ",
-  "Valid journal JSON is missing.": "Chybí platný JSON deníku.",
-  "Attachment file is missing.": "Chybí soubor přílohy.",
-  "Stable identifier is missing. Run the one-time migration first: ": "Chybí stabilní identifikátor. Nejprve spusťte jednorázovou migraci: ",
-  "Missing images": "Chybějící obrázky",
-  "Missing images:": "Chybějící obrázky:",
-  "missing files:": "chybějící soubory:",
-  "missing:": "chybějící:",
-  "Citations": "Citace",
-  "citations": "citace",
-  "Citation / media: scan, document, photograph": "Citace / médium: sken, dokument, fotografie",
-  "What and where I searched": "Co a kde jsem hledal(a)",
-  "Created": "create",
-  "Import destination": "Cíl importu",
-  "Target person does not exist.": "Cílová osoba neexistuje.",
-  "Destination directory conflicts with an existing file.": "Cílový adresář koliduje se souborem.",
-  "More actions": "Další akce",
-  "Other facts": "Další fakta",
-  "Next step": "Další krok",
-  "Next verifiable step": "Další ověřitelný krok",
-  "The database part of the backup is too large.": "Databázová část zálohy je příliš velká.",
-  [
-    "Database records, connections, research variants, sharing, and files accessible in " +
-    "Nextcloud Files. External URLs remain links."
-  ]: (
-    "Databázové záznamy, vazby, výzkumné varianty, sdílení a soubory dostupné ve Files. Externí " +
-    "URL jsou uložené jako odkazy."
-  ),
-  "Date": "Datum",
-  "Document date": "Datum dokumentu",
-  "Date of birth": "Datum narození",
-  "Date of death": "Datum úmrtí",
-  "Deleted": "delete",
-  "The journal is ready for download.": "Deník byl připraven ke stažení.",
-  "Search log": "Deník hledání",
-  "Journal exceeds 1 MiB for JSON transfer; use a complete ZIP backup v2.": "Deník je pro JSON přenos větší než 1 MiB; použijte úplnou ZIP zálohu v2.",
-  "To": "Do",
-  "Document": "Dokument",
-  "The document file is missing from the backup: ": "Dokument nemá v záloze svůj soubor: ",
-  "Document references an unknown person.": "Dokument odkazuje na neznámou osobu.",
-  "Documents": "Dokumenty",
-  "documents": "dokumentů",
-  "Home": "Domů",
-  "Letter": "Dopis",
-  "Second parent": "Druhý rodič",
-  "Second parent / partner": "Druhý rodič / partner",
-  "Duplicate GEDCOM identifier ": "Duplicitní GEDCOM identifikátor ",
-  "Duplicate or unsafe ZIP entry.": "Duplicitní nebo nebezpečná položka ZIPu.",
-  "Duplicate source_id in file: ": "Duplicitní source_id v souboru: ",
-  "Duplicate stable ID across tables.": "Duplicitní stabilní ID napříč tabulkami.",
-  "Duplicate research task.": "Duplicitní výzkumný úkol.",
-  "Double-click to open the research journal": "Dvojklikem otevřít výzkumný deník",
-  "Child": "Dítě",
-  "You can edit the child later like any other person.": "Dítě lze později upravit stejně jako ostatní osoby.",
-  "Could not add child: ": "Dítě se nepodařilo přidat: ",
-  "Child:": "Dítě:",
-  "previous records are absent from the new file; they will be retained for manual review.": "dřívějších záznamů v novém souboru chybí; zůstanou zachovány k ruční kontrole.",
-  "Evidence does not belong to this family tree.": "Důkaz nepatří do rodokmenu.",
-  "Evidence references a missing task.": "Důkaz odkazuje na chybějící úkol.",
-  "Evidence": "Důkazy",
-  "E – events": "E – události",
-  "registered media": "evidovaných médií",
-  "Export": "Export",
-  "Journal export exceeded the 1 MiB limit.": "Export deníku překročil limit 1 MiB.",
-  "Export GEDCOM": "Export GEDCOM",
-  "The export contains basic people and relationships. Research assertions are not included.": "Export obsahuje základní osoby a vazby. Výzkumná tvrzení se v tomto formátu nepřenášejí.",
-  "Export family trees": "Export rodokmenu",
-  "Export all my family trees": "Export všech mých rodokmenů",
-  "Export this family tree": "Exportovat tento rodokmen",
-  "Export research journal (JSON)": "Exportovat výzkumný deník (JSON)",
-  "F – individual claims": "F – jednotlivá tvrzení",
-  "FamilyTree": "Rodokmen",
-  "Format:": "Formát:",
-  "Photograph": "Fotografie",
-  "Person photographs and attached documents": "Fotografie osob a připojené dokumenty",
-  "GEDCOM 7 (.ged)": "GEDCOM 7 (.ged)",
-  "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
-  "GEDCOM 7 must use UTF-8 encoding.": "GEDCOM 7 musí mít kódování UTF-8.",
-  "GEDCOM import / export": "GEDCOM import / export",
-  "The GEDCOM file is empty.": "GEDCOM je prázdný.",
-  "GEDCOM must use UTF-8 and be smaller than 5 MB.": "GEDCOM musí být UTF-8 a menší než 5 MB.",
-  "GEDCOM must begin with HEAD and end with TRLR.": "GEDCOM musí začínat HEAD a končit TRLR.",
-  [
-    "GEDCOM is not a complete backup. Research alternatives, citations, and Nextcloud Files " +
-    "attachments are not included. Export does not change the database."
-  ]: (
-    "GEDCOM není úplná záloha. Výzkumné varianty, citace a přílohy ze Souborů Nextcloudu se " +
-    "nepřenášejí. Export databázi nemění."
-  ),
-  "GEDCOM contains no people.": "GEDCOM neobsahuje žádnou osobu.",
-  "GEDCOM exceeds the 5 MB limit.": "GEDCOM překračuje limit 5 MB.",
-  "Generation": "Generace",
-  "History record does not contain complete values.": "Historie nemá úplné hodnoty.",
-  "Change history": "Historie změn",
-  "Search ID, person, archive signature, book or text": "Hledat ID, jméno, signaturu, knihu nebo text",
-  "Search for a person": "Hledat osobu",
-  "Search for a user or group": "Hledat uživatele nebo skupinu",
-  "Search for a user or group…": "Hledat uživatele nebo skupinu…",
-  "Search entries": "Hledat v záznamech",
-  "Search task or Q ID": "Hledat úkol nebo Q ID",
-  "Searches": "Hledání",
-  "Search references a missing task.": "Hledání odkazuje na chybějící úkol.",
-  "Person values have changed; automatic reversal would be unsafe.": "Hodnoty osoby se od změny liší, automatické vrácení není bezpečné.",
-  "Completed": "Hotovo",
-  "Hypothesis": "Hypotéza",
-  "Identifier on a nested GEDCOM line.": "Identifikátor na vnořeném řádku GEDCOM.",
-  "Import": "Import",
-  "Import / export": "Import / export",
-  "Import databases": "Import databází",
-  "Import GEDCOM 7 / GEDZIP": "Import GEDCOM 7 / GEDZIP",
-  [
-    "Import genealogical records and attached images. Create a new family tree directly, or " +
-    "import into the currently open tree."
-  ]: (
-    "Import genealogických údajů a přiložených obrázků. Můžete rovnou vytvořit nový rodokmen " +
-    "nebo importovat do otevřeného stromu."
-  ),
-  "The import was saved, but the tree could not be refreshed: ": "Import je uložen, ale obnovení stromu se nepodařilo: ",
-  "The import has no displayed links; check FAM families and research records.": "Import nemá zobrazené vazby; zkontrolujte rodiny FAM a Výzkumné záznamy.",
-  [
-    "Import does not alter people, relationships, events or existing records. Imported evidence " +
-    "cannot be automatically marked as verified."
-  ]: (
-    "Import nemění osoby, vztahy, události ani existující záznamy. Důkazy z importu nelze " +
-    "automaticky označit jako ověřené."
-  ),
-  "Import contains no people.": "Import neobsahuje žádnou osobu.",
-  "Import adds people to the current family tree. Test on a separate empty tree first.": "Import přidá osoby do aktuálního rodokmenu. Před ostrým importem doporučujeme samostatný prázdný rodokmen.",
-  [
-    "Import adds to the open tree. Reimporting the same collection and IDs does not duplicate " +
-    "data. A changed record with an existing ID is not overwritten."
-  ]: (
-    "Import přidává údaje do právě otevřeného stromu. Stejná sada a ID se při opakování " +
-    "neduplikují. Odlišný obsah pod stejným ID se nepřepíše."
-  ),
-  "Import family trees": "Import rodokmenu",
-  "Import family tree / backup": "Import rodokmenu / zálohy",
-  "Import family tree or backup": "Import rodokmenu nebo zálohy",
-  "Import failed.": "Import selhal.",
-  "Import research journal": "Import výzkumného deníku",
-  "Research journal import ": "Import výzkumného deníku ",
-  "Import package": "Importní sada",
-  "The import file is invalid.": "Importní soubor je neplatný.",
-  "Imported research records": "Importované výzkumné záznamy",
-  "imported sets": "importovaných sad",
-  "Import now": "Importovat",
-  "Import into the open family tree": "Importovat do otevřeného rodokmenu",
-  "Import into the open family tree:": "Importovat do otevřeného rodokmenu:",
-  "Import into an empty tree": "Importovat do prázdného stromu",
-  "Import into this family tree": "Importovat do tohoto rodokmenu",
-  "Import GEDCOM": "Importovat GEDCOM",
-  "Import as a new family tree": "Importovat jako nový rodokmen",
-  "Import research journal (JSON)": "Importovat výzkumný deník (JSON)",
-  "Import reviewed data": "Importovat zkontrolovaná data",
-  "Import reviewed records": "Importovat zkontrolované záznamy",
-  "New entries imported: ": "Importováno nových záznamů: ",
-  "People imported: ": "Importováno osob: ",
-  [
-    "Imports only research tasks, searches, and candidate evidence. People, relationships, " +
-    "events, and existing assertions are not modified."
-  ]: (
-    "Importuje pouze výzkumné úkoly, průběh hledání a kandidátní důkazy. Osoby, vztahy, " +
-    "události ani původní tvrzení nemění."
-  ),
-  [
-    "Only archives created by the complete FamilyTree backup export. Restoration creates " +
-    "separate trees with new IDs and overwrites nothing."
-  ]: (
-    "Jen archiv vytvořený funkcí „Export úplné zálohy FamilyTree“. Obnova kopíruje původní " +
-    "stromy pod novými ID, nic nepřepisuje."
-  ),
-  "read-only": "jen pro čtení",
-  "Other": "Jiná",
-  "Other event": "Jiná událost",
-  "Other document": "Jiný dokument",
-  "Confidence (text assessment)": "Jistota (slovní hodnocení)",
-  "Already present": "Již existují",
-  "Existing records:": "Již existující záznamy:",
-  "First name": "Jméno",
-  [
-    "JSON keeps people, relationships, events, assertions, sources, citations, and media links. " +
-    "ZIP may also contain images in"
-  ]: (
-    "JSON zachová osoby, vztahy, události i všechna tvrzení, prameny, citace a odkazy na média. " +
-    "ZIP může navíc obsahovat obrázky ve složce"
-  ),
-  "Candidate": "Kandidát",
-  "Cards were arranged automatically.": "Karty byly automaticky srovnány.",
-  "Settings tabs": "Karty nastavení",
-  "Each assertion remains separate, including conflicting variants.": "Každé tvrzení zůstává samostatně, včetně rozdílných variant.",
-  [
-    "Each claim is preserved separately, including conflicting variants. Search for P, F, Q and " +
-    "other IDs in the Research Journal."
-  ]: (
-    "Každé tvrzení zůstává samostatně, včetně rozdílných variant. Kódy P, F, Q a další lze " +
-    "vyhledávat ve Výzkumném deníku."
-  ),
-  [
-    "Each database row is counted exactly once. Each tree is counted as one record. The " +
-    "breakdown below does not add to the total. History includes all stored records, not just " +
-    "the latest 500 shown."
-  ]: (
-    "Každý databázový záznam je v součtu právě jednou. Počet rodokmenů se počítá jako jedna " +
-    "položka na strom. Podrobné rozdělení níže se již nepřičítá. Historie zahrnuje všechny " +
-    "uložené záznamy, nejen posledních 500 zobrazených."
-  ),
-  "Conflicting variants are kept separately.": "Konfliktní varianty se neslučují.",
-  "Conflicting relationships and claims:": "Konfliktní vazby a tvrzení:",
-  "Conflicts:": "Konflikty:",
-  "Data validation:": "Kontrola dat:",
+  "Arrange the tree?": "Uspořádat strom?",
+  "Arrange tree": "Uspořádat strom",
+  "Assertions": "Tvrzení",
+  "At least one entered parent link is unverified": "Nejméně jedna evidovaná rodičovská vazba není ověřena",
+  "Attach document": "Připojit dokument",
+  "Attach documents in the person details, including certificates and photographs. Select an existing document during verification. The research journal stores searches, tasks, findings, proposals, attachments and change history. A finding or a witness does not automatically verify other relationships.": "V detailu osoby připojte dokumenty, například úřední doklady a fotografie. Při ověřování vyberte existující dokument. Výzkumný deník uchovává hledání, úkoly, nálezy, návrhy, přílohy a historii změn. Nález ani svědek automaticky neověří další vztahy.",
+  "Attached images:": "Přiložené obrázky:",
   "Attachment checksum does not match.": "Kontrolní součet přílohy nesouhlasí.",
-  "Checking import…": "Kontroluji import…",
-  "Checking research journal…": "Kontroluji výzkumný deník…",
-  "FamilyTree application root was not found.": "Kořen aplikace hc_familytree nebyl nalezen.",
-  "Root person in backup does not exist.": "Kořenová osoba v záloze neexistuje.",
+  "Attachment exceeds its declared size.": "Příloha překračuje deklarovanou velikost.",
+  "Attachment exceeds the 48 MiB limit.": "Příloha překračuje limit 48 MiB.",
+  "Attachment file is missing.": "Chybí soubor přílohy.",
+  "Attachment is not associated with the exported family tree.": "Příloha nepatří k exportovanému rodokmenu.",
+  "Attachment upload failed.": "Nahrávání přílohy se nezdařilo.",
+  "Attachments": "Přílohy",
+  "Automatically crop empty space": "Automaticky oříznout prázdné místo",
+  "Available in your Nextcloud Files": "Dostupné ve vašich souborech Nextcloud",
+  "Awaiting verification": "Čeká na ověření",
+  "Backup contains no family trees.": "Záloha neobsahuje žádný rodokmen.",
+  "Backup contains too many records.": "Záloha obsahuje příliš mnoho záznamů.",
+  "Backup file": "Soubor zálohy",
+  "Backup has changed since preview. Verify it again.": "Záloha se od náhledu změnila. Zkontrolujte ji znovu.",
+  "Backup is ready to download.": "Záloha byla připravena ke stažení.",
+  "Backup scope": "Rozsah zálohy",
+  "Backup verified.": "Záloha ověřena.",
   "Baptism": "Křest",
   "Baptism certificate": "Křestní list",
-  "Relationship legend": "Legenda vazeb",
-  "locally saved images": "lokálně uložených obrazových souborů",
-  "M – scans and photographs": "M – skeny a fotografie",
-  "Registry": "Matrika",
-  "Registers and photographs": "Matriky a fotografie",
-  "Deleting family trees…": "Mažu rodokmeny…",
-  "MIME type": "MIME typ",
-  "Mobile and touch": "Mobil a dotyk",
-  "Using the tree on mobile": "Mobilní práce se stromem",
-  "Man": "Muž",
-  "Media": "Média",
-  "media": "média",
-  "Media cannot be saved safely: ": "Média nelze bezpečně uložit: ",
-  "Media {name} ({type}) is recorded; previews are available only for images.": "Médium {name} ({type}) je evidováno; náhled je dostupný jen pro obrázky.",
-  "Places": "Místa",
-  "places": "místa",
-  "Place": "Místo",
-  "Place of birth": "Místo narození",
-  "Place of death": "Místo úmrtí",
-  "Can edit": "Může upravovat",
-  "Unlock card movement on mobile": "Na mobilu odemknout přesouvání karet",
-  "Application menu": "Nabídka aplikace",
-  "Hover over a line to see the people and their relationship.": "Najetím na čáru zobrazíte konkrétní osoby a vztah.",
-  "Found": "Nalezeno",
-  "Recently updated": "Naposledy upravené",
-  "e.g. 12 Mar 1948": "např. 12. 3. 1948",
-  "e.g. 12 Mar 2020": "např. 12. 3. 2020",
-  "e.g. verified original": "např. potvrzený originál",
-  "For example P0027, F00274, Q0003, 12437…": "Například P0027, F00274, Q0003, 12437…",
+  "Before a major import, export a native ZIP backup. Use GEDCOM to exchange genealogy, native ZIP to preserve the available stored files and application records, and journal import to add research material. Validate the import preview and prefer a new tree when testing. Updates by UID do not automatically delete missing records. The owner may need to approve older attachment links before a complete export. Grant read or edit access only to intended users or groups; a shared tree may contain sensitive information about living people. Do not publish private backups. Restore and check a backup before relying on it.": "Před velkým importem vytvořte nativní ZIP zálohu. GEDCOM slouží k výměně genealogie, nativní ZIP uchová dostupné uložené soubory a záznamy aplikace, import deníku doplňuje badatelské materiály. Zkontrolujte náhled importu a pro zkoušení použijte nový rodokmen. Aktualizace podle UID automaticky nemaže chybějící záznamy. Vlastník může potřebovat schválit starší odkazy na přílohy před úplným exportem. Oprávnění číst nebo upravovat udělujte pouze zamýšleným uživatelům či skupinám; sdílený strom může obsahovat citlivé údaje žijících osob. Nezveřejňujte soukromé zálohy. Zálohu obnovte a zkontrolujte, než se na ni spolehnete.",
   "Birth": "Narození",
-  "Settings": "Nastavení",
-  "Settings and information": "Nastavení a informace",
-  "Application settings": "Nastavení aplikace",
-  "Set parents": "Nastavit rodiče",
-  "Propose a person change": "Navrhnout změnu osoby",
-  "Proposed value": "Navrhovaná hodnota",
-  "Could not load family trees.": "Načtení rodokmenů selhalo.",
-  "Load external photo preview": "Načíst náhled externí fotografie",
-  "Loading family tree…": "Načítání rodokmenu…",
-  "Unsafe or invalid file path: ": "Nebezpečná nebo neplatná cesta souboru: ",
-  "No valid FamilyTree archive was uploaded.": "Nebyl nahrán platný archiv FamilyTree.",
-  "Missing reference ": "Neexistující odkaz ",
-  "Missing task for record ": "Neexistující úkol pro záznam ",
-  "Open the family tree that you want to export to GEDCOM first.": "Nejdříve otevřete rodokmen, který chcete exportovat do GEDCOM.",
-  "Add another person first.": "Nejdříve přidejte další osobu.",
-  "Select a user or group first.": "Nejdříve vyberte uživatele nebo skupinu.",
-  "Create a partnership first.": "Nejdříve vytvořte partnerský vztah.",
-  "Create an event, such as a marriage, first.": "Nejdříve vytvořte událost, například Svatba.",
-  [
-    "Preview comes first. Re-importing the same source safely skips existing entries. Imported " +
-    "evidence cannot automatically become verified."
-  ]: (
-    "Nejdříve zobrazíme náhled. Stejnou zdrojovou sadu lze bezpečně importovat opakovaně: již " +
-    "přítomné položky se přeskočí. Stav ověřeno nelze získat pouhým importem."
-  ),
-  "One of the family trees could not be deleted.": "Nelze smazat jeden z rodokmenů.",
-  "Cannot create a temporary archive.": "Nelze vytvořit dočasný archiv.",
-  "You do not have permission to edit this family tree.": "Nemáte oprávnění upravovat tento rodokmen.",
-  "You have no owned family trees to back up.": "Nemáte vlastní rodokmen k zálohování.",
-  "You do not own any family trees to delete.": "Nemáte žádné vlastní rodokmeny ke smazání.",
-  "Not found": "Nenalezeno",
-  [
-    "This permanently deletes all family trees you own, including people, relationships, " +
-    "document links and shares. Trees shared with you by other owners will remain."
-  ]: (
-    "Neodvolatelně odstraníte všechny své rodokmeny, osoby, vztahy, dokumentové vazby a " +
-    "sdílení. Cizí sdílené stromy zůstanou zachované."
-  ),
-  "Unverified": "Neověřeno",
-  "unverified": "neověřeno",
-  "Invalid media path.": "Neplatná cesta k médiu.",
-  "Invalid destination path.": "Neplatná cílová cesta.",
-  "Invalid database value in ": "Neplatná databázová hodnota v ",
-  "Invalid value: ": "Neplatná hodnota: ",
-  "Invalid local media path: ": "Neplatná lokální cesta média: ",
-  "Invalid or excessively long value: ": "Neplatná nebo příliš dlouhá hodnota: ",
-  "Invalid ZIP entry.": "Neplatná položka ZIPu.",
-  "Invalid priority.": "Neplatná priorita.",
-  "Invalid image extension.": "Neplatná přípona obrázku.",
-  "Invalid table: ": "Neplatná tabulka: ",
-  "Invalid source URL.": "Neplatná URL zdroje.",
-  "Invalid document link.": "Neplatná vazba dokumentu.",
-  "Invalid GEDCOM level or ending at line ": "Neplatná úroveň nebo konec GEDCOM na řádku ",
-  "Invalid person identifiers.": "Neplatné identifikátory osob.",
-  "Invalid or duplicate ID in ": "Neplatné nebo duplicitní ID v ",
-  "Invalid or duplicate files in backup.": "Neplatné nebo duplicitní soubory v záloze.",
-  "Invalid person references in research task.": "Neplatné odkazy osob ve výzkumném úkolu.",
-  "Invalid source dataset label.": "Neplatné označení zdrojové sady.",
-  "Invalid person_refs.": "Neplatné person_refs.",
-  "Invalid decision.": "Neplatné rozhodnutí.",
-  "Invalid archive URL.": "Neplatný archivní odkaz.",
-  "Invalid journal export.": "Neplatný export deníku.",
-  "Invalid GEDCOM 7.": "Neplatný GEDCOM 7.",
-  "Invalid original family tree identifier.": "Neplatný identifikátor původního rodokmenu.",
-  "Invalid or duplicate identifier in table ": "Neplatný nebo duplicitní identifikátor v tabulce ",
-  "Invalid or local photograph URL": "Neplatný nebo lokální odkaz na fotografii",
-  "Invalid proposal.": "Neplatný návrh.",
-  "Invalid reference to ": "Neplatný odkaz na ",
-  "Invalid reference to person.": "Neplatný odkaz na osobu.",
-  "Invalid record count or structure: ": "Neplatný počet nebo struktura záznamů: ",
-  "Invalid import mode.": "Neplatný režim importu.",
-  "Invalid parent.": "Neplatný rodič.",
-  "Invalid family tree.": "Neplatný rodokmen.",
-  "Invalid evidence status.": "Neplatný stav důkazu.",
-  "Invalid task status.": "Neplatný stav úkolu.",
-  "Invalid user or group.": "Neplatný uživatel nebo skupina.",
-  "Invalid relationship.": "Neplatný vztah.",
-  "Invalid search outcome.": "Neplatný výsledek hledání.",
-  "Invalid record in ": "Neplatný záznam v ",
-  "Invalid GEDCOM line ": "Neplatný řádek GEDCOM ",
-  "Disallowed proposal field.": "Nepovolené pole návrhu.",
-  "Disallowed file or path in the ZIP archive.": "Nepovolený soubor nebo cesta v ZIPu.",
-  "absent from file": "nepřítomných v souboru",
-  "Reciprocal INDI/FAM links do not match for ": "Nesouhlasí obousměrné vazby INDI/FAM u ",
-  "Invalid research journal format or version.": "Nesprávný formát nebo verze výzkumného deníku.",
-  "Unspecified": "Neuvedeno",
-  "Unassigned": "Nezařazení",
-  "Unknown person": "Neznámá osoba",
-  "Unknown notes:": "Neznámé poznámky:",
-  "Unknown or unsupported FamilyTree backup format.": "Neznámý nebo nepodporovaný formát zálohy FamilyTree.",
-  "Unknown FAMC.STAT status: ": "Neznámý stav FAMC.STAT: ",
-  "Unknown owner type: ": "Neznámý typ vlastníka: ",
-  "Incomplete backup.": "Neúplná záloha.",
-  "Incomplete FamilyTree database tables in archive.": "Neúplné databázové tabulky FamilyTree v archivu.",
-  "Normalized:": "Normalizace:",
-  "Normal": "Normální",
-  "New event": "Nová událost",
-  "New": "Nové",
-  "New people:": "Nové osoby:",
-  "New relationships:": "Nové vztahy:",
-  "New:": "Nové:",
-  "A new import requires an empty family tree. Select update by UID for this dataset.": "Nový import vyžaduje prázdný rodokmen. Pro tuto sadu zvolte aktualizaci podle UID.",
-  "New family tree": "Nový rodokmen",
-  [
-    "A new tree is created only after the file passes validation and you confirm the import. " +
-    "Updates match records by UID and do not automatically delete missing records."
-  ]: (
-    "Nový rodokmen se vytvoří teprve po úspěšné kontrole souboru a po vašem potvrzení importu. " +
-    "Při aktualizaci se údaje porovnávají podle UID; nepřítomné záznamy se automaticky nemažou."
-  ),
-  "Creating a new family tree requires new mode.": "Nový rodokmen vyžaduje režim new.",
-  "New research task": "Nový výzkumný úkol",
-  "Images saved:": "Nově uložené obrázky:",
-  "Photograph preview": "Náhled fotografie",
-  "Findings and evidence": "Nálezy a důkazy",
-  "Help": "Nápověda",
-  "Family tree tools": "Nástroje rodokmenu",
-  "Proposal has already been resolved.": "Návrh byl již vyřízen.",
-  "Person proposal": "Návrh na osobu",
-  "Proposal references evidence from another family tree.": "Návrh odkazuje na cizí důkaz.",
-  "Proposal references an unknown person.": "Návrh odkazuje na neznámou osobu.",
-  "Proposals and conflicts": "Návrhy a rozpory",
-  "Change proposals": "Návrhy změn",
-  "Name": "Název",
-  "A title and a file are required.": "Název a soubor jsou povinné.",
-  "A name is required.": "Název je povinný.",
-  "New family tree name": "Název nového rodokmenu",
-  "Family tree name": "Název rodokmenu",
-  "Research task title is required.": "Název výzkumného úkolu je povinný.",
-  "Title, signature, text, person…": "Název, signatura, text, osoba…",
-  "Low": "Nízká",
-  "A person has more than two visible parents. GEDCOM export would lose links.": "Některá osoba má více než dva zobrazené rodiče. GEDCOM export by ztratil vazby.",
-  "About": "O aplikaci",
-  "Restore would overwrite an existing file: ": "Obnova by přepsala existující soubor: ",
-  "Restore creates new trees without overwriting existing records.": "Obnova vytvoří nové rodokmeny, nic nepřepíše.",
-  [
-    "Restoring creates new family trees. Existing data will not be overwritten. Sharing is " +
-    "re-enabled only when explicitly requested."
-  ]: (
-    "Obnova vytvoří nové stromy. Stávající data se nepřepisují. Sdílení se zapne jen na " +
-    "výslovnou žádost."
-  ),
-  "Restoration": "Obnovení",
-  "restore": "obnovení",
-  "Restored family trees:": "Obnovených rodokmenů:",
-  "Restored family trees: ": "Obnovených rodokmenů: ",
-  "Restore as new family trees": "Obnovit jako nové rodokmeny",
-  "Reset legend position": "Obnovit výchozí polohu legendy",
-  "Restore FamilyTree backup": "Obnovit zálohu FamilyTree",
-  "Restore a full FamilyTree backup (.zip)": "Obnovit úplnou zálohu FamilyTree (.zip)",
-  "Restores internal records including research variants, references, documents, and stored media.": "Obnoví interní záznamy včetně výzkumných variant, propojení, dokumentů a uložených médií.",
-  "image": "obrázek",
-  "Image is missing.": "Obrázek chybí.",
-  "Image is invalid or its checksum does not match: ": "Obrázek není platný nebo nesouhlasí kontrolní součet: ",
-  "images": "obrázky",
-  "Images and documents": "Obrázky a dokumenty",
-  "Images in archive:": "Obrázky v archivu:",
-  "Archive contents exceed the size limit.": "Obsah archivu překračuje velikostní limit.",
-  "From": "Od",
-  "Marriage certificate": "Oddací list",
-  "Zoom out": "Oddálit",
-  "Remove": "Odebrat",
-  "Remove additional parent links?": "Odebrat další rodičovské vazby?",
-  "Remove document from the family tree?": "Odebrat dokument z rodokmenu?",
-  "Source URL": "Odkaz na zdroj",
-  "Note references": "Odkazy poznámek",
-  "Postponed": "Odloženo",
-  "Postpone": "Odložit",
-  "Redo layout (Ctrl+Y)": "Opakovat rozmístění (Ctrl+Y)",
-  "Permission": "Oprávnění",
-  "Orphaned record: ": "Osiřelý záznam: ",
-  "people": "osob",
-  "people and": "osob a",
-  "people:": "osob:",
-  "Person": "Osoba",
-  "The person and their relationships will be deleted.": "Osoba a její vztahy budou odstraněny.",
-  "Person with no known connections": "Osoba bez známých vazeb",
-  "Person no longer exists.": "Osoba již neexistuje.",
-  "Person has changed since the proposal. Create a new proposal.": "Osoba se od návrhu změnila. Vytvořte nový návrh.",
-  "Person – original portable family-tree identifier": "Osoba – přenosné ID původního rodokmenu",
-  "Could not save person: ": "Osobu se nepodařilo uložit: ",
-  "People": "Osoby",
-  "persons": "osoby",
-  [
-    "People were saved, but no links are displayed. Check whether the GEDCOM has FAM families " +
-    "and review the research relationship variants."
-  ]: (
-    "Osoby jsou uložené, ale mezi nimi nejsou zobrazené vazby. Zkontrolujte, zda GEDCOM " +
-    "obsahuje rodiny FAM, a podívejte se na výzkumné varianty vztahů."
-  ),
-  [
-    "People, basic relationships, events, and notes. Research assertions, internal IDs, and " +
-    "attachments are not fully portable."
-  ]: (
-    "Osoby, základní vztahy, události a poznámky. Výzkumná tvrzení, interní ID a přílohy nejsou " +
-    "plně přenositelné."
-  ),
-  "Other new records:": "Ostatní nové záznamy:",
-  "Open": "Otevřít",
-  "Open archival source": "Otevřít archivní pramen",
-  "Open the archived source file in Files": "Otevřít archivovaný originál v Souborech",
-  "Open person photograph": "Otevřít fotografii osoby",
-  "Open menu": "Otevřít nabídku",
-  "Open original": "Otevřít originál",
-  "Open person": "Otevřít osobu",
-  "Open source document": "Otevřít pramen",
-  "Open Family Tree": "Otevřít Rodokmen",
-  "Open saved scan / photograph": "Otevřít uložený sken / fotografii",
-  "Open in Nextcloud Files": "Otevřít v Souborech Nextcloud",
-  "Open research records": "Otevřít výzkumné záznamy",
-  "Open all research records for this person in the journal": "Otevřít všechny výzkumné záznamy osoby v deníku",
-  "Open source": "Otevřít zdroj",
-  "Open this person's tasks in journal": "Otevřít úkoly této osoby v deníku",
-  "Open ↗": "Otevřít ↗",
-  "Tree controls": "Ovládání stromu",
-  "View controls": "Ovládání zobrazení",
-  "Verified": "Ověřeno",
-  "Import label may contain only letters, digits, _ and -.": "Označení importu smí obsahovat jen písmena, číslice, _ a -.",
-  "Dataset identifier": "Označení sady",
-  "P – people": "P – osoby",
-  "Partner / spouse": "Partner / manžel",
-  "Partnership": "Partnerství",
-  "Planned": "Plánováno",
-  "GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.": "Podporován je GEDCOM 7 (.ged, .gedcom) nebo GEDZIP (.gdz, .zip s gedcom.ged).",
-  "Only FamilySearch GEDCOM 7.0 is supported.": "Podporován je jen FamilySearch GEDCOM 7.0.",
-  "Breakdown by type and status": "Podrobné rozdělení podle typů a stavů",
-  "Gender": "Pohlaví",
-  "Burial": "Pohřeb",
-  "Continue": "Pokračovat",
-  "Search attempts": "Pokusy",
-  "Could not save position: ": "Polohu se nepodařilo uložit: ",
-  "Card positions have changed. Reload the tree.": "Polohy karet se mezitím změnily. Načtěte strom znovu.",
-  "Description": "Popis",
-  "Search description is required.": "Popis hledání je povinný.",
-  "Last import of set": "Poslední import sady",
-  "Approval will modify person data. Linked verified evidence is required.": "Potvrzením se změní údaje osoby. Ověřený důkaz je povinný.",
-  "Only the open family tree": "Pouze otevřený rodokmen",
-  "View only": "Pouze čtení",
-  "Allow moving the legend anywhere in the workspace": "Povolit přesouvání legendy po celé pracovní oblasti",
-  "Occupation": "Povolání",
-  "Note": "Poznámka",
-  "Note {item} has no recognizable Fxxxxx line; its entire text is preserved.": "Poznámka {item} nemá rozpoznatelný řádek Fxxxxx; celý text je zachován.",
-  "Notes": "Poznámky",
-  "notes": "poznámky",
-  "Notes / other research data": "Poznámky / ostatní výzkumná data",
-  "Notes and conflicts": "Poznámky a rozpory",
-  "Count": "Počet",
-  "Records in category": "Počet záznamů v kategorii",
-  "Corrupted database data.": "Poškozená databázová data.",
-  "The database part of the backup is corrupted.": "Poškozená databázová část zálohy.",
-  "Corrupted evidence metadata.": "Poškozená metadata důkazu.",
-  "Corrupted research task references.": "Poškozené odkazy výzkumného úkolu.",
-  "Corrupted change proposal.": "Poškozený návrh změny.",
-  "Corrupted research JSON in backup.": "Poškozený výzkumný JSON v záloze.",
-  "Required application or Shared App Core files could not be loaded.": "Požadované soubory aplikace nebo Shared App Core se nepodařilo načíst.",
-  "Source or register with archive signature and metadata": "Pramen či matrika, signatura, archivační informace",
-  "Sources": "Prameny",
-  "sources": "prameny",
-  "Sources and evidence": "Prameny a jistota",
-  "Right-click to select a group; Shift-drag to move it": "Pravým tlačítkem označte skupinu; Shift + tažením ji přesunete",
-  "Right-click to adjust the selection; Shift-drag moves the group and opens space.": "Pravým tlačítkem upravíte výběr; Shift + tažení přesune skupinu a uvolní místo.",
-  "Priority": "Priorita",
-  "For GEDCOM, first open an empty family tree where you can edit.": "Pro GEDCOM nejprve otevřete prázdný rodokmen s oprávněním upravovat.",
-  "Type SMAZAT to confirm": "Pro potvrzení napište SMAZAT",
-  "In progress": "Probíhá",
-  "Simple sum of rows across 13 tables. Subgroups are not counted again. The total is not the number of people.": "Prostý součet řádků 13 tabulek. Podskupiny se nepřičítají znovu. Součet není počet osob.",
-  "First parent": "První rodič",
-  "Rights": "Práva",
-  "Empty task title.": "Prázdný název úkolu.",
-  "Empty search description.": "Prázdný popis hledání.",
-  "Empty GEDCOM header.": "Prázdný začátek GEDCOM.",
-  "Family tree import, export and backup": "Přenos a záloha rodokmenů",
-  "Record transcription": "Přepis zápisu",
-  "Transcribed": "Přepsáno",
-  "Move legend": "Přesunout legendu",
-  [
-    "The legend can also be placed in unused sidebar or toolbar space. Its position is saved in " +
-    "this browser."
-  ]: (
-    "Přesunutou legendu lze umístit i na volné místo v postranním panelu nebo na liště. Poloha " +
-    "se ukládá v tomto prohlížeči."
-  ),
-  "Drag to reposition": "Přetažením změnit polohu",
-  "Zoom in": "Přiblížit",
-  "Add": "Přidat",
-  "Add child": "Přidat dítě",
-  "Add evidence": "Přidat důkaz",
-  "Add finding or evidence": "Přidat nález nebo důkaz",
-  "Add person": "Přidat osobu",
-  "Add event": "Přidat událost",
-  "Add selected user or group": "Přidat vybraného uživatele nebo skupinu",
-  "Add relationship": "Přidat vztah",
-  "Add task": "Přidat úkol",
-  "Records added:": "Přidáno záznamů:",
-  "Attached images:": "Přiložené obrázky:",
-  "attached files:": "přiložených souborů:",
-  "Attach document": "Připojit dokument",
-  "Link to people": "Připojit k osobám",
-  "Link to events": "Připojit k událostem",
-  "Link to relationships and unions": "Připojit ke vztahům a svazkům",
-  "Link the document to at least one person, event, or union.": "Připojte dokument alespoň k jedné osobě, události nebo svazku.",
-  "Preparing export…": "Připravuji export…",
-  "Last name": "Příjmení",
-  "Event date or place is too long.": "Příliš dlouhé datum nebo místo události.",
-  "Relationship date is too long.": "Příliš dlouhé datum vztahu.",
-  "Person field is too long: ": "Příliš dlouhé pole osoby: ",
-  "Research attachment folder nesting is too deep.": "Příliš hluboká složka výzkumných příloh.",
-  "Too many items in the archive.": "Příliš mnoho položek v archivu.",
-  "Too many attachments; backup was not created.": "Příliš mnoho příloh; záloha se nevytvořila.",
-  "Too many files in backup.": "Příliš mnoho souborů v záloze.",
-  "Attachment exceeds its declared size.": "Příloha překračuje deklarovanou velikost.",
-  "Cannot verify the attachment.": "Přílohu nelze ověřit.",
-  "Direct link": "Přímý odkaz",
-  "Access denied.": "Přístup byl odepřen.",
-  "Legacy archive – read-only": "Původní archiv – pouze ke čtení",
-  "Original GEDCOM/GEDZIP cannot be archived in Files. Import was not started.": "Původní GEDCOM/GEDZIP nelze archivovat do Souborů. Import se nespustil.",
-  "Original person no longer exists.": "Původní osoba již neexistuje.",
-  [
-    "Original P, F, Q, S and other IDs are read directly from saved research. Nothing is " +
-    "overwritten or duplicated."
-  ]: (
-    "Původní P, F, Q, S a další identifikátory jsou převzaté přímo z uloženého výzkumu. Nic se " +
-    "nepřepisuje a nevytvářejí se duplicity."
-  ),
-  [
-    "Historical Q and current journal tasks are shown together. Original texts remain " +
-    "unchanged; matching tasks are linked for display only."
-  ]: (
-    "Původní Q a aktuální deník se zobrazují společně. Původní text zůstává nezměněný; shodné " +
-    "úkoly jsou pouze propojené."
-  ),
-  "The original Nextcloud file will be kept.": "Původní soubor v Nextcloudu zůstane zachován.",
-  "Original text": "Původní text",
-  "Original claim": "Původní tvrzení",
-  "source records": "původních záznamů",
-  "Q – research tasks": "Q – výzkumné úkoly",
-  "Q0002, marriage, register…": "Q0002, sňatek, matrika…",
-  "R – relationships": "R – vztahy",
-  "Import report": "Report importu",
-  "Restored": "restore",
-  "Reverted": "revert",
-  "Mode for the open family tree": "Režim pro otevřený rodokmen",
-  "Your family data stays in your Nextcloud.": "Rodinná data zůstanou ve vašem Nextcloudu.",
-  "Family relationships": "Rodinné vazby",
-  "Families": "Rodiny",
-  "families": "rodiny",
-  "Parent": "Rodič",
-  "Parent / child": "Rodič / dítě",
-  "Parent and child": "Rodič a dítě",
-  "A parent cannot be this person’s descendant.": "Rodič nemůže být potomkem této osoby.",
-  "Parent:": "Rodič:",
-  "Parents": "Rodiče",
-  "No parents are entered in this tree": "Rodiče nejsou ve stromu uvedeni",
-  "Could not save parents: ": "Rodiče se nepodařilo uložit: ",
-  "Parent link": "Rodičovská vazba",
-  "Parent link is unverified": "Rodičovská vazba neověřená",
-  "Parent link is disputed": "Rodičovská vazba sporná",
-  "Parent-child branch": "Rodičovská větev",
-  "Parent links have sources, but are not all verified": "Rodičovské vazby mají zdroj, ale nejsou všechny ověřené",
-  "Parent-child relationship": "Rodičovský vztah",
+  "Birth certificate": "Rodný list",
+  "Birth certificate inspected": "Rodný list",
   "Birth surname": "Rodné příjmení",
   "Birth surname: ": "Rodné příjmení: ",
-  "Birth certificate": "Rodný list",
-  "Family Tree": "Rodokmen",
-  "The family tree was created, but the import could not be confirmed: ": "Rodokmen byl vytvořen, ale import nebyl potvrzen: ",
-  "Family Tree could not be loaded.": "Rodokmen nelze načíst.",
-  "Family tree has no stable ID.": "Rodokmen nemá stabilní ID.",
-  "Family Tree stores private data in the Nextcloud database.": "Rodokmen používá soukromá data uložená v databázi Nextcloudu.",
-  "Could not create family tree: ": "Rodokmen se nepodařilo vytvořit: ",
-  "This family tree is not shared yet.": "Rodokmen zatím není sdílen.",
-  "The family tree will remain unchanged.": "Rodokmen zůstane beze změny.",
-  "Family tree: %s": "Rodokmen: %s",
-  "Trees": "Rodokmeny",
-  "family trees": "rodokmenů",
-  "Unpacked archive is too large.": "Rozbalený archiv je příliš velký.",
-  "Uncompressed content is too large.": "Rozbalený obsah je příliš velký.",
-  "Differences by record type": "Rozdíly podle typu záznamu",
-  "Could not restore card positions: ": "Rozmístění se nepodařilo obnovit: ",
-  "Backup scope": "Rozsah zálohy",
-  "Full backup scope": "Rozsah úplné zálohy",
-  "Divorce": "Rozvod",
-  "Manual card positions will be removed.": "Ruční posuny všech karet budou odstraněny.",
-  "Manual card positions will be removed. Press Ctrl+Z to undo.": "Ruční posuny všech karet budou odstraněny. Rozmístění můžete vrátit přes Ctrl+Z.",
-  "Manually adjusted {item} was preserved; its research record was updated.": "Ručně upravené zobrazení {item} zůstalo zachováno; výzkumný záznam je aktualizován.",
-  "S – archival books and sources": "S – prameny a knihy",
-  "Separate branch": "Samostatná větev",
-  "Individual claim about a person, relationship or event; variants remain separate": "Samostatné tvrzení o údaji osoby, vztahu nebo události; různé varianty zůstávají vedle sebe",
-  "Approved": "Schváleno",
-  "Approval requires linked verified evidence.": "Schválení vyžaduje navázaný ověřený důkaz.",
-  "Approve (verified evidence required)": "Schválit (vyžaduje ověřený důkaz)",
-  "Shares": "Sdílení",
-  [
-    "Share records are always included in the archive. They are not reactivated unless you opt " +
-    "in. External URLs are not fetched into the backup."
-  ]: (
-    "Sdílení je v archivu uložené vždy. Bez zaškrtnutí se při obnově neaktivuje. Z důvodu " +
-    "ochrany dat nejsou do zálohy stahovány soubory z externích URL."
-  ),
-  "Family tree sharing": "Sdílení rodokmenu",
-  "shares:": "sdílení:",
-  "Shared user or group no longer exists: ": "Sdílený uživatel nebo skupina již neexistuje: ",
-  "PHP ZIP extension is missing on the server.": "Server nemá rozšíření PHP ZIP.",
-  "The server did not return a ZIP archive.": "Server nevrátil archiv ZIP.",
-  "The server did not return a valid FamilyTree archive.": "Server nevrátil platný archiv FamilyTree.",
-  "The server did not return a valid GEDCOM file.": "Server nevrátil platný GEDCOM.",
-  "Shared App Core is outdated": "Shared App Core je zastaralé",
-  "Archive reference": "Signatura",
-  "Actual size": "Skutečná velikost",
-  "Delete": "Smazat",
-  "Delete entire family tree?": "Smazat celý rodokmen?",
-  "Delete person?": "Smazat osobu?",
-  "Delete family tree": "Smazat rodokmen",
-  "Delete all my family trees": "Smazat všechny moje rodokmeny",
-  "Delete all my family trees?": "Smazat všechny moje rodokmeny?",
-  "Deletion": "Smazání",
-  "Image": "Snímek",
-  "File": "Soubor",
-  "File is missing or too large: ": "Soubor chybí nebo je příliš velký: ",
-  "The GEDCOM file is ready for download.": "Soubor GEDCOM byl připraven ke stažení.",
-  "File must be at most 1 MiB.": "Soubor musí obsahovat nejvýše 1 MiB dat.",
-  "File was not validated or has changed since preview.": "Soubor nebyl zkontrolován nebo se od náhledu změnil.",
-  "Cannot read file for complete backup: ": "Soubor nelze přečíst pro úplnou zálohu: ",
-  "File cannot be read.": "Soubor nelze přečíst.",
+  "Black and white": "Černobíle",
+  "Breakdown by type and status": "Podrobné rozdělení podle typů a stavů",
+  "Building and checking relationships": "Vytváření a kontrola vztahů",
+  "Burial": "Pohřeb",
+  "C – citations": "C – citace",
+  "Can edit": "Může upravovat",
+  "Cancel": "Zrušit",
+  "Candidate": "Kandidát",
   "Cannot add file to ZIP.": "Soubor nelze přidat do ZIPu.",
-  "File is not a valid JSON object.": "Soubor neobsahuje platný JSON objekt.",
-  "File exceeds the 48 MiB limit: ": "Soubor překračuje limit 48 MiB: ",
-  "File changed since preview. Run validation again.": "Soubor se od náhledu změnil. Spusťte kontrolu znovu.",
-  "A file with the same name already exists with different contents.": "Soubor stejného jména už existuje s jiným obsahem.",
-  "File in archive cannot be read.": "Soubor v archivu nelze přečíst.",
-  "File in Nextcloud": "Soubor v Nextcloudu",
-  "Research journal file (JSON)": "Soubor výzkumného deníku (JSON)",
-  "file not yet available": "soubor zatím chybí",
-  "Backup file": "Soubor zálohy",
-  "The backup file was damaged during restore.": "Soubor zálohy byl během obnovy poškozen.",
-  "Siblings": "Sourozenci",
-  "Total attachments exceed the complete backup limit.": "Součet příloh překračuje limit úplné zálohy.",
-  "Shared event {item} also appears for another person; review it in the research records.": "Společná událost {item} má další zobrazení u druhé osoby; ověřte je ve výzkumných údajích.",
-  "Shared child-parent branch": "Společná větev dětí a rodičů",
-  "Shared parents": "Společní rodiče",
-  "Starting app…": "Spouštím aplikaci…",
-  "Arrange": "Srovnat",
-  "standard claims": "standardní tvrzení",
-  "of standard claims": "standardních tvrzení",
-  "Statistics": "Statistiky",
-  "Tree statistics": "Statistiky rodokmenu",
-  "Statistics for all my trees": "Statistiky všech mých rodokmenů",
-  "Status": "Stav",
-  "Status / verification": "Stav / ověření",
-  "Verification status": "Stav ověření",
-  "Status: import complete": "Stav: import dokončen",
-  "The tree now contains:": "Strom nyní obsahuje:",
-  "Could not arrange the tree: ": "Strom se nepodařilo uspořádat: ",
-  "Trees:": "Stromů:",
-  "Download people and relationships as GEDCOM UTF-8.": "Stáhne osoby a vztahy ve formátu GEDCOM UTF-8.",
-  "Download .ged": "Stáhnout .ged",
-  "Download Shared App Core": "Stáhnout Shared App Core",
-  "Download file": "Stáhnout soubor",
-  [
-    "Download the currently displayed family tree as GEDCOM 7 (.ged, UTF-8). The export " +
-    "includes people, parent and partner links, basic events, and text notes."
-  ]: (
-    "Stáhněte aktuálně zobrazený rodokmen jako GEDCOM 7 (.ged, UTF-8). Export zahrnuje osoby, " +
-    "rodičovské a partnerské vazby, základní události a textové poznámky."
-  ),
-  "Marriage": "Svatba",
-  "Union": "Svazek",
-  "Symbolic links in archives are not allowed.": "Symbolické odkazy v archivu nejsou povolené.",
-  "Symbolic links are not allowed in backups.": "Symbolické odkazy v záloze nejsou povolené.",
-  "Census": "Sčítání lidu",
-  "This person is the selected person’s parent": "Tato osoba je rodičem vybrané osoby",
-  [
-    "This person has more than two parent records. Additional links stay in research history, " +
-    "but saving parents removes them from the graph."
-  ]: (
-    "Tato osoba má více než dva rodičovské záznamy. Další vazby zůstanou ve výzkumné historii, " +
-    "ale ruční uložení rodičů je odebere ze stromu."
-  ),
-  "This relationship already exists.": "Tento vztah už existuje.",
-  "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 7 / GEDZIP.": "Tento ZIP obsahuje GEDCOM (GEDZIP), nikoli úplnou zálohu FamilyTree. Zvolte Import GEDCOM 7 / GEDZIP.",
-  "Test notification": "Testovací oznámení",
-  "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 7 / GEDZIP import.": "Toto je GEDCOM/GEDZIP, nikoli úplná záloha FamilyTree. Vraťte se a vyberte import GEDCOM 7 / GEDZIP.",
-  "Assertions": "Tvrzení",
-  "assertions": "tvrzení",
-  "Type": "Typ",
-  "Action type": "Typ akce",
-  "Record type": "Typ záznamu",
-  "Drag one selected card to move the group.": "Táhněte jednu z označených karet pro společný posun.",
-  "preserved in the original archive": "uchováno v původním archivu",
-  "Event": "Událost",
-  "Event references an unknown person.": "Událost odkazuje na neznámou osobu.",
-  "Events": "Události",
-  "events": "události",
-  "Events and provenance": "Události a jejich původ",
-  "A link to the existing file is saved. Removing this document does not delete the original file.": "Ukládá se odkaz na existující soubor. Smazání dokumentu z rodokmenu původní soubor nesmaže.",
-  "Saving family tree…": "Ukládám rodokmen…",
-  "Importing reviewed research entries…": "Ukládám zkontrolované výzkumné záznamy…",
-  "Saving…": "Ukládám…",
-  "Saving replaces this person’s existing parent links; other relationships stay unchanged.": "Uložení nahradí dosavadní rodičovské vazby této osoby. Jiných vztahů se nedotkne.",
-  "saved source descriptions": "uložených popisů pramenů",
-  "Save": "Uložit",
-  "Save document": "Uložit dokument",
-  "Save proposal (do not change the tree)": "Uložit návrh (bez změny rodokmenu)",
-  "Save parents": "Uložit rodiče",
-  "Updated": "update",
-  "Warnings": "Upozornění",
-  "Edit": "Upravit",
-  "Edit document": "Upravit dokument",
-  "Edit name and details": "Upravit jméno a údaje",
-  "Edit person": "Upravit osobu",
-  "Edit family tree": "Upravit rodokmen",
-  "Edit status / next step": "Upravit stav / další krok",
-  "Edit research task": "Upravit výzkumný úkol",
-  "Photo URL": "URL fotografie",
-  "Organize": "Uspořádat",
-  "Arrange tree": "Uspořádat strom",
-  "Arrange the tree?": "Uspořádat strom?",
-  "Retained from the previous version in the archive:": "V archivu zachováno z předchozí verze:",
-  "GEDZIP is missing root-level gedcom.ged.": "V GEDZIP chybí gedcom.ged v kořeni.",
-  "Invalid archive entry.": "Vadná položka archivu.",
-  "Linked evidence": "Vazba na důkaz",
-  "Document links": "Vazby dokumentů",
-  "Note links": "Vazby poznámek",
-  "note links": "vazby poznámek",
-  "The two best-supported links appear in the tree; other alternatives remain in research records.": "Ve stromu se zobrazí dvě nejlépe doložené, další varianty zůstanou ve výzkumných záznamech.",
-  "The two best supported links appear in the tree; other variants remain in the research records.": "Ve stromu se zobrazí dvě nejlépe doložené, ostatní zůstanou ve výzkumných záznamech.",
-  "This setting controls verification markers on people in the tree in this browser.": "Volba ovlivní značky u osob ve stromu v tomto prohlížeči.",
-  "Reverting creates a new audit entry without deleting the original history.": "Vrácení vytvoří nový auditní záznam a nesmaže původní historii.",
-  "Reverted change": "Vrácení změny",
-  "Revert": "Vrátit",
-  "Only updates to person details can be reverted.": "Vrátit lze pouze aktualizaci údajů osoby.",
-  "Undo layout (Ctrl+Z)": "Vrátit rozmístění (Ctrl+Z)",
-  "Revert this change": "Vrátit tuto změnu",
-  "Revert person change?": "Vrátit změnu osoby?",
-  "Select a .ged, .gdz, or .zip archive containing gedcom.ged.": "Vyberte .ged, .gdz nebo .zip s gedcom.ged.",
-  "Select a ZIP archive.": "Vyberte archiv ZIP.",
-  "Select document": "Vyberte dokument",
-  [
-    "Choose an export format. The native archive is for complete backup and restore in " +
-    "FamilyTree; GEDCOM 7 is for exchange with other genealogy software."
-  ]: (
-    "Vyberte formát exportu. Vlastní archiv je určený pro úplnou zálohu a pozdější obnovu v " +
-    "FamilyTree. GEDCOM 7 slouží pro přenos do jiných genealogických aplikací."
-  ),
-  [
-    "Choose an export format. A full FamilyTree backup allows you to restore all your own data " +
-    "later; GEDCOM 7 exchanges data with other genealogy programs."
-  ]: (
-    "Vyberte formát exportu. Úplná záloha FamilyTree slouží pro pozdější obnovu všech vlastních " +
-    "dat; GEDCOM 7 pro výměnu mezi genealogickými programy."
-  ),
-  [
-    "Select GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview " +
-    "shows people, relationships and media counts. Existing trees are not overwritten " +
-    "automatically."
-  ]: (
-    "Vyberte GEDCOM 7 (.ged, .gedcom) nebo GEDZIP (.gdz či .zip s gedcom.ged). Před importem " +
-    "zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují."
-  ),
-  "Select a GEDCOM file.": "Vyberte GEDCOM soubor.",
-  "Choose one or two different parents.": "Vyberte jednoho nebo dva různé rodiče.",
-  "Select a JSON or ZIP file.": "Vyberte JSON nebo ZIP.",
-  "Choose this person’s partner.": "Vyberte partnera dané osoby.",
-  [
-    "Select the original FamilyTree ZIP. All trees, people and files are restored under new " +
-    "IDs. Existing data remains unchanged."
-  ]: (
-    "Vyberte původní ZIP vytvořený aplikací FamilyTree. Všechny stromy, osoby a soubory se " +
-    "obnoví pod novými ID. Existující data zůstanou beze změny."
-  ),
-  "Choose a parent": "Vyberte rodiče",
-  "Select a family tree": "Vyberte rodokmen",
-  "Select a JSON file.": "Vyberte soubor JSON.",
-  [
-    "Choose an import type. A full FamilyTree backup restores all trees as new trees without " +
-    "overwriting existing records."
-  ]: (
-    "Vyberte typ importu. Úplná záloha FamilyTree obnoví všechny uložené rodokmeny ze ZIPu jako " +
-    "nové, bez přepsání současných údajů."
-  ),
-  "Select the type of imported file. A ZIP extension alone does not identify the format.": "Vyberte, co obsahuje importovaný soubor. Pouhá přípona ZIP neurčuje jeho formát.",
-  "selected people": "vybraných osob",
-  "Select person": "Vybrat osobu",
-  "Select group": "Vybrat skupinu",
-  "Choose from Files": "Vybrat ze Souborů",
-  "Enter a name for the new family tree.": "Vyplňte název nového rodokmenu.",
-  "High": "Vysoká",
-  "Creation": "Vytvoření",
-  "Create": "Vytvořit",
-  "Create a new family tree": "Vytvořit nový rodokmen",
-  "Review proposed change?": "Vyřídit návrh změny?",
-  "remote links:": "vzdálené odkazy:",
-  "Education": "Vzdělání",
-  "Relationship / event; original dataset identifier preserved": "Vztah / událost; zachované původní ID importní sady",
-  "Relationship references an unknown person.": "Vztah odkazuje na neznámou osobu.",
-  "Could not add relationship: ": "Vztah se nepodařilo přidat: ",
-  "Relationships": "Vztahy",
-  "relationships": "vztahy",
-  "Relationships and variants": "Vztahy a varianty",
-  "More than two parent links:": "Více než dvě rodičovské vazby:",
-  "File picker is unavailable; enter the path manually.": "Výběr souboru není dostupný; vložte cestu ručně.",
-  "Root generation": "Výchozí generace",
-  "Root person": "Výchozí osoba",
-  "Off by default. Counts appear in the toolbar instead of on the family tree canvas.": "Výchozí stav: vypnuto. Počty se zobrazí v nástrojové liště místo plochy rodokmenu.",
-  "Outcome": "Výsledek",
-  "Search outcome": "Výsledek hledání",
-  "Import result": "Výsledek importu",
-  "research": "výzkum",
-  "Research assertions": "Výzkumná tvrzení",
-  "Research variant without a graph link": "Výzkumná varianta bez spojnice",
-  "Research media is missing from backup.": "Výzkumné médium chybí v záloze.",
-  "Research records": "Výzkumné záznamy",
-  "Research records remain, but additional links disappear from the graph.": "Výzkumné záznamy zůstanou zachované, ale další vazby ze stromu zmizí.",
-  "Research evidence": "Výzkumné údaje",
-  "Research tasks": "Výzkumné úkoly",
-  "Research tasks Q": "Výzkumné úkoly Q",
-  "research archive": "výzkumný archiv",
-  "Research journal": "Výzkumný deník",
-  "Research journal exceeds 1 MiB.": "Výzkumný deník přesahuje 1 MiB.",
-  "Research import JSON / ZIP": "Výzkumný import JSON / ZIP",
-  [
-    "Research transfer, not a full backup: genealogical facts, change proposals, history and " +
-    "media are not included. Previously verified findings must be reviewed again when imported " +
-    "into another tree."
-  ]: (
-    "Výzkumný přenos, ne úplná záloha: nezahrnuje genealogická fakta, návrhy změn, audit ani " +
-    "média. Dříve ručně ověřené nálezy je při importu do jiného stromu nutné znovu prověřit."
-  ),
-  "Research record has invalid projection.": "Výzkumný záznam má neplatnou projekci.",
-  "Research record references a task in another tree.": "Výzkumný záznam odkazuje na cizí úkol.",
-  "Research task, status, attempts and next steps": "Výzkumný úkol, jeho stav, pokusy a další kroky",
-  "research relationship variants": "výzkumných variant vztahů",
-  "Meaning of identifiers and their history": "Význam identifikátorů a jejich historie",
-  [
-    "Record type from the original import determines meaning, not just the first letter. IDs " +
-    "are scoped to their origin_key. SQL IDs are not portable genealogy IDs."
-  ]: (
-    "Význam určuje typ záznamu v původní importní sadě, nikoliv pouze první písmeno. ID jsou " +
-    "přiřazena k původu, například origin_key. SQL ID není přenosné genealogické ID."
-  ),
-  "branches": "větví",
-  "total records:": "všech záznamů:",
-  [
-    "All internal records of your family trees, research variants, sharing records, local files " +
-    "and their checksums."
-  ]: (
-    "Všechny interní záznamy vlastních rodokmenů, výzkumné varianty, sdílení, lokální soubory a " +
-    "jejich kontrolní součty."
-  ),
-  "All my family trees": "Všechny moje rodokmeny",
-  "All my family trees (complete database)": "Všechny moje rodokmeny (úplná databáze)",
-  "All persons": "Všechny osoby",
-  "All statuses": "Všechny stavy",
-  "All types": "Všechny typy",
-  "All displayed parent links are verified": "Všechny zobrazené rodičovské vazby jsou ověřené",
-  "Enter a first or last name.": "Zadejte jméno nebo příjmení.",
-  "Create your first family tree": "Založte první rodokmen",
-  "Reject": "Zamítnout",
-  "Rejected": "Zamítnuto",
-  "Employment": "Zaměstnání",
-  "When enabled, drag a card with one finger. Drag empty canvas to pan the tree.": "Zapnuto: táhněte kartu jedním prstem. Prázdným plátnem posouváte strom.",
-  "Save search log": "Zapsat do deníku",
-  "No documents yet.": "Zatím bez dokumentů.",
-  "No relationships yet.": "Zatím bez vztahů.",
-  "Only person-detail changes can be proposed at present.": "Zatím lze navrhovat změny údajů osoby.",
-  "No detailed statistics are available yet.": "Zatím nejsou k dispozici podrobné údaje.",
-  "No records yet.": "Zatím zde nejsou žádné záznamy.",
-  "There are no tasks yet.": "Zatím zde nejsou žádné úkoly.",
-  "Close": "Zavřít",
-  "Close menu": "Zavřít nabídku",
-  "Record search": "Zaznamenat hledání",
-  [
-    "Original scans and photos from imported archives. Thumbnails use protected Nextcloud " +
-    "storage. Remote links are never fetched automatically."
-  ]: (
-    "Zde jsou původní skeny a fotografie uložené z importovaných archivů. Náhledy se načítají z " +
-    "chráněného úložiště Nextcloudu. Externí odkazy nejsou stahovány automaticky."
-  ),
-  "Source / link": "Zdroj / odkaz",
-  "Source collection": "Zdrojová sada",
-  "Rationale": "Zdůvodnění",
+  "Cannot check historical attachments.": "Nepodařilo se zkontrolovat starší přílohy.",
+  "Cannot create a temporary archive.": "Nelze vytvořit dočasný archiv.",
+  "Cannot create portrait preview.": "Nelze vytvořit náhled portrétu.",
   "Cannot finish ZIP.": "ZIP nelze dokončit.",
+  "Cannot open ZIP archive.": "Archiv ZIP nelze otevřít.",
+  "Cannot open the image.": "Nelze otevřít obrázek.",
+  "Cannot open the original image.": "Nelze otevřít originální obrázek.",
   "Cannot read ZIP.": "ZIP nelze přečíst.",
-  "ZIP contains unlisted files.": "ZIP obsahuje nepopsané soubory.",
-  "Preview file": "Zkontrolovat soubor",
-  "Verify backup": "Zkontrolovat zálohu",
-  "Try again": "Zkusit znovu",
-  "Changing relationship members ": "Změna členů vztahu ",
+  "Cannot read file for complete backup: ": "Soubor nelze přečíst pro úplnou zálohu: ",
+  "Cannot reopen the archive.": "Archiv nelze znovu otevřít.",
+  "Cannot save attachment.": "Přílohu nelze uložit.",
+  "Cannot verify the attachment.": "Přílohu nelze ověřit.",
+  "Card positions have changed. Reload the tree.": "Polohy karet se mezitím změnily. Načtěte strom znovu.",
+  "Cards were arranged automatically.": "Karty byly automaticky srovnány.",
+  "Census": "Sčítání lidu",
+  "Challenged parent link": "Zpochybněná rodičovská vazba",
+  "Change history": "Historie změn",
+  "Change proposals": "Návrhy změn",
   "Changed records skipped because of an existing ID:": "Změněné záznamy přeskočené kvůli shodnému ID:",
   "Changed records with an existing ID were kept as before; the new source file was archived.": "Změněné záznamy se stejným ID zůstaly v původní podobě; nový soubor je archivován.",
   "Changed:": "Změněné:",
-  "Modified record ": "Změněný záznam ",
-  "changed records with existing IDs will not be overwritten.": "změněných záznamů se stejným ID se nepřepíše.",
-  [
-    "The badge by a name describes parent links: ★ verified, ◇ sourced, ? unverified, ! " +
-    "disputed, · no parents entered."
-  ]: (
-    "Značka u jména hodnotí vazbu k rodičům: ★ ověřená, ◇ se zdrojem, ? neověřená, ! sporná, · " +
-    "bez zadaných rodičů."
-  ),
-  "Reactivate shares to existing users and groups (optional)": "Znovu aktivovat sdílení s existujícími uživateli a skupinami (volitelné)",
-  "Shown": "Zobrazeno",
-  "Shown in tree": "Zobrazeno ve stromu",
-  "Appearance": "Zobrazení",
-  "Tree appearance": "Zobrazení stromu",
-  "displayed relationships": "zobrazených vztahů",
-  "displayed relationships.": "zobrazených vztahů.",
-  "visible tasks": "zobrazených úkolů",
-  "Show entire tree": "Zobrazit celý strom",
-  "Show people, relationships and branches summary in the top bar": "Zobrazit přehled osob, vztahů a větví v horní liště",
-  "Show parent-link verification badges by names": "Zobrazit značky ověření u jmen",
-  "Challenged parent link": "Zpochybněná rodičovská vazba",
-  "challenged link": "zpochybněná vazba",
-  "Cancel": "Zrušit",
+  "Changing relationship members ": "Změna členů vztahu ",
+  "Changing relationship members {id} requires manual review; no changes were imported.": "Změna členů vztahu {id} vyžaduje ruční kontrolu; žádné změny nebyly importovány.",
+  "Chart size (percent of available area)": "Velikost rodokmenu (procenta dostupné plochy)",
+  "Check older document links in family trees you own and explicitly approve only those that belong to the tree. Other private Nextcloud files must remain private.": "Zkontrolujte starší odkazy na dokumenty ve svých rodokmenech a výslovně schvalte jen ty, které do rodokmenu patří. Ostatní soukromé soubory Nextcloudu musí zůstat soukromé.",
+  "Checking import…": "Kontroluji import…",
+  "Checking research journal…": "Kontroluji výzkumný deník…",
+  "Child": "Dítě",
+  "Child:": "Dítě:",
+  "Children": "Děti",
+  "Choose a paper size and orientation in the print preview, enable or disable photos, verification marks, generation labels and legend as needed. Adjust margins and chart scale; optional cropping removes empty space without deleting people. Black and white activates the configured alternative line styles. Check the preview and use Print or save PDF. Choose the same paper in the browser print dialog and disable browser headers and footers. If the print window is blocked, allow pop-ups for your Nextcloud. Printing does not change tree data.": "V tiskovém náhledu vyberte papír a orientaci, podle potřeby vypněte či zapněte fotografie, značky ověření, popisky generací a legendu. Upravte okraje a měřítko; volitelný ořez odstraní prázdné místo bez smazání osob. Černobíle aktivuje nastavené alternativní styly čar. Zkontrolujte náhled a zvolte Tisk / uložit PDF. V tiskovém dialogu prohlížeče zvolte stejný papír a vypněte záhlaví a zápatí. Pokud je tiskové okno blokováno, povolte vyskakovací okna pro svůj Nextcloud. Tisk nemění data rodokmenu.",
+  "Choose a parent": "Vyberte rodiče",
+  "Choose a person in the tree or circle; the navigation closes and their profile opens. Use the side ear to return. The house icon restores the starting person.": "Vyberte osobu ve stromu nebo kruhu: navigace zmizí a otevře se profil. Ouškem se vrátíte k navigaci. Domeček obnoví výchozí osobu.",
+  "Choose an existing person": "Vybrat existující osobu",
+  "Choose an export format. A full FamilyTree backup allows you to restore all your own data later; GEDCOM 7 exchanges data with other genealogy programs.": "Vyberte formát exportu. Úplná záloha FamilyTree slouží pro pozdější obnovu všech vlastních dat; GEDCOM 7 pro výměnu mezi genealogickými programy.",
+  "Choose an export format. The native archive is for complete backup and restore in FamilyTree; GEDCOM 7 is for exchange with other genealogy software.": "Vyberte formát exportu. Vlastní archiv je určený pro úplnou zálohu a pozdější obnovu v FamilyTree. GEDCOM 7 slouží pro přenos do jiných genealogických aplikací.",
+  "Choose an import type. A full FamilyTree backup restores all trees as new trees without overwriting existing records.": "Vyberte typ importu. Úplná záloha FamilyTree obnoví všechny uložené rodokmeny ze ZIPu jako nové, bez přepsání současných údajů.",
+  "Choose from Files": "Vybrat ze Souborů",
+  "Choose one crossing mode in Application settings, Appearance, Relationship colors and line styles, then Save. Gaps and bridges distinguish internal perpendicular crossings when there is enough room. They do not resolve overlapping parallel lines. The selected style is used on screen and in the classic tree printout. A dot by a person's name has a different meaning: no parents are entered.": "Vyberte jeden režim v Nastavení aplikace → Zobrazení → Barvy a styly vazeb a uložte. Mezery a obloučky rozlišují vnitřní kolmá křížení, pokud je na značku dostatek místa. Neřeší souběžné překrytí čar. Vybraný styl se používá na obrazovce i při tisku klasického stromu. Tečka u jména osoby má jiný význam: nejsou evidováni rodiče.",
+  "Choose one or two different parents.": "Vyberte jednoho nebo dva různé rodiče.",
+  "Choose one shared parent for half-siblings, or both for full siblings. Existing parent links are never removed.": "Pro polorodé sourozence vyberte jednoho společného rodiče, pro plné oba. Dosavadní rodičovské vazby se nemažou.",
+  "Choose photo (JPG, PNG, WebP)": "Vybrat fotografii (JPG, PNG, WebP)",
+  "Choose this person’s partner.": "Vyberte partnera dané osoby.",
+  "Circular ancestors": "Kruhový rodokmen",
+  "Circular chart appearance": "Vzhled kruhového rodokmenu",
+  "Citation / media: scan, document, photograph": "Citace / médium: sken, dokument, fotografie",
+  "Citations": "Citace",
+  "Classic crossings": "Klasické křížení",
+  "Classic crossings: lines cross without an additional mark. A crossing alone does not establish a relationship.": "Klasické zobrazení: čáry se kříží bez další značky. Samotné křížení neznamená příbuzenský vztah.",
+  "Classic tree": "Klasický rodokmen",
   "Clear selection": "Zrušit výběr",
-  "Backup is ready to download.": "Záloha byla připravena ke stažení.",
-  "Backup contains no family trees.": "Záloha neobsahuje žádný rodokmen.",
-  "Backup contains too many records.": "Záloha obsahuje příliš mnoho záznamů.",
-  "Backup verified.": "Záloha ověřena.",
-  "Backup has changed since preview. Verify it again.": "Záloha se od náhledu změnila. Zkontrolujte ji znovu.",
-  [
-    "The backup is created without modifying the database. The current single-file format " +
-    "supports up to 48 MiB per attachment, 256 MiB of attachments in total and 3,000 " +
-    "attachments. External website links are stored as references."
-  ]: (
-    "Záloha se vytvoří beze změny databáze. Současný jednosouborový formát podporuje nejvýše 48 " +
-    "MiB na přílohu, 256 MiB příloh celkem a 3 000 příloh. Externí webové odkazy zůstávají " +
-    "odkazy."
-  ),
+  "Close": "Zavřít",
+  "Close menu": "Zavřít nabídku",
+  "Color": "Barevně",
+  "Complete FamilyTree backup (.zip)": "Úplná záloha FamilyTree (.zip)",
+  "Completed": "Hotovo",
+  "Confidence (text assessment)": "Jistota (slovní hodnocení)",
+  "Confirm ownership transfer before continuing.": "Před pokračováním potvrďte předání vlastnictví.",
+  "Confirm the exact family tree name before transfer.": "Před předáním potvrďte přesný název rodokmenu.",
+  "Conflicting relationships and claims:": "Konfliktní vazby a tvrzení:",
+  "Conflicting variants are kept separately.": "Konfliktní varianty se neslučují.",
+  "Conflicts – import blocked": "Konflikty – import zablokován",
+  "Conflicts:": "Konflikty:",
+  "Contents": "Obsah",
+  "Continue": "Pokračovat",
+  "Corrupted change proposal.": "Poškozený návrh změny.",
+  "Corrupted database data.": "Poškozená databázová data.",
+  "Corrupted evidence metadata.": "Poškozená metadata důkazu.",
+  "Corrupted research JSON in backup.": "Poškozený výzkumný JSON v záloze.",
+  "Corrupted research task references.": "Poškozené odkazy výzkumného úkolu.",
+  "Could not add child: ": "Dítě se nepodařilo přidat: ",
+  "Could not add relationship: ": "Vztah se nepodařilo přidat: ",
+  "Could not add sibling: ": "Sourozence nelze přidat: ",
+  "Could not arrange the tree: ": "Strom se nepodařilo uspořádat: ",
+  "Could not create family tree: ": "Rodokmen se nepodařilo vytvořit: ",
+  "Could not load family trees.": "Načtení rodokmenů selhalo.",
+  "Could not restore card positions: ": "Rozmístění se nepodařilo obnovit: ",
+  "Could not save About visibility.": "Viditelnost O aplikaci se nepodařilo uložit.",
+  "Could not save family tree order: ": "Nelze uložit pořadí rodokmenů: ",
+  "Could not save parents: ": "Rodiče se nepodařilo uložit: ",
+  "Could not save person: ": "Osobu se nepodařilo uložit: ",
+  "Could not save position: ": "Polohu se nepodařilo uložit: ",
+  "Could not save view preference.": "Nepodařilo se uložit nastavení zobrazení.",
+  "Count": "Počet",
+  "Create": "Vytvořit",
+  "Create a family tree in the left menu or import an existing one. Add a person, then open their details to add children, parents, siblings or a partnership. Siblings are represented by shared parents; at least one known shared parent is required.": "V levé nabídce vytvořte rodokmen nebo importujte existující. Přidejte osobu a v jejím detailu přidejte děti, rodiče, sourozence nebo partnerství. Sourozenci jsou reprezentováni společnými rodiči; je nutný alespoň jeden známý společný rodič.",
+  "Create a new family tree": "Vytvořit nový rodokmen",
+  "Create a new person": "Vytvořit novou osobu",
+  "Create a partnership first.": "Nejdříve vytvořte partnerský vztah.",
+  "Create an event, such as a marriage, first.": "Nejdříve vytvořte událost, například Svatba.",
+  "Create person": "Vytvořit osobu",
+  "Create your first family tree": "Založte první rodokmen",
+  "Created": "create",
+  "Creating a new family tree requires new mode.": "Nový rodokmen vyžaduje režim new.",
+  "Creation": "Vytvoření",
+  "Crop / rotate": "Oříznout / otočit",
+  "Cropping keeps all visible people and connections. Paper size stays unchanged.": "Ořez zachová všechny zobrazené osoby a spoje. Formát papíru se nemění.",
+  "Crossing and junction style": "Styl křížení a spojování",
+  "Crossing bridges": "Přemostění obloučkem",
+  "Crossing bridges: an arc passes over another independent line. It is not a connection.": "Přemostění obloučkem: oblouček překlene jinou nezávislou čáru. Nejde o spoj.",
+  "Crossing gaps": "Přerušení při křížení",
+  "Crossing gaps: a small gap distinguishes independent crossing lines; actual junctions remain connected.": "Přerušení čáry: malá mezera odlišuje nezávislé křížení; skutečné spoje zůstávají propojené.",
+  "Crossings and junctions": "Křížení a spojování čar",
+  "Current database record counts": "Aktuální počty databázových záznamů",
+  "Current journal": "Aktuální deník",
+  "Currently open family tree:": "Aktuálně otevřený rodokmen:",
+  "Currently open tree: people, relationships, events and notes. This is not a complete backup.": "Aktuálně otevřený strom: osoby, vztahy, události a poznámky. Není to úplná záloha.",
+  "Custom color gradient": "Vlastní barevný přechod",
+  "Custom reason": "Vlastní odůvodnění",
+  "Dash-dot line": "Čerchovaná čára",
+  "Dash-dot-dot line": "Dvojitě čerchovaná čára",
+  "Dashed line": "Čárkovaná čára",
+  "Data validation:": "Kontrola dat:",
+  "Database records, connections, research variants, sharing, and files accessible in Nextcloud Files. External URLs remain links.": "Databázové záznamy, vazby, výzkumné varianty, sdílení a soubory dostupné ve Files. Externí URL jsou uložené jako odkazy.",
+  "Dataset identifier": "Označení sady",
+  "Date": "Datum",
+  "Date of birth": "Datum narození",
+  "Date of death": "Datum úmrtí",
+  "Death": "Úmrtí",
+  "Death certificate": "Úmrtní list",
+  "Default family tree for users": "Výchozí rodokmen pro uživatele",
+  "Default navigation": "Výchozí navigace",
+  "Delete": "Smazat",
+  "Delete all my family trees": "Smazat všechny moje rodokmeny",
+  "Delete all my family trees?": "Smazat všechny moje rodokmeny?",
+  "Delete entire family tree?": "Smazat celý rodokmen?",
+  "Delete family tree": "Smazat rodokmen",
+  "Delete person?": "Smazat osobu?",
+  "Deleted": "delete",
+  "Deleting family trees…": "Mažu rodokmeny…",
+  "Deletion": "Smazání",
+  "Description": "Popis",
+  "Destination directory conflicts with an existing file.": "Cílový adresář koliduje se souborem.",
+  "Differences by record type": "Rozdíly podle typu záznamu",
+  "Direct link": "Přímý odkaz",
+  "Direct user share": "Přímé sdílení uživateli",
+  "Disallowed file or path in the ZIP archive.": "Nepovolený soubor nebo cesta v ZIPu.",
+  "Disallowed proposal field.": "Nepovolené pole návrhu.",
+  "Display and navigation": "Zobrazení a navigace",
+  "Divorce": "Rozvod",
+  "Document": "Dokument",
+  "Document date": "Datum dokumentu",
+  "Document links": "Vazby dokumentů",
+  "Document not found.": "Dokument nebyl nalezen.",
+  "Document references an unknown person.": "Dokument odkazuje na neznámou osobu.",
+  "Documents": "Dokumenty",
+  "Dotted line": "Tečkovaná čára",
+  "Double-click to open the research journal": "Dvojklikem otevřít výzkumný deník",
+  "Download .ged": "Stáhnout .ged",
+  "Download Shared App Core": "Stáhnout Shared App Core",
+  "Download file": "Stáhnout soubor",
+  "Download people and relationships as GEDCOM UTF-8.": "Stáhne osoby a vztahy ve formátu GEDCOM UTF-8.",
+  "Download the currently displayed family tree as GEDCOM 7 (.ged, UTF-8). The export includes people, parent and partner links, basic events, and text notes.": "Stáhněte aktuálně zobrazený rodokmen jako GEDCOM 7 (.ged, UTF-8). Export zahrnuje osoby, rodičovské a partnerské vazby, základní události a textové poznámky.",
+  "Drag one selected card to move the group.": "Táhněte jednu z označených karet pro společný posun.",
+  "Drag to rearrange family trees": "Tažením změnit pořadí rodokmenů",
+  "Drag to reposition": "Přetažením změnit polohu",
+  "Drag to rotate": "Otáčet tažením",
+  "Duplicate GEDCOM identifier ": "Duplicitní GEDCOM identifikátor ",
+  "Duplicate or unsafe ZIP entry.": "Duplicitní nebo nebezpečná položka ZIPu.",
+  "Duplicate research task.": "Duplicitní výzkumný úkol.",
+  "Duplicate source_id in file: ": "Duplicitní source_id v souboru: ",
+  "Duplicate stable ID across tables.": "Duplicitní stabilní ID napříč tabulkami.",
+  "E – events": "E – události",
+  "Each assertion remains separate, including conflicting variants.": "Každé tvrzení zůstává samostatně, včetně rozdílných variant.",
+  "Each claim is preserved separately, including conflicting variants. Search for P, F, Q and other IDs in the Research Journal.": "Každé tvrzení zůstává samostatně, včetně rozdílných variant. Kódy P, F, Q a další lze vyhledávat ve Výzkumném deníku.",
+  "Each database row is counted exactly once. Each tree is counted as one record. The breakdown below does not add to the total. History includes all stored records, not just the latest 500 shown.": "Každý databázový záznam je v součtu právě jednou. Počet rodokmenů se počítá jako jedna položka na strom. Podrobné rozdělení níže se již nepřičítá. Historie zahrnuje všechny uložené záznamy, nejen posledních 500 zobrazených.",
+  "Each star beside a line marks one verified relationship.": "Každá hvězdička u čáry označuje jednu ověřenou vazbu.",
+  "Each star beside a line marks one verified relationship. Two stars above a child mean two verified parent links; a star on a partnership line verifies only that partnership.": "Každá hvězdička u čáry označuje jednu ověřenou vazbu. Dvě hvězdičky nad dítětem znamenají dvě ověřené rodičovské vazby; hvězdička u partnerské čáry ověřuje pouze partnerství.",
+  "Edit": "Upravit",
+  "Edit document": "Upravit dokument",
+  "Edit family tree": "Upravit rodokmen",
+  "Edit name and details": "Upravit jméno a údaje",
+  "Edit person": "Upravit osobu",
+  "Edit research task": "Upravit výzkumný úkol",
+  "Edit status / next step": "Upravit stav / další krok",
+  "Editor": "Editor",
+  "Education": "Vzdělání",
+  "Employment": "Zaměstnání",
+  "Empty GEDCOM header.": "Prázdný začátek GEDCOM.",
+  "Empty search description.": "Prázdný popis hledání.",
+  "Empty task title.": "Prázdný název úkolu.",
+  "Enter a first or last name.": "Zadejte jméno nebo příjmení.",
+  "Enter a name for the new family tree.": "Vyplňte název nového rodokmenu.",
+  "Enter an angle from 0 to 360.": "Zadejte úhel od 0 do 360.",
+  "Entire tree": "Celý strom",
+  "Event": "Událost",
+  "Event date or place is too long.": "Příliš dlouhé datum nebo místo události.",
+  "Event references an unknown person.": "Událost odkazuje na neznámou osobu.",
+  "Events": "Události",
+  "Events and provenance": "Události a jejich původ",
+  "Evidence": "Důkazy",
+  "Evidence document": "Doklad k ověření",
+  "Evidence does not belong to this family tree.": "Důkaz nepatří do rodokmenu.",
+  "Evidence references a missing task.": "Důkaz odkazuje na chybějící úkol.",
+  "Example: a birth certificate names a child's parents. Attach it once to the child, then open each parent link separately and choose the certificate. If you have recorded a source but not examined it, keep Sourced link. If you have checked it, choose Verified, the correct basis, tick the confirmation and save. For a marriage certificate verify the partnership independently. For a witness choose the actual person who gave the testimony. If evidence conflicts, use the disputed status and record the reason; do not mark a claim verified just to obtain a star. The application records your assessment; it cannot establish the authenticity of a document or testimony by itself.": "Příklad: rodný list uvádí rodiče dítěte. Připojte jej jednou k dítěti, potom otevřete každou rodičovskou vazbu zvlášť a zvolte tento doklad. Pokud jste zdroj pouze zapsali, ale neprověřili, ponechte Doloženo pramenem. Pokud jste jej zkontrolovali, vyberte Ověřeno, správný důvod, zaškrtněte potvrzení a uložte. Oddacím listem ověřte samostatně partnerství. U svědectví vyberte skutečnou osobu, která tvrzení poskytla. Pokud si důkazy odporují, nastavte zpochybněný stav a zaznamenejte důvod; neověřujte vazbu jen kvůli hvězdičce. Aplikace zaznamenává vaše posouzení; sama nedokáže prokázat pravost dokladu ani svědectví.",
+  "Existing persons and events will not be overwritten. A repeat import skips existing journal records and files.": "Existující osoby a události se nepřepíšou. Opakovaný import přeskočí již uložené záznamy deníku a soubory.",
+  "Existing records:": "Již existující záznamy:",
+  "Explicit confirmation and a reason are required to verify a link.": "K ověření vazby je nutné výslovné potvrzení a odůvodnění.",
+  "Export": "Export",
+  "Export GEDCOM": "Export GEDCOM",
+  "Export all my family trees": "Export všech mých rodokmenů",
+  "Export family trees": "Export rodokmenu",
+  "Export research journal (JSON)": "Exportovat výzkumný deník (JSON)",
+  "Export this family tree": "Exportovat tento rodokmen",
+  "External photo URL (optional)": "Externí URL fotografie (volitelné)",
+  "F – individual claims": "F – jednotlivá tvrzení",
+  "Failed to read the attachment.": "Čtení přílohy selhalo.",
+  "Families": "Rodiny",
+  "Family Tree": "Rodokmen",
+  "Family Tree could not be loaded.": "Rodokmen nelze načíst.",
+  "Family Tree stores private data in the Nextcloud database.": "Rodokmen používá soukromá data uložená v databázi Nextcloudu.",
+  "Family navigation and person view": "Navigace rodokmenu a zobrazení osoby",
+  "Family relationships": "Rodinné vazby",
+  "Family testimony": "Rodinné svědectví",
+  "Family tree has no stable ID.": "Rodokmen nemá stabilní ID.",
+  "Family tree import, export and backup": "Přenos a záloha rodokmenů",
+  "Family tree list": "Seznam rodokmenů",
+  "Family tree name": "Název rodokmenu",
+  "Family tree opened at startup": "Rodokmen při spuštění",
+  "Family tree ownership transferred.": "Vlastnictví rodokmenu bylo předáno.",
+  "Family tree sharing": "Sdílení rodokmenu",
+  "Family tree tools": "Nástroje rodokmenu",
+  "Family tree: %s": "Rodokmen: %s",
+  "FamilyTree": "Rodokmen",
+  "FamilyTree application root was not found.": "Kořen aplikace hc_familytree nebyl nalezen.",
+  "Field": "Údaj",
+  "File": "Soubor",
+  "File cannot be read.": "Soubor nelze přečíst.",
+  "File changed since preview. Run validation again.": "Soubor se od náhledu změnil. Spusťte kontrolu znovu.",
+  "File exceeds the 48 MiB limit: ": "Soubor překračuje limit 48 MiB: ",
+  "File in Nextcloud": "Soubor v Nextcloudu",
+  "File in archive cannot be read.": "Soubor v archivu nelze přečíst.",
+  "File is missing or too large: ": "Soubor chybí nebo je příliš velký: ",
+  "File is not a valid JSON object.": "Soubor neobsahuje platný JSON objekt.",
+  "File must be at most 1 MiB.": "Soubor musí obsahovat nejvýše 1 MiB dat.",
+  "File picker is unavailable; enter the path manually.": "Výběr souboru není dostupný; vložte cestu ručně.",
+  "File source": "Zdroj souboru",
+  "File was not validated or has changed since preview.": "Soubor nebyl zkontrolován nebo se od náhledu změnil.",
+  "Files are copied to private FamilyTree storage only after your explicit approval. Your original files remain unchanged.": "Soubory se zkopírují do soukromého úložiště FamilyTree až po vašem výslovném schválení. Originály se nezmění.",
+  "Files are stored as attachments without changing research records.": "Soubory se uloží jako přílohy, aniž by se změnily výzkumné záznamy.",
+  "Findings and evidence": "Nálezy a důkazy",
+  "Findings imported": "Nálezy byly importovány",
+  "First available family tree": "První dostupný rodokmen",
+  "First generation color": "Barva první generace",
+  "First name": "Jméno",
+  "First parent": "První rodič",
+  "For GEDCOM, first open an empty family tree where you can edit.": "Pro GEDCOM nejprve otevřete prázdný rodokmen s oprávněním upravovat.",
+  "For best readability, choose pastel shades for custom colors.": "Pro lepší čitelnost zvolte u vlastních barev pastelové odstíny.",
+  "For example P0027, F00274, Q0003, 12437…": "Například P0027, F00274, Q0003, 12437…",
+  "For personal testimony, select Verified and the basis Testimony of a person in the family tree, then choose the witness. For example, a daughter can confirm her parents, or a brother can confirm shared parents. No document or citation is required; confirm and save. Personal knowledge of the family is another option. Testimony is not an official document.": "Pro osobní svědectví zvolte Ověřeno a důvod Osobní svědectví osoby z rodokmenu, poté vyberte svědka. Dcera může například potvrdit své rodiče, bratr společné rodiče. Dokument ani citace nejsou nutné; potvrďte a uložte. Další možností je osobní znalost rodiny. Svědectví není úřední doklad.",
+  "Format:": "Formát:",
+  "Found": "Nalezeno",
+  "From": "Od",
+  "Full FamilyTree backup (ZIP)": "Úplná záloha FamilyTree (ZIP)",
+  "Full backup scope": "Rozsah úplné zálohy",
+  "GEDCOM 7 (.ged)": "GEDCOM 7 (.ged)",
+  "GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.": "Podporován je GEDCOM 7 (.ged, .gedcom) nebo GEDZIP (.gdz, .zip s gedcom.ged).",
+  "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
+  "GEDCOM 7 must use UTF-8 encoding.": "GEDCOM 7 musí mít kódování UTF-8.",
+  "GEDCOM contains no people.": "GEDCOM neobsahuje žádnou osobu.",
+  "GEDCOM exceeds the 5 MB limit.": "GEDCOM překračuje limit 5 MB.",
+  "GEDCOM import / export": "GEDCOM import / export",
+  "GEDCOM is not a complete backup. Research alternatives, citations, and Nextcloud Files attachments are not included. Export does not change the database.": "GEDCOM není úplná záloha. Výzkumné varianty, citace a přílohy ze Souborů Nextcloudu se nepřenášejí. Export databázi nemění.",
+  "GEDCOM must begin with HEAD and end with TRLR.": "GEDCOM musí začínat HEAD a končit TRLR.",
+  "GEDCOM must use UTF-8 and be smaller than 5 MB.": "GEDCOM musí být UTF-8 a menší než 5 MB.",
+  "GEDZIP is missing root-level gedcom.ged.": "V GEDZIP chybí gedcom.ged v kořeni.",
+  "Gender": "Pohlaví",
+  "Generation": "Generace",
+  "Generation colors": "Barvy generací",
+  "Generations": "Generace",
+  "Getting started and recording data": "První kroky a zaznamenávání údajů",
+  "Group share": "Skupinové sdílení",
+  "Help": "Nápověda",
+  "High": "Vysoká",
+  "Historical Q and current journal tasks are shown together. Original texts remain unchanged; matching tasks are linked for display only.": "Původní Q a aktuální deník se zobrazují společně. Původní text zůstává nezměněný; shodné úkoly jsou pouze propojené.",
+  "Historical attachment review": "Kontrola starších příloh",
+  "History chart series": "Řady grafu historie",
+  "History record does not contain complete values.": "Historie nemá úplné hodnoty.",
+  "Hold the right mouse button and scroll, or twist with two fingers to rotate.": "Podržte pravé tlačítko myši a otáčejte kolečkem, nebo otáčejte dvěma prsty.",
+  "Home": "Domů",
+  "Horizontal names": "Vodorovně",
+  "Hover over a line to see the people and their relationship.": "Najetím na čáru zobrazíte konkrétní osoby a vztah.",
+  "How the application evaluates records": "Jak aplikace vyhodnocuje záznamy",
+  "Hypothesis": "Hypotéza",
+  "I have checked the evidence and confirm this parent link.": "Zkontroloval/a jsem důkazy a potvrzuji tuto rodičovskou vazbu.",
+  "I have checked the evidence and confirm this partnership.": "Zkontroloval/a jsem důkazy a potvrzuji toto partnerství.",
+  "I have reviewed the plan and backed up this family tree.": "Zkontroloval jsem návrh a zálohoval rodokmen.",
+  "Identifier on a nested GEDCOM line.": "Identifikátor na vnořeném řádku GEDCOM.",
+  "Image": "Snímek",
+  "Image dimensions are too large.": "Obrázek má příliš velké rozměry.",
+  "Image is invalid or its checksum does not match: ": "Obrázek není platný nebo nesouhlasí kontrolní součet: ",
+  "Image is missing.": "Obrázek chybí.",
+  "Image number": "Číslo snímku",
+  "Images and documents": "Obrázky a dokumenty",
+  "Images in archive:": "Obrázky v archivu:",
+  "Images saved:": "Nově uložené obrázky:",
+  "Import": "Import",
+  "Import / export": "Import / export",
+  "Import GEDCOM": "Importovat GEDCOM",
+  "Import GEDCOM 7 / GEDZIP": "Import GEDCOM 7 / GEDZIP",
+  "Import adds people to the current family tree. Test on a separate empty tree first.": "Import přidá osoby do aktuálního rodokmenu. Před ostrým importem doporučujeme samostatný prázdný rodokmen.",
+  "Import adds to the open tree. Reimporting the same collection and IDs does not duplicate data. A changed record with an existing ID is not overwritten.": "Import přidává údaje do právě otevřeného stromu. Stejná sada a ID se při opakování neduplikují. Odlišný obsah pod stejným ID se nepřepíše.",
+  "Import approved findings": "Importovat schválené nálezy",
+  "Import as a new family tree": "Importovat jako nový rodokmen",
+  "Import contains no people.": "Import neobsahuje žádnou osobu.",
+  "Import databases": "Import databází",
+  "Import destination": "Cíl importu",
+  "Import does not alter people, relationships, events or existing records. Imported evidence cannot be automatically marked as verified.": "Import nemění osoby, vztahy, události ani existující záznamy. Důkazy z importu nelze automaticky označit jako ověřené.",
+  "Import failed.": "Import selhal.",
+  "Import family tree / backup": "Import rodokmenu / zálohy",
+  "Import family tree or backup": "Import rodokmenu nebo zálohy",
+  "Import family trees": "Import rodokmenu",
+  "Import files": "Importovat soubory",
+  "Import files as attachments": "Importovat soubory jako přílohy",
+  "Import findings into the existing family tree": "Importovat nálezy do existujícího rodokmenu",
+  "Import findings into the existing family tree (.zip)": "Importovat nálezy do existujícího rodokmenu (.zip)",
+  "Import genealogical records and attached images. Create a new family tree directly, or import into the currently open tree.": "Import genealogických údajů a přiložených obrázků. Můžete rovnou vytvořit nový rodokmen nebo importovat do otevřeného stromu.",
+  "Import into an empty tree": "Importovat do prázdného stromu",
+  "Import into the open family tree": "Importovat do otevřeného rodokmenu",
+  "Import into the open family tree:": "Importovat do otevřeného rodokmenu:",
+  "Import into this family tree": "Importovat do tohoto rodokmenu",
+  "Import label may contain only letters, digits, _ and -.": "Označení importu smí obsahovat jen písmena, číslice, _ a -.",
+  "Import now": "Importovat",
+  "Import package": "Importní sada",
+  "Import path is not a directory.": "Cesta k importu není složka.",
+  "Import report": "Report importu",
+  "Import research journal": "Import výzkumného deníku",
+  "Import research journal (JSON)": "Importovat výzkumný deník (JSON)",
+  "Import result": "Výsledek importu",
+  "Import reviewed data": "Importovat zkontrolovaná data",
+  "Import reviewed records": "Importovat zkontrolované záznamy",
+  "Imported research records": "Importované výzkumné záznamy",
+  "Importing approved findings…": "Importuji schválené nálezy…",
+  "Importing reviewed research entries…": "Ukládám zkontrolované výzkumné záznamy…",
+  "Imports only research tasks, searches, and candidate evidence. People, relationships, events, and existing assertions are not modified.": "Importuje pouze výzkumné úkoly, průběh hledání a kandidátní důkazy. Osoby, vztahy, události ani původní tvrzení nemění.",
+  "In Application settings, Appearance, choose relationship colors, black-and-white line styles, crossing style and verification mark colors. Print reports in the tree menu opens a preview; choose paper A4–A0, orientation and color or black and white, then print or save as PDF. Black-and-white stars do not distinguish evidence types by color.": "V Nastavení aplikace → Zobrazení vyberte barvy vazeb, černobílé styly čar, styl křížení a barvy značek ověření. Tiskové sestavy v nabídce rodokmenu otevřou náhled; zvolte papír A4–A0, orientaci, barevný či černobílý tisk a tiskněte nebo uložte PDF. Černobílé hvězdičky nerozlišují druh důkazu barvou.",
+  "In Application settings, Appearance, you can show or hide verification badges, enable counts in the toolbar, move the legend or reset its position. Set each relationship color and its alternative monochrome line style, choose a crossing mode, then Save. Verification colors have their own Save and Reset buttons. Choose classic or circular navigation, startup view, ear side and starting person. Circular appearance controls generations, unknown sectors, text orientation and the generation color gradient. Tree list and startup controls tree order, its lock and startup tree. Attachments offers the owner's review of older files; Mobile and touch controls card dragging. The About tab provides version information. The full-guide button can be disabled in Appearance; the global menu remains available.": "V Nastavení aplikace → Zobrazení můžete zobrazit či skrýt značky ověření, zapnout počty v liště, povolit přesun legendy nebo obnovit její polohu. Nastavte barvu každého typu vazby a alternativní černobílý styl, režim křížení a Uložit. Barvy značek ověření mají vlastní tlačítka Uložit a Obnovit. Zvolte klasickou nebo kruhovou navigaci, úvodní pohled, stranu ouška a výchozí osobu. Vzhled kruhu nastavuje generace, neznámé výseče, orientaci textu a barevný přechod generací. Seznam rodokmenů a spuštění ovládá pořadí, jeho zámek a úvodní strom. Přílohy nabízejí vlastníkovi revizi starších souborů; Mobilní a dotykové ovládání přesun karet. O aplikaci ukazuje verzi. V Zobrazení lze vypnout tlačítka celé příručky, globální nabídka zůstává.",
+  "In person details use Add child, Set parents, Add sibling or Add relationship. Prefer an existing person when available. For siblings, select the actual shared parent or parents; one shared parent is enough, but does not prove that both parents are shared. Add partnerships separately: a marriage alone does not establish parenthood. Review both persons after saving. Removing a relationship is different from deleting a person; check the selected action before confirming. The graph derives its branches from recorded relationships, not from similar surnames or the visual proximity of cards.": "V detailu osoby použijte Přidat dítě, Nastavit rodiče, Přidat sourozence nebo Přidat vztah. Pokud už osoba existuje, vyberte ji místo vytvoření duplikátu. U sourozenců zvolte skutečně společné rodiče; stačí jeden, ale tím není prokázáno, že jsou společní oba. Partnerství přidávejte samostatně: samotný sňatek neprokazuje rodičovství. Po uložení zkontrolujte obě osoby. Odstranění vztahu není totéž jako smazání osoby; před potvrzením zkontrolujte vybranou akci. Graf odvozuje větve z evidovaných vztahů, nikoli z podobnosti příjmení nebo blízkosti karet.",
+  "In progress": "Probíhá",
+  "In the classic tree, drag a card to arrange it; drag empty space to pan and use the zoom buttons or wheel to change scale. Entire tree fits the chart into the workspace. On touch devices pinch to zoom; enable card movement in Mobile and touch only when you want to move cards. In the circle, choose two to six ancestor generations and rotate the chart; the central person is the starting point for the displayed ancestors. The house returns to the configured starting person. These visual operations do not change kinship.": "V klasickém stromu přetáhněte kartu pro její uspořádání; tažením prázdné plochy posouváte pohled a tlačítky nebo kolečkem měníte měřítko. Celý strom přizpůsobí graf pracovní ploše. Na dotykovém zařízení přibližujte dvěma prsty; přesouvání karet povolte v Mobilní a dotykové ovládání jen tehdy, chcete-li karty přemisťovat. V kruhu zvolte dvě až šest generací předků a natočte graf; středová osoba je výchozím bodem zobrazených předků. Domeček vrací na nastavenou výchozí osobu. Tyto operace nemění příbuzenství.",
+  "In the person details under Relationships, click the status of the relevant parent, child or partnership. For a birth certificate, marriage certificate or register entry, select Verified, Primary source, the existing evidence document (or a citation), and the corresponding verification basis. Confirm that you checked the evidence and save. No duplicate upload is needed.": "V detailu osoby v části Vztahy klikněte na stav příslušného rodiče, dítěte nebo partnerství. U rodného listu, oddacího listu nebo matriky zvolte Ověřeno, Primární pramen, existující doklad k ověření (nebo citaci) a odpovídající důvod ověření. Potvrďte kontrolu důkazu a uložte. Soubor není nutné znovu nahrávat.",
+  "Incomplete FamilyTree database tables in archive.": "Neúplné databázové tabulky FamilyTree v archivu.",
+  "Incomplete backup.": "Neúplná záloha.",
+  "Individual claim about a person, relationship or event; variants remain separate": "Samostatné tvrzení o údaji osoby, vztahu nebo události; různé varianty zůstávají vedle sebe",
+  "Invalid GEDCOM 7.": "Neplatný GEDCOM 7.",
+  "Invalid GEDCOM level or ending at line ": "Neplatná úroveň nebo konec GEDCOM na řádku ",
+  "Invalid GEDCOM line ": "Neplatný řádek GEDCOM ",
+  "Invalid ZIP entry.": "Neplatná položka ZIPu.",
+  "Invalid archive URL.": "Neplatný archivní odkaz.",
+  "Invalid archive entry.": "Vadná položka archivu.",
+  "Invalid attachment approval.": "Neplatné potvrzení přílohy.",
+  "Invalid attachment filename.": "Neplatný název souboru přílohy.",
+  "Invalid attachment target.": "Neplatný cílový záznam přílohy.",
+  "Invalid database value in ": "Neplatná databázová hodnota v ",
+  "Invalid decision.": "Neplatné rozhodnutí.",
+  "Invalid destination path.": "Neplatná cílová cesta.",
+  "Invalid document URL.": "Neplatná adresa URL dokumentu.",
+  "Invalid document data.": "Neplatné údaje dokumentu.",
+  "Invalid document link.": "Neplatná vazba dokumentu.",
+  "Invalid evidence status.": "Neplatný stav důkazu.",
+  "Invalid family tree order.": "Neplatné pořadí rodokmenů.",
+  "Invalid family tree.": "Neplatný rodokmen.",
+  "Invalid generation count.": "Neplatný počet generací.",
+  "Invalid image extension.": "Neplatná přípona obrázku.",
+  "Invalid import mode.": "Neplatný režim importu.",
+  "Invalid journal export.": "Neplatný export deníku.",
+  "Invalid local media path: ": "Neplatná lokální cesta média: ",
+  "Invalid media path.": "Neplatná cesta k médiu.",
+  "Invalid or duplicate ID in ": "Neplatné nebo duplicitní ID v ",
+  "Invalid or duplicate files in backup.": "Neplatné nebo duplicitní soubory v záloze.",
+  "Invalid or duplicate identifier in table ": "Neplatný nebo duplicitní identifikátor v tabulce ",
+  "Invalid or excessively long value: ": "Neplatná nebo příliš dlouhá hodnota: ",
+  "Invalid or local photograph URL": "Neplatný nebo lokální odkaz na fotografii",
+  "Invalid or reserved document path.": "Neplatná nebo vyhrazená cesta k dokumentu.",
+  "Invalid ordering lock setting.": "Neplatné nastavení zámku pořadí.",
+  "Invalid original family tree identifier.": "Neplatný identifikátor původního rodokmenu.",
+  "Invalid parent.": "Neplatný rodič.",
+  "Invalid person identifiers.": "Neplatné identifikátory osob.",
+  "Invalid person position.": "Neplatná poloha osoby.",
+  "Invalid person references in research task.": "Neplatné odkazy osob ve výzkumném úkolu.",
+  "Invalid person selection.": "Neplatný výběr osob.",
+  "Invalid person_refs.": "Neplatné person_refs.",
+  "Invalid photo path.": "Neplatná cesta fotografie.",
+  "Invalid portrait path.": "Neplatná cesta portrétu.",
+  "Invalid priority.": "Neplatná priorita.",
+  "Invalid proposal.": "Neplatný návrh.",
+  "Invalid record count or structure: ": "Neplatný počet nebo struktura záznamů: ",
+  "Invalid record in ": "Neplatný záznam v ",
+  "Invalid reference to ": "Neplatný odkaz na ",
+  "Invalid reference to person.": "Neplatný odkaz na osobu.",
+  "Invalid relationship.": "Neplatný vztah.",
+  "Invalid research journal format or version.": "Nesprávný formát nebo verze výzkumného deníku.",
+  "Invalid rotation angle.": "Neplatný úhel natočení.",
+  "Invalid search outcome.": "Neplatný výsledek hledání.",
+  "Invalid sibling selection.": "Neplatný výběr sourozence.",
+  "Invalid source URL.": "Neplatná URL zdroje.",
+  "Invalid source dataset label.": "Neplatné označení zdrojové sady.",
+  "Invalid startup family tree.": "Neplatný úvodní rodokmen.",
+  "Invalid startup screen.": "Neplatná výchozí obrazovka.",
+  "Invalid table: ": "Neplatná tabulka: ",
+  "Invalid task status.": "Neplatný stav úkolu.",
+  "Invalid user or group.": "Neplatný uživatel nebo skupina.",
+  "Invalid value: ": "Neplatná hodnota: ",
+  "Invalid verification data.": "Neplatné údaje ověření.",
+  "Invalid view preference.": "Neplatné nastavení zobrazení.",
+  "JSON keeps people, relationships, events, assertions, sources, citations, and media links. ZIP may also contain images in": "JSON zachová osoby, vztahy, události i všechna tvrzení, prameny, citace a odkazy na média. ZIP může navíc obsahovat obrázky ve složce",
+  "Journal attachment": "Příloha výzkumného deníku",
+  "Journal exceeds 1 MiB for JSON transfer; use a complete ZIP backup v2.": "Deník je pro JSON přenos větší než 1 MiB; použijte úplnou ZIP zálohu v2.",
+  "Journal export exceeded the 1 MiB limit.": "Export deníku překročil limit 1 MiB.",
+  "Junction dots": "Spojovací uzly (tečky)",
+  "Junction dots: a filled dot marks an actual branch connection; independent crossings have no dot. This dot is not an evidence mark.": "Spojovací uzly: plná tečka označuje skutečné spojení větví; nezávislá křížení tečku nemají. Tato tečka není značkou ověření.",
+  "LINEA connection": "Připojení LINEA",
+  "Landscape": "Na šířku",
+  "Last generation color": "Barva poslední generace",
+  "Last import of set": "Poslední import sady",
+  "Last name": "Příjmení",
+  "Last reviewed by": "Naposledy posoudil/a",
+  "Left": "Vlevo",
+  "Legacy archive – read-only": "Původní archiv – pouze ke čtení",
+  "Letter": "Dopis",
+  "Line styles apply only to black and white printing.": "Styly čar se použijí pouze při černobílém tisku.",
+  "Link the document to at least one person, event, or union.": "Připojte dokument alespoň k jedné osobě, události nebo svazku.",
+  "Link to events": "Připojit k událostem",
+  "Link to journal entry": "Přiřadit k záznamu deníku",
+  "Link to people": "Připojit k osobám",
+  "Link to relationships and unions": "Připojit ke vztahům a svazkům",
+  "Linked evidence": "Vazba na důkaz",
+  "Live view": "Živý přehled",
+  "Living person": "Žijící osoba",
+  "Load external photo preview": "Načíst náhled externí fotografie",
+  "Loading family tree…": "Načítání rodokmenu…",
+  "Local media file is missing: ": "Chybí místní soubor média: ",
+  "Lock tree ordering": "Zamknout pořadí rodokmenů",
+  "Low": "Nízká",
+  "M – scans and photographs": "M – skeny a fotografie",
+  "MIME type": "MIME typ",
+  "Main portrait": "Hlavní portrét",
+  "Man": "Muž",
+  "Managed photographs may only be added through the photo gallery.": "Spravované fotografie lze přidávat pouze prostřednictvím galerie fotografií.",
+  "Manual card positions will be removed.": "Ruční posuny všech karet budou odstraněny.",
+  "Manual card positions will be removed. Press Ctrl+Z to undo.": "Ruční posuny všech karet budou odstraněny. Rozmístění můžete vrátit přes Ctrl+Z.",
+  "Manual match": "Ruční přiřazení",
+  "Manually adjusted {item} was preserved; its research record was updated.": "Ručně upravené zobrazení {item} zůstalo zachováno; výzkumný záznam je aktualizován.",
+  "Map appearance": "Vzhled mapy",
+  "Map services": "Mapové služby",
+  "Marriage": "Svatba",
+  "Marriage certificate": "Oddací list",
+  "Marriage certificate inspected": "Oddací list",
+  "Matches existing person": "Odpovídá existující osobě",
+  "Maximum 48 MiB per file.": "Nejvýše 48 MiB na soubor.",
+  "Meaning of identifiers and their history": "Význam identifikátorů a jejich historie",
+  "Media": "Média",
+  "Media cannot be saved safely: ": "Média nelze bezpečně uložit: ",
+  "Media {name} ({type}) is recorded; previews are available only for images.": "Médium {name} ({type}) je evidováno; náhled je dostupný jen pro obrázky.",
+  "Missing images": "Chybějící obrázky",
+  "Missing images:": "Chybějící obrázky:",
+  "Missing or invalid source_id in ": "Chybí nebo je neplatné source_id v ",
+  "Missing or invalid table: ": "Chybí nebo je neplatná tabulka ",
+  "Missing reciprocal FAMC link for ": "Chybí obousměrný odkaz FAMC u ",
+  "Missing reciprocal FAMS link for ": "Chybí obousměrný odkaz FAMS u ",
+  "Missing reference ": "Neexistující odkaz ",
+  "Missing task for record ": "Neexistující úkol pro záznam ",
+  "Mobile and touch": "Mobil a dotyk",
+  "Mode for the open family tree": "Režim pro otevřený rodokmen",
+  "Modified record ": "Změněný záznam ",
+  "Modified record {type} cannot be synchronized safely without a UID.": "Změněný záznam {type} nelze bez UID bezpečně synchronizovat.",
+  "More actions": "Další akce",
+  "More than two parent links:": "Více než dvě rodičovské vazby:",
+  "Move family tree": "Přesunout rodokmen",
+  "Move legend": "Přesunout legendu",
+  "Move the photo by dragging; adjust zoom and rotation. Original remains unchanged.": "Fotografii posouvejte tažením; upravte přiblížení a otočení. Originál zůstane nezměněný.",
+  "My startup family tree": "Můj úvodní rodokmen",
+  "Name": "Název",
+  "Name label orientation": "Směr popisků osob",
+  "Names follow each generation ring. The central person stays horizontal.": "Jména sledují oblouk své generace. Středová osoba zůstává vodorovná.",
+  "Names following the arc": "Po oblouku",
+  "Navigate ancestors of this person": "Zobrazit předky této osoby v kruhu",
+  "Navigation": "Navigace",
+  "Navigation ear side": "Strana navigačního ouška",
+  "New": "Nové",
+  "New entries imported: ": "Importováno nových záznamů: ",
+  "New event": "Nová událost",
+  "New family tree": "Nový rodokmen",
+  "New family tree name": "Název nového rodokmenu",
+  "New owner": "Nový vlastník",
+  "New people:": "Nové osoby:",
+  "New relationships:": "Nové vztahy:",
+  "New research task": "Nový výzkumný úkol",
+  "New:": "Nové:",
+  "Next step": "Další krok",
+  "Next verifiable step": "Další ověřitelný krok",
+  "No assigned task": "Bez přiřazeného úkolu",
+  "No attachments yet.": "Zatím žádné přílohy.",
+  "No detailed statistics are available yet.": "Zatím nejsou k dispozici podrobné údaje.",
+  "No documents yet.": "Zatím bez dokumentů.",
+  "No evidence – draft only": "Bez důkazu – pouze koncept",
+  "No local photos yet.": "Zatím žádné uložené fotografie.",
+  "No matching chapters.": "Žádná odpovídající kapitola.",
+  "No matching records.": "Žádné odpovídající záznamy.",
+  "No notes": "Bez poznámek",
+  "No parents are entered in this tree": "Rodiče nejsou ve stromu uvedeni",
+  "No recent updates.": "Zatím žádné nedávné změny.",
+  "No recently added events.": "Zatím žádné nové události.",
+  "No records yet.": "Zatím zde nejsou žádné záznamy.",
+  "No relationships yet.": "Zatím bez vztahů.",
+  "No second parent": "Bez druhého rodiče",
+  "No siblings recorded.": "Zatím nejsou zaznamenáni sourozenci.",
+  "No valid FamilyTree archive was uploaded.": "Nebyl nahrán platný archiv FamilyTree.",
+  "No valid photo was uploaded.": "Nebyla nahrána platná fotografie.",
+  "Normal": "Normální",
+  "Normalized:": "Normalizace:",
+  "Not found": "Nenalezeno",
+  "Note": "Poznámka",
+  "Note links": "Vazby poznámek",
+  "Note references": "Odkazy poznámek",
+  "Note {item} has no recognizable Fxxxxx line; its entire text is preserved.": "Poznámka {item} nemá rozpoznatelný řádek Fxxxxx; celý text je zachován.",
+  "Notes": "Poznámky",
+  "Notes / other research data": "Poznámky / ostatní výzkumná data",
+  "Notes and conflicts": "Poznámky a rozpory",
+  "Occupation": "Povolání",
+  "Off by default. Counts appear in the toolbar instead of on the family tree canvas.": "Výchozí stav: vypnuto. Počty se zobrazí v nástrojové liště místo plochy rodokmenu.",
+  "One known shared parent does not establish whether the siblings are full or half siblings.": "Jeden známý společný rodič ještě neurčuje, zda jde o plnorodé nebo polorodé sourozence.",
+  "One of the family trees could not be deleted.": "Nelze smazat jeden z rodokmenů.",
+  "Only FamilySearch GEDCOM 7.0 is supported.": "Podporován je jen FamilySearch GEDCOM 7.0.",
+  "Only approve files that genuinely belong to the selected family tree. Another editor might have entered an unrelated private file path.": "Schvalujte pouze soubory, které skutečně patří do vybraného rodokmenu. Jiný editor mohl dříve zadat cestu k nesouvisejícímu soukromému souboru.",
+  "Only archives created by the complete FamilyTree backup export. Restoration creates separate trees with new IDs and overwrites nothing.": "Jen archiv vytvořený funkcí „Export úplné zálohy FamilyTree“. Obnova kopíruje původní stromy pod novými ID, nic nepřepisuje.",
+  "Only parent links can be verified here.": "Zde lze ověřovat pouze rodičovské vazby.",
+  "Only person-detail changes can be proposed at present.": "Zatím lze navrhovat změny údajů osoby.",
+  "Only sectors with names": "Pouze výseče se jmény",
+  "Only the open family tree": "Pouze otevřený rodokmen",
+  "Only the owner can create a complete backup of a particular family tree.": "Úplnou zálohu konkrétního rodokmenu může vytvořit pouze vlastník.",
+  "Only this photo and its edited preview will be removed.": "Odstraní se pouze tato fotografie a její upravený náhled.",
+  "Only updates to person details can be reverted.": "Vrátit lze pouze aktualizaci údajů osoby.",
+  "Open": "Otevřít",
+  "Open Family Tree": "Otevřít Rodokmen",
+  "Open all research records for this person in the journal": "Otevřít všechny výzkumné záznamy osoby v deníku",
+  "Open application with": "Po spuštění zobrazit",
+  "Open archival source": "Otevřít archivní pramen",
+  "Open document": "Otevřít dokument",
+  "Open family navigation": "Otevřít navigaci rodokmenu",
+  "Open favorite family tree": "Otevřít oblíbený rodokmen",
+  "Open in Nextcloud Files": "Otevřít v Souborech Nextcloud",
+  "Open menu": "Otevřít nabídku",
+  "Open original": "Otevřít originál",
+  "Open person": "Otevřít osobu",
+  "Open person details": "Otevřít detail osoby",
+  "Open person photograph": "Otevřít fotografii osoby",
+  "Open research records": "Otevřít výzkumné záznamy",
+  "Open saved scan / photograph": "Otevřít uložený sken / fotografii",
+  "Open source": "Otevřít zdroj",
+  "Open source document": "Otevřít pramen",
+  "Open the archived source file in Files": "Otevřít archivovaný originál v Souborech",
+  "Open the family tree that you want to export to GEDCOM first.": "Nejdříve otevřete rodokmen, který chcete exportovat do GEDCOM.",
+  "Open the full user guide in windows": "Otevírat celou uživatelskou příručku z oken",
+  "Open the person details and Attach document. Select a file from your computer or Nextcloud, enter a clear title and type, and link it to the relevant person, event or relationship. Use the same stored document for multiple verifications instead of uploading duplicates. A portrait illustrates a person but is not accepted as a verification document. For a register citation, record the archive, register reference, image number or source link so another researcher can locate the record. Compare names, dates, places and the actual relationship before confirming it.": "Otevřete detail osoby a Připojit dokument. Vyberte soubor z počítače nebo Nextcloudu, zadejte srozumitelný název a typ a připojte jej k příslušné osobě, události nebo vztahu. Tentýž uložený dokument použijte při více ověřeních místo nahrávání kopií. Portrét osobu ilustruje, ale není dokladem pro ověření vztahu. U citace matriky zapište archiv, signaturu matriky, číslo snímku nebo odkaz, aby záznam mohl najít další badatel. Před potvrzením porovnejte jména, data, místa a skutečnou příbuzenskou vazbu.",
+  "Open this person's tasks in journal": "Otevřít úkoly této osoby v deníku",
+  "Open ↗": "Otevřít ↗",
+  "Organize": "Uspořádat",
+  "Original": "Originál",
+  "Original GEDCOM/GEDZIP cannot be archived in Files. Import was not started.": "Původní GEDCOM/GEDZIP nelze archivovat do Souborů. Import se nespustil.",
+  "Original P, F, Q, S and other IDs are read directly from saved research. Nothing is overwritten or duplicated.": "Původní P, F, Q, S a další identifikátory jsou převzaté přímo z uloženého výzkumu. Nic se nepřepisuje a nevytvářejí se duplicity.",
+  "Original appearance": "Původní vzhled",
+  "Original claim": "Původní tvrzení",
+  "Original person no longer exists.": "Původní osoba již neexistuje.",
+  "Original scans and photos from imported archives. Thumbnails use protected Nextcloud storage. Remote links are never fetched automatically.": "Zde jsou původní skeny a fotografie uložené z importovaných archivů. Náhledy se načítají z chráněného úložiště Nextcloudu. Externí odkazy nejsou stahovány automaticky.",
+  "Original text": "Původní text",
+  "Orphaned record: ": "Osiřelý záznam: ",
+  "Other": "Jiná",
+  "Other document": "Jiný dokument",
+  "Other document inspected": "Jiný dokument",
+  "Other documents": "Ostatní dokumenty",
+  "Other event": "Jiná událost",
+  "Other facts": "Další fakta",
+  "Other new records:": "Ostatní nové záznamy:",
+  "Other official document inspected": "Jiný úřední doklad",
+  "Other people": "Ostatní osoby",
+  "Outcome": "Výsledek",
+  "Own family tree": "Vlastní rodokmen",
+  "Owner": "Vlastník",
+  "Owner (administrator)": "Vlastník (správce)",
+  "Ownership transfer failed. No ownership change was saved.": "Předání vlastnictví se nezdařilo. Vlastník nebyl změněn.",
+  "Ownership was not transferred: a linked file could not be preserved safely.": "Vlastnictví nebylo předáno: některou přílohu nelze bezpečně zachovat.",
+  "P – people": "P – osoby",
+  "PHP ZIP extension is missing on the server.": "Server nemá rozšíření PHP ZIP.",
+  "Package does not contain the referenced file: ": "Balíček neobsahuje odkazovaný soubor: ",
+  "Page layout": "Rozložení stránky",
+  "Page margins (mm)": "Okraje stránky (mm)",
+  "Page orientation": "Orientace stránky",
+  "Paper size": "Formát papíru",
+  "Parent": "Rodič",
+  "Parent / child": "Rodič / dítě",
+  "Parent and child": "Rodič a dítě",
+  "Parent link": "Rodičovská vazba",
+  "Parent link is disputed": "Rodičovská vazba sporná",
+  "Parent link is unverified": "Rodičovská vazba neověřená",
+  "Parent link verification": "Ověření rodičovské vazby",
+  "Parent links have sources, but are not all verified": "Rodičovské vazby mají zdroj, ale nejsou všechny ověřené",
+  "Parent of": "Rodič osoby",
+  "Parent-child branch": "Rodičovská větev",
+  "Parent-child relationship": "Rodičovský vztah",
+  "Parent:": "Rodič:",
+  "Parents": "Rodiče",
+  "Partner / spouse": "Partner / manžel",
+  "Partners": "Partneři",
+  "Partnership": "Partnerství",
+  "Partnership is disputed": "Partnerství je zpochybněno",
+  "Partnership verification": "Ověření partnerství",
+  "Pastel color gradient": "Pastelový barevný přechod",
+  "Pending review": "Čeká na schválení",
+  "People": "Osoby",
+  "People and matching": "Osoby a přiřazení",
+  "People imported: ": "Importováno osob: ",
+  "People were saved, but no links are displayed. Check whether the GEDCOM has FAM families and review the research relationship variants.": "Osoby jsou uložené, ale mezi nimi nejsou zobrazené vazby. Zkontrolujte, zda GEDCOM obsahuje rodiny FAM, a podívejte se na výzkumné varianty vztahů.",
+  "People, basic relationships, events, and notes. Research assertions, internal IDs, and attachments are not fully portable.": "Osoby, základní vztahy, události a poznámky. Výzkumná tvrzení, interní ID a přílohy nejsou plně přenositelné.",
+  "Permission": "Oprávnění",
+  "Person": "Osoba",
+  "Person details": "Údaje osoby",
+  "Person does not belong to this family tree.": "Osoba do tohoto rodokmenu nepatří.",
+  "Person field is too long: ": "Příliš dlouhé pole osoby: ",
+  "Person has changed since the proposal. Create a new proposal.": "Osoba se od návrhu změnila. Vytvořte nový návrh.",
+  "Person no longer exists.": "Osoba již neexistuje.",
+  "Person photographs and attached documents": "Fotografie osob a připojené dokumenty",
+  "Person proposal": "Návrh na osobu",
+  "Person values have changed; automatic reversal would be unsafe.": "Hodnoty osoby se od změny liší, automatické vrácení není bezpečné.",
+  "Person view": "Profil osoby",
+  "Person with no known connections": "Osoba bez známých vazeb",
+  "Person – original portable family-tree identifier": "Osoba – přenosné ID původního rodokmenu",
+  "Personal colors apply to the classic tree, legend and color printing.": "Osobní barvy platí pro klasický strom, legendu a barevný tisk.",
+  "Personal knowledge and testimony of a selected person need no document or citation. Other sources require a citation or attached document.": "Osobní znalost a svědectví vybrané osoby nevyžadují dokument ani citaci. U ostatních pramenů je nutná citace nebo připojený dokument.",
+  "Personal knowledge may be confirmed without an attachment or citation. Other sources require a citation or attached document.": "Osobní znalost lze potvrdit bez přílohy nebo citace. U ostatních pramenů je nutná citace nebo připojený dokument.",
+  "Personal knowledge may be confirmed without an attachment or citation. Other sources require a citation or journal attachment.": "Osobní znalost lze potvrdit bez přílohy nebo citace. U ostatních pramenů je nutná citace nebo příloha deníku.",
+  "Personal knowledge of the family": "Osobní znalost rodiny",
+  "Photo URL": "URL fotografie",
+  "Photo could not be removed.": "Fotografii se nepodařilo odstranit.",
+  "Photo could not be stored.": "Fotografii se nepodařilo uložit.",
+  "Photo file is missing or exceeds its size limit.": "Soubor fotografie chybí nebo překračuje limit velikosti.",
+  "Photo file not found.": "Soubor fotografie nebyl nalezen.",
+  "Photo not found or access denied.": "Fotografie nebyla nalezena nebo je přístup odepřen.",
+  "Photo not found.": "Fotografie nebyla nalezena.",
+  "Photo saved.": "Fotografie uložena.",
+  "Photo storage path is not a folder.": "Cesta úložiště fotografie není složka.",
+  "Photograph": "Fotografie",
+  "Photograph preview": "Náhled fotografie",
+  "Photos are stored privately in Nextcloud and included in the full FamilyTree ZIP backup.": "Fotografie jsou uložené soukromě v Nextcloudu a zahrnuté do úplné ZIP zálohy FamilyTree.",
+  "Photos of this person": "Fotografie osoby",
+  "Place": "Místo",
+  "Place of birth": "Místo narození",
+  "Place of death": "Místo úmrtí",
+  "Places": "Místa",
+  "Planned": "Plánováno",
+  "Portrait could not be updated.": "Portrét se nepodařilo upravit.",
+  "Portrait crop preview": "Náhled ořezu portrétu",
+  "Portrait file does not exist.": "Soubor portrétu neexistuje.",
+  "Portrait orientation": "Na výšku",
+  "Postpone": "Odložit",
+  "Postponed": "Odloženo",
+  "Preparing export…": "Připravuji export…",
+  "Preserving family tree attachments…": "Zajišťuji přílohy rodokmenu…",
+  "Press Enter to apply angle": "Úhel potvrďte klávesou Enter",
+  "Preview comes first. Re-importing the same source safely skips existing entries. Imported evidence cannot automatically become verified.": "Nejdříve zobrazíme náhled. Stejnou zdrojovou sadu lze bezpečně importovat opakovaně: již přítomné položky se přeskočí. Stav ověřeno nelze získat pouhým importem.",
+  "Preview file": "Zkontrolovat soubor",
+  "Preview findings": "Zkontrolovat nálezy",
+  "Preview matched people, new relatives, events, evidence images and research journal; no duplicates or overwriting.": "Náhled spárovaných osob, nových příbuzných, událostí, snímků a deníku; bez duplicit a přepisování.",
+  "Primary source": "Primární pramen",
+  "Print / save PDF": "Tisk / uložit PDF",
+  "Print colors": "Barevnost tisku",
+  "Print family tree": "Tisk rodokmenu",
+  "Print reports": "Tiskové sestavy",
+  "Print style": "Styl tisku",
+  "Priority": "Priorita",
+  "Proposal has already been resolved.": "Návrh byl již vyřízen.",
+  "Proposal references an unknown person.": "Návrh odkazuje na neznámou osobu.",
+  "Proposal references evidence from another family tree.": "Návrh odkazuje na cizí důkaz.",
+  "Proposals and conflicts": "Návrhy a rozpory",
+  "Propose a person change": "Navrhnout změnu osoby",
+  "Proposed value": "Navrhovaná hodnota",
+  "Q – research tasks": "Q – výzkumné úkoly",
+  "Q0002, marriage, register…": "Q0002, sňatek, matrika…",
+  "R – relationships": "R – vztahy",
+  "Rationale": "Zdůvodnění",
+  "Reactivate shares to existing users and groups (optional)": "Znovu aktivovat sdílení s existujícími uživateli a skupinami (volitelné)",
+  "Recently added events": "Nově přidané události",
+  "Recently updated": "Naposledy upravené",
+  "Recently updated people": "Naposledy upravené osoby",
+  "Reciprocal INDI/FAM links do not match for ": "Nesouhlasí obousměrné vazby INDI/FAM u ",
   "Record has no reversible values.": "Záznam neobsahuje vratitelné údaje.",
+  "Record search": "Zaznamenat hledání",
+  "Record transcription": "Přepis zápisu",
+  "Record type": "Typ záznamu",
+  "Record type from the original import determines meaning, not just the first letter. IDs are scoped to their origin_key. SQL IDs are not portable genealogy IDs.": "Význam určuje typ záznamu v původní importní sadě, nikoliv pouze první písmeno. ID jsou přiřazena k původu, například origin_key. SQL ID není přenosné genealogické ID.",
   "Record v2 has no valid stable ID: ": "Záznam v2 nemá platné stabilní ID: ",
   "Record {item} is retained in the original file.": "Záznam {item} je uchován v původním souboru.",
-  "Search log records": "Záznamy hledání",
   "Records absent from the new file were preserved. Removing them requires manual review.": "Záznamy nepřítomné v novém souboru zůstaly zachovány. Jejich odstranění vyžaduje ruční kontrolu.",
-  "Records:": "Záznamy:",
-  "{name} requires Core {required} or newer. Installed: {installed}.": "{name} vyžaduje Core {required} nebo novější. Nainstalováno je {installed}.",
-  "Field": "Údaj",
+  "Records added:": "Přidáno záznamů:",
+  "Records in category": "Počet záznamů v kategorii",
   "Records were read, but the task was not completed.": "Údaje jsou přečtené, ale úkol nebyl dokončen.",
-  "Task": "Úkol",
-  "Task is not in this family tree.": "Úkol není v tomto stromu.",
-  "Task does not belong to this family tree.": "Úkol nepatří do rodokmenu.",
-  "Tasks": "Úkoly",
-  "tasks": "úkoly",
-  "of tasks": "úkolů",
-  "Death certificate": "Úmrtní list",
-  "Death": "Úmrtí",
-  "Only the owner can create a complete backup of a particular family tree.": "Úplnou zálohu konkrétního rodokmenu může vytvořit pouze vlastník.",
-  "Complete FamilyTree backup (.zip)": "Úplná záloha FamilyTree (.zip)",
-  "Full FamilyTree backup (ZIP)": "Úplná záloha FamilyTree (ZIP)",
-  "Update": "Úprava",
-  "Awaiting verification": "Čeká na ověření",
-  "Pending review": "Čeká na schválení",
-  "Failed to read the attachment.": "Čtení přílohy selhalo.",
-  "Image number": "Číslo snímku",
-  "Woman": "Žena",
-  "Living person": "Žijící osoba",
-  "No matching records.": "Žádné odpovídající záznamy.",
-  "⬆ Import": "⬆ Import",
-  "⬆ Import / Restore": "⬆ Import / obnova",
-  "⬇ Export": "⬇ Export",
-  "Photos of this person": "Fotografie osoby",
-  "Photos are stored privately in Nextcloud and included in the full FamilyTree ZIP backup.": "Fotografie jsou uložené soukromě v Nextcloudu a zahrnuté do úplné ZIP zálohy FamilyTree.",
-  "No local photos yet.": "Zatím žádné uložené fotografie.",
-  "Choose photo (JPG, PNG, WebP)": "Vybrat fotografii (JPG, PNG, WebP)",
-  "Portrait crop preview": "Náhled ořezu portrétu",
-  "Zoom": "Přiblížení",
-  "Rotate left": "Otočit doleva",
-  "Rotate right": "Otočit doprava",
-  "Use as main portrait": "Použít jako hlavní portrét",
-  "Move the photo by dragging; adjust zoom and rotation. Original remains unchanged.": "Fotografii posouvejte tažením; upravte přiblížení a otočení. Originál zůstane nezměněný.",
-  "Save photo": "Uložit fotografii",
-  "Save crop": "Uložit ořez",
-  "Main portrait": "Hlavní portrét",
-  "Set as main": "Nastavit jako hlavní",
-  "Crop / rotate": "Oříznout / otočit",
-  "Original": "Originál",
+  "Records:": "Záznamy:",
+  "Redo layout (Ctrl+Y)": "Opakovat rozmístění (Ctrl+Y)",
+  "Reference person:": "Výchozí osoba:",
+  "Register entry inspected": "Záznam z matriky",
+  "Register signature": "Signatura matriky",
+  "Registers and photographs": "Matriky a fotografie",
+  "Registry": "Matrika",
+  "Reject": "Zamítnout",
+  "Rejected": "Zamítnuto",
+  "Related documents": "Dokumenty související s vazbou",
+  "Relationship / event; original dataset identifier preserved": "Vztah / událost; zachované původní ID importní sady",
+  "Relationship colors": "Barvy vazeb",
+  "Relationship colors and line styles": "Barvy a styly vazeb",
+  "Relationship date is too long.": "Příliš dlouhé datum vztahu.",
+  "Relationship legend": "Legenda vazeb",
+  "Relationship references an unknown person.": "Vztah odkazuje na neznámou osobu.",
+  "Relationships": "Vztahy",
+  "Relationships and variants": "Vztahy a varianty",
+  "Relationships for review": "Vztahy ke kontrole",
+  "Remove": "Odstranit",
+  "Remove additional parent links?": "Odebrat další rodičovské vazby?",
+  "Remove attachment from the journal?": "Odstranit přílohu z deníku?",
+  "Remove document from the family tree?": "Odebrat dokument z rodokmenu?",
   "Remove photo?": "Odstranit fotografii?",
-  "Only this photo and its edited preview will be removed.": "Odstraní se pouze tato fotografie a její upravený náhled.",
-  "Photo saved.": "Fotografie uložena.",
-  "Cannot create portrait preview.": "Nelze vytvořit náhled portrétu.",
-  "Cannot open the image.": "Nelze otevřít obrázek.",
-  "Cannot open the original image.": "Nelze otevřít originální obrázek.",
-  "Unsupported image or file exceeds 12 MiB.": "Nepodporovaný obrázek nebo soubor přesahuje 12 MiB.",
-  "Image dimensions are too large.": "Obrázek má příliš velké rozměry.",
+  "Required application or Shared App Core files could not be loaded.": "Požadované soubory aplikace nebo Shared App Core se nepodařilo načíst.",
+  "Research assertions": "Výzkumná tvrzení",
+  "Research attachment folder nesting is too deep.": "Příliš hluboká složka výzkumných příloh.",
+  "Research claims": "Badatelská tvrzení",
+  "Research claims F": "Badatelská tvrzení F",
+  "Research evidence": "Výzkumné údaje",
+  "Research findings ZIP": "ZIP s výzkumnými nálezy",
+  "Research import JSON / ZIP": "Výzkumný import JSON / ZIP",
+  "Research journal": "Výzkumný deník",
+  "Research journal exceeds 1 MiB.": "Výzkumný deník přesahuje 1 MiB.",
+  "Research journal file (JSON)": "Soubor výzkumného deníku (JSON)",
+  "Research journal import ": "Import výzkumného deníku ",
+  "Research media is missing from backup.": "Výzkumné médium chybí v záloze.",
+  "Research record has invalid projection.": "Výzkumný záznam má neplatnou projekci.",
+  "Research record references a task in another tree.": "Výzkumný záznam odkazuje na cizí úkol.",
+  "Research records": "Výzkumné záznamy",
+  "Research records remain, but additional links disappear from the graph.": "Výzkumné záznamy zůstanou zachované, ale další vazby ze stromu zmizí.",
+  "Research task title is required.": "Název výzkumného úkolu je povinný.",
+  "Research task, status, attempts and next steps": "Výzkumný úkol, jeho stav, pokusy a další kroky",
+  "Research tasks": "Výzkumné úkoly",
+  "Research tasks Q": "Výzkumné úkoly Q",
+  "Research transfer, not a full backup: genealogical facts, change proposals, history and media are not included. Previously verified findings must be reviewed again when imported into another tree.": "Výzkumný přenos, ne úplná záloha: nezahrnuje genealogická fakta, návrhy změn, audit ani média. Dříve ručně ověřené nálezy je při importu do jiného stromu nutné znovu prověřit.",
+  "Research variant without a graph link": "Výzkumná varianta bez spojnice",
+  "Reset legend position": "Obnovit výchozí polohu legendy",
+  "Reset to defaults": "Obnovit výchozí hodnoty",
+  "Residence": "Bydliště",
+  "Resize tree sidebar": "Změnit šířku seznamu rodokmenů",
+  "Restoration": "Obnovení",
+  "Restore FamilyTree backup": "Obnovit zálohu FamilyTree",
+  "Restore a full FamilyTree backup (.zip)": "Obnovit úplnou zálohu FamilyTree (.zip)",
+  "Restore as new family trees": "Obnovit jako nové rodokmeny",
+  "Restore creates new trees without overwriting existing records.": "Obnova vytvoří nové rodokmeny, nic nepřepíše.",
+  "Restore default colors": "Obnovit výchozí barvy",
+  "Restore would overwrite an existing file: ": "Obnova by přepsala existující soubor: ",
+  "Restored": "restore",
+  "Restored family trees:": "Obnovených rodokmenů:",
+  "Restored family trees: ": "Obnovených rodokmenů: ",
+  "Restores internal records including research variants, references, documents, and stored media.": "Obnoví interní záznamy včetně výzkumných variant, propojení, dokumentů a uložených médií.",
+  "Restoring creates new family trees. Existing data will not be overwritten. Sharing is re-enabled only when explicitly requested.": "Obnova vytvoří nové stromy. Stávající data se nepřepisují. Sdílení se zapne jen na výslovnou žádost.",
+  "Restrict About to administrators": "Omezit O aplikaci na správce",
+  "Retained from the previous version in the archive:": "V archivu zachováno z předchozí verze:",
+  "Return to starting person": "Vrátit na výchozí osobu",
+  "Revert": "Vrátit",
+  "Revert person change?": "Vrátit změnu osoby?",
+  "Revert this change": "Vrátit tuto změnu",
+  "Reverted": "revert",
+  "Reverted change": "Vrácení změny",
+  "Reverting creates a new audit entry without deleting the original history.": "Vrácení vytvoří nový auditní záznam a nesmaže původní historii.",
+  "Review historical attachments": "Zkontrolovat starší přílohy",
+  "Review historical attachments before exporting the family tree.": "Před exportem rodokmenu zkontrolujte a schvalte starší přílohy.",
+  "Review proposed change?": "Vyřídit návrh změny?",
+  "Right": "Vpravo",
+  "Right-click to adjust the selection; Shift-drag moves the group and opens space.": "Pravým tlačítkem upravíte výběr; Shift + tažení přesune skupinu a uvolní místo.",
+  "Right-click to select a group; Shift-drag to move it": "Pravým tlačítkem označte skupinu; Shift + tažením ji přesunete",
+  "Rights": "Práva",
+  "Root generation": "Výchozí generace",
+  "Root person": "Výchozí osoba",
+  "Root person in backup does not exist.": "Kořenová osoba v záloze neexistuje.",
+  "Rotate circular chart": "Otáčení kruhového rodokmenu",
+  "Rotate left": "Otočit doleva",
+  "Rotate left 15 degrees": "Otočit vlevo o 15°",
+  "Rotate right": "Otočit doprava",
+  "Rotate right 15 degrees": "Otočit vpravo o 15°",
+  "Rotation angle": "Úhel natočení",
+  "S – archival books and sources": "S – prameny a knihy",
+  "Save": "Uložit",
+  "Save crop": "Uložit ořez",
+  "Save document": "Uložit dokument",
+  "Save parents": "Uložit rodiče",
+  "Save photo": "Uložit fotografii",
+  "Save proposal (do not change the tree)": "Uložit návrh (bez změny rodokmenu)",
+  "Save search log": "Zapsat do deníku",
   "Save the person first to add local photos.": "Pro přidání fotografií nejprve osobu uložte.",
-  "External photo URL (optional)": "Externí URL fotografie (volitelné)",
-  "No valid photo was uploaded.": "Nebyla nahrána platná fotografie.",
-  "Photo file is missing or exceeds its size limit.": "Soubor fotografie chybí nebo překračuje limit velikosti.",
-  "Unsupported photo format or dimensions.": "Nepodporovaný formát nebo rozměry fotografie.",
+  "Saved immediately. Applies only to this application.": "Ukládá se ihned. Platí pouze pro tuto aplikaci.",
+  "Saved.": "Uloženo.",
+  "Saved. Reload the page to refresh About.": "Uloženo. Obnovte stránku pro aktualizaci O aplikaci.",
+  "Saving family tree…": "Ukládám rodokmen…",
+  "Saving replaces this person’s existing parent links; other relationships stay unchanged.": "Uložení nahradí dosavadní rodičovské vazby této osoby. Jiných vztahů se nedotkne.",
+  "Saving…": "Ukládám…",
+  "Search ID, person, archive signature, book or text": "Hledat ID, jméno, signaturu, knihu nebo text",
+  "Search attempts": "Pokusy",
+  "Search description is required.": "Popis hledání je povinný.",
+  "Search entries": "Hledat v záznamech",
+  "Search for a person": "Hledat osobu",
+  "Search for a user or group": "Hledat uživatele nebo skupinu",
+  "Search for a user or group…": "Hledat uživatele nebo skupinu…",
+  "Search for a user…": "Vyhledat uživatele…",
+  "Search log": "Deník hledání",
+  "Search log records": "Záznamy hledání",
+  "Search outcome": "Výsledek hledání",
+  "Search references a missing task.": "Hledání odkazuje na chybějící úkol.",
+  "Search task or Q ID": "Hledat úkol nebo Q ID",
+  "Search the guide": "Hledat v příručce",
+  "Searches": "Hledání",
+  "Second parent": "Druhý rodič",
+  "Second parent / partner": "Druhý rodič / partner",
+  "Secondary source": "Sekundární pramen",
+  "Select GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Vyberte GEDCOM 7 (.ged, .gedcom) nebo GEDZIP (.gdz či .zip s gedcom.ged). Před importem zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují.",
+  "Select a .ged, .gdz, or .zip archive containing gedcom.ged.": "Vyberte .ged, .gdz nebo .zip s gedcom.ged.",
+  "Select a GEDCOM file.": "Vyberte GEDCOM soubor.",
+  "Select a JSON file.": "Vyberte soubor JSON.",
+  "Select a JSON or ZIP file.": "Vyberte JSON nebo ZIP.",
+  "Select a ZIP archive.": "Vyberte archiv ZIP.",
+  "Select a family tree": "Vyberte rodokmen",
+  "Select a user or group first.": "Nejdříve vyberte uživatele nebo skupinu.",
+  "Select a witness from this family tree.": "Vyberte svědka z tohoto rodokmenu.",
+  "Select an active Nextcloud user.": "Vyberte aktivního uživatele Nextcloudu.",
+  "Select an editable family tree.": "Vyber upravitelný rodokmen.",
+  "Select an existing Nextcloud user.": "Vyberte existujícího uživatele Nextcloudu.",
+  "Select at least one known shared parent. Leave the other unknown or add later. Existing parent links are never removed.": "Vyberte alespoň jednoho známého společného rodiče. Druhého ponechte neznámého nebo jej doplňte později. Dosavadní rodičovské vazby se nikdy nemažou.",
+  "Select document": "Vyberte dokument",
+  "Select files to approve first.": "Nejprve vyberte soubory ke schválení.",
+  "Select files.": "Vyberte soubory.",
+  "Select group": "Vybrat skupinu",
+  "Select one or two shared parents.": "Vyberte jednoho nebo dva společné rodiče.",
+  "Select person": "Vybrat osobu",
+  "Select the classic tree or circular ancestors. Search for a person, zoom and pan the chart, or use Home to return to the starting person. On a phone, the left tab opens the tree list and the right tab opens the tools. Tap a person to navigate to their details.": "Zvolte klasický nebo kruhový rodokmen. Vyhledejte osobu, přibližujte a posouvejte graf nebo se domečkem vraťte na výchozí osobu. Na telefonu levé ouško otevře seznam rodokmenů a pravé nástroje. Klepnutím na osobu přejdete k jejím údajům.",
+  "Select the original FamilyTree ZIP. All trees, people and files are restored under new IDs. Existing data remains unchanged.": "Vyberte původní ZIP vytvořený aplikací FamilyTree. Všechny stromy, osoby a soubory se obnoví pod novými ID. Existující data zůstanou beze změny.",
+  "Select the type of imported file. A ZIP extension alone does not identify the format.": "Vyberte, co obsahuje importovaný soubor. Pouhá přípona ZIP neurčuje jeho formát.",
+  "Selected parent is not a parent of the reference person.": "Vybraný rodič není rodičem výchozí osoby.",
+  "Separate branch": "Samostatná větev",
+  "Set as main": "Nastavit jako hlavní",
+  "Set parents": "Nastavit rodiče",
+  "Settings": "Nastavení",
+  "Settings and information": "Nastavení a informace",
+  "Settings tabs": "Karty nastavení",
+  "Share records are always included in the archive. They are not reactivated unless you opt in. External URLs are not fetched into the backup.": "Sdílení je v archivu uložené vždy. Bez zaškrtnutí se při obnově neaktivuje. Z důvodu ochrany dat nejsou do zálohy stahovány soubory z externích URL.",
+  "Shared App Core is outdated": "Shared App Core je zastaralé",
+  "Shared child-parent branch": "Společná větev dětí a rodičů",
+  "Shared event {item} also appears for another person; review it in the research records.": "Společná událost {item} má další zobrazení u druhé osoby; ověřte je ve výzkumných údajích.",
+  "Shared family tree": "Sdílený rodokmen",
+  "Shared parents": "Společní rodiče",
+  "Shared user or group no longer exists: ": "Sdílený uživatel nebo skupina již neexistuje: ",
+  "Shares": "Sdílení",
+  "Show entire tree": "Zobrazit celý strom",
+  "Show generation and branch labels": "Zobrazit označení generací a větví",
+  "Show parent-link verification badges by names": "Zobrazit značky ověření u jmen",
+  "Show people, relationships and branches summary in the top bar": "Zobrazit přehled osob, vztahů a větví v horní liště",
+  "Show photos and avatars": "Zobrazit fotografie a avatary",
+  "Show selected person": "Zobrazit vybranou osobu",
+  "Show verification marks": "Zobrazit značky ověření",
+  "Shown": "Zobrazeno",
+  "Shown in tree": "Zobrazeno ve stromu",
+  "Sibling of selected person": "Sourozenec vybrané osoby",
+  "Sibling record": "Sourozenec",
+  "Siblings": "Sourozenci",
+  "Simple sum of rows across 13 tables. Subgroups are not counted again. The total is not the number of people.": "Prostý součet řádků 13 tabulek. Podskupiny se nepřičítají znovu. Součet není počet osob.",
+  "Simplified print style": "Zjednodušený tiskový vzhled",
+  "Solid line": "Plná čára",
+  "Source / link": "Zdroj / odkaz",
+  "Source URL": "Odkaz na zdroj",
+  "Source collection": "Zdrojová sada",
+  "Source or register with archive signature and metadata": "Pramen či matrika, signatura, archivační informace",
+  "Source type": "Typ pramene",
+  "Sourced link": "Doloženo pramenem",
+  "Sourced means that a source is recorded for the relationship, but it has not been explicitly confirmed as verified. Verified means that the evidence has been assessed and the relationship confirmed. Attaching a document alone does not verify a relationship. A disputed relationship takes precedence over verification.": "Doloženo pramenem znamená, že je u vazby evidován zdroj, ale vazba nebyla výslovně potvrzena jako ověřená. Ověřeno znamená, že důkaz byl posouzen a vztah potvrzen. Samotné připojení dokumentu vztah neověří. Zpochybněná vazba má před ověřením přednost.",
+  "Sources": "Prameny",
+  "Sources and evidence": "Prameny a jistota",
+  "Stable identifier is missing. Run the one-time migration first: ": "Chybí stabilní identifikátor. Nejprve spusťte jednorázovou migraci: ",
+  "Start with yourself or another well-known person. In the tree list use New family tree, name it and add the first person. Record given name, surname and birth surname, known dates and places, and living status. Leave unknown facts empty instead of guessing. Add life events and notes in person details. Save each form; use search before creating another person to avoid duplicates. Add known parents first, then extend each branch generation by generation.": "Začněte sebou nebo jinou dobře známou osobou. V seznamu rodokmenů zvolte Nový rodokmen, pojmenujte jej a přidejte první osobu. Zapište jméno, příjmení a rodné příjmení, známá data a místa a stav žijící osoby. Neznámé údaje nechte prázdné, nevymýšlejte je. V detailu osoby přidávejte životní události a poznámky. Každý formulář uložte; před založením další osoby ji vyhledejte, abyste předešli duplicitám. Nejdříve přidejte známé rodiče a následně rozšiřujte jednotlivé větve po generacích.",
+  "Starting app…": "Spouštím aplikaci…",
+  "Starting person for this family tree": "Výchozí osoba tohoto rodokmenu",
+  "Startup family tree saved.": "Úvodní rodokmen byl uložen.",
+  "Statistics": "Statistiky",
+  "Statistics for all my trees": "Statistiky všech mých rodokmenů",
+  "Status": "Stav",
+  "Status / verification": "Stav / ověření",
+  "Status: import complete": "Stav: import dokončen",
+  "Stop dragging to rotate": "Ukončit otáčení tažením",
+  "Symbolic links are not allowed in backups.": "Symbolické odkazy v záloze nejsou povolené.",
+  "Symbolic links in archives are not allowed.": "Symbolické odkazy v archivu nejsou povolené.",
+  "Target person does not exist.": "Cílová osoba neexistuje.",
+  "Task": "Úkol",
+  "Task does not belong to this family tree.": "Úkol nepatří do rodokmenu.",
+  "Task is not in this family tree.": "Úkol není v tomto stromu.",
+  "Tasks": "Úkoly",
+  "Test notification": "Testovací oznámení",
+  "Testimony of a person in the family tree": "Osobní svědectví osoby z rodokmenu",
+  "Text may be too small. Select a larger paper size.": "Písmo může být příliš malé. Vyberte větší formát papíru.",
+  "The GEDCOM file is empty.": "GEDCOM je prázdný.",
+  "The GEDCOM file is ready for download.": "Soubor GEDCOM byl připraven ke stažení.",
+  "The app cannot continue because Shared App Core is missing, disabled, or incompatible.": "Aplikace nemůže pokračovat, protože Shared App Core není nainstalované, povolené nebo neodpovídá.",
+  "The attachment changed during approval. Review it again.": "Příloha se během schvalování změnila. Zkontrolujte ji znovu.",
+  "The attachment has changed or is no longer available. Review it again.": "Příloha se změnila nebo už není dostupná. Zkontrolujte ji znovu.",
+  "The backup file was damaged during restore.": "Soubor zálohy byl během obnovy poškozen.",
+  "The backup is created without modifying the database. The current single-file format supports up to 48 MiB per attachment, 256 MiB of attachments in total and 3,000 attachments. External website links are stored as references.": "Záloha se vytvoří beze změny databáze. Současný jednosouborový formát podporuje nejvýše 48 MiB na přílohu, 256 MiB příloh celkem a 3 000 příloh. Externí webové odkazy zůstávají odkazy.",
+  "The badge by a name describes parent links: ★ verified, ◇ sourced, ? unverified, ! disputed, · no parents entered.": "Značka u jména hodnotí vazbu k rodičům: ★ ověřená, ◇ se zdrojem, ? neověřená, ! sporná, · bez zadaných rodičů.",
+  "The cropped person portrait is missing from the backup.": "V záloze chybí upravený portrét osoby.",
+  "The database part of the backup is corrupted.": "Poškozená databázová část zálohy.",
+  "The database part of the backup is too large.": "Databázová část zálohy je příliš velká.",
+  "The document file is missing from the backup: ": "Dokument nemá v záloze svůj soubor: ",
+  "The entire current view is fitted onto one sheet.": "Celý aktuální pohled se přizpůsobí jednomu listu.",
+  "The export contains basic people and relationships. Research assertions are not included.": "Export obsahuje základní osoby a vazby. Výzkumná tvrzení se v tomto formátu nepřenášejí.",
+  "The family tree was created, but the import could not be confirmed: ": "Rodokmen byl vytvořen, ale import nebyl potvrzen: ",
+  "The family tree will remain unchanged.": "Rodokmen zůstane beze změny.",
+  "The global menu always offers the guide. Closing the guide returns to the original window without discarding unsaved changes.": "Příručka zůstává vždy dostupná v globální nabídce. Zavřením příručky se vrátíte do původního okna bez ztráty rozepsaných změn.",
+  "The import file is invalid.": "Importní soubor je neplatný.",
+  "The import has no displayed links; check FAM families and research records.": "Import nemá zobrazené vazby; zkontrolujte rodiny FAM a Výzkumné záznamy.",
+  "The import was saved, but the tree could not be refreshed: ": "Import je uložen, ale obnovení stromu se nepodařilo: ",
+  "The importer adds people, verified relationships, events, research journal and images. Existing facts are not overwritten. Unverified partnerships and conflicting birth dates stay for manual review.": "Import doplní osoby, doložené vazby, události, deník a obrázky. Existující fakta se nepřepisují. Neověřené páry a rozporná narození zůstávají k posouzení.",
+  "The journal is ready for download.": "Deník byl připraven ke stažení.",
+  "The legend can also be placed in unused sidebar or toolbar space. Its position is saved in this browser.": "Přesunutou legendu lze umístit i na volné místo v postranním panelu nebo na liště. Poloha se ukládá v tomto prohlížeči.",
+  "The mark by a name summarizes only entered parent links, not partnerships.": "Značka u jména shrnuje pouze evidované vazby k rodičům, nikoli partnerství.",
+  "The mark by a name summarizes only that person’s entered parent links. A partnership has its own verification. If both parents are verified, the name has a star; different kinds of evidence produce a neutral star. Two stars on a parent branch mark two verified links. One known parent is enough for a star if that link is verified. A dot by a name means no parents are entered, not an error.": "Značka u jména hodnotí pouze evidované vazby této osoby k jejím rodičům. Partnerství má vlastní ověření. Jsou-li oba rodiče ověřeni, u jména je hvězdička; různé druhy důkazů dávají neutrální hvězdičku. Dvě hvězdičky u rodičovské větve značí dvě ověřené vazby. Je-li evidován pouze jeden rodič, stačí ověření jeho vazby. Tečka u jména znamená, že nejsou zadáni rodiče, nikoli chybu.",
+  "The new owner must be another user.": "Novým vlastníkem musí být jiný uživatel.",
+  "The new owner will have full administrative control. You will not be able to reverse this transfer.": "Nový vlastník získá plnou správu rodokmenu. Toto předání sami nevrátíte zpět.",
+  "The original GEDCOM/GEDZIP and unknown substructures remain in an archived copy of the original.": "Původní GEDCOM/GEDZIP a neznámé podstruktury zůstávají v archivované kopii originálu.",
+  "The original Nextcloud file will be kept.": "Původní soubor v Nextcloudu zůstane zachován.",
+  "The original family tree is preserved. Exact stable IDs match existing people; uncertain identities require manual matching. Other people are never removed or marked as missing.": "Původní rodokmen zůstane zachován. Osoby se párují podle stabilních ID; nejasné shody vyžadují ruční potvrzení. Ostatní osoby se nemažou.",
+  "The package must be smaller than 64 MB.": "Balíček musí být menší než 64 MB.",
+  "The person already has two other parents. No existing parent was replaced.": "Osoba už má dva jiné rodiče. Žádný dosavadní rodič nebyl nahrazen.",
+  "The person and their relationships will be deleted.": "Osoba a její vztahy budou odstraněny.",
+  "The print window could not be opened. Allow pop-ups and try again.": "Tiskové okno se nepodařilo otevřít. Povolte vyskakovací okna a zkuste to znovu.",
+  "The selected file is copied to this family tree. The original remains in Nextcloud Files.": "Vybraný soubor se zkopíruje do tohoto rodokmenu. Originál zůstane v Nextcloud Files.",
+  "The selected file is not accessible in your Nextcloud Files or cannot be approved.": "Vybraný soubor není dostupný ve vašich souborech Nextcloud nebo jej nelze schválit.",
+  "The selected user will become the new owner and administrator of this family tree, including all people, events, research, photographs and shares.": "Vybraný uživatel se stane novým vlastníkem a správcem celého rodokmenu včetně osob, událostí, výzkumu, fotografií a sdílení.",
+  "The server did not return a ZIP archive.": "Server nevrátil archiv ZIP.",
+  "The server did not return a valid FamilyTree archive.": "Server nevrátil platný archiv FamilyTree.",
+  "The server did not return a valid GEDCOM file.": "Server nevrátil platný GEDCOM.",
+  "The source status and verification status are distinct from the number of attached files. A document linked to a person can be used as evidence even when a relationship shows zero directly linked documents. A verified relationship can lose its verified status if its only evidence is removed. Imported verification without a known evidence type uses the neutral star. For a person with two recorded parents, a dispute takes priority, then an unverified link, then a merely sourced link; only two verified links give a star. With one recorded parent the mark evaluates that one link. The mark does not certify every detail of the person's life.": "Stav doložení a ověření je odlišný od počtu připojených souborů. Dokument připojený k osobě lze použít jako důkaz, i když je u vztahu uvedeno 0 přímo připojených dokumentů. Ověřená vazba může ztratit ověření, pokud je odstraněn její jediný důkaz. Importované ověření bez známého druhu důkazu používá neutrální hvězdičku. U osoby se dvěma evidovanými rodiči má přednost rozpor, potom neověřená vazba, potom vazba pouze doložená pramenem; hvězdička vyžaduje obě ověřené vazby. U jediného evidovaného rodiče značka hodnotí pouze tuto vazbu. Značka neověřuje všechny životopisné údaje osoby.",
+  "The tree now contains:": "Strom nyní obsahuje:",
+  "The two best supported links appear in the tree; other variants remain in the research records.": "Ve stromu se zobrazí dvě nejlépe doložené, ostatní zůstanou ve výzkumných záznamech.",
+  "The two best-supported links appear in the tree; other alternatives remain in research records.": "Ve stromu se zobrazí dvě nejlépe doložené, další varianty zůstanou ve výzkumných záznamech.",
   "The uploaded image is incomplete.": "Nahraný obrázek není úplný.",
+  "There are no people to print.": "Nejsou žádné osoby k tisku.",
+  "There are no tasks yet.": "Zatím zde nejsou žádné úkoly.",
+  "These shared parent links already exist.": "Tyto společné rodičovské vazby již existují.",
+  "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 7 / GEDZIP.": "Tento ZIP obsahuje GEDCOM (GEDZIP), nikoli úplnou zálohu FamilyTree. Zvolte Import GEDCOM 7 / GEDZIP.",
+  "This attachment is already approved or cannot be approved here.": "Tato příloha už byla schválena nebo ji zde nelze schválit.",
+  "This cannot be undone by the previous owner.": "Původní vlastník nemůže toto předání sám vrátit zpět.",
+  "This default is used when users have not selected their own tree and have access to the chosen tree.": "Tato volba platí pro uživatele bez vlastní volby, pokud mají k vybranému rodokmenu přístup.",
+  "This family tree is not shared yet.": "Rodokmen zatím není sdílen.",
+  "This historical attachment must first be approved by the tree owner.": "Tuto starší přílohu musí nejprve schválit vlastník rodokmenu.",
+  "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 7 / GEDZIP import.": "Toto je GEDCOM/GEDZIP, nikoli úplná záloha FamilyTree. Vraťte se a vyberte import GEDCOM 7 / GEDZIP.",
+  "This permanently deletes all family trees you own, including people, relationships, document links and shares. Trees shared with you by other owners will remain.": "Neodvolatelně odstraníte všechny své rodokmeny, osoby, vztahy, dokumentové vazby a sdílení. Cizí sdílené stromy zůstanou zachované.",
+  "This person has more than two parent records. Additional links stay in research history, but saving parents removes them from the graph.": "Tato osoba má více než dva rodičovské záznamy. Další vazby zůstanou ve výzkumné historii, ale ruční uložení rodičů je odebere ze stromu.",
+  "This person is the selected person’s parent": "Tato osoba je rodičem vybrané osoby",
+  "This relationship already exists.": "Tento vztah už existuje.",
+  "This setting controls verification markers on people in the tree in this browser.": "Volba ovlivní značky u osob ve stromu v tomto prohlížeči.",
+  "Title, signature, text, person…": "Název, signatura, text, osoba…",
+  "To": "Do",
+  "Too many attachments; backup was not created.": "Příliš mnoho příloh; záloha se nevytvořila.",
+  "Too many files in backup.": "Příliš mnoho souborů v záloze.",
+  "Too many items in the archive.": "Příliš mnoho položek v archivu.",
+  "Too many legacy attachments.": "Příliš mnoho starších příloh.",
+  "Total attachments exceed the complete backup limit.": "Součet příloh překračuje limit úplné zálohy.",
+  "Total records (simple sum)": "Celkem položek (prostý součet)",
+  "Transcribed": "Přepsáno",
+  "Transfer family tree ownership": "Předat vlastnictví rodokmenu",
+  "Transfer ownership": "Předat vlastnictví",
+  "Tree appearance": "Vzhled rodokmenu",
+  "Tree controls": "Ovládání stromu",
+  "Tree list and startup": "Seznam a úvodní rodokmen",
+  "Tree or circle navigation": "Navigaci stromem nebo kruhem",
+  "Tree statistics": "Statistiky rodokmenu",
+  "Trees": "Rodokmeny",
+  "Trees:": "Stromů:",
+  "Try again": "Zkusit znovu",
+  "Type": "Typ",
+  "Type SMAZAT to confirm": "Pro potvrzení napište SMAZAT",
+  "Type the exact family tree name to confirm": "Pro potvrzení napište přesný název rodokmenu",
+  "Unapproved documents": "Neschválené dokumenty",
+  "Unassigned": "Nezařazení",
+  "Unavailable or invalid source. Correct this document manually before export.": "Zdroj chybí nebo je neplatný. Před exportem opravte tento dokument ručně.",
+  "Unavailable photos are replaced with avatars.": "Nedostupné fotografie jsou nahrazeny avatary.",
+  "Unchanged:": "Beze změny:",
+  "Uncompressed content is too large.": "Rozbalený obsah je příliš velký.",
+  "Undo layout (Ctrl+Z)": "Vrátit rozmístění (Ctrl+Z)",
+  "Union": "Svazek",
+  "Unknown / add later": "Neznámý / doplnit později",
+  "Unknown FAMC.STAT status: ": "Neznámý stav FAMC.STAT: ",
+  "Unknown ancestor": "Neznámý předek",
+  "Unknown notes:": "Neznámé poznámky:",
+  "Unknown or unsupported FamilyTree backup format.": "Neznámý nebo nepodporovaný formát zálohy FamilyTree.",
+  "Unknown owner type: ": "Neznámý typ vlastníka: ",
+  "Unknown person": "Neznámá osoba",
+  "Unlock card movement on mobile": "Na mobilu odemknout přesouvání karet",
+  "Unlock tree ordering": "Odemknout pořadí rodokmenů",
+  "Unlock tree ordering before moving family trees.": "Před přesouváním rodokmenů odemkněte jejich pořadí.",
+  "Unlock, drag a family tree by its handle, and lock again to keep the order. The order is saved for your account.": "Odemkněte pořadí, přetáhněte rodokmen za úchyt a znovu jej zamkněte. Pořadí se ukládá k vašemu účtu.",
+  "Unpacked archive is too large.": "Rozbalený archiv je příliš velký.",
+  "Unsafe or invalid file path: ": "Nebezpečná nebo neplatná cesta souboru: ",
   "Unsafe photo path.": "Nebezpečná cesta fotografie.",
-  "Photo storage path is not a folder.": "Cesta úložiště fotografie není složka.",
-  "Photo could not be stored.": "Fotografii se nepodařilo uložit.",
-  "Photo not found or access denied.": "Fotografie nebyla nalezena nebo je přístup odepřen.",
-  "Invalid portrait path.": "Neplatná cesta portrétu.",
-  "Portrait file does not exist.": "Soubor portrétu neexistuje.",
-  "Portrait could not be updated.": "Portrét se nepodařilo upravit.",
-  "Photo not found.": "Fotografie nebyla nalezena.",
-  "Invalid photo path.": "Neplatná cesta fotografie.",
-  "Photo file not found.": "Soubor fotografie nebyl nalezen.",
-  "Photo could not be removed.": "Fotografii se nepodařilo odstranit.",
+  "Unspecified": "Neuvedeno",
+  "Unspecified status": "Bez uvedeného stavu",
+  "Unspecified type": "Bez uvedeného typu",
+  "Unsupported document URL scheme.": "Nepodporované schéma adresy URL dokumentu.",
+  "Unsupported image or file exceeds 12 MiB.": "Nepodporovaný obrázek nebo soubor přesahuje 12 MiB.",
+  "Unsupported photo format or dimensions.": "Nepodporovaný formát nebo rozměry fotografie.",
+  "Unverified": "Neověřeno",
+  "Update": "Úprava",
+  "Update this dataset by UID": "Aktualizovat tuto sadu podle UID",
+  "Updated": "update",
+  "Updated by": "Upravil(a)",
+  "Updated:": "Aktualizováno:",
+  "Upload from computer": "Nahrát z počítače",
+  "Use administrator default": "Použít výchozí nastavení správce",
+  "Use as main portrait": "Použít jako hlavní portrét",
+  "Use automatic mapping": "Použít automatické přiřazení",
+  "Use root person": "Použít kořenovou osobu",
   "Use the person photo gallery to manage photographs.": "Fotografie spravujte v galerii dané osoby.",
   "Use the person photo gallery to remove photographs.": "Fotografie odstraňujte v galerii dané osoby.",
-  "The cropped person portrait is missing from the backup.": "V záloze chybí upravený portrét osoby.",
-  "Circular chart appearance": "Vzhled kruhového rodokmenu",
-  "Ancestor sectors": "Výseče předků",
-  "All sectors, including unknown ancestors": "Všechny výseče včetně neznámých předků",
-  "Only sectors with names": "Pouze výseče se jmény",
-  "Generation colors": "Barvy generací",
-  "Original appearance": "Původní vzhled",
-  "Pastel color gradient": "Pastelový barevný přechod",
-  "Custom color gradient": "Vlastní barevný přechod",
-  "First generation color": "Barva první generace",
-  "Last generation color": "Barva poslední generace",
-  "For best readability, choose pastel shades for custom colors.": "Pro lepší čitelnost zvolte u vlastních barev pastelové odstíny.",
-  "Name label orientation": "Směr popisků osob",
-  "Horizontal names": "Vodorovně",
-  "Names following the arc": "Po oblouku",
-  "Names follow each generation ring. The central person stays horizontal.": "Jména sledují oblouk své generace. Středová osoba zůstává vodorovná.",
-  "Add sibling": "Přidat sourozence",
-  "Sibling of selected person": "Sourozenec vybrané osoby",
-  "Add at least one known parent to this person before linking a sibling.": "Nejdříve této osobě přiřaďte alespoň jednoho známého rodiče.",
-  "Select one or two shared parents.": "Vyberte jednoho nebo dva společné rodiče.",
-  "Selected parent is not a parent of the reference person.": "Vybraný rodič není rodičem výchozí osoby.",
-  "Invalid sibling selection.": "Neplatný výběr sourozence.",
-  "The person already has two other parents. No existing parent was replaced.": "Osoba už má dva jiné rodiče. Žádný dosavadní rodič nebyl nahrazen.",
-  "Reference person:": "Výchozí osoba:",
-  "Sibling record": "Sourozenec",
-  "Choose an existing person": "Vybrat existující osobu",
-  "Create a new person": "Vytvořit novou osobu",
-  "Shared parents": "Společní rodiče",
-  "Choose one shared parent for half-siblings, or both for full siblings. Existing parent links are never removed.": "Pro polorodé sourozence vyberte jednoho společného rodiče, pro plné oba. Dosavadní rodičovské vazby se nemažou.",
-  "These shared parent links already exist.": "Tyto společné rodičovské vazby již existují.",
-  "Could not add sibling: ": "Sourozence nelze přidat: ",
-  "No siblings recorded.": "Zatím nejsou zaznamenáni sourozenci.",
-  "Parent of": "Rodič osoby",
-  "Unknown / add later": "Neznámý / doplnit později",
-  "Already recorded parents": "Již evidovaní rodiče",
-  "Other people": "Ostatní osoby",
-  "Select at least one known shared parent. Leave the other unknown or add later. Existing parent links are never removed.": "Vyberte alespoň jednoho známého společného rodiče. Druhého ponechte neznámého nebo jej doplňte později. Dosavadní rodičovské vazby se nikdy nemažou.",
-  "One known shared parent does not establish whether the siblings are full or half siblings.": "Jeden známý společný rodič ještě neurčuje, zda jde o plnorodé nebo polorodé sourozence.",
-  "Print reports": "Tiskové sestavy",
-  "Print family tree": "Tisk rodokmenu",
-  "Print / save PDF": "Tisk / uložit PDF",
-  "Paper size": "Formát papíru",
-  "Page orientation": "Orientace stránky",
-  "Landscape": "Na šířku",
-  "Portrait orientation": "Na výšku",
-  "Print colors": "Barevnost tisku",
-  "Color": "Barevně",
-  "Black and white": "Černobíle",
-  "The entire current view is fitted onto one sheet.": "Celý aktuální pohled se přizpůsobí jednomu listu.",
-  "Text may be too small. Select a larger paper size.": "Písmo může být příliš malé. Vyberte větší formát papíru.",
-  "There are no people to print.": "Nejsou žádné osoby k tisku.",
-  "The print window could not be opened. Allow pop-ups and try again.": "Tiskové okno se nepodařilo otevřít. Povolte vyskakovací okna a zkuste to znovu."
-,
-  "Page layout": "Rozložení stránky",
-  "Automatically crop empty space": "Automaticky oříznout prázdné místo",
-  "Page margins (mm)": "Okraje stránky (mm)",
-  "Chart size (percent of available area)": "Velikost rodokmenu (procenta dostupné plochy)",
-  "Cropping keeps all visible people and connections. Paper size stays unchanged.": "Ořez zachová všechny zobrazené osoby a spoje. Formát papíru se nemění."
-,
-  "Tree appearance": "Vzhled rodokmenu",
-  "Print style": "Styl tisku",
-  "Appearance as in the app": "Vzhled jako v aplikaci",
-  "Simplified print style": "Zjednodušený tiskový vzhled",
-  "Show photos and avatars": "Zobrazit fotografie a avatary",
-  "Show verification marks": "Zobrazit značky ověření",
-  "Show generation and branch labels": "Zobrazit označení generací a větví",
-  "Unavailable photos are replaced with avatars.": "Nedostupné fotografie jsou nahrazeny avatary.",
-  "Reset to defaults": "Obnovit výchozí hodnoty"
-,
-  "Parent link verification": "Ověření rodičovské vazby",
-  "Sourced link": "Doloženo pramenem",
-  "Source type": "Typ pramene",
-  "Primary source": "Primární pramen",
-  "Secondary source": "Sekundární pramen",
-  "Family testimony": "Rodinné svědectví",
-  "Register signature": "Signatura matriky",
-  "Journal attachment": "Příloha výzkumného deníku",
-  "Verification reason": "Odůvodnění ověření",
-  "Last reviewed by": "Naposledy posoudil/a",
-  "I have checked the evidence and confirm this parent link.": "Zkontroloval/a jsem důkazy a potvrzuji tuto rodičovskou vazbu.",
-  "A source citation or journal attachment is required.": "Je vyžadována citace pramene nebo příloha výzkumného deníku.",
-  "Explicit confirmation and a reason are required to verify a link.": "K ověření vazby je nutné výslovné potvrzení a odůvodnění.",
-  "Invalid verification data.": "Neplatné údaje ověření.",
-  "Only parent links can be verified here.": "Zde lze ověřovat pouze rodičovské vazby.",
+  "Use the research journal to record a question before searching, note where you looked and the result, attach a finding, and plan follow-up tasks. Keep uncertain findings separate from established family facts. Use proposals and review imported findings before applying them to existing people. The history records changes for later review. Statistics count stored records by type and status, not the certainty of every fact; the total of items includes more than people. The global statistics cover your own trees.": "Ve výzkumném deníku nejdříve zaznamenejte otázku, poté kde jste hledali a jaký byl výsledek, připojte nález a naplánujte další úkoly. Nejisté nálezy držte odděleně od doložených rodinných údajů. Využívejte návrhy a importované nálezy před použitím u existujících osob zkontrolujte. Historie zaznamenává změny pro pozdější kontrolu. Statistiky počítají uložené záznamy podle typu a stavu, nikoli jistotu všech údajů; součet položek není počet osob. Globální statistiky zahrnují vlastní rodokmeny.",
+  "Use the tree menu to share a tree with users or groups and choose their permissions. For a complete backup use the native ZIP export; GEDCOM is an interchange format and does not preserve all evidence, attachments or settings. Restore a backup as a new tree and check the result. Protect exports containing personal data.": "V nabídce rodokmenu jej sdílejte s uživateli nebo skupinami a nastavte jejich oprávnění. Pro úplnou zálohu použijte nativní ZIP export; GEDCOM je výměnný formát a neuchovává všechny důkazy, přílohy ani nastavení. Zálohu obnovte jako nový rodokmen a výsledek zkontrolujte. Chraňte exporty s osobními údaji.",
+  "User guide": "Uživatelská příručka",
+  "Using the tree on mobile": "Mobilní práce se stromem",
+  "Valid journal JSON is missing.": "Chybí platný JSON deníku.",
   "Verification basis": "Důvod ověření",
-  "Birth certificate inspected": "Rodný list",
-  "Register entry inspected": "Záznam z matriky",
-  "Other document inspected": "Jiný dokument",
-  "Personal knowledge of the family": "Osobní znalost rodiny",
-  "Custom reason": "Vlastní odůvodnění",
-  "Additional note (optional)": "Doplňující poznámka (nepovinná)",
-  "Personal knowledge may be confirmed without an attachment or citation. Other sources require a citation or journal attachment.": "Osobní znalost lze potvrdit bez přílohy nebo citace. U ostatních pramenů je nutná citace nebo příloha deníku."
+  "Verification mark colors": "Barvy značek ověření",
+  "Verification marks": "Značky ověření",
+  "Verification reason": "Odůvodnění ověření",
+  "Verification status": "Stav ověření",
+  "Verified": "Ověřeno",
+  "Verified (monochrome: proof type not distinguished)": "Ověřeno (černobíle: druh důkazu nerozlišen)",
+  "Verified by mixed or other evidence": "Ověřeno smíšenými nebo jinými důkazy",
+  "Verified by official evidence": "Ověřeno úředním dokladem",
+  "Verified by personal testimony": "Ověřeno osobním svědectvím",
+  "Verify backup": "Zkontrolovat zálohu",
+  "View controls": "Ovládání zobrazení",
+  "View only": "Pouze čtení",
+  "View preference saved.": "Nastavení zobrazení uloženo.",
+  "Viewer": "Čtenář",
+  "Warnings": "Upozornění",
+  "What and where I searched": "Co a kde jsem hledal(a)",
+  "When enabled, drag a card with one finger. Drag empty canvas to pan the tree.": "Zapnuto: táhněte kartu jedním prstem. Prázdným plátnem posouváte strom.",
+  "Witness": "Svědek",
+  "Witness is no longer available.": "Svědek již není dostupný.",
+  "Woman": "Žena",
+  "Working with documents and evidence": "Práce s dokumenty a důkazy",
+  "You can edit the child later like any other person.": "Dítě lze později upravit stejně jako ostatní osoby.",
+  "You do not have permission to edit this family tree.": "Nemáte oprávnění upravovat tento rodokmen.",
+  "You do not own any family trees to delete.": "Nemáte žádné vlastní rodokmeny ke smazání.",
+  "You have no owned family trees to back up.": "Nemáte vlastní rodokmen k zálohování.",
+  "Your direct ownership access will end. Existing group shares may still grant access.": "Ztratíte přímý vlastnický přístup. Přístup prostřednictvím stávajícího skupinového sdílení může zůstat zachován.",
+  "Your family data stays in your Nextcloud.": "Rodinná data zůstanou ve vašem Nextcloudu.",
+  "Your own choice overrides the administrator default. Only family trees you can access can be opened.": "Vaše volba má přednost před nastavením správce. Otevřít lze pouze rodokmeny, ke kterým máte přístup.",
+  "Your role": "Moje oprávnění",
+  "ZIP contains unlisted files.": "ZIP obsahuje nepopsané soubory.",
+  "Zoom": "Přiblížení",
+  "Zoom in": "Přiblížit",
+  "Zoom out": "Oddálit",
+  "absent from file": "nepřítomných v souboru",
+  "assertions": "tvrzení",
+  "attached files:": "přiložených souborů:",
+  "branches": "větví",
+  "challenged link": "zpochybněná vazba",
+  "changed records with existing IDs will not be overwritten.": "změněných záznamů se stejným ID se nepřepíše.",
+  "citations": "citace",
+  "displayed relationships": "zobrazených vztahů",
+  "displayed relationships.": "zobrazených vztahů.",
+  "documents": "dokumentů",
+  "e.g. 12 Mar 1948": "např. 12. 3. 1948",
+  "e.g. 12 Mar 2020": "např. 12. 3. 2020",
+  "e.g. verified original": "např. potvrzený originál",
+  "events": "události",
+  "existing": "existující",
+  "existing people": "existující osoby",
+  "families": "rodiny",
+  "family trees": "rodokmenů",
+  "file not yet available": "soubor zatím chybí",
+  "image": "obrázek",
+  "images": "obrázky",
+  "imported sets": "importovaných sad",
+  "journal records": "záznamy deníku",
+  "locally saved images": "lokálně uložených obrazových souborů",
+  "media": "média",
+  "missing files:": "chybějící soubory:",
+  "missing:": "chybějící:",
+  "new events": "nové události",
+  "new people": "nové osoby",
+  "new relationships": "nové vztahy",
+  "note links": "vazby poznámek",
+  "notes": "poznámky",
+  "of research claims": "badatelských tvrzení",
+  "of standard claims": "standardních tvrzení",
+  "of tasks": "úkolů",
+  "people": "osob",
+  "people and": "osob a",
+  "people:": "osob:",
+  "persons": "osoby",
+  "places": "místa",
+  "preserved in the original archive": "uchováno v původním archivu",
+  "previous records are absent from the new file; they will be retained for manual review.": "dřívějších záznamů v novém souboru chybí; zůstanou zachovány k ruční kontrole.",
+  "read-only": "jen pro čtení",
+  "registered media": "evidovaných médií",
+  "relationships": "vztahy",
+  "remote links:": "vzdálené odkazy:",
+  "research": "výzkum",
+  "research archive": "výzkumný archiv",
+  "research claims": "badatelská tvrzení",
+  "research relationship variants": "výzkumných variant vztahů",
+  "restore": "obnovení",
+  "saved source descriptions": "uložených popisů pramenů",
+  "selected people": "vybraných osob",
+  "shares:": "sdílení:",
+  "source records": "původních záznamů",
+  "sources": "prameny",
+  "standard claims": "standardní tvrzení",
+  "tasks": "úkoly",
+  "the app": "Aplikaci",
+  "total records:": "všech záznamů:",
+  "unverified": "neověřeno",
+  "visible tasks": "zobrazených úkolů",
+  "{name} requires Core {required} or newer. Installed: {installed}.": "{name} vyžaduje Core {required} nebo novější. Nainstalováno je {installed}.",
+  "⬆ Import": "⬆ Import",
+  "⬆ Import / Restore": "⬆ Import / obnova",
+  "⬇ Export": "⬇ Export"
 }/* CS_CATALOG_END */;
 /**
  * @brief Přeloží anglický klíč podle aktivního jazyka a použije anglický fallback.
@@ -2491,9 +2531,9 @@ oRoot.innerHTML=fnHtml`<div class="hc-shared-app-core-layout__content hc-familyt
 </button></div><details class="hc-familytree-legend"><summary>Relationship legend</summary><div><span class="hc-familytree-legend-line siblings"></span> Siblings</div><div>\
 <span class="hc-familytree-legend-line branch"></span> Shared child-parent branch</div><div><span class="hc-familytree-legend-line parent"></span> Parent link</div><div>\
 <span class="hc-familytree-legend-line partner"></span> Partnership</div><div><span class="hc-familytree-legend-line challenged"></span> Challenged parent link</div>\
-<small>Hover over a line to see the people and their relationship.</small></details><div id="hc-familytree-marquee" class="hc-familytree-marquee" hidden></div></div></main>
+<div data-ft-legend-mode hidden><svg viewBox="0 0 200 70" width="85" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"/></svg><span></span></div><small>Hover over a line to see the people and their relationship.</small></details><div id="hc-familytree-marquee" class="hc-familytree-marquee" hidden></div></div></main>
 </div><div id="hc-familytree-tree-menu" class="hc-familytree-popover hc-familytree-tree-popover" role="menu" aria-label="${fnTr("Family tree tools")
-    }" hidden></div><div id="hc-familytree-sidebar-menu" class="hc-familytree-popover" hidden><button data-app-action="settings">⚙ Settings</button>\
+    }" hidden></div><div id="hc-familytree-sidebar-menu" class="hc-familytree-popover" hidden><button data-app-action="settings">⚙ Settings</button><button data-app-action="help">📖 User guide</button>\
 <button data-app-action="statistics">📊 Statistics for all my trees</button><button data-app-action="import-all">⬆ Import family tree / backup</button>\
 <button data-app-action="export-all">⬇ Export all my family trees</button><button data-app-action="delete-all" class="danger">🗑 Delete all my family trees</button></div>`;
 /**
@@ -2506,7 +2546,7 @@ const fnApi=async(sPath,oO={})=>{const oHeaders={requesttoken:OC.requestToken,..
     const oR=await fetch(OC.generateUrl('/apps/'+sAPP+sPath),{cache:'no-store',...oO,headers: oHeaders});const sText=await oR.text();let oD={};try{oD=sText?JSON.parse(sText):{}}catch(oValue){}if(!oR.ok){
     const oDetail=typeof oD.error==='string'&&oD.error.trim()?oD.error.trim():(oR.statusText?.trim()||('HTTP '+oR.status));throw Error(fnTrServer(oDetail))}return oD};
 oRoot.insertAdjacentHTML('beforeend',fnLoc("<button id=\"hc-familytree-nav-backdrop\" type=\"button\" tabindex=\"-1\" aria-label=\"Close menu\" hidden></button>"));
-oRoot.querySelector('.hc-familytree-legend').insertAdjacentHTML('beforeend',fnLoc("<small>The badge by a name describes parent links: ★ verified, ◇ sourced, ? unverified, ! disputed, · no parents entered.</small>"));
+
 const hViewControls=oRoot.querySelector('.hc-familytree-view-controls');
 hViewControls.id='hc-familytree-view-controls';
 hViewControls.insertAdjacentHTML('afterend',
@@ -2514,6 +2554,7 @@ hViewControls.insertAdjacentHTML('afterend',
     "aria-controls=\"hc-familytree-view-controls\" aria-expanded=\"false\" aria-label=\"View controls\" " +
     "title=\"View controls\">☷</button>")));
 const hLegend=oRoot.querySelector('.hc-familytree-legend');
+hLegend.insertAdjacentHTML('beforeend',verificationLegendMarkup());
  fnValue('hc-familytree-tree-status').hidden=true; // CZ: Přehled přesunut do lišty; výchozí zobrazení je vypnuté.
 hLegend.querySelector('summary').insertAdjacentHTML('afterend',fnLoc("<button id=\"hc-familytree-legend-handle\" type=\"button\" aria-label=\"Move legend\" title=\"Move legend\">⠿</button>"));
 
@@ -2624,6 +2665,202 @@ let aTrees=[],oState=null,nCurrent=0,bSelected=null,oToolbarController=null,bSel
 // CZ: Osobní pořadí, zámek a úvodní rodokmen jsou uložené na serveru Nextcloud pro každý účet.
 let oTreePrefs={treeOrder:[],orderLocked:true,userStartTreeId:0,adminStartTreeId:0,startTreeId:0,isAdmin:false,radialSectors:'all',radialTextMode:'horizontal',radialColorMode:'original',radialColorStart:'#dce8f8',radialColorEnd:'#f6dfdf',radialRotationAngles:{}};
 // RELATIONSHIP_COLORS_START
+/** Vrátí všechny značky ověření, sdílené živou a tiskovou legendou. @param {boolean} bMono Černobílý tisk. @returns {Array} Značky a popisy. */
+function verificationLegendRows(bMono=false){
+ const aStars=bMono?[['verified','★','Verified (monochrome: proof type not distinguished)']]:[
+ ['official','★','Verified by official evidence'],['testimony','★','Verified by personal testimony'],['other','★','Verified by mixed or other evidence']];
+ return [...aStars,['cited','◇','Parent links have sources, but are not all verified'],['unverified','?','At least one entered parent link is unverified'],['challenged','!','Parent link is disputed'],['none','·','No parents are entered in this tree']];
+}
+/** Vytvoří úplnou legendu značek se stejnými CSS barvami jako karty. @returns {string} HTML legendy. */
+function verificationLegendMarkup(){
+ let sHtml='<section class="hc-ft-evidence-legend" aria-label="'+fnEsc(fnTr('Verification marks'))+'"><strong>'+fnEsc(fnTr('Verification marks'))+'</strong><small>'+fnEsc(fnTr('The mark by a name summarizes only entered parent links, not partnerships.'))+'</small>';
+ for(const [sKind,sSymbol,sLabel] of verificationLegendRows()){
+  const sClass=['official','testimony','other'].includes(sKind)?'verified '+sKind:sKind;
+  sHtml+=`<div><span class="hc-familytree-evidence-badge ${sClass}" aria-hidden="true">${sSymbol}</span><span>${fnEsc(fnTr(sLabel))}</span></div>`;
+ }
+ sHtml+='<small>'+fnEsc(fnTr('A disputed parent link takes precedence. Otherwise a question mark takes precedence over a sourced mark. A star by a name requires all entered parent links to be verified; mixed evidence uses the neutral star.'))+'</small>';
+ sHtml+='<small>'+fnEsc(fnTr('Each star beside a line marks one verified relationship. Two stars above a child mean two verified parent links; a star on a partnership line verifies only that partnership.'))+'</small>';
+ sHtml+='</section>';
+ return sHtml;
+}
+/** @brief Vytvoří místní příručku nebo její část. @param {boolean} bVerificationOnly Jen ověřování. @returns {string} Bezpečné HTML z lokalizace. */
+function userGuideMarkup(bVerificationOnly=false){
+ const aSections=[
+  [
+    "Getting started and recording data",
+    [
+      "Create a family tree in the left menu or import an existing one. Add a person, then open their details to add children, parents, siblings or a partnership. Siblings are represented by shared parents; at least one known shared parent is required.",
+      "Start with yourself or another well-known person. In the tree list use New family tree, name it and add the first person. Record given name, surname and birth surname, known dates and places, and living status. Leave unknown facts empty instead of guessing. Add life events and notes in person details. Save each form; use search before creating another person to avoid duplicates. Add known parents first, then extend each branch generation by generation."
+    ]
+  ],
+  [
+    "Building and checking relationships",
+    [
+      "In person details use Add child, Set parents, Add sibling or Add relationship. Prefer an existing person when available. For siblings, select the actual shared parent or parents; one shared parent is enough, but does not prove that both parents are shared. Add partnerships separately: a marriage alone does not establish parenthood. Review both persons after saving. Removing a relationship is different from deleting a person; check the selected action before confirming. The graph derives its branches from recorded relationships, not from similar surnames or the visual proximity of cards."
+    ]
+  ],
+  [
+    "Family tree tools",
+    [
+      "Select the classic tree or circular ancestors. Search for a person, zoom and pan the chart, or use Home to return to the starting person. On a phone, the left tab opens the tree list and the right tab opens the tools. Tap a person to navigate to their details.",
+      "In the classic tree, drag a card to arrange it; drag empty space to pan and use the zoom buttons or wheel to change scale. Entire tree fits the chart into the workspace. On touch devices pinch to zoom; enable card movement in Mobile and touch only when you want to move cards. In the circle, choose two to six ancestor generations and rotate the chart; the central person is the starting point for the displayed ancestors. The house returns to the configured starting person. These visual operations do not change kinship."
+    ]
+  ],
+  [
+    "Working with documents and evidence",
+    [
+      "Open the person details and Attach document. Select a file from your computer or Nextcloud, enter a clear title and type, and link it to the relevant person, event or relationship. Use the same stored document for multiple verifications instead of uploading duplicates. A portrait illustrates a person but is not accepted as a verification document. For a register citation, record the archive, register reference, image number or source link so another researcher can locate the record. Compare names, dates, places and the actual relationship before confirming it."
+    ]
+  ],
+  [
+    "Verification marks",
+    [
+      "Sourced means that a source is recorded for the relationship, but it has not been explicitly confirmed as verified. Verified means that the evidence has been assessed and the relationship confirmed. Attaching a document alone does not verify a relationship. A disputed relationship takes precedence over verification.",
+      "In the person details under Relationships, click the status of the relevant parent, child or partnership. For a birth certificate, marriage certificate or register entry, select Verified, Primary source, the existing evidence document (or a citation), and the corresponding verification basis. Confirm that you checked the evidence and save. No duplicate upload is needed.",
+      "For personal testimony, select Verified and the basis Testimony of a person in the family tree, then choose the witness. For example, a daughter can confirm her parents, or a brother can confirm shared parents. No document or citation is required; confirm and save. Personal knowledge of the family is another option. Testimony is not an official document.",
+      "The mark by a name summarizes only that person’s entered parent links. A partnership has its own verification. If both parents are verified, the name has a star; different kinds of evidence produce a neutral star. Two stars on a parent branch mark two verified links. One known parent is enough for a star if that link is verified. A dot by a name means no parents are entered, not an error.",
+      "Example: a birth certificate names a child's parents. Attach it once to the child, then open each parent link separately and choose the certificate. If you have recorded a source but not examined it, keep Sourced link. If you have checked it, choose Verified, the correct basis, tick the confirmation and save. For a marriage certificate verify the partnership independently. For a witness choose the actual person who gave the testimony. If evidence conflicts, use the disputed status and record the reason; do not mark a claim verified just to obtain a star. The application records your assessment; it cannot establish the authenticity of a document or testimony by itself."
+    ]
+  ],
+  [
+    "How the application evaluates records",
+    [
+      "The source status and verification status are distinct from the number of attached files. A document linked to a person can be used as evidence even when a relationship shows zero directly linked documents. A verified relationship can lose its verified status if its only evidence is removed. Imported verification without a known evidence type uses the neutral star. For a person with two recorded parents, a dispute takes priority, then an unverified link, then a merely sourced link; only two verified links give a star. With one recorded parent the mark evaluates that one link. The mark does not certify every detail of the person's life."
+    ]
+  ],
+  [
+    "Research journal",
+    [
+      "Attach documents in the person details, including certificates and photographs. Select an existing document during verification. The research journal stores searches, tasks, findings, proposals, attachments and change history. A finding or a witness does not automatically verify other relationships.",
+      "Use the research journal to record a question before searching, note where you looked and the result, attach a finding, and plan follow-up tasks. Keep uncertain findings separate from established family facts. Use proposals and review imported findings before applying them to existing people. The history records changes for later review. Statistics count stored records by type and status, not the certainty of every fact; the total of items includes more than people. The global statistics cover your own trees."
+    ]
+  ],
+  [
+    "Crossings and junctions",
+    [
+      "Choose one crossing mode in Application settings, Appearance, Relationship colors and line styles, then Save. Gaps and bridges distinguish internal perpendicular crossings when there is enough room. They do not resolve overlapping parallel lines. The selected style is used on screen and in the classic tree printout. A dot by a person's name has a different meaning: no parents are entered."
+    ]
+  ],
+  [
+    "Application settings",
+    [
+      "In Application settings, Appearance, you can show or hide verification badges, enable counts in the toolbar, move the legend or reset its position. Set each relationship color and its alternative monochrome line style, choose a crossing mode, then Save. Verification colors have their own Save and Reset buttons. Choose classic or circular navigation, startup view, ear side and starting person. Circular appearance controls generations, unknown sectors, text orientation and the generation color gradient. Tree list and startup controls tree order, its lock and startup tree. Attachments offers the owner's review of older files; Mobile and touch controls card dragging. The About tab provides version information. The full-guide button can be disabled in Appearance; the global menu remains available.",
+      "The global menu always offers the guide. Closing the guide returns to the original window without discarding unsaved changes."
+    ]
+  ],
+  [
+    "Print reports",
+    [
+      "In Application settings, Appearance, choose relationship colors, black-and-white line styles, crossing style and verification mark colors. Print reports in the tree menu opens a preview; choose paper A4–A0, orientation and color or black and white, then print or save as PDF. Black-and-white stars do not distinguish evidence types by color.",
+      "Choose a paper size and orientation in the print preview, enable or disable photos, verification marks, generation labels and legend as needed. Adjust margins and chart scale; optional cropping removes empty space without deleting people. Black and white activates the configured alternative line styles. Check the preview and use Print or save PDF. Choose the same paper in the browser print dialog and disable browser headers and footers. If the print window is blocked, allow pop-ups for your Nextcloud. Printing does not change tree data."
+    ]
+  ],
+  [
+    "Family tree import, export and backup",
+    [
+      "Use the tree menu to share a tree with users or groups and choose their permissions. For a complete backup use the native ZIP export; GEDCOM is an interchange format and does not preserve all evidence, attachments or settings. Restore a backup as a new tree and check the result. Protect exports containing personal data.",
+      "Before a major import, export a native ZIP backup. Use GEDCOM to exchange genealogy, native ZIP to preserve the available stored files and application records, and journal import to add research material. Validate the import preview and prefer a new tree when testing. Updates by UID do not automatically delete missing records. The owner may need to approve older attachment links before a complete export. Grant read or edit access only to intended users or groups; a shared tree may contain sensitive information about living people. Do not publish private backups. Restore and check a backup before relying on it."
+    ]
+  ]
+];
+ const aVisible=bVerificationOnly?aSections.filter(([sHeading])=>sHeading==='Verification marks'):aSections;
+ let sHtml='<div class="hc-ft-user-guide">';
+ if(!bVerificationOnly){
+  sHtml+=`<nav class="hc-ft-guide-index" aria-label="${fnEsc(fnTr('Contents'))}"><label>${fnEsc(fnTr('Search the guide'))}<input type="search" data-ft-guide-search></label><strong>${fnEsc(fnTr('Contents'))}</strong><ol>`;
+  for(const [nIndex,[sHeading]] of aVisible.entries())sHtml+=`<li><button type="button" data-ft-guide-target="${nIndex}">${fnEsc(fnTr(sHeading))}</button></li>`;
+  sHtml+=`</ol><p data-ft-guide-empty role="status" hidden>${fnEsc(fnTr('No matching chapters.'))}</p></nav>`;
+ }
+ for(const [nIndex,[sHeading,aParagraphs]] of aVisible.entries()){
+  sHtml+=`<section data-ft-guide-chapter="${nIndex}"><h3>${fnEsc(fnTr(sHeading))}</h3>`;
+  for(const sParagraph of aParagraphs)sHtml+='<p>'+fnEsc(fnTr(sParagraph))+'</p>';
+  if(sHeading==='Verification marks')sHtml+=verificationLegendMarkup();
+  if(sHeading==='Crossings and junctions')sHtml+=crossingLegendMarkup(normalizeRelationshipCrossing(oTreePrefs.relationshipCrossing));
+  sHtml+='</section>';
+ }
+ return sHtml+'</div>';
+}
+let oGuideController=null;
+/** @brief Zobrazí celou příručku v samostatném dialogu nad stávajícím oknem. @returns {void} Zachová rozepsaný formulář. */
+function openUserGuide(){
+ if(oGuideController)return;
+ const hBody=document.createElement('div');hBody.className='hc-familytree-core-dialog-body hc-ft-guide-body';hBody.innerHTML=userGuideMarkup();
+ for(const [sKind,sColor] of Object.entries(normalizeVerificationColors(oTreePrefs.verificationColors)))hBody.style.setProperty('--hc-ft-verified-'+sKind,sColor);
+ for(const [sKind,sColor] of Object.entries(normalizeRelationshipColors(oTreePrefs.relationshipColors)))hBody.style.setProperty('--hc-ft-link-'+sKind,sColor);
+ const hUnderlying=typeof oDialogController!=='undefined'?oDialogController?.element:null;
+ const bWasInert=!!hUnderlying?.inert;
+ const oOpened=oCore.dialogs.open({title:fnTr('User guide'),content:hBody,size:'large',closeLabel:fnTr('Close')});
+ oGuideController=oOpened;
+ if(hUnderlying)hUnderlying.inert=true;
+ /** @brief Obnoví dostupnost původního okna a fokusu. @returns {void} */
+ oOpened.closed.then(()=>{if(hUnderlying){hUnderlying.inert=bWasInert;hUnderlying.querySelector('[data-ft-guide-shortcut]:not([hidden])')?.focus();}if(oGuideController===oOpened)oGuideController=null;});
+ bindGuideNavigation(hBody);
+}
+/** @brief Zapojí hledání a obsah celé příručky. @param {HTMLElement} hBody Obsah dialogu. @returns {void} */
+function bindGuideNavigation(hBody){
+ const hSearch=hBody.querySelector('[data-ft-guide-search]');
+ const aChapters=[...hBody.querySelectorAll('[data-ft-guide-chapter]')];
+ const aLinks=[...hBody.querySelectorAll('[data-ft-guide-target]')];
+ /** @brief Posune obsah na vybranou kapitolu. @param {HTMLElement} hLink Tlačítko kapitoly. @returns {void} */
+ for(const hLink of aLinks)hLink.onclick=()=>aChapters[Number(hLink.dataset.ftGuideTarget)]?.scrollIntoView({block:'start'});
+ if(hSearch)hSearch.oninput=/** @h05-inline @brief Filtruje kapitoly podle uživatelského dotazu. @returns {void} */()=>{
+  const sQuery=hSearch.value.trim().toLocaleLowerCase();let nMatches=0;
+  for(const [nIndex,hChapter] of aChapters.entries()){
+   const bMatch=hChapter.textContent.toLocaleLowerCase().includes(sQuery);hChapter.hidden=!bMatch;aLinks[nIndex].closest('li').hidden=!bMatch;if(bMatch)nMatches++;
+  }
+  hBody.querySelector('[data-ft-guide-empty]').hidden=nMatches!==0;
+ };
+}
+/** @brief Přidá jednotné tlačítko plné příručky do záhlaví okna. @param {HTMLElement} hHeader Záhlaví dialogu. @returns {void} */
+function attachGuideShortcut(hHeader){
+ if(!hHeader||hHeader.querySelector('[data-ft-guide-shortcut]'))return;
+ const hButton=document.createElement('button');hButton.type='button';hButton.className='hc-ft-guide-shortcut';hButton.dataset.ftGuideShortcut='';hButton.title=fnTr('User guide');hButton.setAttribute('aria-label',fnTr('User guide'));hButton.textContent='📖';hButton.hidden=oTreePrefs.showGuideShortcuts===false;hButton.onclick=openUserGuide;
+ hHeader.insertBefore(hButton,hHeader.querySelector('.hc-shared-app-core-dialog__close'));
+}
+/** @brief Aktualizuje viditelnost přímých odkazů, nikoli globální nabídky. @returns {void} */
+function syncGuideShortcuts(){
+ for(const hControl of document.querySelectorAll('[data-ft-guide-shortcut],.hc-ft-context-help'))hControl.hidden=oTreePrefs.showGuideShortcuts===false;
+}
+/** @brief Uloží osobní volbu tlačítek příručky. @param {HTMLInputElement} hControl Přepínač. @returns {Promise<void>} Serverové preference. */
+async function saveGuideShortcuts(hControl){
+ hControl.disabled=true;
+ try{const oUpdated=await fnApi('/api/preferences',{method:'PUT',body:JSON.stringify({showGuideShortcuts:hControl.checked})});oTreePrefs.showGuideShortcuts=oUpdated.showGuideShortcuts!==false;syncGuideShortcuts();fnToast(fnTr('View preference saved.'),'success');}
+ catch(oError){fnToast(fnTr('Could not save view preference.')+' '+oError.message,'error');}
+ finally{hControl.checked=oTreePrefs.showGuideShortcuts!==false;hControl.disabled=false;}
+}
+const oDefaultVerificationColors=Object.freeze({official:'#207247',testimony:'#2563b8',other:'#646b75'});
+const oVerificationLabels=Object.freeze({official:'Verified by official evidence',testimony:'Verified by personal testimony',other:'Verified by mixed or other evidence'});
+/** Ověří osobní paletu hvězdiček. @param {object} oColors Uložené barvy. @returns {object} Bezpečné barvy. */
+function normalizeVerificationColors(oColors){
+ const oResult={...oDefaultVerificationColors};
+ for(const sKind of Object.keys(oResult))if(typeof oColors?.[sKind]==='string'&&/^#[a-fA-F0-9]{6}$/.test(oColors[sKind]))oResult[sKind]=oColors[sKind].toLowerCase();
+ return oResult;
+}
+/** Nastaví barvy v aplikaci. @param {object} oColors Osobní paleta. @returns {void} CSS proměnné. */
+function applyVerificationColors(oColors){for(const [sKind,sColor] of Object.entries(normalizeVerificationColors(oColors)))oRoot.style.setProperty('--hc-ft-verified-'+sKind,sColor);}
+/** Vytvoří samostatné nastavení hvězdiček. @returns {string} HTML. */
+function verificationColorsPanel(){
+ const oColors=normalizeVerificationColors(oTreePrefs.verificationColors),aFields=[];
+ for(const [sKind,sLabel] of Object.entries(oVerificationLabels))aFields.push(`<label><span>${fnEsc(fnTr(sLabel))}</span><input type="color" data-ft-verification-color="${sKind}" value="${oColors[sKind]}"></label>`);
+ return `<div class="hc-familytree-settings-card"><h3>${fnEsc(fnTr('Verification mark colors'))}</h3><fieldset id="hc-ft-verification-colors" class="hc-ft-relationship-colors">${aFields.join('')}<div class="hc-ft-relationship-color-actions"><button type="button" data-ft-verification-save>${fnEsc(fnTr('Save'))}</button><button type="button" data-ft-verification-reset>${fnEsc(fnTr('Reset to defaults'))}</button></div></fieldset></div>`;
+}
+/** Připojí uložení a obnovu osobních barev. @param {HTMLElement} hPanel Ovladače. @returns {void} Události. */
+function bindVerificationColors(hPanel){
+ if(!hPanel)return;
+ const aControls=[...hPanel.querySelectorAll('[data-ft-verification-color]')];
+ /** Uloží barvy na server. @param {object} oColors Paleta. @returns {Promise<void>} Zápis. */
+ async function saveVerification(oColors){
+  hPanel.disabled=true;
+  try{const oUpdated=await fnApi('/api/preferences',{method:'PUT',body:JSON.stringify({verificationColors:normalizeVerificationColors(oColors)})});
+   oTreePrefs.verificationColors=normalizeVerificationColors(oUpdated.verificationColors);applyVerificationColors(oTreePrefs.verificationColors);
+   for(const hControl of aControls)hControl.value=oTreePrefs.verificationColors[hControl.dataset.ftVerificationColor];
+   fnToast(fnTr('View preference saved.'),'success');
+  }catch(oError){fnToast(fnTr('Could not save view preference.')+' '+oError.message,'error');}finally{hPanel.disabled=false;}
+ }
+ /** Uloží výběr. @returns {Promise<void>} Zápis. */
+ hPanel.querySelector('[data-ft-verification-save]').onclick=()=>{const oColors={};for(const hControl of aControls)oColors[hControl.dataset.ftVerificationColor]=hControl.value;return saveVerification(oColors);};
+ /** Obnoví výchozí paletu. @returns {Promise<void>} Zápis. */
+ hPanel.querySelector('[data-ft-verification-reset]').onclick=()=>saveVerification(oDefaultVerificationColors);
+}
 const oDefaultRelationshipColors=Object.freeze({parent:'#537bc9',branch:'#537bc9',siblings:'#c1802b',partner:'#37a574',challenged:'#537bc9'});
 /**
  * Ověří barvy z uživatelské konfigurace. @param {object} oColors Uložená paleta.
@@ -2645,58 +2882,93 @@ function applyRelationshipColors(oColors){
  const oPalette=normalizeRelationshipColors(oColors);
  for(const [sKind,sColor] of Object.entries(oPalette))oRoot.style.setProperty('--hc-ft-link-'+sKind,sColor);
 }
-/**
- * Vybere barvu konkrétní spojnice včetně přednosti zpochybněné vazby.
- * @param {Element} hGroup Skupina SVG spojnice. @param {object} oColors Paleta.
- * @returns {string} Barva pro vektorový tisk.
- */
-function relationshipPrintColor(hGroup,oColors){
- const oPalette=normalizeRelationshipColors(oColors);
- for(const sKind of ['challenged','partner','siblings','branch'])if(hGroup.classList.contains(sKind))return oPalette[sKind];
- return oPalette.parent;
+const oRelationshipDashes=Object.freeze({solid:'none',dash:'10 5',dot:'2 5',dashdot:'12 4 2 4',dashdotdot:'12 4 2 4 2 4'});
+const oDefaultRelationshipMono=Object.freeze({parent:'solid',branch:'solid',siblings:'dash',partner:'dashdot',challenged:'dot'});
+const oRelationshipStyleLabels=Object.freeze({solid:'Solid line',dash:'Dashed line',dot:'Dotted line',dashdot:'Dash-dot line',dashdotdot:'Dash-dot-dot line'});
+const oRelationshipCrossLabels=Object.freeze({classic:'Classic crossings',gap:'Crossing gaps',arc:'Crossing bridges',dot:'Junction dots'});
+const aRelationshipFields=[['parent','Parent link'],['branch','Shared child-parent branch'],['siblings','Siblings'],['partner','Partnership'],['challenged','Challenged parent link']];
+/** Ověří styly tisku. @param {object} oStyles Uložené styly. @returns {object} Úplná mapa povolených stylů. */
+function normalizeRelationshipMono(oStyles){
+ const oResult={...oDefaultRelationshipMono};
+ for(const sKind of Object.keys(oResult))if(typeof oStyles?.[sKind]==='string'&&Object.hasOwn(oRelationshipDashes,oStyles[sKind]))oResult[sKind]=oStyles[sKind];
+ return oResult;
 }
-/**
- * Vytvoří samostatnou sekci osobní palety.
- * @param {object} oColors Aktuální preference. @returns {string} Bezpečné HTML dialogu.
- */
+/** Ověří režim křížení. @param {string} sMode Uložený režim. @returns {string} Povolený režim nebo klasický. */
+function normalizeRelationshipCrossing(sMode){return typeof sMode==='string'&&Object.hasOwn(oRelationshipCrossLabels,sMode)?sMode:'classic';}
+/** Určí typ spojnice s předností zpochybnění. @param {Element} hGroup Skupina. @returns {string} Klíč typu. */
+function relationshipKind(hGroup){
+ for(const sKind of ['challenged','partner','siblings','branch'])if(hGroup.classList.contains(sKind))return sKind;
+ return 'parent';
+}
+/** Určí barvu tisku. @param {Element} hGroup Skupina. @param {object} oColors Paleta. @returns {string} Barva. */
+function relationshipPrintColor(hGroup,oColors){return normalizeRelationshipColors(oColors)[relationshipKind(hGroup)];}
+/** Vytvoří volby stylu s lokalizací. @param {object} oLabels Mapa klíčů. @param {string} sSelected Vybraný klíč. @returns {string} HTML voleb. */
+function relationshipOptions(oLabels,sSelected){
+ const aOptions=[];for(const [sKey,sLabel] of Object.entries(oLabels))aOptions.push(`<option value="${sKey}"${sKey===sSelected?' selected':''}>${fnEsc(fnTr(sLabel))}</option>`);return aOptions.join('');
+}
+/** Vytvoří osobní nastavení. @param {object} oColors Paleta. @returns {string} HTML dialogu. */
 function relationshipColorsPanel(oColors){
- const oPalette=normalizeRelationshipColors(oColors);
- const aFields=[['parent','Parent link'],['branch','Shared child-parent branch'],['siblings','Siblings'],['partner','Partnership'],['challenged','Challenged parent link']];
+ const oPalette=normalizeRelationshipColors(oColors),oMono=normalizeRelationshipMono(oTreePrefs.relationshipMono),sCross=normalizeRelationshipCrossing(oTreePrefs.relationshipCrossing);
  const aControls=[];
- for(const [sKind,sLabel] of aFields){
-  aControls.push(`<label><span>${fnEsc(fnTr(sLabel))}</span><input type="color" data-ft-relationship-color="${sKind}" value="${oPalette[sKind]}"></label>`);
+ for(const [sKind,sLabel] of aRelationshipFields){
+  aControls.push(`<div class="hc-ft-relationship-row"><label><span>${fnEsc(fnTr(sLabel))}</span><input aria-label="${fnEsc(fnTr(sLabel)+' – '+fnTr('Color'))}" type="color" data-ft-relationship-color="${sKind}" value="${oPalette[sKind]}"></label><label><span>${fnEsc(fnTr('Black and white'))}</span><select data-ft-relationship-mono="${sKind}" aria-label="${fnEsc(fnTr(sLabel)+' – '+fnTr('Black and white'))}">${relationshipOptions(oRelationshipStyleLabels,oMono[sKind])}</select></label><svg class="hc-ft-line-sample" viewBox="0 0 120 12" aria-hidden="true"><line data-ft-mono-sample="${sKind}" x1="2" y1="6" x2="118" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="${oRelationshipDashes[oMono[sKind]]}"/></svg></div>`);
  }
- return `<div class="hc-familytree-settings-card"><h3>${fnEsc(fnTr('Relationship colors'))}</h3><fieldset id="hc-ft-relationship-colors" class="hc-ft-relationship-colors"><div class="hc-ft-relationship-color-fields">${aControls.join('')}</div><p class="hc-familytree-hint">${fnEsc(fnTr('Personal colors apply to the classic tree, legend and color printing.'))}</p><div class="hc-ft-relationship-color-actions"><button type="button" data-ft-color-save>${fnEsc(fnTr('Save'))}</button><button type="button" data-ft-color-reset>${fnEsc(fnTr('Restore default colors'))}</button></div></fieldset></div>`;
+ return `<div class="hc-familytree-settings-card"><h3>${fnEsc(fnTr('Relationship colors and line styles'))}</h3><fieldset id="hc-ft-relationship-colors" class="hc-ft-relationship-colors"><div class="hc-ft-relationship-color-fields">${aControls.join('')}</div><label>${fnEsc(fnTr('Crossing and junction style'))}<select data-ft-relationship-crossing>${relationshipOptions(oRelationshipCrossLabels,sCross)}</select></label><svg class="hc-ft-crossing-sample" viewBox="0 0 200 70" aria-hidden="true"><g data-ft-crossing-sample fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><p class="hc-familytree-hint">${fnEsc(fnTr('Personal colors apply to the classic tree, legend and color printing.'))} ${fnEsc(fnTr('Line styles apply only to black and white printing.'))}</p><div class="hc-ft-relationship-color-actions"><button type="button" data-ft-color-save>${fnEsc(fnTr('Save'))}</button><button type="button" data-ft-color-reset>${fnEsc(fnTr('Reset to defaults'))}</button></div></fieldset></div>`;
 }
-/**
- * Zapojí uložení a obnovu osobních barev. @param {HTMLElement} hPanel Ovládací sekce.
- * @returns {void} Váže události; po úspěšném PUT změní osobní konfiguraci a styly.
- */
+/** Aktualizuje ukázky před uložením. @param {HTMLElement} hPanel Ovládací sekce. @returns {void} Pouze náhled. */
+function refreshRelationshipSamples(hPanel){
+ for(const hControl of hPanel.querySelectorAll('[data-ft-relationship-mono]'))hPanel.querySelector(`[data-ft-mono-sample="${hControl.dataset.ftRelationshipMono}"]`).setAttribute('stroke-dasharray',oRelationshipDashes[hControl.value]||'none');
+ const sMode=normalizeRelationshipCrossing(hPanel.querySelector('[data-ft-relationship-crossing]').value);
+ hPanel.querySelector('[data-ft-crossing-sample]').innerHTML=relationshipModeSample(sMode);
+}
+/** Vytvoří schematickou ukázku nezávislého křížení a skutečné odbočky. @param {string} sMode Režim. @returns {string} SVG. */
+function relationshipModeSample(sMode){
+ const sHorizontal=sMode==='gap'?'M 10 35 H 42 M 58 35 H 90':sMode==='arc'?'M 10 35 H 42 A 8 8 0 0 1 58 35 H 90':'M 10 35 H 90';
+ const sVertical=sMode==='arc'?'M 50 8 V 24 M 50 30 V 62':'M 50 8 V 62';
+ return `<path d="${sVertical} ${sHorizontal} M 115 35 H 185 M 150 35 V 62"/>${sMode==='dot'?'<circle cx="150" cy="35" r="4" fill="currentColor" stroke="none"/>':''}`;
+}
+/** @brief Vytvoří samostatný přehled všech režimů křížení a skutečných spojů. @param {string} sMode Aktivní režim. @returns {string} Bezpečné HTML a SVG. */
+function crossingLegendMarkup(sMode){
+ const oDescriptions={classic:"Classic crossings: lines cross without an additional mark. A crossing alone does not establish a relationship.",gap:"Crossing gaps: a small gap distinguishes independent crossing lines; actual junctions remain connected.",arc:"Crossing bridges: an arc passes over another independent line. It is not a connection.",dot:"Junction dots: a filled dot marks an actual branch connection; independent crossings have no dot. This dot is not an evidence mark."};
+ let sHtml='<section class="hc-ft-crossing-legend"><strong>'+fnEsc(fnTr('Crossings and junctions'))+'</strong>';
+ for(const [sKey,sLabel] of Object.entries(oRelationshipCrossLabels)){
+  sHtml+=`<div data-ft-crossing-choice="${sKey}" ${sKey===sMode?'aria-current="true"':''}><svg viewBox="0 0 200 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3">${relationshipModeSample(sKey)}</g></svg><span><b>${fnEsc(fnTr(sLabel))}${sKey===sMode?' ✓':''}</b><small>${fnEsc(fnTr(oDescriptions[sKey]))}</small></span></div>`;
+ }
+ return sHtml+'</section>';
+}
+/** Aktualizuje vysvětlení všech režimů v živé legendě. @returns {void} Pouze DOM. */
+function refreshRelationshipLegend(){
+ const hMode=oRoot.querySelector('[data-ft-legend-mode]');if(!hMode)return;
+ hMode.innerHTML=crossingLegendMarkup(normalizeRelationshipCrossing(oTreePrefs.relationshipCrossing));hMode.hidden=false;
+}
+/** Zapojí osobní nastavení. @param {HTMLElement} hPanel Ovládací sekce. @returns {void} Váže události a uložení. */
 function bindRelationshipColors(hPanel){
  if(!hPanel)return;
- const aControls=[...hPanel.querySelectorAll('[data-ft-relationship-color]')];
- /**
-  * Uloží celou paletu jedním požadavkem; při chybě ponechá uživatelský návrh k opakování.
-  * @param {object} oColors Nové barvy. @returns {Promise<void>} Zápis a aktualizace zobrazení.
-  */
- async function saveColors(oColors){
+ const aControls=[...hPanel.querySelectorAll('[data-ft-relationship-color]')],aMono=[...hPanel.querySelectorAll('[data-ft-relationship-mono]')],hCross=hPanel.querySelector('[data-ft-relationship-crossing]');
+ /** Uloží všechny volby jedním požadavkem. @param {object} oColors Barvy. @param {object} oMono Styly. @param {string} sCross Režim. @returns {Promise<void>} Zápis. */
+ async function saveColors(oColors,oMono,sCross){
   hPanel.disabled=true;
   try{
-   const oUpdated=await fnApi('/api/preferences',{method:'PUT',body:JSON.stringify({relationshipColors:normalizeRelationshipColors(oColors)})});
-   oTreePrefs.relationshipColors=normalizeRelationshipColors(oUpdated.relationshipColors);
-   applyRelationshipColors(oTreePrefs.relationshipColors);
+   const oUpdated=await fnApi('/api/preferences',{method:'PUT',body:JSON.stringify({relationshipColors:normalizeRelationshipColors(oColors),relationshipMono:normalizeRelationshipMono(oMono),relationshipCrossing:normalizeRelationshipCrossing(sCross)})});
+   oTreePrefs.relationshipColors=normalizeRelationshipColors(oUpdated.relationshipColors);oTreePrefs.relationshipMono=normalizeRelationshipMono(oUpdated.relationshipMono);oTreePrefs.relationshipCrossing=normalizeRelationshipCrossing(oUpdated.relationshipCrossing);
+   applyRelationshipColors(oTreePrefs.relationshipColors);refreshRelationshipLegend();
    for(const hControl of aControls)hControl.value=oTreePrefs.relationshipColors[hControl.dataset.ftRelationshipColor];
+   for(const hControl of aMono)hControl.value=oTreePrefs.relationshipMono[hControl.dataset.ftRelationshipMono];
+   hCross.value=oTreePrefs.relationshipCrossing;refreshRelationshipSamples(hPanel);
+   if(typeof scheduleConnections==='function')scheduleConnections();
    fnToast(fnTr('View preference saved.'),'success');
   }catch(oError){fnToast(fnTr('Could not save view preference.')+' '+oError.message,'error');}
   finally{hPanel.disabled=false;}
  }
- /** Uloží vybrané barvy. Vstup: hodnoty ovladačů. Výstup: příslib zápisu. */
+ /** Uloží hodnoty ovladačů. @returns {Promise<void>} Zápis. */
  hPanel.querySelector('[data-ft-color-save]').onclick=()=>{
-  const oColors={};for(const hControl of aControls)oColors[hControl.dataset.ftRelationshipColor]=hControl.value;
-  return saveColors(oColors);
+  const oColors={},oMono={};for(const hControl of aControls)oColors[hControl.dataset.ftRelationshipColor]=hControl.value;for(const hControl of aMono)oMono[hControl.dataset.ftRelationshipMono]=hControl.value;
+  return saveColors(oColors,oMono,hCross.value);
  };
- /** Obnoví a uloží výchozí paletu. Vstup: žádný. Výstup: příslib zápisu. */
- hPanel.querySelector('[data-ft-color-reset]').onclick=()=>saveColors(oDefaultRelationshipColors);
+ /** Obnoví výchozí hodnoty. @returns {Promise<void>} Zápis. */
+ hPanel.querySelector('[data-ft-color-reset]').onclick=()=>saveColors(oDefaultRelationshipColors,oDefaultRelationshipMono,'classic');
+ /** Aktualizuje ukázku. @returns {void} Lokální náhled. */
+ hPanel.addEventListener('change',()=>refreshRelationshipSamples(hPanel));refreshRelationshipSamples(hPanel);
 }
 // RELATIONSHIP_COLORS_END
 // CZ: Pohled a počet generací jsou osobní preference ukládané na serveru Nextcloudu.
@@ -3024,11 +3296,21 @@ function capturePrintChart(){
  // Vygenerovat spoje ze stejné geometrie jako živý strom; nezahrnovat hitboxy a interaktivní prvky.
  drawConnections();
  for(const hPath of hCanvas.querySelectorAll('.hc-familytree-link-line')){
-  const hGroup=hPath.parentElement,bChallenged=hGroup.classList.contains('challenged');
-  const hLine=printSvg('path',{d:hPath.getAttribute('d'),fill:'none',stroke:relationshipPrintColor(hGroup,oTreePrefs.relationshipColors),'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'});
+  const hGroup=hPath.parentElement,bChallenged=hGroup.classList.contains('challenged'),sKind=relationshipKind(hGroup);
+  const hLine=printSvg('path',{d:hPath.getAttribute('d'),fill:'none',stroke:relationshipPrintColor(hGroup,oTreePrefs.relationshipColors),'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','data-print-link-kind':sKind});
   if(bChallenged)hLine.setAttribute('stroke-dasharray','7 6');
   hLinks.append(hLine);
   try{const oBounds=hPath.getBBox();nLeft=Math.min(nLeft,oBounds.x);nTop=Math.min(nTop,oBounds.y);nRight=Math.max(nRight,oBounds.x+oBounds.width);nBottom=Math.max(nBottom,oBounds.y+oBounds.height);}catch(oError){/* Karty již stanovují bezpečný rozsah. */}
+ }
+ for(const hNode of hCanvas.querySelectorAll('.hc-familytree-link-node')){
+  const sKind=hNode.dataset.ftLinkKind,nX=Number(hNode.getAttribute('cx')),nY=Number(hNode.getAttribute('cy')),nR=Number(hNode.getAttribute('r'));
+  hLinks.append(printSvg('circle',{cx:nX,cy:nY,r:nR,fill:normalizeRelationshipColors(oTreePrefs.relationshipColors)[sKind],stroke:'none','data-print-link-node':sKind}));
+  nLeft=Math.min(nLeft,nX-nR);nTop=Math.min(nTop,nY-nR);nRight=Math.max(nRight,nX+nR);nBottom=Math.max(nBottom,nY+nR);
+ }
+ for(const hMark of hCanvas.querySelectorAll('.hc-ft-link-verification')){
+  const hText=hMark.querySelector('text'),sKind=hMark.dataset.ftVerificationKind,nX=Number(hText.getAttribute('x')),nY=Number(hText.getAttribute('y'));
+  hLinks.append(printSvg('text',{x:nX,y:nY,'text-anchor':'middle','dominant-baseline':'central','font-size':15,'font-weight':700,fill:normalizeVerificationColors(oTreePrefs.verificationColors)[sKind],'data-print-link-verification':sKind},'★'));
+  nLeft=Math.min(nLeft,nX-10);nTop=Math.min(nTop,nY-10);nRight=Math.max(nRight,nX+10);nBottom=Math.max(nBottom,nY+10);
  }
  // Popisky a jemné generační linky přebírají skutečné pozice; neprodlužují se do prázdné plochy.
  for(const hLine of hCanvas.querySelectorAll('.hc-familytree-generation-line')){
@@ -3043,7 +3325,7 @@ function capturePrintChart(){
  }
  const nPadding=12,nWidth=Math.ceil(nRight-nLeft+2*nPadding),nHeight=Math.ceil(nBottom-nTop+2*nPadding);
  hChart.setAttribute('viewBox',`${nLeft-nPadding} ${nTop-nPadding} ${nWidth} ${nHeight}`);hChart.append(hLabels,hLinks,hOriginal,hCards);
- return {hChart,nWidth,nHeight,bClassic:true,nMissingPhotos,oCrop:{nX:nLeft-8,nY:nTop-8,nWidth:nRight-nLeft+16,nHeight:nBottom-nTop+16},nFont:12,sSubtitle:fnTr('Classic tree')+' · '+oState.people.length+' '+fnTr('people')};
+ return {hChart,nWidth,nHeight,bClassic:true,oVerificationColors:normalizeVerificationColors(oTreePrefs.verificationColors),oRelationshipColors:normalizeRelationshipColors(oTreePrefs.relationshipColors),oRelationshipMono:normalizeRelationshipMono(oTreePrefs.relationshipMono),sRelationshipCrossing:normalizeRelationshipCrossing(oTreePrefs.relationshipCrossing),nMissingPhotos,oCrop:{nX:nLeft-8,nY:nTop-8,nWidth:nRight-nLeft+16,nHeight:nBottom-nTop+16},nFont:12,sSubtitle:fnTr('Classic tree')+' · '+oState.people.length+' '+fnTr('people')};
 }
 /**
  * Sestaví jeden list s volitelným ořezem grafu, okraji a měřítkem.
@@ -3061,6 +3343,7 @@ function createPrintPage(oSnapshot,oOptions){
   const bSimple=oOptions.sStyle==='simple',bPhotos=oOptions.bPhotos!==false,bBadges=oOptions.bBadges!==false;
   hChart.querySelector(bSimple?'[data-print-original]':'[data-print-simple]')?.remove();
   if(oOptions.bGenerations===false)hChart.querySelector('[data-print-labels]')?.remove();
+  if(!bBadges)for(const hMark of hChart.querySelectorAll('[data-print-link-verification]'))hMark.remove();
   for(const hCard of hChart.querySelectorAll('[data-print-card]')){
    if(!bPhotos)hCard.querySelector('[data-print-avatar]')?.remove();
    if(!bBadges)hCard.querySelector('[data-print-badge]')?.remove();
@@ -3072,18 +3355,21 @@ function createPrintPage(oSnapshot,oOptions){
    }
   }
  }
+ const nLegend=oSnapshot.bClassic&&oOptions.bLegend!==false?(oOptions.bBadges!==false?(oOptions.bMono?140:160):72):0;
  const nMargin=nMarginMm*nUnits,oCrop=oOptions.bCrop?(oSnapshot.bClassic?measurePrintBounds(hChart)||oSnapshot.oCrop:oSnapshot.oCrop):null;
  const nContentW=oCrop?oCrop.nWidth:oSnapshot.nWidth,nContentH=oCrop?oCrop.nHeight:oSnapshot.nHeight;
- const nScale=Math.min((nW-2*nMargin)/nContentW,(nH-2*nMargin-nHeader)/nContentH)*nPercent/100;
+ const nScale=Math.min((nW-2*nMargin)/nContentW,(nH-2*nMargin-nHeader-nLegend)/nContentH)*nPercent/100;
  const nChartW=nContentW*nScale,nChartH=nContentH*nScale;
  const hPage=printSvg('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:`0 0 ${nW} ${nH}`,width:nPaperW+'mm',height:nPaperH+'mm','font-family':'Arial, sans-serif',role:'img','aria-label':oSnapshot.sTitle});
  hPage.append(printSvg('rect',{width:nW,height:nH,fill:'#fff'}),printText(oSnapshot.sTitle,{x:nMargin,y:nMargin+23,fill:'#202020','font-size':23,'font-weight':700},nW-2*nMargin),printText(oSnapshot.sSubtitle,{x:nMargin,y:nMargin+48,fill:'#555','font-size':15},nW-2*nMargin));
  if(oCrop)hChart.setAttribute('viewBox',`${oCrop.nX} ${oCrop.nY} ${oCrop.nWidth} ${oCrop.nHeight}`);
- hChart.setAttribute('x',String((nW-nChartW)/2));hChart.setAttribute('y',String(nMargin+nHeader+(nH-2*nMargin-nHeader-nChartH)/2));
+ hChart.setAttribute('x',String((nW-nChartW)/2));hChart.setAttribute('y',String(nMargin+nHeader+(nH-2*nMargin-nHeader-nLegend-nChartH)/2));
  hChart.setAttribute('width',String(nChartW));hChart.setAttribute('height',String(nChartH));
  if(oOptions.bMono){
   for(const hShape of hChart.querySelectorAll('rect,circle,path')){
    if(hShape.closest('defs'))continue;
+   if(hShape.hasAttribute('data-print-link-node')){hShape.setAttribute('fill','#333');hShape.setAttribute('stroke','none');continue;}
+   if(hShape.hasAttribute('data-print-link-kind')){hShape.setAttribute('stroke','#333');hShape.setAttribute('stroke-dasharray',oRelationshipDashes[normalizeRelationshipMono(oSnapshot.oRelationshipMono)[hShape.dataset.printLinkKind]]);continue;}
    if(hShape.getAttribute('fill')!=='none')hShape.setAttribute('fill','#fff');
    hShape.setAttribute('stroke','#333');
   }
@@ -3095,6 +3381,26 @@ function createPrintPage(oSnapshot,oOptions){
   }
  }
  hPage.append(hChart);
+ if(nLegend){
+  const hLegend=printSvg('g',{'data-print-relationship-legend':'true'}),oColors=normalizeRelationshipColors(oSnapshot.oRelationshipColors),oMono=normalizeRelationshipMono(oSnapshot.oRelationshipMono),nColW=(nW-2*nMargin)/2;
+  for(const [nI,[sKind,sLabel]] of aRelationshipFields.entries()){
+   const nX=nMargin+(nI%2)*nColW,nY=nH-nMargin-nLegend+14+Math.floor(nI/2)*20,sInk=oOptions.bMono?'#333':oColors[sKind],sDash=oOptions.bMono?oRelationshipDashes[oMono[sKind]]:sKind==='challenged'?'7 6':'none';
+   hLegend.append(printSvg('line',{x1:nX,y1:nY,x2:nX+40,y2:nY,stroke:sInk,'stroke-width':2,'stroke-linecap':'round','stroke-dasharray':sDash,'data-print-legend-kind':sKind}),printText(fnTr(sLabel),{x:nX+48,y:nY+4,fill:'#222','font-size':12},nColW-50));
+  }
+  const sMode=normalizeRelationshipCrossing(oSnapshot.sRelationshipCrossing);
+  hLegend.append(printText(fnTr(oRelationshipCrossLabels[sMode]),{x:nMargin+nColW,y:nH-nMargin-nLegend+58,fill:'#222','font-size':12},nColW));
+  if(oOptions.bBadges!==false){
+   const oVerification=normalizeVerificationColors(oSnapshot.oVerificationColors),oStatusInk={cited:'#3c619f',unverified:'#525963',challenged:'#9f5d00',none:'#72746e'};
+   for(const [nI,[sKind,sSymbol,sLabel]] of verificationLegendRows(oOptions.bMono).entries()){
+    const nX=nMargin+(nI%2)*nColW,nY=nH-nMargin-nLegend+78+Math.floor(nI/2)*18;
+    const oAttr={x:nX+16,y:nY,fill:oOptions.bMono?'#111':(oVerification[sKind]||oStatusInk[sKind]||'#111'),'font-size':16,'font-weight':700,'text-anchor':'middle','data-print-evidence-legend':sKind};
+    if(!oOptions.bMono&&oVerification[sKind])oAttr['data-print-verification-legend']=sKind;
+    hLegend.append(printSvg('text',oAttr,sSymbol),printText(fnTr(sLabel),{x:nX+48,y:nY,fill:'#222','font-size':12},nColW-50));
+   }
+   hLegend.append(printText(fnTr('Each star beside a line marks one verified relationship.'),{x:nMargin,y:nH-nMargin-4,fill:'#222','font-size':12},nW-2*nMargin));
+  }
+  hPage.append(hLegend);
+ }
  return {hPage,nPaperW,nPaperH,nFontPt:oSnapshot.nFont*nScale/nUnits*72/25.4};
 }
 /**
@@ -3142,13 +3448,13 @@ function openPrintReports(){
  <div class="hc-ft-print-fields">
  <label>${fnEsc(fnTr('Paper size'))}<select data-print-paper><option>A4</option><option>A3</option><option>A2</option><option>A1</option><option>A0</option></select></label>
  <label>${fnEsc(fnTr('Page orientation'))}<select data-print-orientation><option value="landscape">${fnEsc(fnTr('Landscape'))}</option><option value="portrait">${fnEsc(fnTr('Portrait orientation'))}</option></select></label>
- <label>${fnEsc(fnTr('Print colors'))}<select data-print-color><option value="color">${fnEsc(fnTr('Color'))}</option><option value="mono">${fnEsc(fnTr('Black and white'))}</option></select></label>
+ <label class="hc-ft-print-crop"><input type="checkbox" data-print-color>${fnEsc(fnTr('Black and white'))}</label>
  </div>${oSnapshot.bClassic?`<fieldset class="hc-ft-print-layout"><legend>${fnEsc(fnTr('Tree appearance'))}</legend>
  <label>${fnEsc(fnTr('Print style'))}<select data-print-style><option value="original">${fnEsc(fnTr('Appearance as in the app'))}</option><option value="simple">${fnEsc(fnTr('Simplified print style'))}</option></select></label>
  <label class="hc-ft-print-crop"><input type="checkbox" data-print-photos checked>${fnEsc(fnTr('Show photos and avatars'))}</label>
  <label class="hc-ft-print-crop"><input type="checkbox" data-print-badges checked>${fnEsc(fnTr('Show verification marks'))}</label>
  <label class="hc-ft-print-crop"><input type="checkbox" data-print-generations checked>${fnEsc(fnTr('Show generation and branch labels'))}</label>
- <p class="hc-ft-print-hint" data-print-photo-warning hidden>${fnEsc(fnTr('Unavailable photos are replaced with avatars.'))}</p></fieldset>`:''}<fieldset class="hc-ft-print-layout"><legend>${fnEsc(fnTr('Page layout'))}</legend>
+ <label class="hc-ft-print-crop"><input type="checkbox" data-print-legend checked>${fnEsc(fnTr('Relationship legend'))}</label><p class="hc-ft-print-hint" data-print-photo-warning hidden>${fnEsc(fnTr('Unavailable photos are replaced with avatars.'))}</p></fieldset>`:''}<fieldset class="hc-ft-print-layout"><legend>${fnEsc(fnTr('Page layout'))}</legend>
  <label class="hc-ft-print-crop"><input type="checkbox" data-print-crop>${fnEsc(fnTr('Automatically crop empty space'))}</label>
  <div class="hc-ft-print-fields">
  <label>${fnEsc(fnTr('Page margins (mm)'))}<input type="number" min="0" max="40" step="1" value="10" data-print-margin></label>
@@ -3165,7 +3471,7 @@ function openPrintReports(){
   const hStyle=hBody.querySelector('[data-print-style]'),hPhotos=hBody.querySelector('[data-print-photos]'),hBadges=hBody.querySelector('[data-print-badges]'),hPhotoWarning=hBody.querySelector('[data-print-photo-warning]');
   const bSimple=hStyle?.value==='simple';if(hPhotos)hPhotos.disabled=bSimple;if(hBadges)hBadges.disabled=bSimple;
   if(hPhotoWarning)hPhotoWarning.hidden=bSimple||!hPhotos.checked||!oSnapshot.nMissingPhotos;
-  oPage=createPrintPage(oSnapshot,{sStyle:hStyle?.value,bPhotos:hPhotos?.checked,bBadges:hBadges?.checked,bGenerations:hBody.querySelector('[data-print-generations]')?.checked,sPaper:hBody.querySelector('[data-print-paper]').value,sOrientation:hBody.querySelector('[data-print-orientation]').value,bMono:hBody.querySelector('[data-print-color]').value==='mono',bCrop:hBody.querySelector('[data-print-crop]').checked,nMarginMm:hMargin.valueAsNumber,nPercent:hScale.valueAsNumber});
+  oPage=createPrintPage(oSnapshot,{sStyle:hStyle?.value,bPhotos:hPhotos?.checked,bBadges:hBadges?.checked,bGenerations:hBody.querySelector('[data-print-generations]')?.checked,sPaper:hBody.querySelector('[data-print-paper]').value,sOrientation:hBody.querySelector('[data-print-orientation]').value,bLegend:hBody.querySelector('[data-print-legend]')?.checked,bMono:hBody.querySelector('[data-print-color]').checked,bCrop:hBody.querySelector('[data-print-crop]').checked,nMarginMm:hMargin.valueAsNumber,nPercent:hScale.valueAsNumber});
   const hPreview=hBody.querySelector('[data-print-preview]');hPreview.replaceChildren(oPage.hPage);const hWarning=hBody.querySelector('[data-print-warning]');
   hWarning.hidden=oPage.nFontPt>=7;hWarning.textContent=fnTr('Text may be too small. Select a larger paper size.');
  }
@@ -3182,7 +3488,7 @@ function openPrintReports(){
  /** Obnoví výchozí volby pouze v dialogu. @returns {void} Nemění uložené preference. */
  hBody.querySelector('[data-print-reset]').addEventListener('click',()=>{
   for(const hSelect of hBody.querySelectorAll('select'))hSelect.selectedIndex=0;
-  for(const hCheck of hBody.querySelectorAll('input[type=checkbox]'))hCheck.checked=!hCheck.hasAttribute('data-print-crop');
+  for(const hCheck of hBody.querySelectorAll('input[type=checkbox]'))hCheck.checked=!hCheck.hasAttribute('data-print-crop')&&!hCheck.hasAttribute('data-print-color');
   hBody.querySelector('[data-print-margin]').value='10';hBody.querySelector('[data-print-scale]').value='100';refreshPrintPreview();
  });
  hBody.querySelector('[data-print-close]').addEventListener('click',closeModal);
@@ -3278,10 +3584,10 @@ function cleanupModal() { fnModalCleanup?.(); fnModalCleanup = null; if (oAboutC
  * @param {string} sHtml Vstupní hodnota sHtml; význam odpovídá zpracovávanému prvku nebo stavu.
  * @returns {unknown} Hodnota použitá volající částí rozhraní.
  */
-function openModal(sTitle, sHtml, oOptions={}) { if (oDialogController)
+function openModal(sTitle, sHtml, oOptions={}) { oGuideController?.close('replace'); if (oDialogController)
     oDialogController.close('replace'); cleanupModal(); const oBody = document.createElement('div'); oBody.id = 'hc-familytree-modal-body';
      oBody.className = 'hc-familytree-core-dialog-body'; oBody.innerHTML = sHtml; oDialogController = oCore.dialogs.open({ title: sTitle, content: oBody, size: 'large',
-     closeLabel: fnTr("Close"), closeOnBackdrop: oOptions.closeOnBackdrop !== false, closeOnEscape: oOptions.closeOnEscape !== false }); const oOpened = oDialogController; oOpened.closed.then(/** @h05-inline
+     closeLabel: fnTr("Close"), closeOnBackdrop: oOptions.closeOnBackdrop !== false, closeOnEscape: oOptions.closeOnEscape !== false }); attachGuideShortcut(oDialogController.element.querySelector('.hc-shared-app-core-dialog__header'));syncGuideShortcuts(); const oOpened = oDialogController; oOpened.closed.then(/** @h05-inline
  * @brief Zpracuje úspěšné dokončení asynchronního požadavku.
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
@@ -3294,7 +3600,7 @@ function openModal(sTitle, sHtml, oOptions={}) { if (oDialogController)
  * @brief Zavře dialog v uživatelském rozhraní FamilyTree.
  * @returns {void} Funkce nevrací hodnotu.
  */
-function closeModal() { cleanupModal(); oDialogController?.close('application'); oDialogController = null; }
+function closeModal() { oGuideController?.close('application'); cleanupModal(); oDialogController?.close('application'); oDialogController = null; }
 /**
  * @brief Otevře potvrzovací dialog prostřednictvím Shared App Core.
  * @param {unknown} oOptions Kontextová hodnota oOptions potřebná pro daný výpočet.
@@ -3376,7 +3682,7 @@ function renderTreeList(){
  */
 async function loadTrees(){
  const [aLoaded,oPrefs]=await Promise.all([fnApi('/api/trees'),fnApi('/api/preferences')]);
- aTrees=aLoaded;oTreePrefs=oPrefs;applyRelationshipColors(oTreePrefs.relationshipColors);
+ aTrees=aLoaded;oTreePrefs=oPrefs;syncGuideShortcuts();applyVerificationColors(oTreePrefs.verificationColors);applyRelationshipColors(oTreePrefs.relationshipColors);refreshRelationshipLegend();
  if(nCurrent&&!oRadialRightWheelGesture)nRadialRotationAngle=radialRotationForCurrentTree();
  if(!bViewPreferenceInitialized){bRadialView=oPrefs.viewMode==='radial';bViewPreferenceInitialized=true;}
  nRadialGenerations=Math.max(2,Math.min(6,Number(oPrefs.radialGenerations)||4));
@@ -3678,8 +3984,8 @@ const fnY = oS4 => oS4 ? String(oS4).match(/\d{4}/)?.[0] || oS4 : ''; return [fn
  * @param {number} nRelationId ID rodičovské vazby. @returns {object|null} Ruční posouzení.
  */
 function parentLinkReview(nRelationId){
-    const oRow=researchRows('parent_verification').find(/** @h05-inline @brief Najde místní posouzení vazby. @returns {boolean} Shoda. */
-        oItem=>+oItem.native_id===+nRelationId&&oItem.origin_key==='local_parent_verification');
+    const oRow=(oState?.research||[]).find(/** @h05-inline @brief Najde místní posouzení jednoznačného ID vazby. @returns {boolean} Shoda. */
+        oItem=>+oItem.native_id===+nRelationId&&['parent_verification','partner_verification'].includes(oItem.entity_type)&&oItem.origin_key==='local_'+oItem.entity_type);
     return oRow?.data||null;
 }
 /** @brief Vyhodnotí jednotlivou vazbu, přičemž importovaný rozpor má přednost.
@@ -3716,10 +4022,12 @@ sWord => sValue3.includes(sWord))))
             if(oManual.status==='unverified')return 'unverified';
             if(!['verified','cited'].includes(oManual.status))return 'unverified';
             const bCitation=!!safeSourceUrl(oManual.source_url||'')||!!(oManual.archive&&oManual.signature&&oManual.image_number);
-            const bDocument=(oState.documents||[]).some(/** @h05-inline @brief Ověří, že důkaz stále existuje v deníku. @returns {boolean} Platnost odkazu. */
-                oDoc=>+oDoc.id===+oManual.document_id&&oDoc.document_type==='journal_attachment');
+            const bDocument=(oState.documents||[]).some(/** @h05-inline @brief Ověří, že odkazovaný důkaz stále existuje v rodokmenu. @returns {boolean} Platnost odkazu. */
+                oDoc=>+oDoc.id===+oManual.document_id&&oDoc.document_type!=='person_photo');
             const bPersonal=oManual.status==='verified'&&oManual.reason_code==='personal_knowledge'&&oManual.source_type==='family';
-            return bCitation||bDocument||bPersonal?oManual.status:'unverified';
+            const bWitness=oManual.reason_code==='person_testimony'&&oManual.source_type==='family'&&(oState.people||[]).some(/** @h05-inline @brief Ověří totožnost stále evidovaného svědka. @returns {boolean} Shoda. */
+                oPerson=>+oPerson.id===+oManual.witness_person_id&&!!oManual.witness_stable_id&&oPerson.stable_id===oManual.witness_stable_id);
+            return bCitation||bDocument||bPersonal||bWitness?oManual.status:'unverified';
         }
         if(!aRecords.length)return 'unverified';
         if (aValues2.every(/** @h05-inline
@@ -3741,38 +4049,76 @@ sValue4 => sValue4 === 'proven' || sValue4.startsWith('confirmed_primary')))
         return 'unverified';
 
 }
+/** Určí druh platného ověření bez povyšování svědectví na úřední doklad.
+ * @param {number} nRelationId ID vazby. @returns {string} Druh důkazu.
+ */
+function parentVerificationKind(nRelationId){
+ if(parentLinkStatus(nRelationId)!=='verified')return '';
+ const oReview=parentLinkReview(nRelationId);
+ if(!oReview)return 'other';
+ if(['personal_knowledge','person_testimony'].includes(oReview.reason_code)||oReview.source_type==='family')return 'testimony';
+ if(oReview.source_type==='primary'&&['birth_certificate','marriage_certificate','register_record','official_document'].includes(oReview.reason_code))return 'official';
+ return 'other';
+}
+/** Vrátí lokalizovaný popis druhu důkazu. @param {string} sKind Druh. @returns {string} Popis. */
+function verificationKindLabel(sKind){return fnTr(sKind==='official'?'Verified by official evidence':sKind==='testimony'?'Verified by personal testimony':'Verified by mixed or other evidence');}
+/** Vykreslí značku jednotlivé vazby. @param {number} nRelationId ID. @returns {string} HTML. */
+function parentLinkStatusMarkup(nRelationId){
+ const sKind=parentVerificationKind(nRelationId);
+ return sKind?`<span class="hc-ft-verified-status"><span class="hc-ft-verified-mark ${sKind}" style="color:${typeof oTreePrefs!=='undefined'?normalizeVerificationColors(oTreePrefs.verificationColors)[sKind]:'inherit'}">★</span><span>${fnEsc(verificationKindLabel(sKind))}</span></span>`:fnEsc(parentLinkStatusLabel(nRelationId));
+}
 /** @brief Vrátí lokalizovanou značku a stav jedné rodičovské vazby.
  * @param {number} nRelationId ID vazby. @returns {string} Popis stavu.
  */
 function parentLinkStatusLabel(nRelationId){
     const sStatus=parentLinkStatus(nRelationId);
-    const aLabels={verified:['★','Verified'],cited:['◇','Sourced link'],unverified:['?','Unverified'],challenged:['!','Parent link is disputed']};
-    return aLabels[sStatus][0]+' '+fnTr(aLabels[sStatus][1]);
+    const aLabels={verified:['★','Verified'],cited:['◇','Sourced link'],unverified:['?','Unverified'],challenged:['!',(oState.relationships||[]).some(/** @h05-inline @brief Rozliší partnerský rozpor. @returns {boolean} Shoda. */ oRelation=>+oRelation.id===+nRelationId&&oRelation.type==='partner')?'Partnership is disputed':'Parent link is disputed']};
+    return aLabels[sStatus][0]+' '+(sStatus==='verified'?verificationKindLabel(parentVerificationKind(nRelationId)):fnTr(aLabels[sStatus][1]));
 }
-/** @brief Zobrazí ověření vztahu, výběr dokladu deníku a serverem uložené údaje o posouzení.
+/** @brief Zobrazí ověření vztahu, výběr existujícího dokladu rodokmenu a serverem uložené údaje o posouzení.
  * @param {number} nRelationId ID vazby. @param {number} nPersonId Návrat do detailu osoby.
  * @returns {void} Otevře dialog.
  */
 function parentLinkVerificationForm(nRelationId,nPersonId){
-    const aReasons=[['custom','Custom reason'],['birth_certificate','Birth certificate inspected'],['register_record','Register entry inspected'],['other_document','Other document inspected'],['personal_knowledge','Personal knowledge of the family']];
+    const aReasons=[['custom','Custom reason'],['birth_certificate','Birth certificate inspected'],['marriage_certificate','Marriage certificate inspected'],['register_record','Register entry inspected'],['official_document','Other official document inspected'],['other_document','Other document inspected'],['personal_knowledge','Personal knowledge of the family'],['person_testimony','Testimony of a person in the family tree']];
     const oRelation=oState.relationships.find(/** @h05-inline @brief Najde rodičovskou vazbu. @returns {boolean} Shoda. */
-        oItem=>+oItem.id===+nRelationId&&oItem.type==='parent');
+        oItem=>+oItem.id===+nRelationId&&['parent','partner'].includes(oItem.type));
     if(!oRelation)return;
+    const bPartner=oRelation.type==='partner';
     const nTreeId=nCurrent,bEdit=!!oState.canEdit,oReview=parentLinkReview(nRelationId)||{};
     const sStatus=oReview.status||parentLinkStatus(nRelationId),sType=oReview.source_type||'primary';
-    const aStatuses=[['unverified','Unverified'],['cited','Sourced link'],['verified','Verified'],['challenged','Parent link is disputed']];
+    const aStatuses=[['unverified','Unverified'],['cited','Sourced link'],['verified','Verified'],['challenged',bPartner?'Partnership is disputed':'Parent link is disputed']];
     const aTypes=[['primary','Primary source'],['secondary','Secondary source'],['family','Family testimony'],['other','Other']];
-    const aDocuments=(oState.documents||[]).filter(/** @h05-inline @brief Vybere přílohy deníku tohoto stromu. @returns {boolean} Shoda typu. */
-        oDoc=>oDoc.document_type==='journal_attachment');
-    const sOptions=aDocuments.map(/** @h05-inline @brief Vytvoří bezpečnou možnost přílohy. @returns {string} HTML volby. */
-        oDoc=>`<option value="${Number(oDoc.id)}" ${+oDoc.id===+oReview.document_id?'selected':''}>${fnEsc(oDoc.title)}</option>`).join('');
+    const aDocuments=(oState.documents||[]).filter(/** @h05-inline @brief Vybere doklady kromě spravovaných portrétů. @returns {boolean} Shoda typu. */
+        oDoc=>oDoc.document_type!=='person_photo');
+    const aPersons=new Set([+oRelation.person1_id,+oRelation.person2_id]);
+    const aEventIds=new Set((oState.events||[]).filter(/** @h05-inline @brief Vybere události rodiče a dítěte. @returns {boolean} Shoda. */
+        oEvent=>aPersons.has(+oEvent.person_id)).map(/** @h05-inline @brief Vrátí ID události. @returns {number} ID. */oEvent=>+oEvent.id));
+    const aRelatedIds=new Set((oState.documentLinks||[]).filter(/** @h05-inline @brief Vybere vazby dokumentů k oběma osobám, jejich událostem nebo ověřovanému vztahu. @returns {boolean} Shoda. */
+        oLink=>(oLink.link_type==='person'&&aPersons.has(+oLink.target_id))||(oLink.link_type==='event'&&aEventIds.has(+oLink.target_id))||(oLink.link_type==='relation'&&+oLink.target_id===+nRelationId)).map(/** @h05-inline @brief Vrátí ID připojeného dokladu. @returns {number} ID. */oLink=>+oLink.document_id));
+    const aGroups=[[],[],[]];
+    for(const oDoc of aDocuments){
+        const nGroup=oDoc.document_type==='journal_attachment'?2:(aRelatedIds.has(+oDoc.id)||aPersons.has(+oDoc.person_id)?0:1);
+        aGroups[nGroup].push(oDoc);
+    }
+    const aGroupLabels=['Related documents','Other documents','Journal attachment'];
+    const sOptions=aGroups.map(/** @h05-inline @brief Vytvoří skupiny dokladů a bezpečné popisky. @returns {string} HTML voleb. */
+        (aGroup,nIndex)=>aGroup.length?`<optgroup label="${fnEsc(fnTr(aGroupLabels[nIndex]))}">${aGroup.map(/** @h05-inline @brief Vytvoří bezpečnou možnost dokladu. @returns {string} HTML volby. */
+        oDoc=>`<option value="${Number(oDoc.id)}" ${+oDoc.id===+oReview.document_id?'selected':''}>${fnEsc(oDoc.title)}</option>`).join('')}</optgroup>`:'').join('');
+    const aWitnesses=[...(oState.people||[])].sort(/** @h05-inline @brief Seřadí svědky podle příjmení a jména. @returns {number} Pořadí. */
+        (oLeft,oRight)=>String(oLeft.surname||'').localeCompare(String(oRight.surname||''))||String(oLeft.given_name||'').localeCompare(String(oRight.given_name||''))||Number(oLeft.id)-Number(oRight.id));
+    const sWitnessOptions=aWitnesses.map(/** @h05-inline @brief Vytvoří volbu svědka se stabilním ID osoby. @returns {string} HTML. */
+        oPerson=>`<option value="${Number(oPerson.id)}" ${+oPerson.id===+oReview.witness_person_id&&oPerson.stable_id===oReview.witness_stable_id?'selected':''}>${fnEsc(relationshipLabel(oPerson.id))}${oPerson.birth_date?' · '+fnEsc(oPerson.birth_date):''} (#${Number(oPerson.id)})</option>`).join('');
+    const bWitnessMissing=oReview.reason_code==='person_testimony'&&!aWitnesses.some(/** @h05-inline @brief Ověří dostupnost uloženého svědka. @returns {boolean} Shoda. */
+        oPerson=>+oPerson.id===+oReview.witness_person_id&&oPerson.stable_id===oReview.witness_stable_id);
     const bMissing=!!oReview.document_title&&!aDocuments.some(/** @h05-inline @brief Ověří dostupnost dřívější přílohy. @returns {boolean} Shoda. */
         oDoc=>+oDoc.id===+oReview.document_id);
-    const hBody=openModal(fnTr('Parent link verification'),`<form class="hc-familytree-journal-form" data-parent-review>
-      <p><b>${fnEsc(relationshipLabel(oRelation.person1_id))} → ${fnEsc(relationshipLabel(oRelation.person2_id))}</b></p>
-      <p>${fnEsc(parentLinkStatusLabel(nRelationId))}</p>
+    const hBody=openModal(fnTr(bPartner?'Partnership verification':'Parent link verification'),`<form class="hc-familytree-journal-form" data-parent-review>
+      <p><b>${fnEsc(relationshipLabel(oRelation.person1_id))} ${bPartner?'↔':'→'} ${fnEsc(relationshipLabel(oRelation.person2_id))}</b></p>
+      <p>${parentLinkStatusMarkup(nRelationId)}</p>
       ${oReview.reviewed_by?`<p>${fnEsc(fnTr('Last reviewed by'))}: ${fnEsc(oReview.reviewed_by)} · ${fnEsc(new Date(Number(oReview.reviewed_at)*1000).toLocaleString())}</p>`:''}
       ${bMissing?`<p>${fnEsc(fnTr('Attachment file is missing.'))} ${fnEsc(oReview.document_title)}</p>`:''}
+      ${bWitnessMissing?`<p>${fnEsc(fnTr('Witness is no longer available.'))} ${fnEsc(oReview.witness_name||'')}</p>`:''}
       <fieldset class="hc-familytree-parent-review-fields" ${bEdit?'':'disabled'}>
       <label>${fnEsc(fnTr('Verification status'))}<select name="status">${aStatuses.map(/** @h05-inline @brief Vytvoří volbu stavu. @returns {string} HTML. */
         aItem=>`<option value="${aItem[0]}" ${sStatus===aItem[0]?'selected':''}>${fnEsc(fnTr(aItem[1]))}</option>`).join('')}</select></label>
@@ -3782,18 +4128,22 @@ function parentLinkVerificationForm(nRelationId,nPersonId){
       <label>${fnEsc(fnTr('Archive'))}<input name="archive" maxlength="255" value="${fnEsc(oReview.archive||'')}"></label>
       <label>${fnEsc(fnTr('Register signature'))}<input name="signature" maxlength="128" value="${fnEsc(oReview.signature||'')}"></label>
       <label>${fnEsc(fnTr('Image number'))}<input name="image_number" maxlength="64" value="${fnEsc(oReview.image_number||'')}"></label>
-      <label>${fnEsc(fnTr('Journal attachment'))}<select name="document_id"><option value="">—</option>${sOptions}</select></label>
+      <label>${fnEsc(fnTr('Evidence document'))}<select name="document_id"><option value="">—</option>${sOptions}</select></label>
       <p data-review-document-open></p>
       <label>${fnEsc(fnTr('Verification basis'))}<select name="reason_code">${aReasons.map(/** @h05-inline @brief Vytvoří lokalizovanou předvolbu důvodu. @returns {string} HTML. */
         aItem=>`<option value="${aItem[0]}" ${(oReview.reason_code||'custom')===aItem[0]?'selected':''}>${fnEsc(fnTr(aItem[1]))}</option>`).join('')}</select></label>
+      <label data-review-witness ${oReview.reason_code==='person_testimony'?'':'hidden'}>${fnEsc(fnTr('Witness'))}<select name="witness_person_id"><option value="">—</option>${sWitnessOptions}</select></label>
       <label><span data-review-reason-label>${fnEsc(fnTr(!oReview.reason_code||oReview.reason_code==='custom'?'Verification reason':'Additional note (optional)'))}</span><textarea name="reason" maxlength="4000">${fnEsc(oReview.reason||'')}</textarea></label>
-      <label data-review-confirm><input name="confirmed" type="checkbox"> ${fnEsc(fnTr('I have checked the evidence and confirm this parent link.'))}</label>
+      <label data-review-confirm><input name="confirmed" type="checkbox"> ${fnEsc(fnTr(bPartner?'I have checked the evidence and confirm this partnership.':'I have checked the evidence and confirm this parent link.'))}</label>
       </fieldset>
-      <p>${fnEsc(fnTr('Personal knowledge may be confirmed without an attachment or citation. Other sources require a citation or journal attachment.'))} ${fnEsc(fnTr('Explicit confirmation and a reason are required to verify a link.'))}</p>
+      <p>${fnEsc(fnTr('Personal knowledge and testimony of a selected person need no document or citation. Other sources require a citation or attached document.'))} ${fnEsc(fnTr('Explicit confirmation and a reason are required to verify a link.'))}</p>
+      <details class="hc-ft-context-help"><summary>${fnEsc(fnTr('User guide'))} – ${fnEsc(fnTr('Verification marks'))}</summary>${userGuideMarkup(true)}</details>
       <details data-review-history><summary>${fnEsc(fnTr('Change history'))}</summary><div data-review-history-content></div></details>
       <p data-review-error role="status" aria-live="polite"></p>
       <div class="hc-familytree-form-actions"><button type="button" data-review-back>${fnEsc(fnTr('Cancel'))}</button>${bEdit?`<button type="submit" class="primary">${fnEsc(fnTr('Save'))}</button>`:''}</div></form>`,{closeOnBackdrop:false});
     const hForm=hBody.querySelector('[data-parent-review]'),hError=hForm.querySelector('[data-review-error]');
+    for(const [sKind,sColor] of Object.entries(normalizeVerificationColors(oTreePrefs.verificationColors)))hBody.style.setProperty('--hc-ft-verified-'+sKind,sColor);
+    for(const [sKind,sColor] of Object.entries(normalizeRelationshipColors(oTreePrefs.relationshipColors)))hBody.style.setProperty('--hc-ft-link-'+sKind,sColor);
     hForm.querySelector('[data-review-back]').onclick=/** @h05-inline @brief Vrátí detail osoby. @returns {void} Návrat. */
         ()=>personDetail(nPersonId);
     const fnDocumentLink=/** @h05-inline @brief Aktualizuje chráněný odkaz na právě vybraný důkaz. @returns {void} Změna odkazu. */()=>{
@@ -3809,7 +4159,7 @@ function parentLinkVerificationForm(nRelationId,nPersonId){
             const aHistory=await fnApi('/api/relationships/'+nRelationId+'/verification');
             hHistoryContent.innerHTML=aHistory.map(/** @h05-inline @brief Vykreslí historii stavu a pramene. @returns {string} HTML. */
                 oEntry=>{const oData=oEntry.verification||{},aStatus=aStatuses.find(/** @h05-inline @brief Najde popisek stavu. @returns {boolean} Shoda. */aItem=>aItem[0]===oData.status);
-                return `<article class="hc-familytree-journal-item"><b>${fnEsc(fnTr(aStatus?.[1]||'Unverified'))}</b><small>${fnEsc(oEntry.actor_uid)} · ${fnEsc(new Date(Number(oEntry.created_at)*1000).toLocaleString())}</small><p>${fnEsc(oData.reason_code&&oData.reason_code!=='custom'?fnTr(aReasons.find(/** @h05-inline @brief Najde popisek důvodu. @returns {boolean} Shoda. */aItem=>aItem[0]===oData.reason_code)?.[1]||'Custom reason'):'')}${oData.reason_code&&oData.reason_code!=='custom'&&oData.reason?' · ':''}${fnEsc(oData.reason||'')}</p><p>${fnEsc([oData.archive,oData.signature,oData.image_number,oData.source_url,oData.document_title].filter(Boolean).join(' · '))}</p></article>`;
+                return `<article class="hc-familytree-journal-item"><b>${fnEsc(fnTr(aStatus?.[1]||'Unverified'))}</b><small>${fnEsc(oEntry.actor_uid)} · ${fnEsc(new Date(Number(oEntry.created_at)*1000).toLocaleString())}</small><p>${fnEsc(oData.reason_code&&oData.reason_code!=='custom'?fnTr(aReasons.find(/** @h05-inline @brief Najde popisek důvodu. @returns {boolean} Shoda. */aItem=>aItem[0]===oData.reason_code)?.[1]||'Custom reason'):'')}${oData.reason_code&&oData.reason_code!=='custom'&&oData.reason?' · ':''}${fnEsc(oData.reason||'')}</p><p>${fnEsc([oData.archive,oData.signature,oData.image_number,oData.source_url,oData.document_title,oData.witness_name?fnTr('Witness')+': '+oData.witness_name:''].filter(Boolean).join(' · '))}</p></article>`;
                 }).join('')||'—';
         }catch(oError){hHistoryContent.textContent=oError.message;}
     };
@@ -3818,19 +4168,27 @@ function parentLinkVerificationForm(nRelationId,nPersonId){
         const bVerified=hForm.elements.status.value==='verified';
         hForm.querySelector('[data-review-confirm]').hidden=!bVerified;
         hForm.elements.confirmed.required=bVerified;
+        const bWitness=hForm.elements.reason_code.value==='person_testimony';
+        hForm.querySelector('[data-review-witness]').hidden=!bWitness;
+        hForm.elements.witness_person_id.required=bWitness;
+        hForm.elements.witness_person_id.disabled=!bWitness;
+        if(bWitness)hForm.elements.source_type.value='family';
+        for(const sField of ['source_url','archive','signature','image_number','document_id']){const hField=hForm.elements[sField];hField.disabled=bWitness;hField.closest('label').hidden=bWitness;}
+        hForm.querySelector('[data-review-document-open]').hidden=bWitness;
+        hForm.elements.source_type.disabled=bWitness;
         const bCustom=hForm.elements.reason_code.value==='custom';
         hForm.elements.reason.required=bVerified&&bCustom;
         hForm.querySelector('[data-review-reason-label]').textContent=fnTr(bCustom?'Verification reason':'Additional note (optional)');
     };
     hForm.elements.status.onchange=fnRequired;
     hForm.elements.reason_code.onchange=/** @h05-inline @brief Nastaví typ osobního svědectví a povinnost poznámky. @returns {void} Aktualizace formuláře. */()=>{
-        if(hForm.elements.reason_code.value==='personal_knowledge')hForm.elements.source_type.value='family';
-        else if(['birth_certificate','register_record'].includes(hForm.elements.reason_code.value))hForm.elements.source_type.value='primary';
+        if(['personal_knowledge','person_testimony'].includes(hForm.elements.reason_code.value))hForm.elements.source_type.value='family';
+        else if(['birth_certificate','marriage_certificate','register_record','official_document'].includes(hForm.elements.reason_code.value))hForm.elements.source_type.value='primary';
         fnRequired();
     };fnRequired();
     hForm.onsubmit=/** @h05-inline @brief Odešle ruční posouzení a obnoví značky z nového serverového stavu. @returns {Promise<void>} Dokončení uložení. */async oEvent=>{
         oEvent.preventDefault();if(!hForm.reportValidity()||nCurrent!==nTreeId)return;
-        const oData=Object.fromEntries(new FormData(hForm));oData.confirmed=hForm.elements.confirmed.checked;
+        const oData=Object.fromEntries(new FormData(hForm));oData.source_type=hForm.elements.source_type.value;oData.confirmed=hForm.elements.confirmed.checked;
         const hButton=hForm.querySelector('[type=submit]');hButton.disabled=true;hError.textContent='';
         try{await fnApi('/api/relationships/'+nRelationId+'/verification',{method:'PUT',body:JSON.stringify(oData)});
             if(nCurrent===nTreeId){await selectTree(nTreeId);if(hBody.isConnected&&nCurrent===nTreeId)personDetail(nPersonId);}}
@@ -3863,7 +4221,11 @@ oRelation2 => oRelation2.type === 'parent' && +oRelation2.person2_id === +nId7);
  * @returns {boolean} Výsledná hodnota nebo dokončení callbacku.
  */
 sValue5 => sValue5 === 'verified'))
-        return { kind: 'verified', symbol: '★', label: fnTr("All displayed parent links are verified") };
+    {
+        const aKinds=new Set(aParents.map(/** Určí typ každého platného důkazu. @param {object} oRelation Vazba. @returns {string} Druh. */ oRelation=>parentVerificationKind(Number(oRelation.id))));
+        const sKind=aKinds.size===1?[...aKinds][0]:'other';
+        return {kind:'verified '+sKind,symbol:'★',label:verificationKindLabel(sKind)+' · '+fnTr('All displayed parent links are verified')};
+    }
     if (aStatus.every(/** @h05-inline
  * @brief Ověří podmínku pro jednotlivý prvek kontrolované kolekce.
  * @param {string} sValue6 Hodnota sValue6 předaná callbacku.
@@ -3871,7 +4233,7 @@ sValue5 => sValue5 === 'verified'))
  */
 sValue6 => sValue6 === 'verified' || sValue6 === 'cited'))
         return { kind: 'cited', symbol: '◇', label: fnTr("Parent links have sources, but are not all verified") };
-    return { kind: 'unverified', symbol: '?', label: fnTr("Parent link is unverified") };
+    return { kind: 'unverified', symbol: '?', label: fnTr("At least one entered parent link is unverified") };
 }
 //*****************************************************************************
 /**
@@ -3932,6 +4294,63 @@ function svgLink(sPath3, sKind, sLabel, oExtra = '') {
     return fnHtml `<g class="hc-familytree-link ${sKind} ${oExtra}"><path class="hc-familytree-link-line" d="${sPath3}"/><path class="hc-familytree-link-hit" d="${sPath3
     }" tabindex="0" role="img" aria-label="${fnEsc(sLabel)}"><title>${fnEsc(sLabel)}</title></path></g>`;
 }
+/** Rozloží ortogonální SVG trasu na úseky. @param {string} sPath Cesta M/H/V. @returns {Array} Úseky s původním směrem a místy úprav. */
+function relationshipSegments(sPath){
+ const aTokens=sPath.trim().split(/\s+/),aSegments=[];let nX=0,nY=0,bMove=true;
+ for(let nI=0;nI<aTokens.length;){
+  const sCmd=aTokens[nI++];if(sCmd==='M'){nX=Number(aTokens[nI++]);nY=Number(aTokens[nI++]);bMove=true;continue;}
+  if(sCmd!=='H'&&sCmd!=='V')return [];
+  const nEnd=Number(aTokens[nI++]),bH=sCmd==='H',nStart=bH?nX:nY;
+  if(nEnd!==nStart){aSegments.push({bH,bMove,nFixed:bH?nY:nX,nStart,nEnd,nLo:Math.min(nStart,nEnd),nHi:Math.max(nStart,nEnd),aCuts:[]});bMove=false;}
+  if(bH)nX=nEnd;else nY=nEnd;
+ }
+ return aSegments;
+}
+/** Vykreslí upravený úsek. @param {object} oSeg Úsek. @returns {string} SVG cesta s mezerami nebo obloučky. */
+function relationshipSegmentPath(oSeg){
+ const {bH,nFixed,nStart,nEnd}=oSeg,nDir=nEnd>=nStart?1:-1;
+ /** Převede souřadnici na bod. @param {number} nPos Poloha. @returns {string} SVG bod. */
+ const fnPoint=nPos=>bH?`${nPos} ${nFixed}`:`${nFixed} ${nPos}`;
+ const aCuts=oSeg.aCuts.sort(/** Seřadí úpravy po směru. @param {object} oA První. @param {object} oB Druhá. @returns {number} Rozdíl. */ (oA,oB)=>nDir*(oA.nPos-oB.nPos));
+ let sPath=oSeg.bMove?`M ${fnPoint(nStart)}`:'';
+ for(const {nPos,nRadius,bArc} of aCuts){
+  const nA=nPos-nDir*nRadius,nB=nPos+nDir*nRadius;
+  sPath+=` L ${fnPoint(nA)}`+(bArc?` A ${nRadius} ${nRadius} 0 0 ${nDir>0?1:0} ${fnPoint(nB)}`:` M ${fnPoint(nB)}`);
+ }
+ return sPath+` L ${fnPoint(nEnd)}`;
+}
+/** Upraví pouze vnitřní ortogonální křížení nezávislých tras. @param {Array} aLinks Trasy s identitou rodiny. @param {string} sMode Režim. @returns {Array<string>} Hotové SVG cesty ve stejném pořadí. */
+function relationshipCrossPaths(aLinks,sMode,aNodes=[]){
+ if(sMode!=='gap'&&sMode!=='arc')return aLinks.map(/** Vrátí cestu. @param {object} oLink Trasa. @returns {string} Cesta. */ oLink=>oLink.sPath);
+ const aHorizontal=[],aVertical=[],aRoutes=aLinks.map(/** Rozloží trasu. @param {object} oLink Trasa. @param {number} nI Index. @returns {Array} Úseky. */ (oLink,nI)=>{
+  const aSegs=relationshipSegments(oLink.sPath);for(const oSeg of aSegs){oSeg.sGroup=oLink.sGroup;oSeg.nLink=nI;(oSeg.bH?aHorizontal:aVertical).push(oSeg);}return aSegs;
+ });
+ aVertical.sort(/** Seřadí svislice. @param {object} oA První. @param {object} oB Druhá. @returns {number} Rozdíl. */ (oA,oB)=>oA.nFixed-oB.nFixed);
+ /** Najde první svislici napravo od X. @param {number} nX X. @returns {number} Index. */
+ const fnLower=nX=>{let nLo=0,nHi=aVertical.length;while(nLo<nHi){const nMid=(nLo+nHi)>>1;if(aVertical[nMid].nFixed<nX)nLo=nMid+1;else nHi=nMid;}return nLo;};
+ /** Prověří prostor bez překrytí již přidané úpravy. @param {object} oSeg Úsek. @param {number} nPos Poloha. @param {number} nRadius Poloměr. @returns {boolean} Volné místo. */
+ const fnFits=(oSeg,nPos,nRadius)=>nPos-nRadius>oSeg.nLo+1&&nPos+nRadius<oSeg.nHi-1&&!oSeg.aCuts.some(/** Ověří kolizi úprav. @param {object} oCut Úprava. @returns {boolean} Kolize. */ oCut=>Math.abs(oCut.nPos-nPos)<oCut.nRadius+nRadius+2);
+ const oJunctions=new Map();for(const oNode of aNodes){if(!oJunctions.has(oNode.sGroup))oJunctions.set(oNode.sGroup,[]);oJunctions.get(oNode.sGroup).push(oNode);}
+ /** Chrání skutečné odbočky na průběžné větvi. @param {object} oSeg Úsek. @param {number} nPos Poloha. @param {number} nRadius Poloměr. @returns {boolean} Bezpečné místo. */
+ const fnSafe=(oSeg,nPos,nRadius)=>fnFits(oSeg,nPos,nRadius)&&!(oJunctions.get(oSeg.sGroup)||[]).some(/** Zjistí blízkost skutečné odbočky. @param {object} oNode Uzlový bod. @returns {boolean} Kolize. */ oNode=>Math.abs((oSeg.bH?oNode.nY:oNode.nX)-oSeg.nFixed)<1&&Math.abs((oSeg.bH?oNode.nX:oNode.nY)-nPos)<nRadius+5);
+ const nR=6;
+ for(const oH of aHorizontal){
+  for(let nI=fnLower(oH.nLo+nR+1);nI<aVertical.length&&aVertical[nI].nFixed<oH.nHi-nR-1;nI++){
+   const oV=aVertical[nI],nX=oV.nFixed,nY=oH.nFixed;
+   if(oH.sGroup===oV.sGroup||nY<=oV.nLo+1||nY>=oV.nHi-1)continue;
+   // Oblouk je skutečný SVG oblouk; pod jeho vrcholem se odstraní jen několik pixelů svislice, aby nevzniklo další falešné spojení.
+   if(sMode==='arc'){
+    if(fnSafe(oH,nX,nR)&&fnSafe(oV,nY-nR,2.4)){
+     oH.aCuts.push({nPos:nX,nRadius:nR,bArc:true});oV.aCuts.push({nPos:nY-nR,nRadius:2.4,bArc:false});
+    }else if(fnSafe(oV,nY,nR)&&fnSafe(oH,nX+nR,2.4)){
+     oV.aCuts.push({nPos:nY,nRadius:nR,bArc:true});oH.aCuts.push({nPos:nX+nR,nRadius:2.4,bArc:false});
+    }
+   }else if(fnSafe(oH,nX,nR))oH.aCuts.push({nPos:nX,nRadius:nR,bArc:false});
+   else if(fnSafe(oV,nY,nR))oV.aCuts.push({nPos:nY,nRadius:nR,bArc:false});
+  }
+ }
+ return aRoutes.map(/** Zachová původní trasu, pokud se nezměnila. @param {Array} aSegs Úseky. @param {number} nI Index. @returns {string} Cesta. */ (aSegs,nI)=>aSegs.some(/** Ověří úpravy. @param {object} oSeg Úsek. @returns {boolean} Má úpravu. */ oSeg=>oSeg.aCuts.length)?aSegs.map(relationshipSegmentPath).join(' '):aLinks[nI].sPath);
+}
 //*****************************************************************************
 /**
  * @brief Vytvoří SVG spojnice rodin z aktuálních pozic karet. Přímé sourozenecké úseky jsou odlišeny od rodičovských větví.
@@ -3960,7 +4379,7 @@ function familyConnections(aPoints) {
  * @param {unknown} oB4 Hodnota oB4 předaná callbacku.
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
-(oA4, oB4) => oA4 - oB4), sKey4 = aParents2.join('|');
+(oA4, oB4) => oA4 - oB4), sKey4 = aParents2.join('|')+';'+aParents2.filter(/** Určí zpochybněné rodiče. @param {number} nId ID. @returns {boolean} Stav. */ nId=>oParentRows.get(nId)?.research_status==='challenged').join('|');
         if (!oFamilies.has(sKey4))
             oFamilies.set(sKey4, { parents: aParents2, children: [], relations: new Map() });
         const oFamily = oFamilies.get(sKey4);
@@ -4071,115 +4490,68 @@ oOther => oRoute.lo <= oOther.hi + 28 && oRoute.hi >= oOther.lo - 28))
  */
 (oRoute3, nIndex3) => oRoute3.parentOffsets.set(sId6, (nIndex3 - (oUses.length - 1) / 2) * 18));
     }
-    let sMarkup = '';
-    for (const { family: oFamily3, children: aChildren2, parents: aParents4, lane: nLane, parentOffsets: oParentOffsets } of aRoutes) {
-        const sParentNames = oFamily3.parents.map(relationshipLabel).join(' + ');
-        const sChildNames = oFamily3.children.map(relationshipLabel).join(', ');
-        const bChildrenAbove = Math.max(...aChildren2.map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oP5 Hodnota oP5 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-oP5 => oP5.cy)) < Math.min(...aParents4.map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oP6 Hodnota oP6 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-oP6 => oP6.cy));
-        const nRailOffset = nLane * 18;
-        const nChildY = bChildrenAbove ? Math.max(...aChildren2.map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oP7 Hodnota oP7 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-oP7 => oP7.bottom)) + 28 + nRailOffset : Math.min(...aChildren2.map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oP8 Hodnota oP8 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-oP8 => oP8.top)) - 28 - nRailOffset;
-        const nParentY = bChildrenAbove ? Math.min(...aParents4.map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oP9 Hodnota oP9 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-oP9 => oP9.top)) - 28 - nRailOffset : Math.max(...aParents4.map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oP10 Hodnota oP10 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-oP10 => oP10.bottom)) + 28 + nRailOffset;
-        const nChildCenter = (aChildren2[0].cx + aChildren2.at(-1).cx) / 2;
-        const aParentAnchors = oFamily3.parents.map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {string} sId7 Hodnota sId7 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-sId7 => aPoints.get(String(sId7)).cx + (oParentOffsets.get(sId7) || 0)).sort(/** @h05-inline
- * @brief Porovná dvě položky pro určení jejich pořadí.
- * @param {unknown} oA9 Hodnota oA9 předaná callbacku.
- * @param {unknown} oB9 Hodnota oB9 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-(oA9, oB9) => oA9 - oB9);
-        const nParentCenter = (aParentAnchors[0] + aParentAnchors.at(-1)) / 2;
-        // Přímé sourozenecké úseky mají vlastní barvu; společný svislý úsek zůstává rodičovskou větví.
-        const bAlignedSiblings = aChildren2.length > 1 && aChildren2.every(/** @h05-inline
- * @brief Ověří podmínku pro jednotlivý prvek kontrolované kolekce.
- * @param {unknown} oP11 Hodnota oP11 předaná callbacku.
- * @returns {boolean} Výsledná hodnota nebo dokončení callbacku.
- */
-oP11 => Math.abs(oP11.cy - aChildren2[0].cy) < 1) &&
-            aChildren2.slice(1).every(/** @h05-inline
- * @brief Ověří podmínku pro jednotlivý prvek kontrolované kolekce.
- * @param {unknown} oP12 Hodnota oP12 předaná callbacku.
- * @param {number} nIndex4 Hodnota nIndex4 předaná callbacku.
- * @returns {boolean} Výsledná hodnota nebo dokončení callbacku.
- */
-(oP12, nIndex4) => oP12.left > aChildren2[nIndex4].right);
-        const nGapIndex = Math.floor((aChildren2.length - 1) / 2);
-        const nBranchX = bAlignedSiblings ? (aChildren2[nGapIndex].right + aChildren2[nGapIndex + 1].left) / 2 : nChildCenter;
-        const sSiblingSegments = bAlignedSiblings ?
-            aChildren2.slice(1).map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oP13 Hodnota oP13 předaná callbacku.
- * @param {number} nIndex5 Hodnota nIndex5 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-(oP13, nIndex5) => `M ${aChildren2[nIndex5].right} ${oP13.cy} H ${oP13.left}`).join(' ') : '';
-        const sChildSegments = bAlignedSiblings ? `M ${nBranchX} ${aChildren2[0].cy} V ${nChildY}` :
-            aChildren2.map(/** @h05-inline
- * @brief Převede prvek kolekce na hodnotu pro vykreslení či další zpracování.
- * @param {unknown} oP14 Hodnota oP14 předaná callbacku.
- * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
- */
-oP14 => `M ${oP14.cx} ${bChildrenAbove ? oP14.bottom : oP14.top} V ${nChildY}`).join(' ') +
-                (aChildren2.length > 1 ? ` M ${aChildren2[0].cx} ${nChildY} H ${aChildren2.at(-1).cx}` : '');
-        if(sSiblingSegments)sMarkup += svgLink(sSiblingSegments, 'siblings', `${fnTr("Siblings")}: ${sChildNames}. ${fnTr("Shared parents")}: ${sParentNames}`);
-        sMarkup += svgLink(sChildSegments, 'branch', aChildren2.length > 1 ? `${fnTr("Siblings")}: ${sChildNames}. ${fnTr("Shared parents")}: ${sParentNames}` :
-            `${fnTr("Child")}: ${sChildNames}. ${fnTr("Parents")}: ${sParentNames}`);
-        const bAligned = Math.abs(nBranchX - nParentCenter) < 1;
-        sMarkup += svgLink(`M ${nBranchX} ${nChildY} V ${nParentY}${bAligned ? '' : ` H ${nParentCenter}`}`, 'branch', `${fnTr("Parent-child branch")}: ${sParentNames} → ${sChildNames}`);
-        for (const sId8 of oFamily3.parents) {
-            const oPoint5 = aPoints.get(String(sId8));
-            const oUncertain = oFamily3.children.some(/** @h05-inline
- * @brief Ověří, zda prvek kolekce vyhovuje požadované podmínce.
- * @param {unknown} oChild2 Hodnota oChild2 předaná callbacku.
- * @returns {boolean} Výsledná hodnota nebo dokončení callbacku.
- */
-oChild2 => oFamily3.relations.get(sId8 + '|' + oChild2)?.research_status === 'challenged');
-            const oAnchorX = oPoint5.cx + (oParentOffsets.get(sId8) || 0);
-            const sParentPath = `M ${nParentCenter} ${nParentY} H ${oAnchorX} V ${bChildrenAbove ? oPoint5.top : oPoint5.bottom}`;
-            const sLabel2 = `${fnTr("Parent")}: ${relationshipLabel(sId8)} → ${sChildNames}${oUncertain ? ' · ' + fnTr("challenged link") : ''}`;
-            sMarkup += svgLink(sParentPath, 'parent', sLabel2, oUncertain ? 'challenged' : '');
+    const aLinks=[],aNodes=[];
+    /** Přidá trasu se sémantickým identifikátorem rodiny. @param {string} sPath SVG cesta. @param {string} sKind Typ. @param {string} sLabel Popis. @param {string} sGroup Rodina. @param {string} sExtra Stav. @returns {void} Záznam trasy. */
+    const fnAdd=(sPath,sKind,sLabel,sGroup,sExtra='')=>aLinks.push({sPath,sKind,sLabel,sGroup,sExtra});
+    for (const [nRoute,oRoute] of aRoutes.entries()) {
+        const {family:oFamily,children:aChildren,parents:aParents,lane:nLane,parentOffsets:oOffsets}=oRoute,sGroup='family-'+nRoute;
+        const sParentNames=oFamily.parents.map(relationshipLabel).join(' + '),sChildNames=oFamily.children.map(relationshipLabel).join(', '),sLabel=`${fnTr('Parent-child branch')}: ${sParentNames} → ${sChildNames}`;
+        const bAbove=Math.max(...aChildren.map(/** Vrátí střed. @param {object} oP Karta. @returns {number} Y. */ oP=>oP.cy))<Math.min(...aParents.map(/** Vrátí střed. @param {object} oP Karta. @returns {number} Y. */ oP=>oP.cy));
+        const nDir=bAbove?-1:1;
+        const nParentEdge=bAbove?Math.min(...aParents.map(/** Vrátí horní hranu. @param {object} oP Karta. @returns {number} Y. */ oP=>oP.top)):Math.max(...aParents.map(/** Vrátí dolní hranu. @param {object} oP Karta. @returns {number} Y. */ oP=>oP.bottom));
+        const nChildEdge=bAbove?Math.max(...aChildren.map(/** Vrátí dolní hranu. @param {object} oP Karta. @returns {number} Y. */ oP=>oP.bottom)):Math.min(...aChildren.map(/** Vrátí horní hranu. @param {object} oP Karta. @returns {number} Y. */ oP=>oP.top));
+        const nGap=(nChildEdge-nParentEdge)*nDir;
+        // Při ručním přesunu do stejné řady raději samostatné skutečné vazby, nikoli převrácená společná větev.
+        if(nGap<12){
+          for(const nChild of oFamily.children)for(const nParent of oFamily.parents){
+           const bChallenged=oFamily.relations.get(nParent+'|'+nChild)?.research_status==='challenged';
+           fnAdd(connectionPath(aPoints.get(String(nParent)),aPoints.get(String(nChild)),'parent'),'parent',`${fnTr('Parent')}: ${relationshipLabel(nParent)} → ${relationshipLabel(nChild)}${bChallenged?' · '+fnTr('challenged link'):''}`,sGroup,bChallenged?'challenged':'');
+          }
+          continue;
+        }
+        const nInset=Math.min(28+nLane*9,nGap*.42),nParentY=nParentEdge+nDir*nInset,nChildY=nChildEdge-nDir*nInset;
+        const aAnchors=oFamily.parents.map(/** Vrátí bezpečnou kotvu rodiče. @param {number} nId ID. @returns {number} X. */ nId=>{const oP=aPoints.get(String(nId));return Math.max(oP.left+5,Math.min(oP.right-5,oP.cx+(oOffsets.get(nId)||0)));}).sort(/** Seřadí souřadnice. @param {number} nA X. @param {number} nB X. @returns {number} Rozdíl. */ (nA,nB)=>nA-nB);
+        const nParentX=(aAnchors[0]+aAnchors.at(-1))/2,nChildX=(aChildren[0].cx+aChildren.at(-1).cx)/2;
+        // Samostatná rodičovská ramena zachovávají stav konkrétního rodiče; každé dítě má vlastní vstup.
+        for(const nParent of oFamily.parents){
+          const oP=aPoints.get(String(nParent)),nAnchor=Math.max(oP.left+5,Math.min(oP.right-5,oP.cx+(oOffsets.get(nParent)||0))),bChallenged=oFamily.children.some(/** Ověří stav vazby. @param {number} nChild ID. @returns {boolean} Zpochybněná. */ nChild=>oFamily.relations.get(nParent+'|'+nChild)?.research_status==='challenged');
+          fnAdd(`M ${nAnchor} ${bAbove?oP.top:oP.bottom} V ${nParentY}${nAnchor===nParentX?'':` H ${nParentX}`}`,'parent',`${fnTr('Parent')}: ${relationshipLabel(nParent)} → ${sChildNames}${bChallenged?' · '+fnTr('challenged link'):''}`,sGroup,bChallenged?'challenged':'');
+        }
+        const nMidY=(nParentY+nChildY)/2;
+        fnAdd(`M ${nParentX} ${nParentY}${nParentX===nChildX?` V ${nChildY}`:` V ${nMidY} H ${nChildX} V ${nChildY}`}`,'branch',sLabel,sGroup);
+        if(aChildren.length>1)fnAdd(`M ${aChildren[0].cx} ${nChildY} H ${aChildren.at(-1).cx}`,'branch',sLabel,sGroup);
+        for(const nChild of oFamily.children){const oChild=aPoints.get(String(nChild));fnAdd(`M ${oChild.cx} ${nChildY} V ${bAbove?oChild.bottom:oChild.top}`,'branch',`${fnTr('Parents')}: ${sParentNames} → ${relationshipLabel(nChild)}`,sGroup);}
+        // Uzly se odvozují pouze z explicitní topologie této rodiny; žádné tečky z geometrického křížení.
+        if(aAnchors.length>1&&aAnchors[0]<nParentX&&nParentX<aAnchors.at(-1))aNodes.push({nX:nParentX,nY:nParentY,sKind:'branch',sGroup});
+        if(aChildren.length>1){
+          if(aChildren[0].cx<nChildX&&nChildX<aChildren.at(-1).cx)aNodes.push({nX:nChildX,nY:nChildY,sKind:'branch',sGroup});
+          for(const oChild of aChildren.slice(1,-1))aNodes.push({nX:oChild.cx,nY:nChildY,sKind:'branch',sGroup});
         }
     }
-    for (const oRelation6 of aPartners) {
-        const oA10 = aPoints.get(String(oRelation6.person1_id)), oB10 = aPoints.get(String(oRelation6.person2_id));
-        sMarkup += svgLink(connectionPath(oA10, oB10, 'partner'), 'partner', `${fnTr("Partnership")}: ${relationshipLabel(+oRelation6.person1_id)} ↔ ${relationshipLabel(+oRelation6.person2_id)}`);
+    // Sourozenecké vazby jen mezi skutečně sousedícími kartami a při alespoň jednom společném nezpochybněném rodiči.
+    const aVisible=[...aPoints.entries()].sort(/** Seřadí karty podle X. @param {Array} aA První. @param {Array} aB Druhá. @returns {number} Rozdíl. */ (aA,aB)=>aA[1].left-aB[1].left);
+    for(let nI=0;nI<aVisible.length;nI++){
+      const [sLeftId,oLeft]=aVisible[nI],oLeftParents=oByChild.get(Number(sLeftId));if(!oLeftParents)continue;
+      for(let nJ=nI+1;nJ<aVisible.length;nJ++){
+        const [sRightId,oRight]=aVisible[nJ];if(oRight.bottom<=oLeft.cy||oRight.top>=oLeft.cy)continue;
+        if(oRight.left<oLeft.right)break;
+        if(Math.abs(oRight.cy-oLeft.cy)<1){
+          const oRightParents=oByChild.get(Number(sRightId)),aShared=[...oLeftParents.keys()].filter(/** Ověří společného rodiče bez zpochybnění. @param {number} nId ID. @returns {boolean} Shoda. */ nId=>oRightParents?.has(nId)&&oLeftParents.get(nId)?.research_status!=='challenged'&&oRightParents.get(nId)?.research_status!=='challenged');
+          if(aShared.length)fnAdd(`M ${oLeft.right} ${oLeft.cy} H ${oRight.left}`,'siblings',`${fnTr('Siblings')}: ${relationshipLabel(Number(sLeftId))}, ${relationshipLabel(Number(sRightId))}. ${fnTr('Shared parents')}: ${aShared.map(relationshipLabel).join(', ')}`,'siblings-'+sLeftId+'-'+sRightId);
+        }
+        break;
+      }
+    }
+    for(const oRelation of aPartners)fnAdd(connectionPath(aPoints.get(String(oRelation.person1_id)),aPoints.get(String(oRelation.person2_id)),'partner'),'partner',`${fnTr('Partnership')}: ${relationshipLabel(+oRelation.person1_id)} ↔ ${relationshipLabel(+oRelation.person2_id)}`,'partner-'+oRelation.person1_id+'-'+oRelation.person2_id);
+    const sMode=typeof oTreePrefs==='undefined'?'classic':oTreePrefs.relationshipCrossing;
+    const aPaths=relationshipCrossPaths(aLinks,sMode,aNodes);
+    let sMarkup=aLinks.map(/** Vytvoří SVG trasy. @param {object} oLink Trasa. @param {number} nI Index. @returns {string} SVG. */ (oLink,nI)=>svgLink(aPaths[nI],oLink.sKind,oLink.sLabel,oLink.sExtra)).join('');
+    if(sMode==='dot'){
+      const oSeen=new Set();for(const {nX,nY,sKind} of aNodes){const sKey=nX+'|'+nY;if(oSeen.has(sKey))continue;oSeen.add(sKey);sMarkup+=`<circle class="hc-familytree-link-node" data-ft-link-kind="${sKind}" cx="${nX}" cy="${nY}" r="3.8"/>`;}
     }
     return sMarkup;
 }
+
 let nConnectionFrame=0;
 const oConnectionObserver=typeof ResizeObserver==='function'?new ResizeObserver(/** @h05-inline
  * @brief Provede vloženou callback operaci ve zpracovávaném rodokmenu.
@@ -4252,7 +4624,41 @@ oP16 => oP16.bottom + 24)));
     hSvg.setAttribute('height', nH);
     hSvg.style.width = nW + 'px';
     hSvg.style.height = nH + 'px';
-    hSvg.innerHTML = familyConnections(aPoints2);
+    hSvg.innerHTML = familyConnections(aPoints2)+parentVerificationMarks(aPoints2);
+}
+/** Vykreslí samostatnou značku každé ověřené rodičovské vazby u vstupu do karty dítěte.
+ * Společná větev sama nedostává značku: mohla by označit i neověřeného rodiče.
+ * @param {Map} aPoints Souřadnice karet. @returns {string} SVG značky s popisem konkrétní vazby.
+ */
+function parentVerificationMarks(aPoints){
+ const oCandidates=new Set();for(const oRow of oState.research||[])if(['parent_verification','partner_verification','relationships'].includes(oRow.entity_type))oCandidates.add(Number(oRow.native_id));
+ if(!oCandidates.size)return '';
+ const oByChild=new Map();let sMarkup='';
+ for(const oRelation of oState.relationships){
+  if(oRelation.type==='partner'&&oCandidates.has(Number(oRelation.id))){
+   const oFirst=aPoints.get(String(oRelation.person1_id)),oSecond=aPoints.get(String(oRelation.person2_id)),sKind=parentVerificationKind(Number(oRelation.id));
+   if(!oFirst||!oSecond||!sKind)continue;
+   // CZ: Hvězdička u nejdelšího úseku partnerské spojnice, mimo samotnou čáru.
+   const aSegments=relationshipSegments(connectionPath(oFirst,oSecond,'partner'));
+   let oLongest=null;for(const oSegment of aSegments)if(!oLongest||oSegment.nHi-oSegment.nLo>oLongest.nHi-oLongest.nLo)oLongest=oSegment;
+   if(!oLongest)continue;
+   const nMid=(oLongest.nLo+oLongest.nHi)/2,nX=oLongest.bH?nMid:oLongest.nFixed+10,nY=oLongest.bH?oLongest.nFixed-10:nMid;
+   const sLabel=relationshipLabel(oRelation.person1_id)+' ↔ '+relationshipLabel(oRelation.person2_id)+' · '+verificationKindLabel(sKind);
+   sMarkup+=`<g class="hc-ft-link-verification ${sKind}" data-ft-verification-kind="${sKind}" data-ft-verification-id="${Number(oRelation.id)}" role="img" aria-label="${fnEsc(sLabel)}"><title>${fnEsc(sLabel)}</title><text x="${nX}" y="${nY}" text-anchor="middle" dominant-baseline="central">★</text></g>`;
+   continue;
+  }
+  if(oRelation.type!=='parent'||!oCandidates.has(Number(oRelation.id)))continue;
+  const oChild=aPoints.get(String(oRelation.person2_id)),oParent=aPoints.get(String(oRelation.person1_id));if(!oChild||!oParent)continue;
+  const sKind=parentVerificationKind(Number(oRelation.id));if(!sKind)continue;
+  const bAbove=oParent.cy<oChild.cy,sKey=String(oRelation.person2_id)+'|'+String(bAbove);
+  if(!oByChild.has(sKey))oByChild.set(sKey,[]);oByChild.get(sKey).push({oRelation,oChild,bAbove,sKind});
+ }
+ for(const aMarks of oByChild.values())for(const [nI,{oRelation,oChild,bAbove,sKind}] of aMarks.entries()){
+  const nX=oChild.cx+12+(nI-(aMarks.length-1)/2)*17,nY=bAbove?oChild.top-10:oChild.bottom+10;
+  const sLabel=relationshipLabel(oRelation.person1_id)+' → '+relationshipLabel(oRelation.person2_id)+' · '+verificationKindLabel(sKind);
+  sMarkup+=`<g class="hc-ft-link-verification ${sKind}" data-ft-verification-kind="${sKind}" data-ft-verification-id="${Number(oRelation.id)}" role="img" aria-label="${fnEsc(sLabel)}"><title>${fnEsc(sLabel)}</title><text x="${nX}" y="${nY}" text-anchor="middle" dominant-baseline="central">★</text></g>`;
+ }
+ return sMarkup;
 }
 // Partner groups share a generation. A sibling group is kept together within it.
 // These positions only affect the view; no genealogy or saved offsets are changed.
@@ -5511,12 +5917,12 @@ function renderRadialDetails(oPerson){
   `<button type="button" id="hc-ft-open-classic">🌳 ${fnEsc(fnTr('Classic tree'))}</button>`+
   `<button type="button" id="hc-ft-open-circle">◎ ${fnEsc(fnTr('Circular ancestors'))}</button>`+
   `<button type="button" id="hc-ft-open-journal">📖 ${fnEsc(fnTr('Research journal'))}</button>`+
-  `<button type="button" id="hc-ft-person-home">⌂ ${fnEsc(fnTr('Return to starting person'))}</button></div></div>`;
+  `<button type="button" id="hc-ft-person-home">⌂ ${fnEsc(fnTr('Return to starting person'))}</button><button type="button" data-ft-guide-shortcut ${oTreePrefs.showGuideShortcuts===false?'hidden':''}>📖 ${fnEsc(fnTr('User guide'))}</button></div></div>`;
  fnValue('hc-familytree-radial-open-person').onclick=()=>personDetail(nId);
  fnValue('hc-ft-open-classic').onclick=()=>{void setRadialView(false)};
  fnValue('hc-ft-open-circle').onclick=()=>{void setRadialView(true,nId)};
  fnValue('hc-ft-open-journal').onclick=()=>{void openResearchJournal('archive',nId)};
- fnValue('hc-ft-person-home').onclick=homeTreeView;
+ fnValue('hc-ft-person-home').onclick=homeTreeView;hPanel.querySelector('[data-ft-guide-shortcut]').onclick=openUserGuide;
  hPanel.querySelectorAll('[data-ft-relative]').forEach(/** @h05-inline
   * @brief Přejde z profilu na příbuzného v témže rodokmenu.
   * @param {HTMLElement} hButton Tlačítko přístupného příbuzného.
@@ -6929,7 +7335,7 @@ hTreeCanvas.addEventListener('keydown',oEvent=>{
  * @returns {void} Bezpečný návrat bez změny genealogických dat.
  */
 function onPersonEscape(oEvent){
- if(oEvent.key!=='Escape'||!bPersonScreen||oDialogController||!oState)return;
+ if(oEvent.key!=='Escape'||!bPersonScreen||oDialogController||oGuideController||!oState)return;
  if(oSidebar.classList.contains('is-open'))return;
  if(!fnValue('hc-familytree-sidebar-menu').hidden||!fnValue('hc-familytree-tree-menu').hidden)return;
  if(!fnValue('hc-familytree-mobile-tool-panel')?.hidden)return;
@@ -6958,7 +7364,7 @@ oRoot.addEventListener('keydown',/** @h05-inline
  * @param {unknown} oE20 Hodnota oE20 předaná callbacku.
  * @returns {void} Výsledná hodnota nebo dokončení callbacku.
  */
-oE20=>{if(oE20.key==='Escape'&&oSelectedIds.size){oSelectedIds.clear();updateSelectionUI()}});
+oE20=>{if(oE20.key==='Escape'&&!oGuideController&&oSelectedIds.size){oSelectedIds.clear();updateSelectionUI()}});
 //*****************************************************************************
 /**
  * @brief Zpracuje row v uživatelském rozhraní FamilyTree.
@@ -7871,7 +8277,7 @@ oR55=>fnHtml`<div class="hc-familytree-row"><span>${oR55.type==='parent'?(+oR55.
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
 ()=>{const nX21=byId(+oR55.person1_id===nId27?oR55.person2_id:oR55.person1_id);return nX21?(nX21.given_name+' '+nX21.surname):''})())}</b><small>${docsFor('relation',oR55.id).length} ${fnTr("documents")
-    }</small></span>${oR55.type==='parent'?`<button type="button" data-parent-review-id="${Number(oR55.id)}" title="${fnEsc(fnTr('Parent link verification'))}">${fnEsc(parentLinkStatusLabel(Number(oR55.id)))}</button>`:''}${oState.canEdit?fnHtml`<button data-del-rel="${oR55.id}">×</button>`:''}</div>`).join('')||fnLoc("<p>No relationships yet.</p>")}${
+    }</small></span>${['parent','partner'].includes(oR55.type)?`<button type="button" data-parent-review-id="${Number(oR55.id)}" title="${fnEsc(fnTr(oR55.type==='partner'?'Partnership verification':'Parent link verification'))}">${parentLinkStatusMarkup(Number(oR55.id))}</button>`:''}${oState.canEdit?fnHtml`<button data-del-rel="${oR55.id}">×</button>`:''}</div>`).join('')||fnLoc("<p>No relationships yet.</p>")}${
     `<h4>${fnEsc(fnTr('Siblings'))}</h4>`+
     (aSiblings.length?aSiblings.map(/** @h05-inline
      * @brief Vytvoří odkaz na sourozence ze stejných rodičovských vazeb.
@@ -10150,14 +10556,14 @@ function openSettingsDialog(){openModal(fnTr("Application settings"),
     }</button><button type="button" role="tab" aria-selected="false" data-settings-tab="trees">${fnTr("Tree list and startup")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="attachments">${fnTr("Attachments")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="touch">${fnTr("Mobile and touch")
     }</button><button type="button" role="tab" aria-selected="false" data-settings-tab="about">${fnTr("About")
     }</button></div><section class="hc-familytree-settings-panel active" data-settings-panel="display"><div class="hc-familytree-settings-card"><h3>${fnTr("Tree appearance")
-    }</h3><label class="hc-familytree-touch-option"><input id="hc-familytree-evidence-toggle" type="checkbox" ${bShowEvidenceBadges?'checked':''}> ${
+    }</h3><label class="hc-familytree-touch-option"><input id="hc-ft-guide-toggle" type="checkbox" ${oTreePrefs.showGuideShortcuts!==false?'checked':''}> ${fnTr('Open the full user guide in windows')}</label><p class="hc-familytree-hint">${fnTr('The global menu always offers the guide. Closing the guide returns to the original window without discarding unsaved changes.')}</p><label class="hc-familytree-touch-option"><input id="hc-familytree-evidence-toggle" type="checkbox" ${bShowEvidenceBadges?'checked':''}> ${
     fnTr("Show parent-link verification badges by names")}</label><label class="hc-familytree-touch-option"><input id="hc-familytree-toolbar-summary-toggle" type="checkbox" ${
     bShowToolbarSummary?'checked':''}> ${fnTr("Show people, relationships and branches summary in the top bar")}</label><p class="hc-familytree-hint">${
     fnTr("Off by default. Counts appear in the toolbar instead of on the family tree canvas.")
     }</p><label class="hc-familytree-touch-option"><input id="hc-familytree-legend-drag-toggle" type="checkbox" ${bAllowLegendDrag?'checked':''}> ${
     fnTr("Allow moving the legend anywhere in the workspace")}</label><p class="hc-familytree-hint">${
     fnTr("The legend can also be placed in unused sidebar or toolbar space. Its position is saved in this browser.")}</p><button id="hc-familytree-legend-reset" type="button">${
-    fnTr("Reset legend position")}</button></div>${relationshipColorsPanel(oTreePrefs.relationshipColors)}<div class="hc-familytree-settings-card"><h3>${fnTr('Family navigation and person view')}</h3>
+    fnTr("Reset legend position")}</button></div>${relationshipColorsPanel(oTreePrefs.relationshipColors)}${verificationColorsPanel()}<div class="hc-familytree-settings-card"><h3>${fnTr('Family navigation and person view')}</h3>
  <label>${fnTr('Default navigation')}<select id="hc-ft-default-navigation">
  <option value="classic" ${oTreePrefs.viewMode==='radial'?'':'selected'}>${fnTr('Classic tree')}</option>
  <option value="radial" ${oTreePrefs.viewMode==='radial'?'selected':''}>${fnTr('Circular ancestors')}</option></select></label>
@@ -10247,7 +10653,7 @@ for(const [sControlId,sProperty] of [['hc-ft-radial-sectors','radialSectors'],['
  };
 }
 
-bindRelationshipColors(fnValue('hc-ft-relationship-colors'));
+bindRelationshipColors(fnValue('hc-ft-relationship-colors'));bindVerificationColors(fnValue('hc-ft-verification-colors'));
 const hLegacyReview=fnValue('hc-ft-open-legacy-review');
  if(hLegacyReview)hLegacyReview.onclick=()=>showLegacyApprovalDialog();
 const hOrderSetting=fnValue('hc-familytree-order-setting');
@@ -10276,7 +10682,7 @@ oBtn3=>{const bActive4=oBtn3.dataset.settingsTab===sName8;
  * @returns {void} Výsledná hodnota nebo dokončení callbacku.
  */
 hPanel=>{
-    const bActive5=hPanel.dataset.settingsPanel===sName8;hPanel.hidden=!bActive5;hPanel.classList.toggle('active',bActive5)})};fnValue('hc-familytree-touch-drag').onchange=/** @h05-inline
+    const bActive5=hPanel.dataset.settingsPanel===sName8;hPanel.hidden=!bActive5;hPanel.classList.toggle('active',bActive5)})};fnValue('hc-ft-guide-toggle').onchange=/** @h05-inline @brief Uloží viditelnost zkratek příručky. @returns {void} */()=>{void saveGuideShortcuts(fnValue('hc-ft-guide-toggle'));};fnValue('hc-familytree-touch-drag').onchange=/** @h05-inline
  * @brief Zpracuje událost přiřazenou příslušnému ovládacímu prvku.
  * @param {unknown} oE30 Hodnota oE30 předaná callbacku.
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
@@ -10370,7 +10776,7 @@ fnValue('hc-familytree-sidebar-more').onclick=toggleSidebarMenu;fnValue('hc-fami
  * @returns {unknown} Výsledná hodnota nebo dokončení callbacku.
  */
 async oE34=>{const sAction3=oE34.target.closest('[data-app-action]')?.dataset.appAction;
-    fnValue('hc-familytree-sidebar-menu').hidden=true;if(sAction3==='settings')openSettingsDialog();if(sAction3==='statistics')await openOwnedStatistics();if(sAction3==='import-all')showImportChoice();
+    fnValue('hc-familytree-sidebar-menu').hidden=true;if(sAction3==='settings')openSettingsDialog();if(sAction3==='help')openUserGuide();if(sAction3==='statistics')await openOwnedStatistics();if(sAction3==='import-all')showImportChoice();
     if(sAction3==='export-all')showExportChoice('all');if(sAction3==='delete-all')await deleteAllTrees()};document.addEventListener('click',/** @h05-inline
  * @brief Obslouží uživatelskou událost a aktualizuje příslušný stav.
  * @param {unknown} oE35 Hodnota oE35 předaná callbacku.
@@ -10498,9 +10904,9 @@ function populateMobileTools(){
  * @returns {boolean} Výsledek požadované operace.
  */
 oAction=>!oAction.hidden);
- /** @param {string} sTitle Titulek skupiny. @returns {HTMLElement} Vytvořená sekce. */
- function group(sTitle){const hGroup=document.createElement('section');hGroup.className='hc-familytree-mobile-tool-group';
-   const hTitle=document.createElement('h3');hTitle.textContent=sTitle;hGroup.append(hTitle);hMobileToolContents.append(hGroup);return hGroup;}
+ /** @brief Vytvoří sbalitelnou skupinu mobilních nástrojů. @param {string} sTitle Titulek. @param {boolean} bOpen Výchozí otevření. @returns {HTMLElement} Kontejner akcí. */
+ function group(sTitle,bOpen=true){const hGroup=document.createElement('details');hGroup.className='hc-familytree-mobile-tool-group';hGroup.open=bOpen;
+   const hTitle=document.createElement('summary');hTitle.textContent=sTitle;const hActions=document.createElement('div');hActions.className='hc-ft-mobile-tool-grid';hGroup.append(hTitle,hActions);hMobileToolContents.append(hGroup);return hActions;}
  /** @param {HTMLElement} hGroup Kontejner. @param {string} sLabel Text. @param {Function} fnAction Oprávněná akce. @returns {void} Vytvoří tlačítko. */
  function action(hGroup,sLabel,fnAction){const hButton=document.createElement('button');hButton.type='button';hButton.textContent=sLabel;
    hButton.addEventListener('click',/** @h05-inline
@@ -10511,7 +10917,7 @@ oAction=>!oAction.hidden);
  const hView=group(fnTr('Family tree tools'));
  for(const oAction of aActions)action(hView,(oAction.icon||'')+' '+oAction.label,oAction.onClick);
  if(oState){
-  const hTree=group(currentTreeName());
+  const hTree=group(currentTreeName(),false);
   const oCurrentTree=aTrees.find(/** @h05-inline
  * @brief Vyhledá aktivní rodokmen v seznamu oprávněných stromů.
  * @param {object} oTree Položka stromu.
@@ -10528,7 +10934,8 @@ oTree=>+oTree.id===+nCurrent)||{canEdit:!!oState.canEdit,isOwner:false};
 ()=>runTreeAction(nCurrent,sOperation));
   }
  }
- const hGlobal=group(fnTr('Application menu'));
+ const hGlobal=group(fnTr('Application menu'),false);
+ action(hGlobal,'📖 '+fnTr('User guide'),openUserGuide);
  action(hGlobal,fnTr('Settings'),/** @h05-inline
  * @brief Otevře nastavení FamilyTree.
  * @returns {void} Událost nemá návratovou hodnotu.

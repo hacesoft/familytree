@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-12 / 1.6.8 – rozšíření stávajícího API ověření; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /**
  * 2026-12-12 / 1.5.5 – nahrávání a úprava příloh deníku.
@@ -243,11 +244,11 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
  * @param int $id Identifikátor cílového záznamu.
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
-    /** @brief Načte historii ověření rodičovské vazby.
+    /** @brief Načte historii ověření rodičovské nebo partnerské vazby.
      * @param int $id ID vazby podle API. @return DataResponse Auditní záznamy.
      */
     #[NoAdminRequired] public function parentLinkHistory(int $id): DataResponse { return $this->oService->parentLinkHistory($id); }
-    /** @brief Uloží ruční ověření konkrétní rodičovské vazby.
+    /** @brief Uloží ruční ověření konkrétní rodičovské nebo partnerské vazby.
      * @param int $id ID vazby podle API. @return DataResponse Stav uložení.
      */
     #[NoAdminRequired] public function verifyParentLink(int $id): DataResponse { return $this->oService->verifyParentLink($id); }

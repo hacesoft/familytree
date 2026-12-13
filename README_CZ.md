@@ -13,12 +13,13 @@
 - **Sdílení a vlastnictví:** oprávnění uživatelů a skupin Nextcloudu včetně možnosti předat rodokmen novému vlastníkovi.
 - **Osobní nastavení:** volba úvodního rodokmenu a osoby, barvy a natočení kruhu, widget na nástěnce s posledními změnami.
 - **Pohodlné používání:** rozhraní pro počítače i mobilní zařízení a podpora více jazyků.
-
 - **Tiskové sestavy:** vektorový tisk klasického i kruhového rodokmenu, A4–A0, barevně či černobíle, PDF přes prohlížeč. Viz [návod k tisku](docs/cz/ZOBRAZENI_LISTA_LEGENDA.md#tiskové-sestavy).
 
-Rodičovské vazby lze ověřit s uvedením důvodu (rodný list, matrika, jiný dokument, osobní znalost nebo vlastní text). U osobní znalosti stačí výslovné potvrzení; u dokumentárních pramenů je nutná citace či příloha.
+Rodičovské a partnerské vazby lze posoudit samostatně pomocí existujících dokumentů, citací nebo osobního svědectví. Doložení pramenem samo o sobě neznamená ověření vztahu; důkaz je nutné výslovně posoudit. Všechny značky a druhy důkazů popisuje [uživatelská příručka](docs/cz/UZIVATELSKA_PRIRUCKA.md).
 
-Osobní barvy rodičovských, sourozeneckých, partnerských, společných a zpochybněných vazeb v nastavení zobrazení. Paleta se ukládá pro přihlášeného uživatele; platí také v legendě a barevném tisku. Výchozí barvy lze obnovit.
+Úplná příručka s vyhledáváním je součástí aplikace a funguje bez internetu, pokud je dostupný Nextcloud. Volitelné zkratky v záhlaví oken umožňují návrat k původnímu formuláři bez ztráty rozepsaných změn.
+
+Osobní barvy vazeb, alternativní styly čar pro černobílý tisk a čtyři režimy křížení (klasické, mezery, obloučky a spojovací uzly) v nastavení zobrazení. Volby se ukládají pro přihlášeného uživatele a platí i v legendě a tisku. Výchozí nastavení lze obnovit.
 
 ## Snímky obrazovky
 
@@ -35,6 +36,8 @@ Osobní barvy rodičovských, sourozeneckých, partnerských, společných a zpo
 FamilyTree nainstalujte z [katalogu aplikací Nextcloud](https://apps.nextcloud.com/apps/hc_familytree). Aplikace používá **Hacesoft Shared App Core**; podrobnosti najdete v [návodu k instalaci a požadavcích](docs/cz/01_INSTALACE.md).
 
 ## Podrobná dokumentace
+
+- [Úplná uživatelská příručka](docs/cz/UZIVATELSKA_PRIRUCKA.md) · [Přehled API aplikace](docs/cz/API.md)
 
 - [Kruhový rodokmen](docs/cz/KRUHOVY_RODOKMEN.md)
 - [Ovládání a zobrazení rodokmenu](docs/cz/ZOBRAZENI_LISTA_LEGENDA.md) · [Mobilní rozhraní](docs/cz/MOBILNI_LAYOUT.md)
@@ -59,8 +62,11 @@ V záložce Přílohy můžete nahrát více souborů (max. 48 MiB na soubor), n
 
 Přímo v dialogu Import výzkumného deníku lze ve výchozím režimu nahrávat běžné soubory jako přílohy. Pro strukturované výzkumné záznamy zvolte režim JSON. Importované přílohy jsou zpočátku bez přiřazení a lze je přiřadit v záložce Přílohy.
 
-### Ověření rodičovských vazeb
+### Ověření rodičovských a partnerských vazeb
 
-V detailu osoby v části Vztahy klikněte na tlačítko stavu vedle rodiče nebo dítěte. Ruční ověření vyžaduje zvolený důvod nebo vlastní odůvodnění a výslovné potvrzení. U osobní znalosti rodiny není nutná příloha ani citace; u ostatních důvodů je nutná příloha deníku nebo citace pramene. Ukládá se účet a datum; dřívější posouzení jsou dostupná v historii změn. Importovaná tvrzení se nepřepisují a evidované rozpory mají přednost. U dokumentárního ověření změní odebrání jediného odkazovaného dokladu bez jiné citace účinný stav na neověřený. Úplná ZIP záloha zachová posouzení i historii, samostatný JSON export deníku nikoliv.
+V detailu osoby v části Vztahy klikněte na tlačítko stavu vedle rodiče, dítěte nebo partnera. Partnerství lze ověřit samostatně existujícím oddacím listem či svědectvím; tím se automaticky nepotvrzují rodičovské vazby. Ruční ověření vyžaduje zvolený důvod nebo vlastní odůvodnění a výslovné potvrzení. U osobní znalosti rodiny nebo svědectví vybrané osoby stejného rodokmenu není nutná příloha ani citace; u ostatních důvodů je nutný existující dokument rodokmenu, příloha deníku nebo citace pramene (bez opakovaného nahrávání). Ukládá se účet a datum; dřívější posouzení jsou dostupná v historii změn. Ukládá se totožnost i jméno svědka; odstranění jediného svědka změní stav na neověřený, pokud nezůstane jiný platný pramen. Svědectví o sourozencích lze využít při ověřování příslušných společných rodičovských vazeb, nové vazby nevznikají automaticky. Zelená hvězdička označuje úřední doklad, modrá osobní svědectví a neutrální smíšený nebo jiný důkaz. Každý účet může změnit barvy v nastavení zobrazení; paleta se uplatní v klasickém stromu, detailu vztahů, legendě a barevném tisku. Importovaná tvrzení se nepřepisují a evidované rozpory mají přednost. U dokumentárního ověření změní odebrání jediného odkazovaného dokladu bez jiné citace účinný stav na neověřený. Úplná ZIP záloha zachová posouzení i historii, samostatný JSON export deníku nikoliv.
 
 Při připojení dokumentu v detailu osoby vyberte **Nahrát z počítače** nebo **Vybrat ze Souborů**. Nový místní soubor (nejvýše 48 MiB) se uloží přímo do soukromého úložiště rodokmenu a je součástí úplné ZIP zálohy.
+
+Podrobný význam všech značek a jejich kombinací je v [legendě a návodu](docs/cz/ZOBRAZENI_LISTA_LEGENDA.md#značky-ověření-a-jejich-kombinace).
+

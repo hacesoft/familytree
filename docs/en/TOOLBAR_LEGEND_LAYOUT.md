@@ -18,7 +18,24 @@ Open the tree (classic or circular), then choose **Print reports** in the left s
 
 Choose **Print / save PDF** and use the browser’s print dialog (select Save as PDF for a file). Select the same paper size, disable browser headers/footers and use 100% scale where available. Printer drivers can override the page size. If the print window is blocked, allow pop-ups for your Nextcloud site. The temporary print window closes automatically when the browser reports that printing has ended, including cancellation. If the browser does not report this event, close the window manually. No data are sent to an external service. This release prints one sheet; tiled printing, person sheets and family reports are not yet included.
 
-## Relationship colors
+## Relationship colors, line styles and printing
 
-Personal colors for parent links, sibling links, partnerships, shared branches and challenged links in Appearance settings. The palette is saved per signed-in user and applies to the legend and color printing. Defaults can be restored.
-Choose colors, then click Save; Restore default colors saves the default palette immediately. Dashed challenged links stay dashed. Black-and-white printing and circular chart colors are unchanged.
+In Settings → Appearance → Relationship colors and line styles, select a color and a monochrome line style for each relationship type. Crossing modes: classic (default), gaps, bridges and junction dots (only at actual branches). Gaps and bridges distinguish internal perpendicular crossings of independent paths where there is sufficient room; they do not resolve collinear overlaps. Preferences are personal, resettable and do not change saved positions or genealogy data. Check Black and white in the print dialog to apply the selected line styles; otherwise the configured colors are used. The print legend can be disabled.
+
+## Verification marks and combinations
+
+The classic tree legend explains all marks. Star colors below are defaults; changes in **Settings → Appearance → Verification mark colors** also update the chart and legend.
+
+| Mark | Meaning beside a person's name |
+|---|---|
+| ★ green | All entered parent links are verified using official evidence. |
+| ★ blue | All entered parent links are verified by personal knowledge or testimony. |
+| ★ neutral (gray) | All entered parent links are verified, but evidence is mixed or other (including imported verification with unspecified proof type). |
+| ◇ blue diamond | All entered parent links are sourced or verified, but at least one is only sourced. |
+| ? | At least one entered parent link is neither sourced nor verified. |
+| ! | At least one parent link is disputed; disputes take precedence. |
+| · | No parents are entered for this person. This is not an error. |
+
+Stars **beside lines** represent individual verified relationships: two above a child mean two separately verified parent links, one means one. Green plus blue above a child means official evidence for one parent and testimony for the other; the summary star by the name is neutral. One star and a question mark by the name means another entered parent link is not verified. If only one parent is entered, the summary refers only to that link. Partnerships never change this parent-link summary. A star beside a partnership line verifies only that partnership. In person details → Relationships, select the partnership status, choose an existing marriage certificate (or other evidence), set Verified and confirm that you checked the evidence. No duplicate document or automatic parent-link verification is created.
+
+A solid dot on a branch is an actual line junction in Junction dots mode, not a verification mark. Hover over the name badge to see its meaning. In monochrome printing, stars do not distinguish evidence types by color; the print legend explains the symbols in this mode too.

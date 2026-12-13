@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-12 / 1.6.8 – obnovení dokladů a svědků partnerství; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
+/* 2026-12-12 / 1.6.7 – obnova odkazu na svědka; a pole, o hodnota. */
 /* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /**
  * 2026-12-12 / 1.5.5 – obnova vazeb příloh až po záznamech deníku.
@@ -439,11 +441,12 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                                 $oRow['source'] = $oPathMaps[$oOldTree][ltrim($sPortrait,'/')];
                         }
                     } elseif ($sTable==='hc_familytree_research') {
-                        $oKind=['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','parent_verification'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oRow['entity_type']]??null;
+                        $oKind=['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','parent_verification'=>'hc_familytree_relations','partner_verification'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oRow['entity_type']]??null;
                         if ($oKind && !empty($oRow['native_id'])) $oRow['native_id']=$oMaps[$oKind][$oRow['native_id']];
-                        if($oRow['entity_type']==='parent_verification'){
+                        if(in_array($oRow['entity_type'],['parent_verification','partner_verification'],true)){
                             $aVerification=json_decode((string)$oRow['payload_json'],true,512,JSON_THROW_ON_ERROR);
-                            $oRow['payload_json']=ResearchJournalService::json(ParentLinkVerification::restoreDocument($aVerification,$oMaps['hc_familytree_documents']??[]));
+                            $aVerification=ParentLinkVerification::restoreDocument($aVerification,$oMaps['hc_familytree_documents']??[]);
+                            $oRow['payload_json']=ResearchJournalService::json(ParentLinkVerification::restoreWitness($aVerification,$oMaps['hc_familytree_people']??[],$oStableMaps[$oOldTree]??[]));
                             $oRow['external_id']=$oStableMaps[$oOldTree][$oRow['external_id']]??$oRow['stable_id'];
                         }
                         $sPath=(string)($oRow['media_path']??'');

@@ -1,5 +1,10 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-13 / 1.6.11 – osobní volba tlačítek příručky; b bool. */
+/* 2026-12-12 / 1.6.8 – samostatné ověření partnerství; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
+/* 2026-12-12 / 1.6.7 – ověření svědka ve stejném rodokmenu; a pole, n číslo. */
+/* 2026-12-12 / 1.6.6 – existující doklady jako důkaz; a pole, s text, n číslo, b bool, o objekt. */
+/* 2026-12-12 / 1.6.5 – osobní styly a křížení; a pole, s text, o hodnota. */
 /* 2026-12-12 / 1.6.1 – osobní barvy vazeb; a pole, s text, o objekt/hodnota. */
 /* 2026-12-12 / 1.6.0 – stabilní pořadí osob a vztahů při načtení stromu; s text, a pole, b bool, o objekt/hodnota. */
 /* 2026-12-12 / 1.5.9 – přímé nahrávání dokumentů; a pole, s text, n číslo, o objekt, b bool. */
@@ -118,7 +123,7 @@ public function __construct(private IRequest $oRequest,private IDBConnection $oD
   $sKind=['hc_familytree_people'=>'persons','hc_familytree_relations'=>'relationships','hc_familytree_events'=>'events'][$sTable]??null;
   if($oBefore&&$sKind!==null){
    foreach($this->rows('hc_familytree_research',['tree_id'=>(int)$oBefore['tree_id'],'native_id'=>$nId]) as $aResearch)
-    if($aResearch['entity_type']===$sKind||($sKind==='relationships'&&$aResearch['entity_type']==='parent_verification'))
+    if($aResearch['entity_type']===$sKind||($sKind==='relationships'&&in_array($aResearch['entity_type'],['parent_verification','partner_verification'],true)))
      $this->update('hc_familytree_research',(int)$aResearch['id'],['native_id'=>null]);
   }
  }
@@ -395,6 +400,37 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    return $aDefaults;
   }
 
+  private const VERIFICATION_COLORS=['official'=>'#207247','testimony'=>'#2563b8','other'=>'#646b75'];
+  /** Vrátí osobní barvy ověření. @return array<string,string> Bezpečné barvy. */
+  private function verificationColors():array {
+   $aResult=self::VERIFICATION_COLORS;
+   $oSaved=json_decode($this->oConfig->getUserValue($this->sUid,'hc_familytree','verification_colors','{}'),true);
+   if(is_array($oSaved))foreach($aResult as $sKind=>$sDefault){
+    $oColor=$oSaved[$sKind]??null;
+    if(is_string($oColor)&&preg_match('/^#[a-fA-F0-9]{6}$/D',$oColor))$aResult[$sKind]=strtolower($oColor);
+   }
+   return $aResult;
+  }
+  private const RELATIONSHIP_MONO=['parent'=>'solid','branch'=>'solid','siblings'=>'dash','partner'=>'dashdot','challenged'=>'dot'];
+  private const RELATIONSHIP_STYLES=['solid','dash','dot','dashdot','dashdotdot'];
+  private const RELATIONSHIP_CROSSINGS=['classic','gap','arc','dot'];
+
+  /** Vrátí osobní styly čar pro tisk; neplatná data nahradí výchozími. @return array<string,string> Styly. */
+  private function relationshipMono(): array {
+   $aResult=self::RELATIONSHIP_MONO;
+   $oSaved=json_decode($this->oConfig->getUserValue($this->sUid,'hc_familytree','relationship_mono','{}'),true);
+   if(is_array($oSaved))foreach($aResult as $sKind=>$sDefault){
+    if(in_array($oSaved[$sKind]??null,self::RELATIONSHIP_STYLES,true))$aResult[$sKind]=$oSaved[$sKind];
+   }
+   return $aResult;
+  }
+
+  /** Vrátí bezpečný režim křížení aktuálního účtu. @return string Režim. */
+  private function relationshipCrossing(): string {
+   $sMode=$this->oConfig->getUserValue($this->sUid,'hc_familytree','relationship_crossing','classic');
+   return in_array($sMode,self::RELATIONSHIP_CROSSINGS,true)?$sMode:'classic';
+  }
+
   private const RELATIONSHIP_COLORS=['parent'=>'#537bc9','branch'=>'#537bc9','siblings'=>'#c1802b','partner'=>'#37a574','challenged'=>'#537bc9'];
 
   /**
@@ -452,6 +488,10 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     'radialRotationAngles'=>$aRadialRotationAngles,
     'radialStartPeople'=>$aRadialStartPeople,
     'relationshipColors'=>$this->relationshipColors(),
+    'verificationColors'=>$this->verificationColors(),
+    'relationshipMono'=>$this->relationshipMono(),
+    'relationshipCrossing'=>$this->relationshipCrossing(),
+    'showGuideShortcuts'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','show_guide_shortcuts','1')!=='0',
     'isAdmin'=>$this->oGroups->isAdmin($this->sUid),
    ]);
   }
@@ -467,6 +507,22 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $aOrder=null;$bLocked=null;$nUser=null;$sViewMode=null;$nRadialGenerations=null;$sRadialDetailSide=null;$nRadialStartTree=null;$nRadialStartPerson=null;$sStartupScreen=null;
    $sRadialSectors=null;$sRadialTextMode=null;$sRadialColorMode=null;$sRadialColorStart=null;$sRadialColorEnd=null;
    $nRadialRotationTree=null;$nRadialRotationAngle=null;
+   $bShowGuideShortcuts=null;
+   if(array_key_exists('showGuideShortcuts',$aBody)){
+    if(!is_bool($aBody['showGuideShortcuts']))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $bShowGuideShortcuts=$aBody['showGuideShortcuts'];
+   }
+   $aVerificationColors=null;
+   if(array_key_exists('verificationColors',$aBody)){
+    $oColors=$aBody['verificationColors'];
+    if(!is_array($oColors)||count($oColors)!==count(self::VERIFICATION_COLORS))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $aVerificationColors=[];
+    foreach(self::VERIFICATION_COLORS as $sKind=>$sDefault){
+     $oColor=$oColors[$sKind]??null;
+     if(!is_string($oColor)||!preg_match('/^#[a-fA-F0-9]{6}$/D',$oColor))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+     $aVerificationColors[$sKind]=strtolower($oColor);
+    }
+   }
    $aRelationshipColors=null;
    if(array_key_exists('relationshipColors',$aBody)){
     $oColors=$aBody['relationshipColors'];
@@ -479,6 +535,21 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
       return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
      $aRelationshipColors[$sKind]=strtolower($oColor);
     }
+   }
+   $aRelationshipMono=null;$sRelationshipCrossing=null;
+   if(array_key_exists('relationshipMono',$aBody)){
+    $oMono=$aBody['relationshipMono'];
+    if(!is_array($oMono)||count($oMono)!==count(self::RELATIONSHIP_MONO))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $aRelationshipMono=[];
+    foreach(self::RELATIONSHIP_MONO as $sKind=>$sDefault){
+     $oStyle=$oMono[$sKind]??null;
+     if(!in_array($oStyle,self::RELATIONSHIP_STYLES,true))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+     $aRelationshipMono[$sKind]=$oStyle;
+    }
+   }
+   if(array_key_exists('relationshipCrossing',$aBody)){
+    if(!in_array($aBody['relationshipCrossing'],self::RELATIONSHIP_CROSSINGS,true))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $sRelationshipCrossing=$aBody['relationshipCrossing'];
    }
    // Validate every supplied setting before any write (no partially applied preference updates).
    if(array_key_exists('treeOrder',$aBody)){
@@ -579,6 +650,10 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     }
     $nRadialStartTree=$oTreeId;$nRadialStartPerson=$oPersonId;
    }
+   if($bShowGuideShortcuts!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','show_guide_shortcuts',$bShowGuideShortcuts?'1':'0');
+   if($aRelationshipMono!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_mono',json_encode($aRelationshipMono,JSON_THROW_ON_ERROR));
+   if($sRelationshipCrossing!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_crossing',$sRelationshipCrossing);
+   if($aVerificationColors!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','verification_colors',json_encode($aVerificationColors,JSON_THROW_ON_ERROR));
    if($aRelationshipColors!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_colors',json_encode($aRelationshipColors,JSON_THROW_ON_ERROR));
    if($aOrder!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','tree_order',json_encode($aOrder,JSON_THROW_ON_ERROR));
    if($bLocked!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','tree_order_locked',$bLocked?'1':'0');
@@ -1480,14 +1555,15 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $aCreated['alreadyExisted']=false;
    return new DataResponse($aCreated);
   }
-  /** @brief Načte auditní historii ověření jedné vazby i pro režim pouze ke čtení.
+  /** @brief Načte auditní historii ověření rodičovské nebo partnerské vazby i pro režim pouze ke čtení.
   * @param int $nId ID rodičovské vazby. @return DataResponse Chronologická historie posouzení.
   */
  public function parentLinkHistory(int $nId):DataResponse {
   $aRelation=$this->row('hc_familytree_relations',$nId);
-  if(!$aRelation||$aRelation['type']!=='parent'||!$this->can((int)$aRelation['tree_id']))return $this->deny();
+  if(!$aRelation||!in_array($aRelation['type'],['parent','partner'],true)||!$this->can((int)$aRelation['tree_id']))return $this->deny();
   $nTreeId=(int)$aRelation['tree_id'];
-  $aRows=$this->rows('hc_familytree_research',['tree_id'=>$nTreeId,'origin_key'=>'local_parent_verification','entity_type'=>'parent_verification','native_id'=>$nId]);
+  $sKind=$aRelation['type']==='partner'?'partner_verification':'parent_verification';
+  $aRows=$this->rows('hc_familytree_research',['tree_id'=>$nTreeId,'origin_key'=>'local_'.$sKind,'entity_type'=>$sKind,'native_id'=>$nId]);
   if(!$aRows)return new DataResponse([]);
   $aHistory=[];
   foreach($this->rows('hc_familytree_history',['tree_id'=>$nTreeId,'entity_type'=>'hc_familytree_research','entity_uid'=>$aRows[0]['stable_id']]) as $aRow){
@@ -1499,27 +1575,39 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
   usort($aHistory,static /** @brief Seřadí události od nejnovější. @return int Pořadí. */ fn(array $aLeft,array $aRight):int=>$aRight['id']<=>$aLeft['id']);
   return new DataResponse($aHistory);
  }
- /** @brief Uloží ruční ověření rodičovské vazby s důkazem a auditní historií, bez změny importovaných tvrzení.
+ /** @brief Uloží ruční ověření rodičovské nebo partnerské vazby s důkazem a auditní historií, bez změny importovaných tvrzení.
   * @param int $nId ID rodičovské vazby. @return DataResponse Výsledek nebo lokalizovaná chyba.
   */
  public function verifyParentLink(int $nId):DataResponse {
   $aRelation=$this->row('hc_familytree_relations',$nId);
   if(!$aRelation||!$this->can((int)$aRelation['tree_id'],true))return $this->deny();
   $nTreeId=(int)$aRelation['tree_id'];
-  if($aRelation['type']!=='parent'||!preg_match('/^[a-f0-9]{32}$/D',(string)($aRelation['stable_id']??'')))return new DataResponse(['error'=>$this->oL10n->t('Only parent links can be verified here.')],400);
+  if(!in_array($aRelation['type'],['parent','partner'],true)||!preg_match('/^[a-f0-9]{32}$/D',(string)($aRelation['stable_id']??'')))return new DataResponse(['error'=>$this->oL10n->t('Invalid relationship.')],400);
   $aBody=$this->body();
   $nDocumentId=$aBody['document_id']??null;
   $aDocument=null;
   if(!in_array($nDocumentId,[null,'',0,'0'],true)){
    if(!NativeArchiveFormat::validId($nDocumentId))return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
    $aDocument=$this->row('hc_familytree_documents',(int)$nDocumentId);
-   if(!$aDocument||(int)$aDocument['tree_id']!==$nTreeId||$aDocument['document_type']!=='journal_attachment'||!$this->oTreeMedia->has($nTreeId,(string)$aDocument['file_path']))
+   if(!$aDocument||(int)$aDocument['tree_id']!==$nTreeId||($aDocument['document_type']??'')==='person_photo')
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
+   // CZ: již připojený dokument lze použít bez kopírování do deníku. Pouze schválená kopie nebo platný webový zdroj.
+   $sPath=(string)($aDocument['file_path']??'');
+   $bRemote=filter_var($sPath,FILTER_VALIDATE_URL)!==false&&in_array(strtolower(parse_url($sPath,PHP_URL_SCHEME)??''),['http','https'],true);
+   if(!$bRemote&&(!NativeArchiveFormat::safePath(ltrim($sPath,'/'))||!$this->oTreeMedia->has($nTreeId,$sPath)))
     return new DataResponse(['error'=>$this->oL10n->t('Invalid attachment target.')],400);
   }
-  try {$aData=ParentLinkVerification::prepare($aBody,$aDocument,$this->sUid,time());}
+  $aWitness=null;
+  if(($aBody['reason_code']??'')==='person_testimony'){
+   $nWitnessId=$aBody['witness_person_id']??null;
+   if(NativeArchiveFormat::validId($nWitnessId))$aWitness=$this->row('hc_familytree_people',(int)$nWitnessId);
+   if(!$aWitness||(int)$aWitness['tree_id']!==$nTreeId)return new DataResponse(['error'=>$this->oL10n->t('Select a witness from this family tree.')],400);
+  }
+  try {$aData=ParentLinkVerification::prepare($aBody,$aDocument,$this->sUid,time(),$aWitness);}
   catch(\InvalidArgumentException $oError){return new DataResponse(['error'=>$this->oL10n->t($oError->getMessage())],400);}
   // Původní tvrzení z importu jsou oddělená; aktuální ruční posouzení má vlastní unikátní klíč.
-  $aKey=['tree_id'=>$nTreeId,'origin_key'=>'local_parent_verification','entity_type'=>'parent_verification','external_id'=>(string)$aRelation['stable_id']];
+  $sKind=$aRelation['type']==='partner'?'partner_verification':'parent_verification';
+  $aKey=['tree_id'=>$nTreeId,'origin_key'=>'local_'.$sKind,'entity_type'=>$sKind,'external_id'=>(string)$aRelation['stable_id']];
   $this->oDb->beginTransaction();
   try {
    $aExisting=$this->rows('hc_familytree_research',$aKey);

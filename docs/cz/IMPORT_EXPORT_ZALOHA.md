@@ -39,3 +39,7 @@ U každé položky je uveden rodokmen, název dokumentu, původní cesta a dostu
 Pokud starý soubor chybí, je příliš velký nebo jej vlastník nemůže otevřít, položku nelze hromadně schválit. Je třeba opravit či nahradit přílohu přímo u dokumentu. Bezpečnostní schválení neprovádí čtenář ani editor sdíleného rodokmenu; přílohy schvaluje vlastník. Editor může k rodokmenu nadále připojit nový soubor, který má sám oprávněně dostupný.
 
 Při **úplném exportu ZIP** se neověřené staré odkazy zkontrolují před vytvořením archivu. Pokud jsou nalezeny, otevře se stejná obrazovka s výběrem souborů. Jakmile jsou všechny relevantní přílohy schválené, export může pokračovat. Neplatné či chybějící přílohy se do úplné zálohy automaticky nevynechávají, aby záloha nepředstírala úplnost. Export GEDCOMu má jiný účel a nedává přístup k osobním souborům.
+
+## Soukromí při exportu GEDCOM
+
+Export `.ged` je textový výměnný soubor: obsahuje osoby, viditelné vztahy, životní události, jména, data, místa, povolání a poznámky. Neobsahuje binární rodné či oddací listy, fotografie, výzkumný deník ani úplnou historii ověřování. Údaje žijících osob a dětí nejsou automaticky anonymizovány; i poznámky mohou obsahovat citlivé údaje. Před sdílením export zkontrolujte. Pro úplnou zálohu použijte nativní ZIP a uchovávejte jej v zabezpečeném úložišti.

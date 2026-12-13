@@ -1,3 +1,37 @@
+## 1.6.12 (2026-12-13)
+
+- Sjednocena veřejná dokumentace a lokalizované popisy v katalogu aplikací; doplněn přehled API a informace o ochraně soukromí při GEDCOM exportu. Aplikační logika beze změny.
+
+## 1.6.11 (2026-12-13)
+
+- Rozšířená místní příručka s obsahem, hledáním a přístupem ze záhlaví oken bez ztráty rozepsaných údajů. Osobní vypínání zkratek; samostatná legenda všech čtyř režimů křížení.
+
+## 1.6.10 (2026-12-13)
+
+- Místní uživatelská příručka ve všech jazycích, kontextová nápověda ověřování, kompaktní sbalitelné mobilní nástroje a hvězdička vedle textu stavu.
+
+## 1.6.9 (2026-12-13)
+
+- Kompaktní mobilní profil osoby: plná šířka, portrét vedle jména, údaje v řádcích, ovládací ouška nahoře; desktop beze změny.
+
+## 1.6.8 (2026-12-12)
+
+- Samostatné ověření partnerství již připojeným oddacím listem, citací nebo svědectvím; historie, barevné hvězdičky a záloha. Rodičovské vazby zůstávají nezměněny.
+- Úplná živá a tisková legenda stavů, kombinací hvězdiček a významu uzlů; návod CZ/EN.
+
+## 1.6.7 (2026-12-12)
+
+- Ověření rodičovské vazby osobním svědectvím evidované osoby bez povinného dokumentu nebo citace; historie uchovává jméno svědka a záloha přemapuje jeho odkaz.
+- Osobní barvy hvězdiček pro úřední doklady, osobní svědectví a ostatní nebo smíšené důkazy; detail vazby a legenda rozlišují druh pramene.
+
+## 1.6.6 (2026-12-12)
+
+- Ověření rodičovské vazby používá již připojené dokumenty osob a vztahů i přílohy deníku, bez duplikace souborů. Související doklady jsou nabídnuty přednostně; přibyla předvolba oddacího listu. Odkazy zachovává validace záloh.
+
+## 1.6.5 (2026-12-12)
+
+- Klasický rodokmen: vlastní rodičovská spojnice ke každému dítěti, skutečně sousedící sourozenci, samostatné zpochybněné vazby; zachování pozic osob. Čtyři osobní režimy křížení (klasický, mezera, oblouk, uzly). Vlastní alternativní styly čar pro černobílý tisk, přepínač v tiskovém dialogu a odpovídající legenda. Podněty: pagingred (#5–#7) a vlastní rozšíření.
+
 ## 1.6.4 (2026-12-12)
 
 - Stejný barevný symbol stromu v záhlaví widgetu, výběru widgetů a odkazu na oblíbený rodokmen. Instalační ikona zůstává beze změny.

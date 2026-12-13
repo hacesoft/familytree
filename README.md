@@ -13,12 +13,13 @@
 - **Sharing and ownership:** access permissions for Nextcloud users and groups, including transfer of a tree to a new owner.
 - **Personal workspace:** choose your starting tree and person, customize circular generations, colors and rotation, and follow recent changes in the dashboard widget.
 - **Everyday use:** responsive layout for desktop and mobile devices, with a multilingual interface.
-
 - **Print reports:** vector printing of classic and circular trees, A4–A0, color or black and white, and PDF via the browser. See [printing instructions](docs/en/TOOLBAR_LEGEND_LAYOUT.md#print-reports).
 
-Parent links can be verified with a reason (birth certificate, register entry, other document, personal knowledge or custom text). Personal knowledge requires explicit confirmation; documentary sources require a citation or attachment.
+Parent and partnership links can be assessed separately using existing documents, citations or personal testimony. A cited source does not automatically make a relationship verified; explicit review is required. See the [user guide](docs/en/USER_GUIDE.md) for all marks and evidence types.
 
-Personal colors for parent links, sibling links, partnerships, shared branches and challenged links in Appearance settings. The palette is saved per signed-in user and applies to the legend and color printing. Defaults can be restored.
+The full, searchable user guide is included in the application and works without internet access when Nextcloud is reachable. Optional shortcuts in dialog headers return to the original form without discarding unsaved changes.
+
+Personal relationship colors, alternative monochrome line styles and four crossing modes (classic, gaps, bridges and junction dots) in Appearance settings. Preferences are saved per signed-in user and apply to the legend and printing. Defaults can be restored.
 
 ## Screenshots
 
@@ -35,6 +36,8 @@ Personal colors for parent links, sibling links, partnerships, shared branches a
 Install FamilyTree from the [Nextcloud App Store](https://apps.nextcloud.com/apps/hc_familytree). The application uses **Hacesoft Shared App Core**; see the [installation and requirements guide](docs/en/01_INSTALLATION.md) for details.
 
 ## Documentation
+
+- [Complete user guide](docs/en/USER_GUIDE.md) · [Application API overview](docs/en/API.md)
 
 - [Circular ancestors](docs/en/CIRCULAR_ANCESTORS.md)
 - [Tree controls and layout](docs/en/TOOLBAR_LEGEND_LAYOUT.md) · [Mobile interface](docs/en/MOBILE_LAYOUT.md)
@@ -59,8 +62,11 @@ Use the Attachments tab to upload multiple files (up to 48 MiB per file), such a
 
 The Import research journal dialog also accepts ordinary files directly in the default attachment mode. Select the JSON mode for structured research records. Imported files are initially unassigned and can be linked later in the Attachments tab.
 
-### Parent link verification
+### Parent and partnership link verification
 
-In the person details, under Relationships, select the status button beside a parent or child. A manually verified link requires a reason preset or custom reason and explicit confirmation. Personal knowledge of the family needs no attachment or citation; other reasons require a journal attachment or source citation. The account and date are recorded, and previous assessments remain available in Change history. Imported assertions are not overwritten; disputes retain precedence. For documentary verification, removing the only referenced attachment without another citation makes the manual status unverified. Full ZIP backups retain the review and history, whereas journal-only JSON export does not.
+In the person details, under Relationships, select the status button beside a parent, child or partner. A partnership can be independently verified using an existing marriage certificate or testimony; verification does not imply parentage. A manually verified link requires a reason preset or custom reason and explicit confirmation. Personal knowledge of the family or testimony from a selected person in the same tree needs no attachment or citation; other reasons require an existing family tree document, journal attachment or source citation (without uploading the document again). The account and date are recorded, and previous assessments remain available in Change history. Witness identity and name are recorded; deleting the only witness makes the assessment unverified unless another valid source remains. Sibling testimony can be used to review the corresponding shared parent links, not to create new links automatically. The green star identifies official evidence, blue identifies personal testimony, and a neutral star identifies mixed or other evidence. Each account can change these colors in view settings; the classic chart, relationship details, legend and color printing reflect the palette. Imported assertions are not overwritten; disputes retain precedence. For documentary verification, removing the only referenced attachment without another citation makes the manual status unverified. Full ZIP backups retain the review and history, whereas journal-only JSON export does not.
 
 When attaching a document in a person’s profile, choose **Upload from computer** or **Choose from Files**. A new local file (up to 48 MiB) is stored directly in private tree storage and included in full ZIP backups.
+
+For all verification marks and combinations, see [legend and guide](docs/en/TOOLBAR_LEGEND_LAYOUT.md#verification-marks-and-combinations).
+

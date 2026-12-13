@@ -30,7 +30,24 @@ Volba **Automaticky oříznout prázdné místo** je ve výchozím stavu vypnut�
 
 Zvolte **Tisk / uložit PDF** a použijte tiskový dialog prohlížeče (pro soubor vyberte Uložit jako PDF). Nastavte stejný formát papíru, vypněte záhlaví/zápatí prohlížeče a použijte měřítko 100 %, pokud je k dispozici. Ovladač tiskárny může formát přepsat. Pokud se tiskové okno neotevře, povolte vyskakovací okna pro svůj Nextcloud. Pomocné tiskové okno se po ukončení nebo zrušení tisku automaticky zavře, pokud prohlížeč oznámí ukončení tisku. Pokud prohlížeč tuto událost nepodporuje, zavřete okno ručně. Data se neodesílají do žádné externí služby. Tato verze tiskne jeden list; vícelistový tisk, karty osob a rodinné sestavy dosud nejsou součástí.
 
-## Barvy vazeb
+## Barvy, styly vazeb a tisk
 
-Osobní barvy rodičovských, sourozeneckých, partnerských, společných a zpochybněných vazeb v nastavení zobrazení. Paleta se ukládá pro přihlášeného uživatele; platí také v legendě a barevném tisku. Výchozí barvy lze obnovit.
-Vyberte barvy a klikněte na Uložit; Obnovit výchozí barvy uloží výchozí paletu okamžitě. Zpochybněné vazby zůstávají přerušované. Černobílý tisk ani barvy kruhového rodokmenu se nemění.
+V Nastavení → Zobrazení → Barvy a styly vazeb lze pro každý typ vazby zvolit barvu a alternativní styl čáry pro černobílý tisk. Režimy křížení: klasický (výchozí), mezera, oblouček a spojovací uzly (tečky pouze na skutečných odbočkách). Obloučky a mezery rozlišují vnitřní kolmá křížení nezávislých tras, pokud je pro značku dostatek místa. Neřeší souběžné překrytí čar. Nastavení je osobní, obnovitelné a nemění uložené pozice ani data rodokmenu. V tiskovém dialogu zaškrtněte Černobíle; jinak se tisknou nastavené barvy. Legendu lze v tisku vypnout.
+
+## Značky ověření a jejich kombinace
+
+Legenda klasického rodokmenu vysvětluje všechny značky. Barvy hvězdiček jsou výchozí; po změně v **Nastavení → Zobrazení → Barvy značek ověření** se legenda i kresba přizpůsobí.
+
+| Značka | Význam u jména osoby |
+|---|---|
+| ★ zelená | Všechny evidované rodičovské vazby jsou ověřené úředními doklady. |
+| ★ modrá | Všechny evidované rodičovské vazby jsou ověřené osobní znalostí nebo svědectvím. |
+| ★ neutrální (šedá) | Všechny evidované rodičovské vazby jsou ověřené, ale jde o smíšený nebo jiný důkaz (také importované ověření bez určeného typu). |
+| ◇ modrý kosočtverec | Všechny evidované vazby mají zdroj nebo jsou ověřené, nejméně jedna je však pouze doložena pramenem. |
+| ? | Nejméně jedna evidovaná rodičovská vazba není ověřená ani doložená pramenem. |
+| ! | Nejméně jedna rodičovská vazba je zpochybněná; tento stav má přednost. |
+| · | Osoba nemá evidovaného žádného rodiče. Není to chyba. |
+
+Hvězdičky **u spojnic** se vztahují k jednotlivým vazbám: dvě nad dítětem označují dva samostatně ověřené rodiče, jedna označuje jednoho. Například zelená + modrá nad dítětem znamená úřední doklad u jednoho rodiče a osobní svědectví u druhého; souhrnná hvězdička u jména je neutrální. Jedna hvězdička a otazník u jména znamenají, že jiná evidovaná rodičovská vazba ještě není ověřena. Pokud je evidován pouze jediný rodič, souhrnná značka hodnotí pouze jeho vazbu. Souhrnnou značku u jména partnerství nemění. Hvězdička u partnerské spojnice znamená ověření tohoto partnerství. V detailu osoby → Vztahy klikněte na stav partnerství, vyberte například již připojený oddací list, nastavte stav Ověřeno a potvrďte kontrolu důkazu. Nevytváří se kopie dokumentu ani se nepotvrzují rodičovské vazby automaticky.
+
+Plná tečka přímo na větvi je skutečný spoj čar v režimu Spojovací uzly; není to značka ověření. Symboly u jména mají při nájezdu myší popis. Při černobílém tisku hvězdičky nerozlišují druh důkazu barvou. Tisková legenda vysvětlí symboly i v tomto režimu.

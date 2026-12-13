@@ -1,3 +1,37 @@
+## 1.6.12 (2026-12-13)
+
+- Aligned public documentation and localized App Store descriptions; added an API overview and GEDCOM privacy guidance. Application behavior is unchanged.
+
+## 1.6.11 (2026-12-13)
+
+- Expanded local user guide with contents, search and access from window headers without discarding unsaved changes. Personal shortcut visibility; separate legend for all four crossing modes.
+
+## 1.6.10 (2026-12-13)
+
+- Bundled localized user guide, contextual verification help, compact collapsible mobile tools and inline verification stars.
+
+## 1.6.9 (2026-12-13)
+
+- Compact mobile person profile: full workspace width, portrait beside the name, compact data rows and navigation tabs at the top; desktop unchanged.
+
+## 1.6.8 (2026-12-12)
+
+- Independent partnership verification using an existing marriage certificate, citation or testimony; history, colored stars and backup support. Parent links remain unchanged.
+- Complete live and print legend for verification states, star combinations and junctions; CZ/EN guide.
+
+## 1.6.7 (2026-12-12)
+
+- Parent link verification by testimony from an identified person in the same family tree without mandatory documentation or citation; history retains the witness name and backup restoration remaps the reference.
+- Personal verification mark colors for official documents, personal testimony and mixed or other evidence; link details and legend distinguish evidence types.
+
+## 1.6.6 (2026-12-12)
+
+- Parent-link verification can reference existing person and relationship documents as well as journal attachments, without copying files. Related documents are offered first; marriage certificate is a new reason preset. Backup validation preserves these references.
+
+## 1.6.5 (2026-12-12)
+
+- Classic tree: individual parent-to-child branches, adjacent siblings, separate challenged links; saved positions remain unchanged. Four personal crossing modes (classic, gap, bridge, junction dots), per-relationship monochrome line styles, a print checkbox and a matching legend. Suggestions: pagingred (#5–#7), extended by HaCeSOFT.
+
 ## 1.6.4 (2026-12-12)
 
 - Use the same color tree symbol in the Dashboard widget header, widget selector and favorite-tree shortcut. The installation icon remains unchanged.

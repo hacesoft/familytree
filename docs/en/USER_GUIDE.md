@@ -1,0 +1,81 @@
+# User guide – FamilyTree 1.6.12
+
+The global menu always offers the guide. Closing the guide returns to the original window without discarding unsaved changes.
+
+## Getting started and recording data
+
+Create a family tree in the left menu or import an existing one. Add a person, then open their details to add children, parents, siblings or a partnership. Siblings are represented by shared parents; at least one known shared parent is required.
+
+Start with yourself or another well-known person. In the tree list use New family tree, name it and add the first person. Record given name, surname and birth surname, known dates and places, and living status. Leave unknown facts empty instead of guessing. Add life events and notes in person details. Save each form; use search before creating another person to avoid duplicates. Add known parents first, then extend each branch generation by generation.
+
+## Building and checking relationships
+
+In person details use Add child, Set parents, Add sibling or Add relationship. Prefer an existing person when available. For siblings, select the actual shared parent or parents; one shared parent is enough, but does not prove that both parents are shared. Add partnerships separately: a marriage alone does not establish parenthood. Review both persons after saving. Removing a relationship is different from deleting a person; check the selected action before confirming. The graph derives its branches from recorded relationships, not from similar surnames or the visual proximity of cards.
+
+## Family tree tools
+
+Select the classic tree or circular ancestors. Search for a person, zoom and pan the chart, or use Home to return to the starting person. On a phone, the left tab opens the tree list and the right tab opens the tools. Tap a person to navigate to their details.
+
+In the classic tree, drag a card to arrange it; drag empty space to pan and use the zoom buttons or wheel to change scale. Entire tree fits the chart into the workspace. On touch devices pinch to zoom; enable card movement in Mobile and touch only when you want to move cards. In the circle, choose two to six ancestor generations and rotate the chart; the central person is the starting point for the displayed ancestors. The house returns to the configured starting person. These visual operations do not change kinship.
+
+## Working with documents and evidence
+
+Open the person details and Attach document. Select a file from your computer or Nextcloud, enter a clear title and type, and link it to the relevant person, event or relationship. Use the same stored document for multiple verifications instead of uploading duplicates. A portrait illustrates a person but is not accepted as a verification document. For a register citation, record the archive, register reference, image number or source link so another researcher can locate the record. Compare names, dates, places and the actual relationship before confirming it.
+
+## Verification marks
+
+Sourced means that a source is recorded for the relationship, but it has not been explicitly confirmed as verified. Verified means that the evidence has been assessed and the relationship confirmed. Attaching a document alone does not verify a relationship. A disputed relationship takes precedence over verification.
+
+In the person details under Relationships, click the status of the relevant parent, child or partnership. For a birth certificate, marriage certificate or register entry, select Verified, Primary source, the existing evidence document (or a citation), and the corresponding verification basis. Confirm that you checked the evidence and save. No duplicate upload is needed.
+
+For personal testimony, select Verified and the basis Testimony of a person in the family tree, then choose the witness. For example, a daughter can confirm her parents, or a brother can confirm shared parents. No document or citation is required; confirm and save. Personal knowledge of the family is another option. Testimony is not an official document.
+
+The mark by a name summarizes only that person’s entered parent links. A partnership has its own verification. If both parents are verified, the name has a star; different kinds of evidence produce a neutral star. Two stars on a parent branch mark two verified links. One known parent is enough for a star if that link is verified. A dot by a name means no parents are entered, not an error.
+
+Example: a birth certificate names a child's parents. Attach it once to the child, then open each parent link separately and choose the certificate. If you have recorded a source but not examined it, keep Sourced link. If you have checked it, choose Verified, the correct basis, tick the confirmation and save. For a marriage certificate verify the partnership independently. For a witness choose the actual person who gave the testimony. If evidence conflicts, use the disputed status and record the reason; do not mark a claim verified just to obtain a star. The application records your assessment; it cannot establish the authenticity of a document or testimony by itself.
+
+- ★ Verified by official evidence
+- ★ Verified by personal testimony
+- ★ Verified by mixed or other evidence
+- ◇ Parent links have sources, but are not all verified
+- ? At least one entered parent link is unverified
+- ! Parent link is disputed
+- · No parents are entered in this tree
+
+## How the application evaluates records
+
+The source status and verification status are distinct from the number of attached files. A document linked to a person can be used as evidence even when a relationship shows zero directly linked documents. A verified relationship can lose its verified status if its only evidence is removed. Imported verification without a known evidence type uses the neutral star. For a person with two recorded parents, a dispute takes priority, then an unverified link, then a merely sourced link; only two verified links give a star. With one recorded parent the mark evaluates that one link. The mark does not certify every detail of the person's life.
+
+## Research journal
+
+Attach documents in the person details, including certificates and photographs. Select an existing document during verification. The research journal stores searches, tasks, findings, proposals, attachments and change history. A finding or a witness does not automatically verify other relationships.
+
+Use the research journal to record a question before searching, note where you looked and the result, attach a finding, and plan follow-up tasks. Keep uncertain findings separate from established family facts. Use proposals and review imported findings before applying them to existing people. The history records changes for later review. Statistics count stored records by type and status, not the certainty of every fact; the total of items includes more than people. The global statistics cover your own trees.
+
+## Crossings and junctions
+
+Choose one crossing mode in Application settings, Appearance, Relationship colors and line styles, then Save. Gaps and bridges distinguish internal perpendicular crossings when there is enough room. They do not resolve overlapping parallel lines. The selected style is used on screen and in the classic tree printout. A dot by a person's name has a different meaning: no parents are entered.
+
+- Classic crossings: lines cross without an additional mark. A crossing alone does not establish a relationship.
+- Crossing gaps: a small gap distinguishes independent crossing lines; actual junctions remain connected.
+- Crossing bridges: an arc passes over another independent line. It is not a connection.
+- Junction dots: a filled dot marks an actual branch connection; independent crossings have no dot. This dot is not an evidence mark.
+
+## Application settings
+
+In Application settings, Appearance, you can show or hide verification badges, enable counts in the toolbar, move the legend or reset its position. Set each relationship color and its alternative monochrome line style, choose a crossing mode, then Save. Verification colors have their own Save and Reset buttons. Choose classic or circular navigation, startup view, ear side and starting person. Circular appearance controls generations, unknown sectors, text orientation and the generation color gradient. Tree list and startup controls tree order, its lock and startup tree. Attachments offers the owner's review of older files; Mobile and touch controls card dragging. The About tab provides version information. The full-guide button can be disabled in Appearance; the global menu remains available.
+
+The global menu always offers the guide. Closing the guide returns to the original window without discarding unsaved changes.
+
+## Print reports
+
+In Application settings, Appearance, choose relationship colors, black-and-white line styles, crossing style and verification mark colors. Print reports in the tree menu opens a preview; choose paper A4–A0, orientation and color or black and white, then print or save as PDF. Black-and-white stars do not distinguish evidence types by color.
+
+Choose a paper size and orientation in the print preview, enable or disable photos, verification marks, generation labels and legend as needed. Adjust margins and chart scale; optional cropping removes empty space without deleting people. Black and white activates the configured alternative line styles. Check the preview and use Print or save PDF. Choose the same paper in the browser print dialog and disable browser headers and footers. If the print window is blocked, allow pop-ups for your Nextcloud. Printing does not change tree data.
+
+## Family tree import, export and backup
+
+Use the tree menu to share a tree with users or groups and choose their permissions. For a complete backup use the native ZIP export; GEDCOM is an interchange format and does not preserve all evidence, attachments or settings. Restore a backup as a new tree and check the result. Protect exports containing personal data.
+
+Before a major import, export a native ZIP backup. Use GEDCOM to exchange genealogy, native ZIP to preserve the available stored files and application records, and journal import to add research material. Validate the import preview and prefer a new tree when testing. Updates by UID do not automatically delete missing records. The owner may need to approve older attachment links before a complete export. Grant read or edit access only to intended users or groups; a shared tree may contain sensitive information about living people. Do not publish private backups. Restore and check a backup before relying on it.
+
