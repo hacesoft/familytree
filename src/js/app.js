@@ -1,3 +1,4 @@
+/* 2026-12-14 / contribution (PR by pagingred) – optional couple-aware automatic layout of the classic tree (couplesLayout, layout_mode preference); a array, b bool, fn function, n number, o object, s string. */
 /* 2026-12-13 / 1.6.11 – úplná příručka, osobní viditelnost a samostatná legenda křížení; s text, a pole, o objekt, h DOM, b bool, n číslo. */
 /* 2026-12-13 / 1.6.10 – místní příručka, kontextová nápověda, kompaktní mobilní nástroje; s text, a pole, o objekt, h DOM, b bool, fn funkce. */
 /* 2026-12-12 / 1.6.8 – ověření partnerství v detailu, grafu a tisku; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
@@ -1311,6 +1312,7 @@ const oCzechCatalog=/* CS_CATALOG_START */{
   "Classic layout": "Klasické rozložení",
   "Couples centred over their children": "Páry vystředěné nad svými dětmi",
   "Couples centred: partners side by side, each couple centred over its children and families spaced apart. Saved card positions stay as offsets from the automatic layout.": "Vystředěné páry: partneři vedle sebe, každý pár vystředěný nad svými dětmi a rodiny od sebe odsazené. Uložené polohy karet zůstávají jako posun od automatického rozložení.",
+  "Automatic layout sets how the classic tree arranges cards. Classic layout keeps the original arrangement. Couples centred over their children places partners side by side, centres each couple over its children and spaces families apart; very large trees take longer to compute. Cards you moved by hand keep their offset from the automatic position, so switching layouts can move them relative to their neighbours.": "Automatické rozložení určuje, jak klasický strom rozmístí karty. Klasické rozložení zachová původní uspořádání. Páry vystředěné nad svými dětmi umístí partnery vedle sebe, každý pár vystředí nad jeho dětmi a rodiny od sebe odsadí; u velmi velkých rodokmenů trvá výpočet déle. Ručně přesunuté karty si zachovají posun od automatické polohy, takže změna rozložení je může vůči sousedům posunout.",
   "Classic crossings: lines cross without an additional mark. A crossing alone does not establish a relationship.": "Klasické zobrazení: čáry se kříží bez další značky. Samotné křížení neznamená příbuzenský vztah.",
   "Classic tree": "Klasický rodokmen",
   "Clear selection": "Zrušit výběr",
@@ -2750,6 +2752,7 @@ function userGuideMarkup(bVerificationOnly=false){
     "Application settings",
     [
       "In Application settings, Appearance, you can show or hide verification badges, enable counts in the toolbar, move the legend or reset its position. Set each relationship color and its alternative monochrome line style, choose a crossing mode, then Save. Verification colors have their own Save and Reset buttons. Choose classic or circular navigation, startup view, ear side and starting person. Circular appearance controls generations, unknown sectors, text orientation and the generation color gradient. Tree list and startup controls tree order, its lock and startup tree. Attachments offers the owner's review of older files; Mobile and touch controls card dragging. The About tab provides version information. The full-guide button can be disabled in Appearance; the global menu remains available.",
+      "Automatic layout sets how the classic tree arranges cards. Classic layout keeps the original arrangement. Couples centred over their children places partners side by side, centres each couple over its children and spaces families apart; very large trees take longer to compute. Cards you moved by hand keep their offset from the automatic position, so switching layouts can move them relative to their neighbours.",
       "The global menu always offers the guide. Closing the guide returns to the original window without discarding unsaved changes."
     ]
   ],
@@ -4730,6 +4733,11 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
     const nCardGap = Math.max(18, nStep - 210); // space between cards inside a family
     // 1. Nodes: partners in the same row are joined into one node.
     const oRoot = new Map(aIds.map(n => [n, n]));
+    /**
+     * Union-find root of a person (partners in one generation share a root).
+     * @param {number} n Person id.
+     * @returns {number} Root person id.
+     */
     const fnFind = n => { while (oRoot.get(n) !== n) n = oRoot.get(n); return n; };
     for (const n of aIds)
         for (const m of aPartners.get(n))
@@ -4774,6 +4782,11 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
     for (const oNode of aNodes)
         oRows.get(oNode.rank).push(oNode);
     const fnStartX = oNode => oNode.members.reduce((s, n) => s + (oStartX.get(n) ?? 0), 0) / oNode.members.length;
+    /**
+     * Earliest birth year among a node's members, for ordering siblings.
+     * @param {Object} o Node.
+     * @returns {number} Year, or Infinity when unknown.
+     */
     const fnBirth = oNode => Math.min(...oNode.members.map(n => fnYear(n) ?? 9999));
     for (const aRow of oRows.values())
         aRow.sort((a, b) => fnStartX(a) - fnStartX(b));
@@ -4848,7 +4861,18 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
     }
     // Positions inside each row, cached per row and dropped when the row changes.
     // Position inside its row, kept on the node itself (read very often).
+    /**
+     * Position of a node inside its row.
+     * @param {Object} o Node.
+     * @returns {number} Index in the row.
+     */
     const fnPos = o => o.pos;
+    /**
+     * Replace the order of one row and refresh the stored positions.
+     * @param {number} r Generation.
+     * @param {Object[]} a Nodes in the new order.
+     * @returns {void}
+     */
     const fnSetRow = (r, a) => { oRows.set(r, a); a.forEach((o, i) => { o.pos = i; }); };
     for (const [r, a] of oRows)
         fnSetRow(r, a);
@@ -4864,6 +4888,11 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
     const nWorkMax = 5e7;
     // Crossings between row r and its parents: inversions of (child, parent) positions,
     // counted with a Fenwick tree in O(E log E).
+    /**
+     * Line crossings between row r and the rows of its parents (Fenwick-tree inversion count).
+     * @param {number} r Generation.
+     * @returns {number} Crossings. Adds the edges looked at to the work budget.
+     */
     const fnRowCross = r => {
         const aEdges = [];
         for (const o of oRows.get(r)) {
@@ -4894,10 +4923,35 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
         }
         return nCount;
     };
+    /**
+     * Total line crossings of the block.
+     * @returns {number} Crossings.
+     */
     const fnCrossings = () => aRanks.reduce((s, r) => s + fnRowCross(r), 0);
+    /**
+     * Line crossings counted for a set of rows.
+     * @param {Set<number>} oSet Generations.
+     * @returns {number} Crossings.
+     */
     const fnCrossRows = oSet => [...oSet].reduce((s, r) => s + fnRowCross(r), 0);
+    /**
+     * Copy of the current order of every row.
+     * @returns {Map<number,Object[]>} Generation to nodes.
+     */
     const fnSave = () => new Map([...oRows].map(([r, a]) => [r, [...a]]));
+    /**
+     * Restore rows saved by fnSave.
+     * @param {Map<number,Object[]>} oSaved Saved rows.
+     * @returns {void}
+     */
     const fnRestore = oSaved => { for (const [r, a] of oSaved) fnSetRow(r, a); };
+    /**
+     * One barycentre pass over a row: nodes move towards the mean position of their parents
+     * (bDown false) or children (bDown true); sibling runs and marriage-linked chains stay together.
+     * @param {number} r Generation.
+     * @param {boolean} bDown Use children instead of parents.
+     * @returns {void}
+     */
     const fnSweepRow = (r, bDown) => {
         const fnBary = o => {
             const aN = [...(bDown ? o.down : o.up)];
@@ -4972,7 +5026,12 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
     // Moving cards past each other only changes these pairwise counts, so a move is
     // judged from the cards it passes instead of recounting whole rows.
     const oNbrs = new Map(aNodes.map(o => [o, [...o.up, ...o.down]]));
-    const oPairC = new Map();
+    /**
+     * Crossings between the lines of u and the lines of v when u is left of v.
+     * @param {Object} u Node.
+     * @param {Object} v Node in the same row.
+     * @returns {number} Crossings.
+     */
     const fnPair = (u, v) => {
         let n = 0;
         for (const a of oNbrs.get(u)) {
@@ -4984,8 +5043,23 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
         nWork += 1;
         return n;
     };
+    /**
+     * Crossings removed by swapping two neighbouring nodes (u left of v).
+     * @param {Object} u Node.
+     * @param {Object} v Node.
+     * @returns {number} Gain, negative when the swap adds crossings.
+     */
     const fnSwapGain = (u, v) => fnPair(u, v) - fnPair(v, u); // gain if u (left of v) and v swap
     // Best place for node o among the allowed slots of its row; slot i = before aRest[i].
+    /**
+     * Move a node to the allowed slot of its row with the fewest crossings, judged from the
+     * nodes it passes. Only nWindow nodes on each side are considered.
+     * @param {number} r Generation.
+     * @param {Object} o Node.
+     * @param {function(Object[],number):boolean} fnAllowed Whether slot i of the row without o is allowed.
+     * @param {number} nWindow Largest distance to look.
+     * @returns {boolean} True when the node moved.
+     */
     const fnBestSlot = (r, o, fnAllowed, nWindow) => {
         const aRow = oRows.get(r), nAt = o.pos, aRest = aRow.filter(x => x !== o);
         let nBestGain = 0, nBestAt = nAt, nGain = 0;
@@ -5009,6 +5083,13 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
     // married into another family): re-sort the rows below and recount them.
     const aBelow = new Map(aRanks.map(r => [r, aRanks.filter(r2 => r2 < r).reverse().slice(0, 1)]));
     let nDeepLeft = 300; // each costs a re-sort of a whole row
+    /**
+     * Try a new order of row r, re-sort the generation below under it and keep the change
+     * only when crossings go down.
+     * @param {number} r Generation.
+     * @param {Object[]} aRow Proposed order.
+     * @returns {boolean} True when kept.
+     */
     const fnTryDeep = (r, aRow) => {
         const oSet = new Set([r, ...aBelow.get(r)]);
         for (const r2 of [...oSet]) for (const r3 of oDependents.get(r2)) oSet.add(r3);
@@ -5022,7 +5103,16 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
         fnRestore(oSaved);
         return false;
     };
+    /**
+     * Whether a node has a child whose other parent belongs to another family.
+     * @param {Object} o Node.
+     * @returns {boolean} True for such a link.
+     */
     const fnLinksFamilies = o => [...o.down].some(c => c.up.size > 1);
+    /**
+     * Whether the work budget still allows more local improvement.
+     * @returns {boolean} True while under the limit.
+     */
     const fnBudget = () => nWork < nWorkMax;
     for (let nRound = 0; nRound < 8 && nCross > 0 && fnBudget(); nRound++) {
         let bBetter = false;
@@ -5047,6 +5137,10 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
                 }
             }
             // reverse or move a whole chain
+            /**
+             * Current row split into chains (contiguous nodes of the same chain).
+             * @returns {Object[][]} Segments.
+             */
             const fnSegments = () => {
                 const aSeg = [];
                 for (const o of oRows.get(r)) {
@@ -5055,6 +5149,12 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
                 }
                 return aSeg;
             };
+            /**
+             * Crossings removed by moving segment aR to the left of segment aL.
+             * @param {Object[]} aL Left segment.
+             * @param {Object[]} aR Right segment.
+             * @returns {number} Gain.
+             */
             const fnSegGain = (aL, aR) => { let n = 0; for (const u of aL) for (const v of aR) n += fnSwapGain(u, v); return n; };
             let aSeg = fnSegments();
             for (let nS = 0; nS < aSeg.length && fnBudget(); nS++) {
@@ -5096,13 +5196,36 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
     // 3. Coordinates: centre of each node near the mean of its parents' and children's
     //    centres, keeping row order and spacing (pool-adjacent-violators per row).
     const oCentre = new Map();
+    /**
+     * Width of a node: its cards and the gaps between them.
+     * @param {Object} o Node.
+     * @returns {number} Width in px.
+     */
     const fnWidth = o => o.members.reduce((s, n) => s + fnCardW(n), 0) + nCardGap * (o.members.length - 1);
+    /**
+     * Smallest distance between the centres of two neighbouring nodes (wider between families).
+     * @param {Object} a Left node.
+     * @param {Object} b Right node.
+     * @returns {number} Distance in px.
+     */
     const fnSep = (a, b) => (fnWidth(a) + fnWidth(b)) / 2 + nCardGap + (fnShareParents(a, b) ? 0 : nGap);
+    /**
+     * Whether two nodes contain siblings (a shared parent).
+     * @param {Object} a Node.
+     * @param {Object} b Node.
+     * @returns {boolean} True for siblings.
+     */
     const fnShareParents = (a, b) => [...a.up].some(p => b.up.has(p));
     for (const aRow of oRows.values()) {
         let x = 0;
         aRow.forEach((o, i) => { if (i) x += fnSep(aRow[i - 1], o); oCentre.set(o, x); });
     }
+    /**
+     * Place one row as close to target centres as the minimum spacing allows (isotonic regression).
+     * @param {Object[]} aRow Nodes in order.
+     * @param {Map<Object,number>} oTarget Wanted centre of each node.
+     * @returns {void} Writes oCentre.
+     */
     const fnPlaceRow = (aRow, fnWant) => {
         const aOff = [0];
         for (let i = 1; i < aRow.length; i++)
@@ -5168,6 +5291,11 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
             oFamilies.set(oP, []);
         oFamilies.get(oP).push(n);
         }
+    /**
+     * Offset of one person's card centre from the centre of its node.
+     * @param {number} n Person id.
+     * @returns {number} Offset in px.
+     */
     const fnCardOff = n => { const o = oNodeOf.get(n); let x = -fnWidth(o) / 2; for (const m of o.members) { if (m === n) return x + fnCardW(m) / 2; x += fnCardW(m) + nCardGap; } return 0; };
     // Up to this many variables the exact solver below is used; bigger trees use
     // fnSolveSparse, whose cost grows roughly linearly with the tree.
@@ -5175,6 +5303,17 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
     // Same least-squares problem in node positions, where every term touches at most
     // three nodes: accelerated projected gradient (FISTA). The projection onto "at least
     // the minimum spacing after the previous card" is one isotonic regression per row.
+    /**
+     * Centring for large trees: the same least-squares problem in node positions, solved by
+     * accelerated projected gradient (FISTA); the projection is one isotonic regression per row.
+     * @param {Map<number,Object[]>} oRowsF Rows in order.
+     * @param {Array[]} aFamTerms [parent node, offset, first child, last child, weight] per family.
+     * @param {number} W Family weight.
+     * @param {number} EPS Weight of gaps between families.
+     * @param {number} EPS_SIB Weight of gaps between siblings.
+     * @param {number} ANCHOR Weight keeping each row near its start.
+     * @returns {void} Writes oCentre.
+     */
     const fnSolveSparse = (oRowsF, aFamTerms, W, EPS, EPS_SIB, ANCHOR) => {
         const aList = [], oVar = new Map(), aRowsL = [];
         for (const [, aRow] of oRowsF) {
@@ -5194,6 +5333,12 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
             }
             fnRes([[aIdx[0], ANCHOR]], ANCHOR * oCentre.get(aList[aIdx[0]]));
         }
+        /**
+         * Gradient of the sum of squared residuals.
+         * @param {Float64Array} x Positions.
+         * @param {Float64Array} g Output gradient.
+         * @returns {void}
+         */
         const fnGrad = (x, g) => {
             g.fill(0);
             for (let k = 0; k < aT.length; k++) {
@@ -5202,6 +5347,11 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
                 for (const [i, c] of aT[k]) g[i] += 2 * c * r;
             }
         };
+        /**
+         * Project positions onto the minimum spacing of every row.
+         * @param {Float64Array} x Positions, changed in place.
+         * @returns {void}
+         */
         const fnProject = x => {
             for (const [aIdx, aSepL] of aRowsL) {
                 let nOff = 0;
@@ -5256,8 +5406,13 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
         }
         aList.forEach((o, i) => oCentre.set(o, x[i]));
     };
-    const fnSolveRows = oSkip => {
-        const oRowsF = new Map([...oRows].map(([r, a]) => [r, a.filter(o => !oSkip.has(o))]).filter(([, a]) => a.length));
+    /**
+     * Centre every parent couple over its children: exact bound-constrained least squares
+     * (Lawson-Hanson) for small trees, fnSolveSparse above nDenseMax variables.
+     * @returns {void} Writes oCentre.
+     */
+    const fnSolveRows = () => {
+        const oRowsF = new Map([...oRows].filter(([, a]) => a.length));
         const W = 10, EPS = 0.15, EPS_SIB = 2, ANCHOR = 0.002;
         const aVars = []; // { v, lo }
         const oRowVar = new Map(), oGapVar = new Map(), oSepBefore = new Map();
@@ -5274,6 +5429,11 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
             });
         }
         // Centre of a node as constant + sum of variables.
+        /**
+         * Centre of a node as a constant plus a sum of gap variables.
+         * @param {Object} o Node.
+         * @returns {Object} {c, terms}.
+         */
         const fnExpr = o => {
             const aRow = oRowsF.get(o.rank), nI = aRow.indexOf(o);
             const aTerms = [[oRowVar.get(o.rank), 1]];
@@ -5285,6 +5445,12 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
             return { aTerms, nConst };
         };
         const aRes = []; // { terms: [[var, coef]], b }
+        /**
+         * Add one weighted residual to the least-squares system.
+         * @param {Array[]} aParts [expression, coefficient, offset] terms.
+         * @param {number} nW Weight.
+         * @returns {void}
+         */
         const fnAdd = (aParts, nW) => { // aParts: [[expr, factor, constOffset]]
             const oCoef = new Map();
             let nB = 0;
@@ -5297,8 +5463,6 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
         };
         const aFamTerms = []; // [parent node, offset, first child, last child, weight]
         for (const [oP, aKids] of oFamilies) {
-            if (oSkip.has(oP))
-                continue;
             const nRank = oNodeOf.get(aKids[0]).rank;
             const aSame = aKids.filter(n => oNodeOf.get(n).rank === nRank);
             const fnPosKey = n => oRowsF.get(nRank).indexOf(oNodeOf.get(n)) * 10 + oNodeOf.get(n).members.indexOf(n);
@@ -5327,6 +5491,11 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
         const A = aRes.map(oR => { const a = new Float64Array(n); for (const [k, c] of oR.terms) a[k] += c; return a; });
         const B = aRes.map(oR => oR.b);
         const bBounded = aVars.map(o => o.lo === 0);
+        /**
+         * Unconstrained least squares on the passive (free) variables of the Lawson-Hanson solver.
+         * @param {number[]} aP Passive variable indices.
+         * @returns {number[]} Values, 0 outside the passive set.
+         */
         const fnSolve = aP => { // least squares on the passive set, others = 0
             const k = aP.length, M = aP.map(() => new Float64Array(k + 1));
             for (let i = 0; i < k; i++) {
@@ -5390,13 +5559,7 @@ function couplesLayout(aIds, oRanks, aParents, aChildren, aPartners, oMembers, n
             });
         }
     };
-    // Midpoint of a family's first and last child card (children in one row).
-    const fnCardCentre = n => { const o = oNodeOf.get(n); let x = oCentre.get(o) - fnWidth(o) / 2; for (const m of o.members) { if (m === n) return x + fnCardW(m) / 2; x += fnCardW(m) + nCardGap; } return x; };
-    const fnKidsMid = aKids => {
-        const nRank = oNodeOf.get(aKids[0]).rank, aSame = aKids.filter(n => oNodeOf.get(n).rank === nRank).map(fnCardCentre);
-        return (Math.min(...aSame) + Math.max(...aSame)) / 2;
-    };
-    fnSolveRows(new Set());
+    fnSolveRows();
     const oX = new Map();
     for (const o of aNodes) {
         let nLeft = oCentre.get(o) - fnWidth(o) / 2;

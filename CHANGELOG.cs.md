@@ -1,3 +1,7 @@
+## Nevydáno (navrženo v pull requestu od pagingred)
+
+- Volitelné automatické rozložení klasického stromu podle párů (Nastavení aplikace > Zobrazení > Automatické rozložení): partneři vedle sebe, každý pár vystředěný nad svými dětmi, rodiny od sebe odsazené. Výchozí zůstává klasické rozložení beze změny. Syntetické testy a měření v `tests/layout/`.
+
 ## 1.6.12 (2026-12-13)
 
 - Sjednocena veřejná dokumentace a lokalizované popisy v katalogu aplikací; doplněn přehled API a informace o ochraně soukromí při GEDCOM exportu. Aplikační logika beze změny.

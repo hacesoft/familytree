@@ -1,3 +1,7 @@
+## Unreleased (proposed in pull request by pagingred)
+
+- Optional couple-aware automatic layout of the classic tree (Application settings > Appearance > Automatic layout): partners side by side, each couple centred over its children, families spaced apart. Classic layout stays the default and is unchanged. Synthetic tests and benchmarks in `tests/layout/`.
+
 ## 1.6.12 (2026-12-13)
 
 - Aligned public documentation and localized App Store descriptions; added an API overview and GEDCOM privacy guidance. Application behavior is unchanged.
