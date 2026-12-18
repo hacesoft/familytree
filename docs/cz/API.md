@@ -71,3 +71,15 @@ FamilyTree používá interní HTTP rozhraní Nextcloudu. Níže uvedené cesty 
 | `PUT` | `/api/people/{personId}/photos/{photoId}/primary` | `photo#primary` |
 | `DELETE` | `/api/people/{personId}/photos/{photoId}` | `photo#delete` |
 | `GET` | `/api/research/media/{id}` | `genealogy#researchMedia` |
+
+### Osobní automatické rozložení
+
+`GET /api/preferences` vrací `layoutMode` (`classic` nebo `couples`). `PUT /api/preferences` přijme např. `{"layoutMode":"couples"}`; jiné hodnoty odmítne HTTP 400. Volba se ukládá výhradně pro přihlášený účet; nevyžaduje oprávnění k editaci rodokmenu a nemění genealogická data. Platí standardní autentizace a CSRF ochrana Nextcloudu.
+
+`GET /api/preferences` navíc vrací objekt `straightenedTrees` s ID dostupných rodokmenů, kde je osobní automatické narovnávání zapnuto (hodnota `true`, chybějící ID = vypnuto). `PUT /api/preferences` přijme dvojici `{"straightenTreeId":1,"straightenConnections":true}` nebo `false`. Neúplný požadavek či neplatný typ vrátí HTTP 400, nepřístupný rodokmen HTTP 403. Zápis mění pouze preference přihlášeného účtu, nikoli genealogická data. Dočasné narovnání z lišty se na server neukládá.
+
+## Osobní klasický pohled (1.6.19)
+
+`GET /api/trees/{id}` vrací navíc `classicView: { hidden: number[], positions: { id: number, x: number, y: number, locked: boolean }[] }`. Pole `people` a `relationships` zůstávají úplná.
+
+`PUT /api/trees/{id}/classic-view` přijímá objekt `{ classicView: ... }` a vrací potvrzenou konfiguraci. Vyžaduje oprávnění alespoň ke čtení daného rodokmenu a běžnou autentizaci/CSRF Nextcloudu. ID musí patřit do téhož stromu, kořen nelze skrýt, hodnoty souřadnic jsou celá čísla 0–10 000 000. Platí limity 10 000 skrytých osob, 1 000 poloh a 60 000 bajtů. Neplatný vstup: HTTP 400, nepřístupný strom: 403. Zápis mění pouze osobní konfiguraci účtu, nikoli osoby nebo vazby.

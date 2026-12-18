@@ -150,7 +150,7 @@ https://github.com/hacesoft/familytree</description>
 **Вимоги:** Nextcloud 35; HC Shared App Core 0.20.9+.
 
 https://github.com/hacesoft/familytree</description>
-    <version>1.6.12</version>
+    <version>1.6.19</version>
     <licence>AGPL-3.0-or-later</licence>
     <author homepage="https://github.com/hacesoft">hacesoft</author>
     <namespace>HcFamilyTree</namespace>

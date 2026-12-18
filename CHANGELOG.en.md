@@ -1,3 +1,38 @@
+## 1.6.19 (2026-12-18)
+
+- Personal classic view: absolute locks for cards and groups, selected-only local optimization and hiding/restoring selected people and descendants.
+- Server-side per-user and per-tree preferences with access checks, person ID validation and storage limits. No schema changes; circular navigation and card dimensions unchanged.
+- Updated in-app help, 12 translation catalogs, user documentation and regression tests.
+
+## 1.6.18 (2026-12-16)
+
+- Persistent per-user, per-tree automatic connection straightening, off by default. Arrange tree shows its status and offers temporary straightening and restoration when disabled.
+- Updated in-app help and CZ/EN guides. Card layout algorithms unchanged.
+
+## 1.6.17 (2026-12-15)
+
+- Added Connection routing → Straighten safe branches: individual family branches are straightened only without new collisions or changes to cards or records. Reversible, session-local and reflected in print.
+- Removed the Charles IV example ZIP from the source project; example guides remain.
+
+## 1.6.16 (2026-12-15)
+
+- Moved algorithm selection to the Arrange tree menu: four classic/advanced and keep/reset offset combinations. Last algorithm is saved per user; progress panel and worker cancellation remain unchanged.
+
+## 1.6.15 (2026-12-15)
+
+- Renamed automatic layout modes to Classic layout (fast) and Advanced layout (optimized). Settings and guides explain the difference between switching modes (preserves manual offsets) and arranging the tree (clears manual offsets after confirmation). Algorithms and preference values are unchanged.
+
+## 1.6.14 (2026-12-15)
+
+- Couple-aware layout runs in a local Web Worker without the four-second time limit. A progress panel displays phases, branches and elapsed time; users can cancel to classic layout. Input/output validation and structural and operation limits remain.
+
+## 1.6.13 (2026-12-15)
+
+- Optional couple-aware automatic layout of the classic tree (Application settings > Appearance > Automatic layout): partners side by side, each couple centred over its children, families spaced apart. Classic layout stays the default and is unchanged. Synthetic tests and benchmarks in `tests/layout/`.
+
+- Contribution by `pagingred`: retained personal classic/couple-aware selection; actual recorded parents determine family centres; corrected crossing estimates and optimization step size.
+- Input/output validation, computation limits and safe fallback to classic layout; no new permissions or changes to genealogical data. Reformatted main JavaScript for readability.
+
 ## 1.6.12 (2026-12-13)
 
 - Aligned public documentation and localized App Store descriptions; added an API overview and GEDCOM privacy guidance. Application behavior is unchanged.

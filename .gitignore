@@ -40,3 +40,7 @@ credentials.*
 
 .release-build/
 coverage/
+
+# Sample genealogy archives are distributed separately.
+/examples/*.zip
+/examples/*.gdz

@@ -1,4 +1,4 @@
-# Uživatelská příručka – FamilyTree 1.6.12
+# Uživatelská příručka – FamilyTree 1.6.19
 
 Příručka zůstává vždy dostupná v globální nabídce. Zavřením příručky se vrátíte do původního okna bez ztráty rozepsaných změn.
 
@@ -67,6 +67,23 @@ V Nastavení aplikace → Zobrazení můžete zobrazit či skrýt značky ověř
 
 Příručka zůstává vždy dostupná v globální nabídce. Zavřením příručky se vrátíte do původního okna bez ztráty rozepsaných změn.
 
+Na hlavní liště klasického stromu klikněte na **Uspořádat strom**. Nabídka obsahuje čtyři možnosti:
+
+| Algoritmus | Ruční posuny |
+|---|---|
+| Klasické rozložení (rychlé) | Zachovat |
+| Klasické rozložení (rychlé) | Zrušit po potvrzení |
+| Pokročilé rozložení (optimalizované) | Zachovat |
+| Pokročilé rozložení (optimalizované) | Zrušit po potvrzení |
+
+Na liště klasického stromu otevřete Uspořádat strom. U každého algoritmu lze zachovat ruční posuny nebo je po potvrzení zrušit. Posuny jsou relativní k automatickým polohám; jejich zachování nezaručuje stejnou polohu na obrazovce. Zrušení ovlivní sdílený rodokmen a lze je vrátit pomocí Ctrl+Z. Poslední zvolený algoritmus se uloží. Pokročilé rozložení běží v samostatném vlákně prohlížeče; panel ukazuje skutečné fáze a uplynulý čas. Zrušením výpočtu zobrazíte klasické rozložení. Zrušení výpočtu nevrátí potvrzené odstranění posunů ani nezmění uložený algoritmus. Pokročilý algoritmus seskupuje partnery a optimalizuje vazby; u velkých stromů může trvat velmi dlouho. Výpočet běží lokálně bez pevného časového limitu. Ukazatel představuje kroky, nikoli odhad zbývající doby. Při nepodporovaném workeru, neplatném výsledku nebo překročení strukturálních limitů zůstane klasické rozložení. V režimu pouze pro čtení jsou dostupné jen obě volby se zachováním ručních posunů; jejich zrušení vyžaduje oprávnění k úpravám. Výchozí režim je klasický; samostatná volba algoritmu v nastavení již není. Původní příspěvek: `pagingred`.
+
+**Narovnání spojnic:** V **Nastavení aplikace → Vzhled → Vedení spojnic** zapněte volbu **Automaticky narovnávat bezpečné spojnice tohoto rodokmenu**. Je výchozí vypnutá a ukládá se pro přihlášeného uživatele a aktuální rodokmen na serveru. Po zapnutí se bezpečné spojnice automaticky narovnávají i po obnovení stránky, opětovném přihlášení či na jiném zařízení. Vypnutím se obnoví původní vedení spojnic.
+
+V nabídce **Uspořádat strom → Vedení spojnic** se zobrazuje stav této předvolby. Je-li zapnutá, další narovnání není potřeba a tlačítko je neaktivní. Je-li vypnutá, můžete použít **Narovnat bezpečné spojnice** dočasně, bez změny uložené předvolby; po obnovení stránky se vrátí původní vedení. Dočasnou úpravu lze zrušit volbou **Obnovit původní vedení spojnic**. Zapnutí a následné vypnutí trvalé předvolby rovněž zruší dočasný režim.
+
+Každá rodinná větev se posuzuje samostatně při překreslení. Karty a ruční posuny se nemění. Narovnání využívá společný prostor mezi větvemi, případně bezpečný okraj jednotlivých karet; při kolizi s kartou či nezávislou spojnicí nebo nedosažení bezpečné trasy se původní vedení zachová. Na rozsáhlém stromu může pracovní limit ponechat některé větve neprověřené. Při ručním spuštění z lišty hlášení ukáže počet narovnaných větví. Aktuální vedení spojnic se projeví i v tisku. Nejde o přesun osob ani změnu rodinných vztahů a volba je nezávislá na algoritmu rozmístění karet.
+
 ## Tiskové sestavy
 
 V Nastavení aplikace → Zobrazení vyberte barvy vazeb, černobílé styly čar, styl křížení a barvy značek ověření. Tiskové sestavy v nabídce rodokmenu otevřou náhled; zvolte papír A4–A0, orientaci, barevný či černobílý tisk a tiskněte nebo uložte PDF. Černobílé hvězdičky nerozlišují druh důkazu barvou.
@@ -78,4 +95,16 @@ V tiskovém náhledu vyberte papír a orientaci, podle potřeby vypněte či zap
 V nabídce rodokmenu jej sdílejte s uživateli nebo skupinami a nastavte jejich oprávnění. Pro úplnou zálohu použijte nativní ZIP export; GEDCOM je výměnný formát a neuchovává všechny důkazy, přílohy ani nastavení. Zálohu obnovte jako nový rodokmen a výsledek zkontrolujte. Chraňte exporty s osobními údaji.
 
 Před velkým importem vytvořte nativní ZIP zálohu. GEDCOM slouží k výměně genealogie, nativní ZIP uchová dostupné uložené soubory a záznamy aplikace, import deníku doplňuje badatelské materiály. Zkontrolujte náhled importu a pro zkoušení použijte nový rodokmen. Aktualizace podle UID automaticky nemaže chybějící záznamy. Vlastník může potřebovat schválit starší odkazy na přílohy před úplným exportem. Oprávnění číst nebo upravovat udělujte pouze zamýšleným uživatelům či skupinám; sdílený strom může obsahovat citlivé údaje žijících osob. Nezveřejňujte soukromé zálohy. Zálohu obnovte a zkontrolujte, než se na ni spolehnete.
+
+### Osobní pohled: zámky, místní optimalizace a skryté větve
+
+V klasickém stromu vyberte jednu kartu nebo skupinu pravým tlačítkem myši či nástrojem **Vybrat skupinu** (funguje i dotykem). Poté otevřete **Vybrané karty a větve** v liště výběru nebo v nabídce **Uspořádat strom**.
+
+- **Zamknout polohy vybraných karet** – zobrazí zámek a zachová absolutní polohu na ploše při přepočtu obou algoritmů, změně ručních posunů i obnovení stránky. Zamčené karty se nepřetahují. Odemknutí zachová osobní polohu, dokud ji nezrušíte.
+- **Optimalizovat pouze vybrané karty** – omezený místní algoritmus zkracuje vodorovné vzdálenosti k příbuzným; generace, zamčené a nevybrané karty při operaci zůstávají na místě. Přesun se provede jen při zlepšení a bez kolize s jinou kartou. Změny vedení spojnic nejsou globálně zaručeny. Limit: 200 vybraných nezamčených osob, 10 000 viditelných osob a 100 000 vazeb.
+- **Skrýt vybrané karty** – skryje právě vybrané osoby. **Skrýt potomky vybraných osob** skryje potomky po rodičovských vazbách, ale ponechá vybrané osoby viditelné. Partneři nejsou automaticky skryti; lze je vybrat samostatně. Kořenová osoba se neskrývá; alespoň jedna osoba musí zůstat viditelná.
+- **Zobrazit všechny skryté osoby** nebo vyhledat a zaškrtnout konkrétní skryté osoby ve stejné nabídce. Počítadlo osobního pohledu na ploše je zároveň zkratkou k této nabídce. Skrytí a obnovení přepočítá zobrazení viditelných osob; zámky zůstanou na svém místě.
+- **Odemknout všechny karty** a **Zrušit odemčené osobní polohy** umožní postupně obnovit automatické rozložení. Pokud se po změně šířky karet dvě zamčené karty překryjí, jejich absolutní polohy mají přednost; nabídka zobrazí upozornění.
+
+Osobní pohled se ukládá do konfigurace Nextcloudu pro aktuální účet a rodokmen, nikoli do sdílených genealogických dat. Uložené změny platí po obnovení i přihlášení z jiného zařízení. Při aktivním osobním pohledu přetahování nezamčených karet (s oprávněním k úpravám) mění pouze osobní polohy a neposouvá ostatní karty. Původní sdílené ruční posuny a jejich historie zůstávají samostatné. Zrušení ručních posunů v nabídce Uspořádat strom zruší i odemčené osobní polohy, ale nezruší zámky ani skrytí; Ctrl+Z vrací jen sdílené ruční posuny. Osobní polohy mají jednotnou velikost karet a nijak nemění kruhovou navigaci, profily, export GEDCOM ani zálohy genealogických dat. Tisk klasického stromu používá momentálně viditelnou část. Osobní konfigurace není součástí přenosného genealogického ZIPu. Limit uloženého pohledu je 10 000 skrytých osob, 1 000 osobních poloh a 60 000 bajtů.
 

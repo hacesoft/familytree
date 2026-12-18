@@ -1,3 +1,38 @@
+## 1.6.19 (2026-12-18)
+
+- Osobní klasický pohled: absolutní zámky jednotlivých karet a skupin, lokální optimalizace výběru bez přesouvání okolních karet a skrývání/obnova vybraných osob i potomků.
+- Uložení na serveru po uživatelích a rodokmenech; validace přístupu, ID osob a limitů. Bez úprav databázového schématu či kruhového vývodu; rozměry karet neměněny.
+- Doplněna integrovaná nápověda, 12 katalogů, dokumentace a regresní testy.
+
+## 1.6.18 (2026-12-16)
+
+- Trvalá osobní předvolba automatického narovnávání pro každý rodokmen; výchozí vypnuto. Nabídka Uspořádat strom zobrazuje stav a při vypnuté předvolbě umožňuje dočasné narovnání i návrat k původnímu vedení.
+- Aktualizována integrovaná nápověda, příručky a dokumentace CZ/EN. Algoritmy rozmístění beze změny.
+
+## 1.6.17 (2026-12-15)
+
+- Nová volba Vedení spojnic → Narovnat bezpečné spojnice: jednotlivé rodinné větve se narovnají pouze bez nových kolizí a bez změny karet či dat. Volba je vratná, osobní pro aktuální relaci a projeví se i v tisku.
+- Ukázkový ZIP Karla IV. odstraněn ze zdrojového projektu; návody v examples zůstávají.
+
+## 1.6.16 (2026-12-15)
+
+- Volba algoritmu přesunuta do nabídky Uspořádat strom: čtyři kombinace klasického a pokročilého algoritmu se zachováním nebo potvrzeným zrušením ručních posunů. Poslední algoritmus se ukládá osobně; panel průběhu a zrušení workeru zachovány.
+
+## 1.6.15 (2026-12-15)
+
+- Přejmenovány režimy automatického rozložení na Klasické rozložení (rychlé) a Pokročilé rozložení (optimalizované). Nastavení a příručka vysvětlují rozdíl mezi změnou režimu (zachování ručních posunů) a tlačítkem Uspořádat strom (odstranění ručních posunů po potvrzení). Algoritmy i preference beze změny.
+
+## 1.6.14 (2026-12-15)
+
+- Partnerské rozložení běží v lokálním Web Workeru bez čtyřsekundového časového limitu. Stavový panel ukazuje fáze, větve a uplynulý čas; lze ručně přejít na klasické rozložení. Ověření vstupů a výsledku i výpočetní limity velikosti a počtu operací zůstávají.
+
+## 1.6.13 (2026-12-15)
+
+- Volitelné automatické rozložení klasického stromu podle párů (Nastavení aplikace > Zobrazení > Automatické rozložení): partneři vedle sebe, každý pár vystředěný nad svými dětmi, rodiny od sebe odsazené. Výchozí zůstává klasické rozložení beze změny. Syntetické testy a měření v `tests/layout/`.
+
+- Příspěvek od `pagingred`: zachována osobní volba klasického a partnerského režimu; skuteční evidovaní rodiče určují střed rodiny, opraven odhad křížení a numerický krok optimalizace.
+- Ověření vstupů a výsledku, omezení náročnosti, bezpečný návrat ke klasickému rozložení při nedokončení; žádné nové oprávnění ani změna dat. Hlavní JavaScript přehledně přeformátován.
+
 ## 1.6.12 (2026-12-13)
 
 - Sjednocena veřejná dokumentace a lokalizované popisy v katalogu aplikací; doplněn přehled API a informace o ochraně soukromí při GEDCOM exportu. Aplikační logika beze změny.

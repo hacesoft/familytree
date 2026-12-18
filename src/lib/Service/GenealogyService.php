@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-18 / 1.6.19 – osobní pohled klasického stromu; a pole, b bool, n číslo, o objekt, s text. */
+/* 2026-12-16 / 1.6.18 – osobní narovnání spojnic pro každý rodokmen; a pole, b bool, n číslo, s text. */
+/* 2026-12-15 / 1.6.13 – osobní volba algoritmu; s text, n číslo, a pole, o objekt, b bool. */
 /* 2026-12-13 / 1.6.11 – osobní volba tlačítek příručky; b bool. */
 /* 2026-12-12 / 1.6.8 – samostatné ověření partnerství; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /* 2026-12-12 / 1.6.7 – ověření svědka ve stejném rodokmenu; a pole, n číslo. */
@@ -414,6 +417,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
   private const RELATIONSHIP_MONO=['parent'=>'solid','branch'=>'solid','siblings'=>'dash','partner'=>'dashdot','challenged'=>'dot'];
   private const RELATIONSHIP_STYLES=['solid','dash','dot','dashdot','dashdotdot'];
   private const RELATIONSHIP_CROSSINGS=['classic','gap','arc','dot'];
+  private const LAYOUT_MODES=['classic','couples'];
 
   /** Vrátí osobní styly čar pro tisk; neplatná data nahradí výchozími. @return array<string,string> Styly. */
   private function relationshipMono(): array {
@@ -431,10 +435,21 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    return in_array($sMode,self::RELATIONSHIP_CROSSINGS,true)?$sMode:'classic';
   }
 
+  //** -------------------------------------------------------------------
+  /**
+   * @brief Načte osobní režim automatického rozložení klasického rodokmenu.
+   * @return string Režim classic nebo couples; při neplatné hodnotě classic.
+   */
+  private function layoutMode(): string {
+      $sMode = $this->oConfig->getUserValue($this->sUid, 'hc_familytree', 'layout_mode', 'classic');
+      return in_array($sMode, self::LAYOUT_MODES, true) ? $sMode : 'classic';
+  }
+
   private const RELATIONSHIP_COLORS=['parent'=>'#537bc9','branch'=>'#537bc9','siblings'=>'#c1802b','partner'=>'#37a574','challenged'=>'#537bc9'];
 
+  //** -------------------------------------------------------------------
   /**
-   * @brief Vrátí osobní pořadí, barvy vazeb a pravidla pro úvodní rodokmen (omezeno na dostupné stromy). Pouze čtení konfigurace.
+   * @brief Vrátí osobní režim rozložení, pořadí, barvy vazeb a pravidla pro úvodní rodokmen (omezeno na dostupné stromy). Pouze čtení konfigurace.
    * @return DataResponse Uživatelská nastavení a případná nastavení administrátora.
    */
   public function treePreferences():DataResponse {
@@ -461,6 +476,13 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     $sSavedAngle=$this->oConfig->getUserValue($this->sUid,'hc_familytree','radial_rotation_'.$nAllowedTreeId,'0');
     if(preg_match('/^(?:0|[1-9][0-9]{0,2})$/D',$sSavedAngle)&&(int)$sSavedAngle<=360)
      $aRadialRotationAngles[(string)$nAllowedTreeId]=(int)$sSavedAngle;
+   }
+   // Osobní režim spojnic čteme výhradně pro dostupné rodokmeny.
+   $aStraightenedTrees=[];
+   foreach ($aAllowed as $nAllowedTreeId) {
+    if ($this->oConfig->getUserValue($this->sUid, 'hc_familytree', 'straighten_connections_'.$nAllowedTreeId, '0') === '1') {
+     $aStraightenedTrees[(string)$nAllowedTreeId]=true;
+    }
    }
    $aRadialStartPeople=[];
    foreach($aAllowed as $nAllowedTreeId){
@@ -491,13 +513,16 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     'verificationColors'=>$this->verificationColors(),
     'relationshipMono'=>$this->relationshipMono(),
     'relationshipCrossing'=>$this->relationshipCrossing(),
+    'layoutMode'=>$this->layoutMode(),
+    'straightenedTrees'=>(object)$aStraightenedTrees,
     'showGuideShortcuts'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','show_guide_shortcuts','1')!=='0',
     'isAdmin'=>$this->oGroups->isAdmin($this->sUid),
    ]);
   }
 
+  //** -------------------------------------------------------------------
   /**
-   * @brief Uloží validované osobní preference včetně barev vazeb aktuálního uživatele. Vstup: parametry HTTP požadavku; vedlejší účinek: zápis do jeho konfigurace.
+   * @brief Uloží validované osobní preference včetně režimu rozložení a barev vazeb aktuálního uživatele. Vstup: parametry HTTP požadavku; vedlejší účinek: zápis do jeho konfigurace.
    * @return DataResponse Nová platná uživatelská nastavení nebo chybová odpověď.
    */
   public function updateTreePreferences():DataResponse {
@@ -507,6 +532,23 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    $aOrder=null;$bLocked=null;$nUser=null;$sViewMode=null;$nRadialGenerations=null;$sRadialDetailSide=null;$nRadialStartTree=null;$nRadialStartPerson=null;$sStartupScreen=null;
    $sRadialSectors=null;$sRadialTextMode=null;$sRadialColorMode=null;$sRadialColorStart=null;$sRadialColorEnd=null;
    $nRadialRotationTree=null;$nRadialRotationAngle=null;
+   $nStraightenTreeId = null;
+   $bStraightenConnections = null;
+   $bHasStraightenTree = array_key_exists('straightenTreeId', $aBody);
+   $bHasStraightenValue = array_key_exists('straightenConnections', $aBody);
+   if ($bHasStraightenTree !== $bHasStraightenValue) {
+    return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')], 400);
+   }
+   if ($bHasStraightenTree) {
+    if (!is_int($aBody['straightenTreeId']) || $aBody['straightenTreeId'] < 1 || !is_bool($aBody['straightenConnections'])) {
+     return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')], 400);
+    }
+    if (!in_array($aBody['straightenTreeId'], $aAllowed, true)) {
+     return $this->deny();
+    }
+    $nStraightenTreeId = $aBody['straightenTreeId'];
+    $bStraightenConnections = $aBody['straightenConnections'];
+   }
    $bShowGuideShortcuts=null;
    if(array_key_exists('showGuideShortcuts',$aBody)){
     if(!is_bool($aBody['showGuideShortcuts']))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
@@ -536,7 +578,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
      $aRelationshipColors[$sKind]=strtolower($oColor);
     }
    }
-   $aRelationshipMono=null;$sRelationshipCrossing=null;
+   $aRelationshipMono=null;$sRelationshipCrossing=null;$sLayoutMode=null;
    if(array_key_exists('relationshipMono',$aBody)){
     $oMono=$aBody['relationshipMono'];
     if(!is_array($oMono)||count($oMono)!==count(self::RELATIONSHIP_MONO))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
@@ -550,6 +592,10 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    if(array_key_exists('relationshipCrossing',$aBody)){
     if(!in_array($aBody['relationshipCrossing'],self::RELATIONSHIP_CROSSINGS,true))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
     $sRelationshipCrossing=$aBody['relationshipCrossing'];
+   }
+   if(array_key_exists('layoutMode',$aBody)){
+    if(!in_array($aBody['layoutMode'],self::LAYOUT_MODES,true))return new DataResponse(['error'=>$this->oL10n->t('Invalid view preference.')],400);
+    $sLayoutMode=$aBody['layoutMode'];
    }
    // Validate every supplied setting before any write (no partially applied preference updates).
    if(array_key_exists('treeOrder',$aBody)){
@@ -650,9 +696,13 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     }
     $nRadialStartTree=$oTreeId;$nRadialStartPerson=$oPersonId;
    }
+   if ($nStraightenTreeId !== null) {
+    $this->oConfig->setUserValue($this->sUid, 'hc_familytree', 'straighten_connections_'.$nStraightenTreeId, $bStraightenConnections ? '1' : '0');
+   }
    if($bShowGuideShortcuts!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','show_guide_shortcuts',$bShowGuideShortcuts?'1':'0');
    if($aRelationshipMono!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_mono',json_encode($aRelationshipMono,JSON_THROW_ON_ERROR));
    if($sRelationshipCrossing!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_crossing',$sRelationshipCrossing);
+   if($sLayoutMode!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','layout_mode',$sLayoutMode);
    if($aVerificationColors!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','verification_colors',json_encode($aVerificationColors,JSON_THROW_ON_ERROR));
    if($aRelationshipColors!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_colors',json_encode($aRelationshipColors,JSON_THROW_ON_ERROR));
    if($aOrder!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','tree_order',json_encode($aOrder,JSON_THROW_ON_ERROR));
@@ -693,17 +743,22 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
   public function createTree():DataResponse{$aB=$this->body();$sName=trim((string)($aB['name']??''));if($sName==='')return new DataResponse(['error'=>$this->oL10n->t('A name is required.')],400);$nNow=time();$nId=$this->insert('hc_familytree_trees',['owner_uid'=>$this->sUid,'name'=>$sName,'description'=>(string)($aB['description']??''),'root_person_id'=>null,'created_at'=>$nNow,'updated_at'=>$nNow]);return new DataResponse($this->row('hc_familytree_trees',$nId));}
+  //** -------------------------------------------------------------------
   /**
- * @brief Načte rodokmen podle oprávnění; osoby a vztahy v pořadí ID. Pouze čtení.
- * @param int $nId Identifikátor cílového záznamu.
- * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
- */
+   * @brief Načte úplná data dostupného rodokmenu a oddělený osobní klasický pohled.
+   * @param int $nId ID rodokmenu.
+   * @return DataResponse Genealogická data a validované preference, nebo 403; pouze čtení.
+   */
   public function tree(int $nId):DataResponse{
    if(!$this->can($nId))return $this->deny();
    $oTree=$this->row('hc_familytree_trees',$nId);
    $oResearch=$this->oResearch->records($nId);
    $aRelations=$this->oResearch->visibleRelations($this->rows('hc_familytree_relations',['tree_id'=>$nId],true),$oResearch);
-   return new DataResponse(['tree'=>$oTree,'people'=>$this->rows('hc_familytree_people',['tree_id'=>$nId],true),
+   $aPeople=$this->rows('hc_familytree_people',['tree_id'=>$nId],true);
+   $sView=$this->oConfig->getUserValue($this->sUid,'hc_familytree','classic_view_'.$nId,'');
+   $aView=ClassicViewPreferences::normalize(strlen($sView)<=ClassicViewPreferences::MAX_BYTES?json_decode($sView,true):null,$aPeople,(int)($oTree['root_person_id']??0),false);
+   return new DataResponse(['tree'=>$oTree,'people'=>$aPeople,
+    'classicView'=>$aView??['hidden'=>[],'positions'=>[]],
     'relationships'=>$aRelations,'events'=>$this->rows('hc_familytree_events',['tree_id'=>$nId]),
     'documents'=>$this->rows('hc_familytree_documents',['tree_id'=>$nId]),
     'documentLinks'=>$this->rows('hc_familytree_doc_links',['tree_id'=>$nId]),'research'=>$oResearch,
@@ -711,6 +766,30 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     'access'=>$this->treeAccessInfo($oTree),
     'canEdit'=>$this->can($nId,true),'isOwner'=>$oTree['owner_uid']===$this->sUid]);
   }
+
+  //** -------------------------------------------------------------------
+  /**
+   * @brief Uloží osobní pohled aktuálního uživatele bez zápisu do genealogických tabulek.
+   * @param int $nId ID dostupného rodokmenu.
+   * @return DataResponse Validovaná konfigurace nebo 400/403.
+   * Vedlejší účinek: zápis do soukromé uživatelské konfigurace Nextcloudu.
+   */
+  public function updateClassicView(int $nId):DataResponse {
+   if (!$this->can($nId)) {
+    return $this->deny();
+   }
+   $oTree = $this->row('hc_familytree_trees', $nId);
+   $aPeople = $this->rows('hc_familytree_people', ['tree_id' => $nId]);
+   $aView = ClassicViewPreferences::normalize(
+    $this->body()['classicView'] ?? null, $aPeople, (int)($oTree['root_person_id'] ?? 0), true
+   );
+   if ($aView === null) {
+    return new DataResponse(['error' => $this->oL10n->t('Invalid view preference.')], 400);
+   }
+   $this->oConfig->setUserValue($this->sUid, 'hc_familytree', 'classic_view_'.$nId, json_encode($aView, JSON_THROW_ON_ERROR));
+   return new DataResponse(['classicView' => $aView]);
+  }
+
 
   /**
  * @brief Aktualizuje tree pro oprávněně přístupný rodokmen.

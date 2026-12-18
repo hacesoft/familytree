@@ -1,4 +1,5 @@
 <?php
+/* 2026-12-18 / 1.6.19 – uložení osobního klasického pohledu; n číslo, o objekt. */
 declare(strict_types=1);
 /* 2026-12-12 / 1.6.8 – rozšíření stávajícího API ověření; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
@@ -86,6 +87,19 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
     #[NoAdminRequired] public function tree(int $id): DataResponse { return $this->oService->tree($id); }
+
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Předá uložení osobních zámků a skrytých osob autorizované službě.
+     * @param int $id ID rodokmenu z cesty API.
+     * @return DataResponse Výsledek validace a uložení osobního pohledu.
+     */
+    #[NoAdminRequired]
+    public function updateClassicView(int $id): DataResponse {
+        return $this->oService->updateClassicView($id);
+    }
+
+
     /**
  * @brief Upraví základní nastavení vybraného rodokmenu.
  * @param int $id Identifikátor cílového záznamu.

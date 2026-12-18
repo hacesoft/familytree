@@ -1,4 +1,5 @@
 <?php
+/* 2026-12-18 / 1.6.19 – osobní klasický pohled; definice cest bez proměnných. */
 /* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /* 2026-12-12 / 1.5.5 – cesty příloh deníku. */
 /* 2026-12-03 / 1.4.12: Vlastní admin endpoint About. Maďarská notace: h = DOM prvek, o = objekt, s = řetězec, b = bool, a = pole, fn = funkce. */
@@ -29,6 +30,7 @@ return ['routes'=>[
  ['name'=>'genealogy#transferTree','url'=>'/api/trees/{id}/transfer','verb'=>'POST'],
  ['name'=>'genealogy#documentFile','url'=>'/api/documents/{id}/file','verb'=>'GET'],
  ['name'=>'genealogy#importSourceFile','url'=>'/api/trees/{id}/import-source','verb'=>'GET'],
+ ['name'=>'genealogy#updateClassicView','url'=>'/api/trees/{id}/classic-view','verb'=>'PUT'],
  ['name'=>'genealogy#tree','url'=>'/api/trees/{id}','verb'=>'GET'],['name'=>'genealogy#updateTree','url'=>'/api/trees/{id}','verb'=>'PUT'],['name'=>'genealogy#deleteTree','url'=>'/api/trees/{id}','verb'=>'DELETE'],
  ['name'=>'genealogy#createPerson','url'=>'/api/trees/{treeId}/people','verb'=>'POST'],['name'=>'genealogy#updatePerson','url'=>'/api/people/{id}','verb'=>'PUT'],['name'=>'genealogy#deletePerson','url'=>'/api/people/{id}','verb'=>'DELETE'],
  ['name'=>'genealogy#createChild','url'=>'/api/trees/{treeId}/children','verb'=>'POST'],

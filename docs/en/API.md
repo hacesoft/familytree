@@ -71,3 +71,15 @@ FamilyTree uses internal Nextcloud HTTP routes. Paths below are relative to `/in
 | `PUT` | `/api/people/{personId}/photos/{photoId}/primary` | `photo#primary` |
 | `DELETE` | `/api/people/{personId}/photos/{photoId}` | `photo#delete` |
 | `GET` | `/api/research/media/{id}` | `genealogy#researchMedia` |
+
+### Personal automatic layout
+
+`GET /api/preferences` returns `layoutMode` (`classic` or `couples`). `PUT /api/preferences` accepts e.g. `{"layoutMode":"couples"}`; other values are rejected with HTTP 400. It is stored for the authenticated account only; no tree edit permission is needed and no genealogy data is changed. Standard Nextcloud authentication and CSRF protection apply.
+
+`GET /api/preferences` also returns a `straightenedTrees` object containing accessible tree IDs with automatic straightening enabled (`true`; absent ID = disabled). `PUT /api/preferences` accepts the pair `{"straightenTreeId":1,"straightenConnections":true}` or `false`. Incomplete or invalid types return HTTP 400; inaccessible trees return HTTP 403. Only the authenticated account preference is changed, not genealogy data. Temporary toolbar straightening is not saved to the server.
+
+## Personal classic view (1.6.19)
+
+`GET /api/trees/{id}` also returns `classicView: { hidden: number[], positions: { id: number, x: number, y: number, locked: boolean }[] }`. The underlying people and relationships remain complete.
+
+`PUT /api/trees/{id}/classic-view` accepts `{ classicView: ... }` and returns the confirmed preference. Requires access to the tree (read permission suffices) and normal Nextcloud authentication/CSRF protection. Person IDs must belong to the same tree; the root cannot be hidden. Coordinates are integers 0–10,000,000. Limits: 10,000 hidden people, 1,000 positions and 60,000 bytes. Invalid input returns HTTP 400; inaccessible tree returns 403. Writes affect only the account's private configuration, not genealogical records.
