@@ -1,5 +1,17 @@
 # Úplná záloha FamilyTree, GEDCOM a export/import výzkumného deníku
 
+## GEDCOM 5.x
+
+Import souborů GEDCOM 5.5 a 5.5.1 s volbou kódování a náhledem jmen. Pro verze 5.0 až 5.4 a 5.5.5 je k dispozici částečná podpora. Náhled ukazuje zdrojový program, možné duplicity a příklady identifikátorů u značek ke kontrole. Export zůstává beze změny.
+
+Pro soubory `.ged` a `.gedcom` použijte nejprve automatickou volbu. Pokud soubor uvádí jen ANSI nebo jména vypadají chybně, zvolte kódování ručně a zopakujte náhled. Pro český Windows zkuste Windows-1250, pro starší DOS CP852. Převod probíhá v paměti. Při importu se archivuje původní soubor.
+
+V náhledu ověřte jména, počty osob a vazeb i nestandardní značky. Ukázkové identifikátory pocházejí ze souboru GEDCOM. Shodné jméno, příjmení a neprázdné datum narození tvoří skupinu možných duplicit pouze v tomto souboru. Zobrazí se nejvýše 50 skupin po deseti odkazech. Osoby se automaticky neslučují. Lokální odkazy na fotografie u starších verzí se vynechají. Volné popisy pramenů se nepřevedou na samostatné citace.
+
+Limit textu GEDCOM je 10 MiB a 180 000 řádků, nejvýše 10 000 osob. Platí také dílčí limity pro další záznamy a omezení serveru. GEDCOM 7 a GEDZIP nadále vyžadují UTF-8.
+
+UTF-8 · ASCII · UTF-16LE · UTF-16BE · ANSEL · Windows-1250 · Windows-1252 · ISO-8859-1 · ISO-8859-2 · CP852
+
 **Název exportovaného souboru:** Při exportu jednoho rodokmenu se soubor jmenuje podle stromu, například `Charles_IV_Family_Tree_17112026_1151.zip` nebo `.ged` (DDMMRRRR_HHMM, čas v prohlížeči). Mezery jsou převedeny na podtržítka; při společné ZIP záloze více stromů se použije `Vsechny_rodokmeny_DDMMRRRR_HHMM.zip`. Jde pouze o název souboru, nikoli o změnu jeho formátu.
 
 Kompletní normativní specifikaci obou formátů a bezpečný postup obnovy obsahuje **[FORMATY_IMPORT_EXPORT.md](FORMATY_IMPORT_EXPORT.md)**.

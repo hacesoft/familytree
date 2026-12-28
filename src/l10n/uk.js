@@ -1,3 +1,5 @@
+/* 2026-12-28 / 1.7.0 – import 5.x. Překlady bez proměnných. */
+/* 2026-12-28 / 1.6.22 – náhled GEDCOM 5.5.1, překladová data bez proměnných. */
 /* 2026-12-27 / 1.6.20 – předvolba nových osob, překladová data. */
 /* 2026-12-18 / 1.6.19 – osobní klasický pohled, překladová data. */
 /* 2026-12-16 / 1.6.18 – osobní a dočasné narovnání spojnic. */
@@ -20,6 +22,15 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+  "File encoding": "Кодування файлу",
+  "Automatic": "Автоматично",
+  "Source program": "Вихідна програма",
+  "Possible duplicate groups in this file": "Групи можливих дублікатів у файлі",
+  "Check the file encoding and select it manually.": "Перевірте кодування файлу й виберіть його вручну.",
+  "Partial compatibility": "Часткова сумісність",
+  "Sample names": "Приклади імен",
+  "Check these tags after import. Some details may only be in the original file.": "Перевірте ці теги після імпорту. Деякі деталі можуть залишитися лише у вихідному файлі.",
+  "Local media references skipped": "Пропущені посилання на локальні медіафайли",
   " Check the new tree before retrying; the app does not delete it automatically.": " Перед повторною спробою перевірте нове родинне дерево; програма не видаляє його автоматично.",
   " cannot be started": " не вдалося запустити",
   "A disputed parent link takes precedence. Otherwise a question mark takes precedence over a sourced mark. A star by a name requires all entered parent links to be verified; mixed evidence uses the neutral star.": "Оспорюваний батьківський зв’язок має пріоритет. Інакше знак питання має пріоритет над ромбом. Зірка біля імені вимагає перевірки всіх записаних батьківських зв’язків; змішані докази мають нейтральну зірку.",
@@ -418,8 +429,8 @@ OC.L10N.register("hc_familytree", {
   "Full FamilyTree backup (ZIP)": "Повна резервна копія FamilyTree (ZIP)",
   "Full backup scope": "Обсяг повної резервної копії",
   "GEDCOM 7 (.ged)": "GEDCOM 7 (.ged)",
-  "GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.": "Підтримуються GEDCOM 7 (.ged, .gedcom) та GEDZIP (.gdz, .zip із gedcom.ged).",
-  "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
+  "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.": "Підтримуються GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) та GEDZIP (.gdz, .zip із gedcom.ged).",
+  "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
   "GEDCOM 7 must use UTF-8 encoding.": "GEDCOM 7 має використовувати кодування UTF-8.",
   "GEDCOM contains no people.": "GEDCOM не містить осіб.",
   "GEDCOM exceeds the 5 MB limit.": "GEDCOM перевищує обмеження у 5 МБ.",
@@ -462,7 +473,7 @@ OC.L10N.register("hc_familytree", {
   "Import": "Імпорт",
   "Import / export": "Імпорт / експорт",
   "Import GEDCOM": "Імпортувати GEDCOM",
-  "Import GEDCOM 7 / GEDZIP": "Імпортувати GEDCOM 7 / GEDZIP",
+  "Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP": "Імпортувати GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP",
   "Import adds people to the current family tree. Test on a separate empty tree first.": "Імпорт додає осіб до поточного дерева. Спочатку перевірте його на окремому порожньому дереві.",
   "Import adds to the open tree. Reimporting the same collection and IDs does not duplicate data. A changed record with an existing ID is not overwritten.": "Імпорт додає дані до відкритого дерева. Повторний імпорт тієї самої колекції та ID не створює дублікатів. Змінений запис із наявним ID не перезаписується.",
   "Import approved findings": "Імпортувати схвалені знахідки",
@@ -992,7 +1003,7 @@ OC.L10N.register("hc_familytree", {
   "Second parent / partner": "Другий із батьків / партнер",
   "Second pass": "Другий прохід",
   "Secondary source": "Вторинне джерело",
-  "Select GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Виберіть GEDCOM 7 (.ged, .gedcom) або GEDZIP (.gdz чи .zip із gedcom.ged). Попередній перегляд показує кількість осіб, зв’язків і медіафайлів. Наявні дерева автоматично не перезаписуються.",
+  "Select GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Виберіть GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) або GEDZIP (.gdz чи .zip із gedcom.ged). Попередній перегляд показує кількість осіб, зв’язків і медіафайлів. Наявні дерева автоматично не перезаписуються.",
   "Select a .ged, .gdz, or .zip archive containing gedcom.ged.": "Виберіть архів .ged, .gdz або .zip із файлом gedcom.ged.",
   "Select a GEDCOM file.": "Виберіть файл GEDCOM.",
   "Select a JSON file.": "Виберіть JSON-файл.",
@@ -1126,13 +1137,13 @@ OC.L10N.register("hc_familytree", {
   "There are no people to print.": "Немає осіб для друку.",
   "There are no tasks yet.": "Завдань ще немає.",
   "These shared parent links already exist.": "Ці спільні батьківські зв’язки вже існують.",
-  "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 7 / GEDZIP.": "Цей ZIP містить GEDCOM (GEDZIP), а не повну резервну копію FamilyTree. Виберіть «Імпортувати GEDCOM 7 / GEDZIP».",
+  "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.": "Цей ZIP містить GEDCOM (GEDZIP), а не повну резервну копію FamilyTree. Виберіть «Імпортувати GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP».",
   "This attachment is already approved or cannot be approved here.": "Це вкладення вже схвалене або його не можна схвалити тут.",
   "This cannot be undone by the previous owner.": "Попередній власник не зможе самостійно скасувати передачу.",
   "This default is used when users have not selected their own tree and have access to the chosen tree.": "Застосовується без особистого вибору, якщо користувач має доступ до вибраного дерева.",
   "This family tree is not shared yet.": "Це родинне дерево ще не доступне іншим.",
   "This historical attachment must first be approved by the tree owner.": "Це старе вкладення спочатку має схвалити власник родоводу.",
-  "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 7 / GEDZIP import.": "Це GEDCOM/GEDZIP, а не повна резервна копія FamilyTree. Поверніться та виберіть «Імпортувати GEDCOM 7 / GEDZIP».",
+  "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP import.": "Це GEDCOM/GEDZIP, а не повна резервна копія FamilyTree. Поверніться та виберіть «Імпортувати GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP».",
   "This permanently deletes all family trees you own, including people, relationships, document links and shares. Trees shared with you by other owners will remain.": "Це назавжди видалить усі ваші родинні дерева, включно з особами, зв’язками, посиланнями на документи та спільним доступом. Дерева інших власників, до яких вам надано доступ, залишаться.",
   "This person has more than two parent records. Additional links stay in research history, but saving parents removes them from the graph.": "Ця особа має понад два записи про батьків. Додаткові зв’язки залишаться в історії досліджень, але збереження батьків прибере їх зі схеми.",
   "This person is the selected person’s parent": "Ця особа є одним із батьків вибраної особи.",

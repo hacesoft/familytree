@@ -1,5 +1,17 @@
 # Native backup and journal interchange
 
+## GEDCOM 5.x
+
+Import GEDCOM 5.5 and 5.5.1 with encoding selection and a sample of names. Versions 5.0 through 5.4 and 5.5.5 have partial support. Preview the source program, possible duplicates and sample record identifiers for tags to review. Export is unchanged.
+
+Start with automatic detection for `.ged` and `.gedcom`. If the file only specifies ANSI or names look wrong, choose the encoding manually and preview again. Try Windows-1250 for older Central European Windows exports or CP852 for DOS. Conversion runs in memory. The original file is archived during import.
+
+Check the names, person and relationship counts and unusual tags. Sample references identify records in the source file. Matching given names, surnames and nonempty birth dates within this file produce possible duplicate groups. The preview lists up to 50 groups with ten references each. No automatic merging occurs. Legacy local image paths are skipped. Inline source descriptions are not converted into separate citations.
+
+The GEDCOM text limit is 10 MiB and 180,000 lines with up to 10,000 people. Other record and server limits apply. GEDCOM 7 and GEDZIP still require UTF-8.
+
+UTF-8 · ASCII · UTF-16LE · UTF-16BE · ANSEL · Windows-1250 · Windows-1252 · ISO-8859-1 · ISO-8859-2 · CP852
+
 **Downloaded filenames:** A single-tree backup or GEDCOM is named after the tree, e.g. `Charles_IV_Family_Tree_17112026_1151.zip` or `.ged` (DDMMYYYY_HHMM, local browser time). Spaces become underscores. A multi-tree ZIP backup uses `Vsechny_rodokmeny_DDMMYYYY_HHMM.zip`. The archive format and restore procedure remain unchanged.
 
 **Native ZIP v2** (`hc-familytree-native-backup`, `formatVersion: 2`): full export of all 13 FamilyTree tables of owned trees, including research history/proposals, and accessible local attachments. ZIP root contains `manifest.json` with checksums and `data.json` containing all ordered tables, plus `files/<sha256>` blobs. Import previews and checks integrity, then restores as **new** trees; it never overwrites existing trees. External URLs are retained as references, not downloaded. Limits: 40 MiB data JSON, 48 MiB per attachment, 256 MiB attachments total, 3000 files. v1 ZIP restores are not supported in ZIP backup format v2. Back up private data securely.

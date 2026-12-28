@@ -1,9 +1,14 @@
-# User guide – FamilyTree 1.6.21
+# User guide – FamilyTree 1.7.0
+
+## GEDCOM 5.x
+
+Import GEDCOM 5.5 and 5.5.1 with encoding selection and a sample of names. Versions 5.0 through 5.4 and 5.5.5 have partial support. Preview the source program, possible duplicates and sample record identifiers for tags to review. Export is unchanged.
 
 ## Person details
 
+- Person details and the relationship picker show the database ID. Search for `ID 35` or `#35`.
 - Add relationship now appears in Relationships, above Siblings.
-- When adding a relationship or choosing an existing sibling, browse people sorted by surname and given name. Select a person directly or filter by given name, surname or birth surname with or without accents. Use the birth year or #ID to distinguish namesakes. Clear the query to restore the list.
+- When adding a relationship or choosing an existing sibling, browse people sorted by surname and given name. Select a person directly or filter by given name, surname or birth surname with or without accents. Use the birth year or ID to distinguish namesakes. Clear the query to restore the list.
 - Application settings → Appearance → Mark new people as living by default is off initially. This personal setting applies to new people, children and siblings. Edits and imports are unchanged.
 
 The global menu always offers the guide. Closing the guide returns to the original window without discarding unsaved changes.

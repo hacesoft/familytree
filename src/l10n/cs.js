@@ -1,3 +1,5 @@
+/* 2026-12-28 / 1.7.0 – import 5.x. Překlady bez proměnných. */
+/* 2026-12-28 / 1.6.22 – náhled GEDCOM 5.5.1, překladová data bez proměnných. */
 /* 2026-12-27 / 1.6.20 – předvolba nových osob, překladová data. */
 /* 2026-12-18 / 1.6.19 – osobní klasický pohled, překladová data. */
 /* 2026-12-16 / 1.6.18 – osobní a dočasné narovnání spojnic. */
@@ -20,6 +22,15 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+  "File encoding": "Kódování souboru",
+  "Automatic": "Automaticky",
+  "Source program": "Zdrojový program",
+  "Possible duplicate groups in this file": "Skupiny možných duplicit v souboru",
+  "Check the file encoding and select it manually.": "Zkontrolujte kódování souboru a vyberte ho ručně.",
+  "Partial compatibility": "Částečná kompatibilita",
+  "Sample names": "Ukázka jmen",
+  "Check these tags after import. Some details may only be in the original file.": "Po importu zkontrolujte tyto značky. Některé podrobnosti mohou zůstat pouze v původním souboru.",
+  "Local media references skipped": "Vynechané odkazy na místní soubory médií",
   " Check the new tree before retrying; the app does not delete it automatically.": " Zkontrolujte vytvořený rodokmen před opakováním; aplikace nic automaticky nemaže.",
   " cannot be started": " nelze spustit",
   "A disputed parent link takes precedence. Otherwise a question mark takes precedence over a sourced mark. A star by a name requires all entered parent links to be verified; mixed evidence uses the neutral star.": "Sporná rodičovská vazba má přednost. Jinak má otazník přednost před kosočtvercem. Hvězdička u jména vyžaduje ověření všech evidovaných rodičovských vazeb; při různých druzích důkazů je neutrální.",
@@ -418,8 +429,8 @@ OC.L10N.register("hc_familytree", {
   "Full FamilyTree backup (ZIP)": "Úplná záloha FamilyTree (ZIP)",
   "Full backup scope": "Rozsah úplné zálohy",
   "GEDCOM 7 (.ged)": "GEDCOM 7 (.ged)",
-  "GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.": "Podporován je GEDCOM 7 (.ged, .gedcom) nebo GEDZIP (.gdz, .zip s gedcom.ged).",
-  "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
+  "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.": "Podporován je GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) nebo GEDZIP (.gdz, .zip s gedcom.ged).",
+  "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
   "GEDCOM 7 must use UTF-8 encoding.": "GEDCOM 7 musí mít kódování UTF-8.",
   "GEDCOM contains no people.": "GEDCOM neobsahuje žádnou osobu.",
   "GEDCOM exceeds the 5 MB limit.": "GEDCOM překračuje limit 5 MB.",
@@ -462,7 +473,7 @@ OC.L10N.register("hc_familytree", {
   "Import": "Import",
   "Import / export": "Import / export",
   "Import GEDCOM": "Importovat GEDCOM",
-  "Import GEDCOM 7 / GEDZIP": "Import GEDCOM 7 / GEDZIP",
+  "Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP": "Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP",
   "Import adds people to the current family tree. Test on a separate empty tree first.": "Import přidá osoby do aktuálního rodokmenu. Před ostrým importem doporučujeme samostatný prázdný rodokmen.",
   "Import adds to the open tree. Reimporting the same collection and IDs does not duplicate data. A changed record with an existing ID is not overwritten.": "Import přidává údaje do právě otevřeného stromu. Stejná sada a ID se při opakování neduplikují. Odlišný obsah pod stejným ID se nepřepíše.",
   "Import approved findings": "Importovat schválené nálezy",
@@ -992,7 +1003,7 @@ OC.L10N.register("hc_familytree", {
   "Second parent / partner": "Druhý rodič / partner",
   "Second pass": "Druhý průchod",
   "Secondary source": "Sekundární pramen",
-  "Select GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Vyberte GEDCOM 7 (.ged, .gedcom) nebo GEDZIP (.gdz či .zip s gedcom.ged). Před importem zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují.",
+  "Select GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Vyberte GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) nebo GEDZIP (.gdz či .zip s gedcom.ged). Před importem zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují.",
   "Select a .ged, .gdz, or .zip archive containing gedcom.ged.": "Vyberte .ged, .gdz nebo .zip s gedcom.ged.",
   "Select a GEDCOM file.": "Vyberte GEDCOM soubor.",
   "Select a JSON file.": "Vyberte soubor JSON.",
@@ -1126,13 +1137,13 @@ OC.L10N.register("hc_familytree", {
   "There are no people to print.": "Nejsou žádné osoby k tisku.",
   "There are no tasks yet.": "Zatím zde nejsou žádné úkoly.",
   "These shared parent links already exist.": "Tyto společné rodičovské vazby již existují.",
-  "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 7 / GEDZIP.": "Tento ZIP obsahuje GEDCOM (GEDZIP), nikoli úplnou zálohu FamilyTree. Zvolte Import GEDCOM 7 / GEDZIP.",
+  "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.": "Tento ZIP obsahuje GEDCOM (GEDZIP), nikoli úplnou zálohu FamilyTree. Zvolte Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.",
   "This attachment is already approved or cannot be approved here.": "Tato příloha už byla schválena nebo ji zde nelze schválit.",
   "This cannot be undone by the previous owner.": "Původní vlastník nemůže toto předání sám vrátit zpět.",
   "This default is used when users have not selected their own tree and have access to the chosen tree.": "Tato volba platí pro uživatele bez vlastní volby, pokud mají k vybranému rodokmenu přístup.",
   "This family tree is not shared yet.": "Rodokmen zatím není sdílen.",
   "This historical attachment must first be approved by the tree owner.": "Tuto starší přílohu musí nejprve schválit vlastník rodokmenu.",
-  "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 7 / GEDZIP import.": "Toto je GEDCOM/GEDZIP, nikoli úplná záloha FamilyTree. Vraťte se a vyberte import GEDCOM 7 / GEDZIP.",
+  "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP import.": "Toto je GEDCOM/GEDZIP, nikoli úplná záloha FamilyTree. Vraťte se a vyberte import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.",
   "This permanently deletes all family trees you own, including people, relationships, document links and shares. Trees shared with you by other owners will remain.": "Neodvolatelně odstraníte všechny své rodokmeny, osoby, vztahy, dokumentové vazby a sdílení. Cizí sdílené stromy zůstanou zachované.",
   "This person has more than two parent records. Additional links stay in research history, but saving parents removes them from the graph.": "Tato osoba má více než dva rodičovské záznamy. Další vazby zůstanou ve výzkumné historii, ale ruční uložení rodičů je odebere ze stromu.",
   "This person is the selected person’s parent": "Tato osoba je rodičem vybrané osoby",

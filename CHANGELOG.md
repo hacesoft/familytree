@@ -1,3 +1,12 @@
+## 1.7.0 (2026-12-28)
+
+- Import GEDCOM 5.5 and 5.5.1 with encoding selection and a sample of names. Versions 5.0 through 5.4 and 5.5.5 have partial support. Preview the source program, possible duplicates and sample record identifiers for tags to review. Export is unchanged.
+
+## 1.6.22 (2026-12-28)
+
+- Person details and the relationship picker show the database ID. Search for `ID 35` or `#35`.
+- #9 — Import GEDCOM 5.5.1 directly from a UTF-8 `.ged` or `.gedcom` file up to 5 MiB. Before confirming, check people and relationship counts, tags that may transfer only partially and the number of skipped local media references. A standalone file does not include pictures from your computer. Inline source descriptions are not converted into separate citations. FamilyTree archives the original file during import. Export and GEDZIP remain on version 7.
+
 ## 1.6.21 (2026-12-27)
 
 - When adding a relationship or choosing an existing sibling, browse people sorted by surname and given name. Select a person directly or filter by given name, surname or birth surname with or without accents. Use the birth year or #ID to distinguish namesakes. Clear the query to restore the list.

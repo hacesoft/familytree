@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 /**
+ * 2026-12-28 / 1.6.22 – import GEDCOM 5.5.1 a upozornění v náhledu.
+ * 2026-12-28 / 1.7.0 – náhled a potvrzení stejného převodu, možné duplicity.
  * @file Kód aplikace FamilyTree pro Nextcloud.
  * Maďarská notace proměnných: s = string, n = int/float,
  * b = bool, a = array, o = objekt nebo hodnota mixed,
@@ -21,7 +23,7 @@ use OCP\Files\NotFoundException;
 use OCP\IDBConnection;
 use OCP\IRequest;
 
-/** Import GEDCOM 7 / GEDZIP while retaining the original evidence and file. */
+/** Import GEDCOM 5.x, 7 / GEDZIP while retaining the original evidence and file. */
 final class ResearchImportService {
     private const TABLE = 'hc_familytree_research';
     private const TYPES = [
@@ -117,7 +119,7 @@ public function __construct(
         $oUploaded = $this->oRequest->getUploadedFile('package');
         if (!is_array($oUploaded) || ($oUploaded['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
             || !is_file((string)($oUploaded['tmp_name'] ?? ''))) {
-            throw new \InvalidArgumentException('Vyberte GEDCOM 7 (.ged) nebo GEDZIP (.gdz).');
+            throw new \InvalidArgumentException('Vyberte GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged) nebo GEDZIP (.gdz).');
         }
         $sPath = (string)$oUploaded['tmp_name'];
         $nSize = (int)($oUploaded['size'] ?? 0);
@@ -164,10 +166,11 @@ public function __construct(
                 if (!is_string($oGed)) throw new \InvalidArgumentException('GEDZIP is missing root-level gedcom.ged.');
             } finally { $oZip->close(); }
         } else {
-            throw new \InvalidArgumentException('GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.');
+            throw new \InvalidArgumentException('GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.');
         }
-        Gedcom7Package::validateFiles($oGed, $aFiles, $bGedzip);
-        $oParsed = Gedcom7Package::parse($oGed, $aFiles, $bGedzip);
+        $sEncoding = (string)$this->oRequest->getParam('encoding', 'AUTO');
+        $oParsed = Gedcom7Package::parse($oGed, $aFiles, $bGedzip, $sEncoding);
+        $oParsed['previewHash'] = hash('sha256', ($sEncoding === 'AUTO' ? '' : $sEncoding . "\0") . $sSource);
         return $oParsed + ['source' => $sSource, 'filename' => $bGedzip ? (str_ends_with($sName, '.zip') ? 'zip' : 'gdz') : 'ged'];
     }
 
@@ -195,7 +198,11 @@ public function __construct(
  * @return array Strukturované výsledky operace; u volitelného návratu může být null.
  */
     private function validate(array $aData, array $aMedia, array $aExisting, string $sMode, int $nTreeId): array {
-        if (($aData['format'] ?? '') !== 'FamilySearch GEDCOM 7') throw new \InvalidArgumentException('Invalid GEDCOM 7.');
+        $sFormat = $aData['format'] ?? '';
+        if ($sFormat !== 'FamilySearch GEDCOM 7' && (!str_starts_with($sFormat, 'GEDCOM ')
+            || !in_array(substr($sFormat, 7), Gedcom7Package::LEGACY, true))) {
+            throw new \InvalidArgumentException('Invalid GEDCOM.');
+        }
         if ($sMode === 'new' && ($aExisting || $this->rows('hc_familytree_people', ['tree_id' => $nTreeId]))) {
             throw new \InvalidArgumentException('A new import requires an empty family tree. Select update by UID for this dataset.');
         }
@@ -204,7 +211,9 @@ public function __construct(
         }
         $aIds = []; $oCounts = []; $oNew = []; $oUnchanged = []; $oChanged = [];
         foreach (self::TYPES as $sType => $oIdField) {
-            if (!isset($aData[$sType]) || !is_array($aData[$sType]) || !array_is_list($aData[$sType]) || count($aData[$sType]) > 5000) {
+            $nLimit = in_array($sType, ['relationships', 'facts', 'events', 'citations', 'note_links'], true)
+                ? 50000 : (in_array($sType, ['persons', 'families', 'notes'], true) ? 10000 : 5000);
+            if (!isset($aData[$sType]) || !is_array($aData[$sType]) || !array_is_list($aData[$sType]) || count($aData[$sType]) > $nLimit) {
                 throw new \InvalidArgumentException('Missing or invalid table: ' . $sType . '.');
             }
             $oCounts[$sType] = count($aData[$sType]); $oNew[$sType] = 0; $oUnchanged[$sType] = 0; $oChanged[$sType] = 0;
@@ -386,6 +395,42 @@ fn(array $aR): bool => str_contains(strtolower((string)$aR['verification_status'
     }
 
     /**
+     * @brief Vybere vzorek jmen a shody jména, příjmení a data narození uvnitř souboru.
+     * @return array Nejvýše 50 skupin k ruční kontrole. Nic se neslučuje.
+     */
+    private function inspectPeople(array $aPeople): array {
+        $aGroups = [];
+        $aSample = [];
+        foreach ($aPeople as $aPerson) {
+            $sGiven = trim($aPerson['given_names']);
+            $sSurname = trim($aPerson['surname_best']);
+            $sName = trim($sGiven . ' ' . $sSurname);
+            $sDate = trim($aPerson['birth_date']);
+            if ($sName !== '' && count($aSample) < 5) {
+                $aSample[] = mb_substr($sName, 0, 100, 'UTF-8');
+            }
+            if ($sGiven === '' || $sSurname === '' || $sDate === '') {
+                continue;
+            }
+            $sKey = mb_strtolower($sGiven . "\0" . $sSurname . "\0" . $sDate, 'UTF-8');
+            $aGroups[$sKey]['label'] = $sName . ' · ' . $sDate;
+            $aGroups[$sKey]['refs'][] = mb_substr($aPerson['xref'], 0, 80, 'UTF-8');
+        }
+        $aDuplicates = [];
+        $nGroups = 0;
+        foreach ($aGroups as $aGroup) {
+            if (count($aGroup['refs']) > 1) {
+                $nGroups++;
+                if ($nGroups <= 50) {
+                    $aDuplicates[] = $aGroup['label'] . ' · ' . implode(', ', array_slice($aGroup['refs'], 0, 10))
+                        . (count($aGroup['refs']) > 10 ? ' …' : '');
+                }
+            }
+        }
+        return ['sample' => $aSample, 'duplicates' => $aDuplicates, 'duplicateGroups' => $nGroups];
+    }
+
+    /**
  * @brief Připraví náhled research import service používané v ResearchImportService.
  * @param int $nTreeId Identifikátor rodokmenu.
  * @return array Strukturované výsledky operace; u volitelného návratu může být null.
@@ -393,8 +438,13 @@ fn(array $aR): bool => str_contains(strtolower((string)$aR['verification_status'
     public function preview(int $nTreeId): array {
         $oPackage = $this->package(); $sOrigin = $this->origin(); $sMode = $this->mode();
         $oResult = $this->validate($oPackage['data'], $oPackage['media'], $this->existing($nTreeId, $sOrigin), $sMode, $nTreeId);
-        return ['origin' => $sOrigin, 'format' => 'GEDCOM 7' . ($oPackage['filename'] !== 'ged' ? ' / GEDZIP' : ''),
-            'sha256' => hash('sha256', $oPackage['source']), 'mode' => $sMode,
+        return $this->inspectPeople($oPackage['data']['persons']) + [
+            'origin' => $sOrigin, 'review' => $oPackage['review'], 'examples' => $oPackage['examples'],
+            'encoding' => $oPackage['encoding'], 'program' => $oPackage['program'],
+            'inputVersion' => $oPackage['inputVersion'],
+            'localFiles' => $oPackage['localFiles'],
+            'format' => 'GEDCOM ' . $oPackage['version'] . ($oPackage['filename'] !== 'ged' ? ' / GEDZIP' : ''),
+            'sha256' => $oPackage['previewHash'], 'mode' => $sMode,
             'warnings' => $oPackage['warnings']] + $oResult;
     }
 
@@ -632,7 +682,7 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
     public function import(int $nTreeId, string $sOwnerUid): array {
         $oPackage = $this->package(); $sOrigin = $this->origin(); $sMode = $this->mode(); $aData = $oPackage['data'];
         $oApproved = (string)$this->oRequest->getParam('preview_sha256', '');
-        if ($oApproved === '' || !hash_equals(hash('sha256', $oPackage['source']), $oApproved)) {
+        if ($oApproved === '' || !hash_equals($oPackage['previewHash'], $oApproved)) {
             throw new \InvalidArgumentException('File changed since preview. Run validation again.');
         }
         $aExisting = $this->existing($nTreeId, $sOrigin);

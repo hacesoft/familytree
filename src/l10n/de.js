@@ -1,3 +1,5 @@
+/* 2026-12-28 / 1.7.0 – import 5.x. Překlady bez proměnných. */
+/* 2026-12-28 / 1.6.22 – náhled GEDCOM 5.5.1, překladová data bez proměnných. */
 /* 2026-12-27 / 1.6.20 – předvolba nových osob, překladová data. */
 /* 2026-12-18 / 1.6.19 – osobní klasický pohled, překladová data. */
 /* 2026-12-16 / 1.6.18 – osobní a dočasné narovnání spojnic. */
@@ -20,6 +22,15 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+  "File encoding": "Dateikodierung",
+  "Automatic": "Automatisch",
+  "Source program": "Quellprogramm",
+  "Possible duplicate groups in this file": "Mögliche Dublettengruppen in der Datei",
+  "Check the file encoding and select it manually.": "Dateikodierung prüfen und manuell auswählen.",
+  "Partial compatibility": "Teilweise kompatibel",
+  "Sample names": "Beispielnamen",
+  "Check these tags after import. Some details may only be in the original file.": "Prüfen Sie diese Tags nach dem Import. Einige Details bleiben möglicherweise nur in der Originaldatei.",
+  "Local media references skipped": "Übersprungene lokale Medienverweise",
   " Check the new tree before retrying; the app does not delete it automatically.": " Prüfen Sie den neuen Stammbaum, bevor Sie es erneut versuchen; die App löscht ihn nicht automatisch.",
   " cannot be started": " kann nicht gestartet werden",
   "A disputed parent link takes precedence. Otherwise a question mark takes precedence over a sourced mark. A star by a name requires all entered parent links to be verified; mixed evidence uses the neutral star.": "Ein bestrittener Elternbezug hat Vorrang. Sonst hat das Fragezeichen Vorrang vor der Raute. Ein Stern am Namen setzt die Prüfung aller erfassten Elternbeziehungen voraus; gemischte Belege ergeben einen neutralen Stern.",
@@ -418,8 +429,8 @@ OC.L10N.register("hc_familytree", {
   "Full FamilyTree backup (ZIP)": "Vollständige FamilyTree-Sicherung (ZIP)",
   "Full backup scope": "Umfang der vollständigen Sicherung",
   "GEDCOM 7 (.ged)": "GEDCOM 7 (.ged)",
-  "GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.": "GEDCOM 7 (.ged, .gedcom) oder GEDZIP (.gdz, .zip mit gedcom.ged) wird unterstützt.",
-  "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
+  "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.": "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) oder GEDZIP (.gdz, .zip mit gedcom.ged) wird unterstützt.",
+  "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
   "GEDCOM 7 must use UTF-8 encoding.": "GEDCOM 7 muss UTF-8-Kodierung verwenden.",
   "GEDCOM contains no people.": "GEDCOM enthält keine Personen.",
   "GEDCOM exceeds the 5 MB limit.": "GEDCOM überschreitet die Grenze von 5 MB.",
@@ -462,7 +473,7 @@ OC.L10N.register("hc_familytree", {
   "Import": "Importieren",
   "Import / export": "Import / Export",
   "Import GEDCOM": "GEDCOM importieren",
-  "Import GEDCOM 7 / GEDZIP": "GEDCOM 7 / GEDZIP importieren",
+  "Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP": "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP importieren",
   "Import adds people to the current family tree. Test on a separate empty tree first.": "Der Import fügt Personen zum aktuellen Stammbaum hinzu. Testen Sie zuerst mit einem separaten, leeren Stammbaum.",
   "Import adds to the open tree. Reimporting the same collection and IDs does not duplicate data. A changed record with an existing ID is not overwritten.": "Der Import ergänzt den geöffneten Stammbaum. Beim erneuten Import derselben Sammlung mit denselben IDs werden keine Daten dupliziert. Ein geänderter Datensatz mit vorhandener ID wird nicht überschrieben.",
   "Import approved findings": "Bestätigte Funde importieren",
@@ -992,7 +1003,7 @@ OC.L10N.register("hc_familytree", {
   "Second parent / partner": "Zweiter Elternteil / Partner",
   "Second pass": "Zweiter Durchlauf",
   "Secondary source": "Sekundärquelle",
-  "Select GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Wählen Sie GEDCOM 7 (.ged, .gedcom) oder GEDZIP (.gdz oder .zip mit gedcom.ged). Eine Vorschau zeigt die Anzahl von Personen, Beziehungen und Medien. Vorhandene Stammbäume werden nicht automatisch überschrieben.",
+  "Select GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Wählen Sie GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) oder GEDZIP (.gdz oder .zip mit gedcom.ged). Eine Vorschau zeigt die Anzahl von Personen, Beziehungen und Medien. Vorhandene Stammbäume werden nicht automatisch überschrieben.",
   "Select a .ged, .gdz, or .zip archive containing gedcom.ged.": "Wählen Sie ein .ged-, .gdz- oder .zip-Archiv mit gedcom.ged.",
   "Select a GEDCOM file.": "GEDCOM-Datei auswählen.",
   "Select a JSON file.": "JSON-Datei auswählen.",
@@ -1126,13 +1137,13 @@ OC.L10N.register("hc_familytree", {
   "There are no people to print.": "Es sind keine Personen zum Drucken vorhanden.",
   "There are no tasks yet.": "Noch keine Aufgaben.",
   "These shared parent links already exist.": "Diese gemeinsamen Elternbeziehungen bestehen bereits.",
-  "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 7 / GEDZIP.": "Dieses ZIP enthält GEDCOM (GEDZIP), keine vollständige FamilyTree-Sicherung. Wählen Sie GEDCOM 7 / GEDZIP importieren.",
+  "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.": "Dieses ZIP enthält GEDCOM (GEDZIP), keine vollständige FamilyTree-Sicherung. Wählen Sie GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP importieren.",
   "This attachment is already approved or cannot be approved here.": "Dieser Anhang ist bereits freigegeben oder kann hier nicht freigegeben werden.",
   "This cannot be undone by the previous owner.": "Der bisherige Eigentümer kann dies nicht selbst rückgängig machen.",
   "This default is used when users have not selected their own tree and have access to the chosen tree.": "Diese Vorgabe gilt ohne persönliche Auswahl, wenn der gewählte Stammbaum zugänglich ist.",
   "This family tree is not shared yet.": "Dieser Stammbaum ist noch nicht freigegeben.",
   "This historical attachment must first be approved by the tree owner.": "Dieser ältere Anhang muss zuerst vom Stammbaumbesitzer freigegeben werden.",
-  "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 7 / GEDZIP import.": "Dies ist GEDCOM/GEDZIP, keine vollständige FamilyTree-Sicherung. Gehen Sie zurück und wählen Sie GEDCOM 7 / GEDZIP importieren.",
+  "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP import.": "Dies ist GEDCOM/GEDZIP, keine vollständige FamilyTree-Sicherung. Gehen Sie zurück und wählen Sie GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP importieren.",
   "This permanently deletes all family trees you own, including people, relationships, document links and shares. Trees shared with you by other owners will remain.": "Dadurch werden alle Stammbäume, die Ihnen gehören, dauerhaft gelöscht, einschließlich Personen, Beziehungen, Dokumentverknüpfungen und Freigaben. Stammbäume anderer Eigentümer, die mit Ihnen geteilt wurden, bleiben erhalten.",
   "This person has more than two parent records. Additional links stay in research history, but saving parents removes them from the graph.": "Diese Person hat mehr als zwei Elterndatensätze. Zusätzliche Verknüpfungen bleiben im Forschungsverlauf, aber das Speichern der Eltern entfernt sie aus dem Diagramm.",
   "This person is the selected person’s parent": "Diese Person ist ein Elternteil der ausgewählten Person.",

@@ -1,3 +1,12 @@
+## 1.7.0 (2026-12-28)
+
+- Import souborů GEDCOM 5.5 a 5.5.1 s volbou kódování a náhledem jmen. Pro verze 5.0 až 5.4 a 5.5.5 je k dispozici částečná podpora. Náhled ukazuje zdrojový program, možné duplicity a příklady identifikátorů u značek ke kontrole. Export zůstává beze změny.
+
+## 1.6.22 (2026-12-28)
+
+- U jména v údajích osoby, v detailu a při výběru vztahu se zobrazuje databázové ID. Zadejte například `ID 35` nebo `#35`.
+- #9 — GEDCOM 5.5.1 lze importovat přímo ze souboru `.ged` nebo `.gedcom` v UTF-8 do 5 MiB. V náhledu před potvrzením zkontrolujte počty osob a vazeb, značky s možným částečným přenosem a počet vynechaných odkazů na místní média. Samotný soubor GEDCOM nepřiloží fotografie z počítače. Volné popisy pramenů bez odkazu se nepřevedou na samostatné citace. Původní soubor se při importu archivuje. Export a GEDZIP zůstávají ve verzi 7.
+
 ## 1.6.21 (2026-12-27)
 
 - Při přidání vztahu nebo výběru existujícího sourozence se hned zobrazí seznam seřazený podle příjmení a jména. Klikněte na osobu nebo seznam zúžte zadáním jména, příjmení či rodného příjmení i bez diakritiky. Jmenovce rozlišíte podle roku narození nebo #ID. Vymazáním dotazu obnovíte celý seznam.

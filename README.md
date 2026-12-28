@@ -9,7 +9,7 @@
 - **Family trees and people:** interactive classic and circular ancestor views, parent-child, sibling and partner relationships, life events and person details.
 - **Photos and documents:** personal photo galleries, portrait cropping and rotation, source documents and archival materials.
 - **Genealogy research:** a research journal, evidence, citations, tasks, searches and tree statistics.
-- **Import and backup:** GEDCOM 7 / GEDZIP import, incorporation of research findings into existing trees, and native backup and restore.
+- **Import and backup:** GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 / GEDZIP import, incorporation of research findings into existing trees, and native backup and restore.
 - **Sharing and ownership:** access permissions for Nextcloud users and groups, including transfer of a tree to a new owner.
 - **Personal workspace:** choose your starting tree and person, customize circular generations, colors and rotation, and follow recent changes in the dashboard widget.
 - **Everyday use:** responsive layout for desktop and mobile devices, with a multilingual interface.

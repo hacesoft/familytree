@@ -1,9 +1,14 @@
-# Uživatelská příručka – FamilyTree 1.6.21
+# Uživatelská příručka – FamilyTree 1.7.0
+
+## GEDCOM 5.x
+
+Import souborů GEDCOM 5.5 a 5.5.1 s volbou kódování a náhledem jmen. Pro verze 5.0 až 5.4 a 5.5.5 je k dispozici částečná podpora. Náhled ukazuje zdrojový program, možné duplicity a příklady identifikátorů u značek ke kontrole. Export zůstává beze změny.
 
 ## Karta osoby
 
+- U jména v údajích osoby, v detailu a při výběru vztahu se zobrazuje databázové ID. Zadejte například `ID 35` nebo `#35`.
 - Na kartě osoby patří tlačítko Přidat vztah do oddílu Vztahy. Pro sourozence zůstává samostatná akce.
-- Při přidání vztahu nebo výběru existujícího sourozence se hned zobrazí seznam seřazený podle příjmení a jména. Klikněte na osobu nebo seznam zúžte zadáním jména, příjmení či rodného příjmení i bez diakritiky. Jmenovce rozlišíte podle roku narození nebo #ID. Vymazáním dotazu obnovíte celý seznam.
+- Při přidání vztahu nebo výběru existujícího sourozence se hned zobrazí seznam seřazený podle příjmení a jména. Klikněte na osobu nebo seznam zúžte zadáním jména, příjmení či rodného příjmení i bez diakritiky. Jmenovce rozlišíte podle roku narození nebo ID. Vymazáním dotazu obnovíte celý seznam.
 - V Nastavení aplikace → Zobrazení můžete zapnout volbu „U nových osob předem zaškrtnout Žijící osoba“. Výchozí stav je vypnuto. Platí také pro nové děti a sourozence. Úpravy stávajících osob ani import se nemění.
 
 Příručka zůstává vždy dostupná v globální nabídce. Zavřením příručky se vrátíte do původního okna bez ztráty rozepsaných změn.

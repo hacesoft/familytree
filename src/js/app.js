@@ -1,3 +1,5 @@
+/* 2026-12-28 / 1.7.0 – import 5.x. n číslo, a pole, s text, h DOM, o objekt, fn funkce. */
+/* 2026-12-28 / 1.6.22 – ID osoby a náhled 5.5.1. a pole, b bool, fn funkce, h DOM, n číslo, o objekt, s text. */
 /* 2026-12-27 / 1.6.21 – abecední seznam osob. a pole, b bool, fn funkce, h DOM, n číslo, o objekt, s text. */
 /* 2026-12-27 / 1.6.20 – karta osoby a předvolba žijících osob. a pole, b bool, fn funkce, h DOM, n číslo, o objekt, s text. */
 /* 2026-12-18 / 1.6.19 – osobní klasický pohled, skrytí větví, zámky a místní optimalizace; a pole, b bool, fn funkce, h DOM, n číslo, o objekt, s řetězec. */
@@ -218,7 +220,7 @@
         "Fotografie": "Photograph",
         "Fotografie osob a připojené dokumenty": "Person photographs and attached documents",
         "GEDCOM 7 (.ged)": "GEDCOM 7 (.ged)",
-        "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
+        "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
         "GEDCOM 7 musí mít kódování UTF-8.": "GEDCOM 7 must use UTF-8 encoding.",
         "GEDCOM import / export": "GEDCOM import / export",
         "GEDCOM je prázdný.": "The GEDCOM file is empty.",
@@ -247,7 +249,7 @@
         "Import": "Import",
         "Import / export": "Import / export",
         "Import databází": "Import databases",
-        "Import GEDCOM 7 / GEDZIP": "Import GEDCOM 7 / GEDZIP",
+        "Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP": "Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP",
         ["Import genealogických údajů a přiložených obrázků. Můžete rovnou vytvořit nový rodokmen " +
             "nebo importovat do otevřeného stromu."]: ("Import genealogical records and attached images. Create a new family tree directly, or " +
             "import into the currently open tree."),
@@ -552,7 +554,7 @@
         "Partner / manžel": "Partner / spouse",
         "Partnerství": "Partnership",
         "Plánováno": "Planned",
-        "Podporován je GEDCOM 7 (.ged, .gedcom) nebo GEDZIP (.gdz, .zip s gedcom.ged).": "GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.",
+        "Podporován je GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) nebo GEDZIP (.gdz, .zip s gedcom.ged).": "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.",
         "Podporován je jen FamilySearch GEDCOM 7.0.": "Only FamilySearch GEDCOM 7.0 is supported.",
         "Podrobné rozdělení podle typů a stavů": "Breakdown by type and status",
         "Pohlaví": "Gender",
@@ -783,9 +785,9 @@
             "ale ruční uložení rodičů je odebere ze stromu."]: ("This person has more than two parent records. Additional links stay in research history, " +
             "but saving parents removes them from the graph."),
         "Tento vztah už existuje.": "This relationship already exists.",
-        "Tento ZIP obsahuje GEDCOM (GEDZIP), nikoli úplnou zálohu FamilyTree. Zvolte Import GEDCOM 7 / GEDZIP.": "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 7 / GEDZIP.",
+        "Tento ZIP obsahuje GEDCOM (GEDZIP), nikoli úplnou zálohu FamilyTree. Zvolte Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.": "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.",
         "Test notification": "Test notification",
-        "Toto je GEDCOM/GEDZIP, nikoli úplná záloha FamilyTree. Vraťte se a vyberte import GEDCOM 7 / GEDZIP.": "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 7 / GEDZIP import.",
+        "Toto je GEDCOM/GEDZIP, nikoli úplná záloha FamilyTree. Vraťte se a vyberte import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.": "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP import.",
         "Tvrzení": "Assertions",
         "tvrzení": "assertions",
         "Typ": "Type",
@@ -847,8 +849,8 @@
         ["Vyberte formát exportu. Úplná záloha FamilyTree slouží pro pozdější obnovu všech vlastních " +
             "dat; GEDCOM 7 pro výměnu mezi genealogickými programy."]: ("Choose an export format. A full FamilyTree backup allows you to restore all your own data " +
             "later; GEDCOM 7 exchanges data with other genealogy programs."),
-        ["Vyberte GEDCOM 7 (.ged, .gedcom) nebo GEDZIP (.gdz či .zip s gedcom.ged). Před importem " +
-            "zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují."]: ("Select GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview " +
+        ["Vyberte GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) nebo GEDZIP (.gdz či .zip s gedcom.ged). Před importem " +
+            "zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují."]: ("Select GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview " +
             "shows people, relationships and media counts. Existing trees are not overwritten " +
             "automatically."),
         "Vyberte GEDCOM soubor.": "Select a GEDCOM file.",
@@ -1022,6 +1024,15 @@
         "⬇ Export": "⬇ Export"
     } /* LEGACY_KEYS_END */;
     const oCzechCatalog = /* CS_CATALOG_START */ {
+        "File encoding": "Kódování souboru",
+        "Automatic": "Automaticky",
+        "Source program": "Zdrojový program",
+        "Possible duplicate groups in this file": "Skupiny možných duplicit v souboru",
+        "Check the file encoding and select it manually.": "Zkontrolujte kódování souboru a vyberte ho ručně.",
+        "Partial compatibility": "Částečná kompatibilita",
+        "Sample names": "Ukázka jmen",
+        "Check these tags after import. Some details may only be in the original file.": "Po importu zkontrolujte tyto značky. Některé podrobnosti mohou zůstat pouze v původním souboru.",
+        "Local media references skipped": "Vynechané odkazy na místní soubory médií",
         "Mark new people as living by default": "U nových osob předem zaškrtnout „Žijící osoba“",
         "Advanced layout": "Pokročilé rozložení",
         "Advanced layout may take a long time on large family trees.": "U velkých rodokmenů může výpočet pokročilého rozložení trvat velmi dlouho.",
@@ -1430,8 +1441,8 @@
         "Full FamilyTree backup (ZIP)": "Úplná záloha FamilyTree (ZIP)",
         "Full backup scope": "Rozsah úplné zálohy",
         "GEDCOM 7 (.ged)": "GEDCOM 7 (.ged)",
-        "GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.": "Podporován je GEDCOM 7 (.ged, .gedcom) nebo GEDZIP (.gdz, .zip s gedcom.ged).",
-        "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
+        "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.": "Podporován je GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) nebo GEDZIP (.gdz, .zip s gedcom.ged).",
+        "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)": "GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)",
         "GEDCOM 7 must use UTF-8 encoding.": "GEDCOM 7 musí mít kódování UTF-8.",
         "GEDCOM contains no people.": "GEDCOM neobsahuje žádnou osobu.",
         "GEDCOM exceeds the 5 MB limit.": "GEDCOM překračuje limit 5 MB.",
@@ -1473,7 +1484,7 @@
         "Import": "Import",
         "Import / export": "Import / export",
         "Import GEDCOM": "Importovat GEDCOM",
-        "Import GEDCOM 7 / GEDZIP": "Import GEDCOM 7 / GEDZIP",
+        "Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP": "Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP",
         "Import adds people to the current family tree. Test on a separate empty tree first.": "Import přidá osoby do aktuálního rodokmenu. Před ostrým importem doporučujeme samostatný prázdný rodokmen.",
         "Import adds to the open tree. Reimporting the same collection and IDs does not duplicate data. A changed record with an existing ID is not overwritten.": "Import přidává údaje do právě otevřeného stromu. Stejná sada a ID se při opakování neduplikují. Odlišný obsah pod stejným ID se nepřepíše.",
         "Import approved findings": "Importovat schválené nálezy",
@@ -1991,7 +2002,7 @@
         "Second parent": "Druhý rodič",
         "Second parent / partner": "Druhý rodič / partner",
         "Secondary source": "Sekundární pramen",
-        "Select GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Vyberte GEDCOM 7 (.ged, .gedcom) nebo GEDZIP (.gdz či .zip s gedcom.ged). Před importem zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují.",
+        "Select GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Vyberte GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) nebo GEDZIP (.gdz či .zip s gedcom.ged). Před importem zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují.",
         "Select a .ged, .gdz, or .zip archive containing gedcom.ged.": "Vyberte .ged, .gdz nebo .zip s gedcom.ged.",
         "Select a GEDCOM file.": "Vyberte GEDCOM soubor.",
         "Select a JSON file.": "Vyberte soubor JSON.",
@@ -2121,13 +2132,13 @@
         "There are no people to print.": "Nejsou žádné osoby k tisku.",
         "There are no tasks yet.": "Zatím zde nejsou žádné úkoly.",
         "These shared parent links already exist.": "Tyto společné rodičovské vazby již existují.",
-        "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 7 / GEDZIP.": "Tento ZIP obsahuje GEDCOM (GEDZIP), nikoli úplnou zálohu FamilyTree. Zvolte Import GEDCOM 7 / GEDZIP.",
+        "This ZIP contains GEDCOM (GEDZIP), not a complete FamilyTree backup. Choose Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.": "Tento ZIP obsahuje GEDCOM (GEDZIP), nikoli úplnou zálohu FamilyTree. Zvolte Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.",
         "This attachment is already approved or cannot be approved here.": "Tato příloha už byla schválena nebo ji zde nelze schválit.",
         "This cannot be undone by the previous owner.": "Původní vlastník nemůže toto předání sám vrátit zpět.",
         "This default is used when users have not selected their own tree and have access to the chosen tree.": "Tato volba platí pro uživatele bez vlastní volby, pokud mají k vybranému rodokmenu přístup.",
         "This family tree is not shared yet.": "Rodokmen zatím není sdílen.",
         "This historical attachment must first be approved by the tree owner.": "Tuto starší přílohu musí nejprve schválit vlastník rodokmenu.",
-        "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 7 / GEDZIP import.": "Toto je GEDCOM/GEDZIP, nikoli úplná záloha FamilyTree. Vraťte se a vyberte import GEDCOM 7 / GEDZIP.",
+        "This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP import.": "Toto je GEDCOM/GEDZIP, nikoli úplná záloha FamilyTree. Vraťte se a vyberte import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP.",
         "This permanently deletes all family trees you own, including people, relationships, document links and shares. Trees shared with you by other owners will remain.": "Neodvolatelně odstraníte všechny své rodokmeny, osoby, vztahy, dokumentové vazby a sdílení. Cizí sdílené stromy zůstanou zachované.",
         "This person has more than two parent records. Additional links stay in research history, but saving parents removes them from the graph.": "Tato osoba má více než dva rodičovské záznamy. Další vazby zůstanou ve výzkumné historii, ale ruční uložení rodičů je odebere ze stromu.",
         "This person is the selected person’s parent": "Tato osoba je rodičem vybrané osoby",
@@ -8788,7 +8799,7 @@
          */
         const fnNames = aPeople => aPeople.length ? aPeople.map(oRelative => `<button type="button" class="hc-ft-relative-link" data-ft-relative="${Number(oRelative.id)}">${fnEsc((String(oRelative.given_name || '') + ' ' + String(oRelative.surname || '')).trim())}</button>`).join(', ') : '–';
         const sPhoto = personPhotoSource(oPerson);
-        hPanel.innerHTML = `<div class="hc-ft-person-profile"><div class="hc-ft-person-heading"><span class="hc-ft-person-eyebrow">${fnEsc(fnTr('Person details'))}</span><h3>${fnEsc(sName || fnTr('Unknown ancestor'))}</h3></div>` +
+        hPanel.innerHTML = `<div class="hc-ft-person-profile"><div class="hc-ft-person-heading"><span class="hc-ft-person-eyebrow">${fnEsc(fnTr('Person details'))}</span><h3>${fnEsc(sName || fnTr('Unknown ancestor'))} <small class="hc-ft-person-id">ID ${nId}</small></h3></div>` +
             (sPhoto ? `<img class="hc-ft-radial-portrait" src="${fnEsc(sPhoto)}" alt="${fnEsc(sName)}">` : '') +
             `<dl>` +
             `<dt>${fnEsc(fnTr('Birth'))}</dt><dd>${fnEsc(oPerson.birth_date || '–')} ${fnEsc(oPerson.birth_place || '')}</dd>` +
@@ -12342,7 +12353,7 @@
         bSelected = nId27;
         const oImportedPhoto = researchFor(nId27).media.find(oR54 => oR54.data.media_type === 'person_photo' && (oR54.media_path || safeSourceUrl(oR54.data.url)));
         const oPortrait = personPhotoSource(oP32) || (oImportedPhoto?.media_path ? researchMediaUrl(oImportedPhoto.id) : safeSourceUrl(oImportedPhoto?.data.url || ''));
-        openModal((oP32.given_name + ' ' + oP32.surname).trim(), fnHtml `<div class="hc-familytree-detail"><div class="hc-familytree-person-actions"><button type="button" id="hc-familytree-open-classic">🌳 ${fnTr("Classic tree")}</button><button type="button" id="hc-familytree-open-radial">◎ ${fnTr("Circular ancestors")}</button><button type="button" id="hc-familytree-open-person-journal">📖 ${fnTr("Research journal")}</button><button type="button" id="hc-familytree-open-person-home">⌂ ${fnTr("Return to starting person")}</button></div>${oState.canEdit ? fnLoc(("<div class=\"hc-familytree-person-actions\"><button type=\"button\" id=\"hc-familytree-edit-person\" " +
+        openModal((oP32.given_name + ' ' + oP32.surname).trim() + ' · ID ' + Number(oP32.id), fnHtml `<div class="hc-familytree-detail"><div class="hc-familytree-person-actions"><button type="button" id="hc-familytree-open-classic">🌳 ${fnTr("Classic tree")}</button><button type="button" id="hc-familytree-open-radial">◎ ${fnTr("Circular ancestors")}</button><button type="button" id="hc-familytree-open-person-journal">📖 ${fnTr("Research journal")}</button><button type="button" id="hc-familytree-open-person-home">⌂ ${fnTr("Return to starting person")}</button></div>${oState.canEdit ? fnLoc(("<div class=\"hc-familytree-person-actions\"><button type=\"button\" id=\"hc-familytree-edit-person\" " +
             "class=\"primary\">✏️ Edit name and details</button><button type=\"button\" " +
             "id=\"hc-familytree-add-child\">＋ Add child</button><button type=\"button\" " +
             "id=\"hc-familytree-set-parents\">⇧ Nastavit rodiče</button><button type=\"button\" id=\"hc-familytree-add-sibling\">＋ Add sibling</button></div>")) :
@@ -12700,7 +12711,7 @@
             const sBirth = oPerson.birth_surname && oPerson.birth_surname !== oPerson.surname
                 ? '(' + oPerson.birth_surname + ')' : '';
             const sDate = oPerson.birth_date ? '* ' + oPerson.birth_date : '';
-            const sLabel = [sName, sBirth, sDate, '#' + nId].filter(Boolean).join(' · ');
+            const sLabel = [sName, sBirth, sDate, 'ID ' + nId].filter(Boolean).join(' · ');
             const sKey = fnFold(sName + ' ' + sBirth);
             const sNumbers = sDate + ' #' + nId;
             aIndex.push({
@@ -12766,7 +12777,7 @@
             }
             hResults.replaceChildren();
             hResults.scrollTop = 0;
-            const sQuery = fnFold(hSearch.value.trim());
+            const sQuery = fnFold(hSearch.value.trim()).replace(/^id\s*(?=\d)/, '#');
             const aWords = sQuery.split(/\s+/);
 
             /** @brief Text hledá ve jménech, čísla také v datu a ID. */
@@ -12774,6 +12785,8 @@
                 for (const sWord of aWords) {
                     if (oItem.sKey.includes(sWord))
                         continue;
+                    if (sWord.startsWith('#') && sWord !== '#' + oItem.nId)
+                        return false;
                     if (!/\d/.test(sWord) || !oItem.sNumbers.includes(sWord))
                         return false;
                 }
@@ -13580,7 +13593,7 @@
         openModal(fnTr("Import family tree or backup"), fnHtml `<div class="hc-familytree-gedcom hc-familytree-transfer-dialog">
  <p>Select the type of imported file. A ZIP extension alone does not identify the format.</p>
  <div class="hc-familytree-transfer-choice">
- <label><input name="hc-transfer-import-format" type="radio" value="gedcom" checked><strong> GEDCOM 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)</strong>\
+ <label><input name="hc-transfer-import-format" type="radio" value="gedcom" checked><strong> GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP (.ged, .gedcom, .gdz, .zip)</strong>\
 <small>Import genealogical records and attached images. Create a new family tree directly, or import into the currently open tree.</small></label>
  ${oState?.canEdit ? fnHtml `<label><input name="hc-transfer-import-format" type="radio" value="findings"><strong> Import findings into the existing family tree (.zip)</strong>\
 <small>Preview matched people, new relatives, events, evidence images and research journal; no duplicates or overwriting.</small></label>` : ''}
@@ -13821,7 +13834,7 @@
                 if (!oFile.files.length)
                     return fnToast(fnTr("Select a ZIP archive."), 'warning');
                 if (/\.(?:gdz|ged|gedcom)$/i.test(oFile.files[0].name)) {
-                    oSummary.textContent = fnTr("This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 7 / GEDZIP import.");
+                    oSummary.textContent = fnTr("This is GEDCOM/GEDZIP, not a complete FamilyTree backup. Go back and choose GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP import.");
                     return;
                 }
                 oPreview.disabled = true;
@@ -13926,15 +13939,23 @@
     // nebo import do již otevřeného rodokmenu (nová sada / aktualizace podle UID).
     //** -------------------------------------------------------------------
     /**
-     * @brief Otevře dialog importu GEDCOM 7 nebo GEDZIP včetně náhledu a výběru cílového rodokmenu.
+     * @brief Otevře dialog importu GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 nebo GEDZIP včetně náhledu a výběru cílového rodokmenu.
      * Vstup: bez parametrů.
      * @returns {void} Funkce nevrací hodnotu.
      */
     function gedcom() {
         const bCanCurrent = !!nCurrent && !!oState?.canEdit;
-        openModal(fnTr("Import GEDCOM 7 / GEDZIP"), fnHtml `<div class="hc-familytree-gedcom hc-familytree-transfer-dialog">
- <p>Select GEDCOM 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.</p>
+        openModal(fnTr("Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP"), fnHtml `<div class="hc-familytree-gedcom hc-familytree-transfer-dialog">
+ <p class="hc-familytree-hint">GEDCOM 5.0–5.5, 5.5.1, 5.5.5 · .ged / .gedcom · ≤ 10 MiB</p>
+ <p>Select GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.</p>
  <label>File<input id="hc-familytree-research-file" type="file" accept=".ged,.gedcom,.gdz,.zip,text/plain,application/zip"></label>
+ <label>${fnEsc(fnTr('File encoding'))}
+   <select id="hc-ft-ged-encoding">
+     <option value="AUTO">${fnEsc(fnTr('Automatic'))}</option>
+     ${['UTF-8', 'ASCII', 'UTF-16LE', 'UTF-16BE', 'ANSEL', 'WINDOWS-1250', 'WINDOWS-1252',
+         'ISO-8859-2', 'ISO-8859-1', 'CP852'].map(sCode => `<option value="${sCode}">${sCode}</option>`).join('')}
+   </select>
+ </label>
  <label>Import destination<select id="hc-familytree-import-destination"><option value="new">Create a new family tree</option>${bCanCurrent ? fnHtml `<option value="current">Importovat do otevřeného rodokmenu: ${fnEsc(currentTreeName())}</option>` : ''}</select></label>
  <label id="hc-familytree-new-name-wrap">New family tree name<input id="hc-familytree-new-import-name" type="text" maxlength="200" placeholder="Family tree name"></label>
  <label>Dataset identifier<input id="hc-familytree-research-origin" value="genealogie" maxlength="64" pattern="[A-Za-z0-9_-]+"></label>
@@ -13955,6 +13976,8 @@
          */
         const fnCurrentHasOrigin = () => researchRows('package').some(oR60 => oR60.origin_key === sOrigin4.value.trim());
         let oApproved2 = null, bNameAutofilled = false;
+        const hEncoding = fnValue('hc-ft-ged-encoding');
+        let nRevision = 0;
 
         //** -------------------------------------------------------------------
         /**
@@ -13962,7 +13985,13 @@
          * Vstup: bez parametrů.
          * @returns {void} Bez návratové hodnoty.
          */
-        const fnReset = () => { oApproved2 = null; hImportButton.disabled = true; oResult4.replaceChildren(); };
+        const fnReset = () => {
+            nRevision++;
+            oApproved2 = null;
+            hImportButton.disabled = true;
+            oResult4.replaceChildren();
+        };
+        hEncoding.onchange = fnReset;
 
         //** -------------------------------------------------------------------
         /**
@@ -13995,6 +14024,8 @@
              * @returns {void} Bez návratové hodnoty.
              */
             () => {
+                hEncoding.value = 'AUTO';
+                hEncoding.disabled = /\.(zip|gdz)$/i.test(oFile3.files[0]?.name || '');
                 if (oFile3.files[0] && (!oNewName.value.trim() || bNameAutofilled)) {
                     oNewName.value = oFile3.files[0].name.replace(/\.(ged|gedcom|gdz|zip)$/i, '').replace(/[_-]+/g, ' ').trim().slice(0, 200) || fnTr("New family tree");
                     bNameAutofilled = true;
@@ -14032,6 +14063,7 @@
         const fnBody = (sHash2 = '') => {
             const oData4 = new FormData();
             oData4.append('package', oFile3.files[0]);
+            oData4.append('encoding', hEncoding.value);
             oData4.append('origin', sOrigin4.value.trim());
             oData4.append('mode', fnIsNew() ? 'new' : oMode.value);
             if (sHash2)
@@ -14053,6 +14085,8 @@
                     oResult4.textContent = fnTr("Enter a name for the new family tree.");
                     return;
                 }
+                fnReset();
+                const nRequested = nRevision;
                 hPreviewButton.disabled = true;
                 oResult4.textContent = fnTr("Checking import…");
                 try {
@@ -14060,7 +14094,9 @@
                     if (!fnIsNew() && (!bCanCurrent || !nTargetId))
                         throw Error(fnTr("You do not have permission to edit this family tree."));
                     const oData5 = await fnApi(fnIsNew() ? '/api/import/gedcom/preview' : '/api/trees/' + nTargetId + '/research/preview', { method: 'POST', body: fnBody() });
-                    oApproved2 = { file: oFile3.files[0], origin: sOrigin4.value.trim(), mode: fnIsNew() ? 'new' : oMode.value, hash: oData5.sha256, destination: oDestination.value, name: oNewName.value.trim(), treeId: nTargetId };
+                    if (nRequested !== nRevision)
+                        return;
+                    oApproved2 = { encoding: hEncoding.value, file: oFile3.files[0], origin: sOrigin4.value.trim(), mode: fnIsNew() ? 'new' : oMode.value, hash: oData5.sha256, destination: oDestination.value, name: oNewName.value.trim(), treeId: nTargetId };
                     const oLabels = { persons: fnTr("persons"), families: fnTr("families"), relationships: fnTr("relationships"), events: fnTr("events"), facts: fnTr("standard claims"), research_facts: fnTr("research claims"),
                         sources: fnTr("sources"), citations: fnTr("citations"), media: fnTr("media"), places: fnTr("places"), research: fnTr("tasks"), notes: fnTr("notes"), note_links: fnTr("note links") };
                     const sCounts = Object.entries(oData5.counts).map(([sKey12, nCount3]) => `${oLabels[sKey12] || sKey12}: ${nCount3}`).join(' · ');
@@ -14072,6 +14108,20 @@
    ${Object.keys(oData5.parentConflicts || {}).length ? fnHtml `<p class="hc-familytree-import-warning">${fnTr("More than two parent links:")} ${fnEsc(Object.entries(oData5.parentConflicts).map(([sId31, nN12]) => `${sId31} (${nN12})`).join(', '))}.\
  ${fnTr("The two best-supported links appear in the tree; other alternatives remain in research records.")}</p>` : ''}
    ${oRemoved ? fnHtml `<p class="hc-familytree-import-warning">${oRemoved} ${fnTr("previous records are absent from the new file; they will be retained for manual review.")}</p>` : ''}
+   <p>${fnEsc(fnTr('Source program'))} · ${fnEsc(oData5.program || '—')}<br>
+   ${fnEsc(fnTr('File encoding'))} · ${fnEsc(oData5.encoding)} → UTF-8</p>
+   ${['5.0', '5.1', '5.2', '5.3', '5.4', '5.5.5'].includes(oData5.inputVersion)
+        ? `<p class="hc-familytree-import-warning">${fnEsc(fnTr('Partial compatibility'))} · GEDCOM ${fnEsc(oData5.inputVersion)}</p>` : ''}
+   <p>${fnEsc(fnTr('Sample names'))} · ${fnEsc((oData5.sample || []).join(' · '))}</p>
+   ${oData5.duplicateGroups ? `<details><summary>${fnEsc(fnTr('Possible duplicate groups in this file'))}
+      (${oData5.duplicates.length}/${Number(oData5.duplicateGroups)})</summary>
+      <ul>${oData5.duplicates.map(sRow => `<li>${fnEsc(sRow)}</li>`).join('')}</ul></details>` : ''}
+   ${oData5.localFiles ? fnHtml `<p class="hc-familytree-import-warning">${fnEsc(fnTr('Local media references skipped'))} · ${Number(oData5.localFiles)}</p>` : ''}
+   ${Object.keys(oData5.review || {}).length ? fnHtml `<details open>
+     <summary>${fnEsc(fnTr('Check these tags after import. Some details may only be in the original file.'))}</summary>
+     <ul>${Object.entries(oData5.review).map(([sTag, nCount]) =>
+         `<li><code>${fnEsc(sTag)}</code> × ${Number(nCount)} ${fnEsc((oData5.examples?.[sTag] || []).join(', '))}</li>`).join('')}</ul>
+   </details>` : ''}
    ${oData5.warnings?.length ? fnHtml `<details><summary>${fnTr("Warnings")} (${oData5.warnings.length})</summary><ul>${oData5.warnings.map(nX37 => fnHtml `<li>${fnEsc(fnTrServer(nX37))}</li>`).join('')}</ul></details>` : ''}`;
                     hImportButton.disabled = false;
                 }
@@ -14093,20 +14143,21 @@
              * @returns {Promise<*>} Výsledek podle výše popsané operace.
              */
             async () => {
-                if (!oApproved2 || oFile3.files[0] !== oApproved2.file || sOrigin4.value.trim() !== oApproved2.origin || oApproved2.mode !== (fnIsNew() ? 'new' :
+                if (!oApproved2 || hEncoding.value !== oApproved2.encoding || oFile3.files[0] !== oApproved2.file || sOrigin4.value.trim() !== oApproved2.origin || oApproved2.mode !== (fnIsNew() ? 'new' :
                     oMode.value) || oApproved2.destination !== oDestination.value || oApproved2.name !== oNewName.value.trim() || (!fnIsNew() && oApproved2.treeId !== nCurrent))
                     return fnReset();
                 hImportButton.disabled = true;
                 oResult4.textContent = fnTr("Saving family tree…");
                 let nCreatedTree = 0;
                 try {
+                    const oUpload = fnBody(oApproved2.hash);
                     let oImportTreeId = oApproved2.treeId;
                     if (fnIsNew()) {
-                        const oT5 = await fnApi('/api/trees', { method: 'POST', body: JSON.stringify({ name: oApproved2.name, description: 'GEDCOM 7 / GEDZIP import' }) });
+                        const oT5 = await fnApi('/api/trees', { method: 'POST', body: JSON.stringify({ name: oApproved2.name, description: 'GEDCOM / GEDZIP import' }) });
                         nCreatedTree = +oT5.id;
                         oImportTreeId = nCreatedTree;
                     }
-                    const bDone2 = await fnApi('/api/trees/' + oImportTreeId + '/research/import', { method: 'POST', body: fnBody(oApproved2.hash) });
+                    const bDone2 = await fnApi('/api/trees/' + oImportTreeId + '/research/import', { method: 'POST', body: oUpload });
                     oApproved2 = null;
                     closeModal();
                     try {

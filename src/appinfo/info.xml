@@ -12,17 +12,17 @@
     <name lang="pt">FamilyTree</name>
     <name lang="sk">FamilyTree</name>
     <name lang="uk">FamilyTree</name>
-    <summary lang="en">Private family trees in Nextcloud with relationships, photos, sources and GEDCOM 7 import.</summary>
-    <summary lang="cs">Soukromé rodokmeny v Nextcloudu: vztahy, fotografie, prameny a import GEDCOM 7.</summary>
-    <summary lang="de">Private Stammbäume mit Beziehungen, Fotos, Quellen und GEDCOM-7-Import.</summary>
-    <summary lang="es">Árboles genealógicos privados con relaciones, fotos, fuentes e importación GEDCOM 7.</summary>
-    <summary lang="fr">Arbres généalogiques privés, liens familiaux, photos, sources et import GEDCOM 7.</summary>
-    <summary lang="it">Alberi genealogici privati con relazioni, foto, fonti e importazione GEDCOM 7.</summary>
-    <summary lang="nl">Privéstambomen met relaties, foto’s, bronnen en GEDCOM 7-import.</summary>
-    <summary lang="pl">Prywatne drzewa genealogiczne z relacjami, zdjęciami, źródłami i importem GEDCOM 7.</summary>
-    <summary lang="pt">Árvores genealógicas privadas com relações, fotografias, fontes e importação GEDCOM 7.</summary>
-    <summary lang="sk">Súkromné rodokmene so vzťahmi, fotografiami, zdrojmi a importom GEDCOM 7.</summary>
-    <summary lang="uk">Приватні родоводи зі зв’язками, фотографіями, джерелами та імпортом GEDCOM 7.</summary>
+    <summary lang="en">Private family trees in Nextcloud with relationships, photos, sources and GEDCOM 5.x / 7 import.</summary>
+    <summary lang="cs">Soukromé rodokmeny v Nextcloudu: vztahy, fotografie, prameny a import GEDCOM 5.x / 7.</summary>
+    <summary lang="de">Private Stammbäume mit Beziehungen, Fotos, Quellen und GEDCOM-Import (5.x und 7).</summary>
+    <summary lang="es">Árboles genealógicos privados con relaciones, fotos, fuentes e importación GEDCOM 5.x / 7.</summary>
+    <summary lang="fr">Arbres généalogiques privés, liens familiaux, photos, sources et import GEDCOM 5.x / 7.</summary>
+    <summary lang="it">Alberi genealogici privati con relazioni, foto, fonti e importazione GEDCOM 5.x / 7.</summary>
+    <summary lang="nl">Privéstambomen met relaties, foto’s, bronnen en GEDCOM 5.x / 7-import.</summary>
+    <summary lang="pl">Prywatne drzewa genealogiczne z relacjami, zdjęciami, źródłami i importem GEDCOM 5.x / 7.</summary>
+    <summary lang="pt">Árvores genealógicas privadas com relações, fotografias, fontes e importação GEDCOM 5.x / 7.</summary>
+    <summary lang="sk">Súkromné rodokmene so vzťahmi, fotografiami, zdrojmi a importom GEDCOM 5.x / 7.</summary>
+    <summary lang="uk">Приватні родоводи зі зв’язками, фотографіями, джерелами та імпортом GEDCOM 5.x / 7.</summary>
     <description lang="en"># FamilyTree
 
 Keep family history in your own Nextcloud instance. Create, explore and share family trees without publishing personal records to an external service.
@@ -31,7 +31,7 @@ Keep family history in your own Nextcloud instance. Create, explore and share fa
 - Interactive classic and circular ancestor views (2–6 generations), siblings, relatives and events
 - Personal circular chart settings: sectors, pastel colors, text orientation and rotation
 - Photos, documents, sources, citations and research notes
-- FamilySearch GEDCOM 7 and GEDZIP import with research records
+- GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 and GEDZIP import with research records
 - Access-controlled sharing and safe ownership transfer to another Nextcloud user
 - Responsive layout with multilingual interface
 - Independent verification of parent and partner links with official documents or personal testimony
@@ -54,7 +54,7 @@ Správa a sdílení rodinné historie na vlastním Nextcloudu bez zveřejňován
 - Klasický i kruhový rodokmen (2–6 generací), sourozenci, příbuzenské vztahy a události
 - Osobní nastavení kruhu: výseče, pastelové barvy, směr textu a natočení
 - Fotografie, dokumenty, prameny, citace a badatelské poznámky
-- Import FamilySearch GEDCOM 7 a GEDZIP
+- Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 a GEDZIP
 - Sdílení s oprávněními a bezpečné předání vlastnictví jinému uživateli Nextcloudu
 - Responzivní vícejazyčné rozhraní
 - Samostatné ověřování rodičovství a partnerství úředním dokladem či osobním svědectvím
@@ -150,7 +150,7 @@ https://github.com/hacesoft/familytree</description>
 **Вимоги:** Nextcloud 35; HC Shared App Core 0.20.9+.
 
 https://github.com/hacesoft/familytree</description>
-    <version>1.6.21</version>
+    <version>1.7.0</version>
     <licence>AGPL-3.0-or-later</licence>
     <author homepage="https://github.com/hacesoft">hacesoft</author>
     <namespace>HcFamilyTree</namespace>

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 /**
+ * 2026-12-28 / 1.6.22 – import GEDCOM 5.5.1 a upozornění v náhledu.
+ * 2026-12-28 / 1.7.0 – verze, kódování a diagnostika importu.
  * @file Kód aplikace FamilyTree pro Nextcloud.
  * Maďarská notace proměnných: s = string, n = int/float,
  * b = bool, a = array, o = objekt nebo hodnota mixed,
@@ -11,8 +13,16 @@ declare(strict_types=1);
 
 namespace OCA\HcFamilyTree\Service;
 
-/** Read GEDCOM 7 into the application's private evidence records. The uploaded GEDCOM is also retained verbatim. */
+/** Read GEDCOM 5.x or 7 into the application's private evidence records. The uploaded GEDCOM is also retained verbatim. */
 final class Gedcom7Package {
+    public const LEGACY = ['5.0', '5.1', '5.2', '5.3', '5.4', '5.5', '5.5.1', '5.5.5'];
+    private string $sVersion = '';
+    private string $sProgram = '';
+    private string $sEncoding = '';
+    private array $aExamples = [];
+    private bool $bLegacy = false;
+    private array $aReview = [];
+    private int $nLocalFiles = 0;
     private array $aNodes = [];
     private array $aRecords = [];
     private array $aData = [];
@@ -30,19 +40,25 @@ final class Gedcom7Package {
 public function __construct() {}
 
     /**
- * @brief Zkontroluje a rozebere vložený GEDCOM 7 či GEDZIP do interních struktur osob, událostí a médií.
+ * @brief Zkontroluje a rozebere vložený GEDCOM 5.x, 7 či GEDZIP do interních struktur osob, událostí a médií.
  * @param string $sText Textový obsah.
  * @param array $aFiles Součásti importovaného archivu.
  * @param bool $bGedzip Příznak formátu GEDZIP.
+ * @param string $sEncoding Volba převodu nebo AUTO.
  * @return array Strukturované výsledky operace; u volitelného návratu může být null.
  */
-    public static function parse(string $sText, array $aFiles, bool $bGedzip): array {
+    public static function parse(string $sText, array $aFiles, bool $bGedzip, string $sEncoding = 'AUTO'): array {
         $oParser = new self();
         $oParser->aFiles = $aFiles;
         $oParser->bGedzip = $bGedzip;
-        $oParser->read($sText);
+        $oParser->read($sText, $sEncoding);
+        $oParser->checkMediaFiles();
         $oParser->convert();
-        return ['data' => $oParser->aData, 'media' => $oParser->aMedia, 'warnings' => array_values(array_unique($oParser->aWarnings))];
+        return ['version' => $oParser->bLegacy ? $oParser->sVersion : '7',
+            'inputVersion' => $oParser->sVersion, 'program' => $oParser->sProgram,
+            'encoding' => $oParser->sEncoding, 'examples' => $oParser->aExamples,
+            'review' => $oParser->aReview, 'localFiles' => $oParser->nLocalFiles,
+            'data' => $oParser->aData, 'media' => $oParser->aMedia, 'warnings' => array_values(array_unique($oParser->aWarnings))];
     }
 
     /**
@@ -60,11 +76,11 @@ public function __construct() {}
  * @param string $sText Textový obsah.
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
-    private function read(string $sText): void {
-        if (strlen($sText) > 5 * 1024 * 1024 || !preg_match('//u', $sText)) {
-            throw new \InvalidArgumentException('GEDCOM must use UTF-8 and be smaller than 5 MB.');
+    private function read(string $sText, string $sChoice = 'AUTO'): void {
+        [$sText, $this->sEncoding] = GedcomEncoding::decode($sText, $sChoice);
+        if (substr_count($sText, "\n") + substr_count($sText, "\r") - substr_count($sText, "\r\n") > 180000) {
+            throw new \InvalidArgumentException('GEDCOM > 180 000 lines');
         }
-        $sText = preg_replace('/^\xEF\xBB\xBF/', '', $sText);
         $oStack = []; $oTrailer = false;
         foreach (preg_split('/\r\n|\n|\r/', $sText) as $nNumber => $nLine) {
             if ($nLine === '' && $nNumber === 0) throw new \InvalidArgumentException('Empty GEDCOM header.');
@@ -101,12 +117,19 @@ public function __construct() {}
         }
         $oGedc = $this->one($oTop[0], 'GEDC');
         $oVersion = $oGedc !== null ? $this->one($oGedc, 'VERS') : null;
-        if ($oVersion === null || !preg_match('/^7\.0(?:\.\d+)?$/D', $this->value($oVersion))) {
-            throw new \InvalidArgumentException('Only FamilySearch GEDCOM 7.0 is supported.');
+        $sVersion = trim($this->value($oVersion));
+        $this->sVersion = $sVersion;
+        $this->sProgram = mb_substr($this->field($oTop[0], 'SOUR'), 0, 100, 'UTF-8');
+        $this->bLegacy = !$this->bGedzip && in_array($sVersion, self::LEGACY, true);
+        if (!$this->bLegacy && !preg_match('/^7\.0(?:\.\d+)?$/D', $sVersion)) {
+            throw new \InvalidArgumentException('GEDCOM 5.0–5.5, 5.5.1, 5.5.5 (.ged, .gedcom), GEDCOM 7.0 / GEDZIP');
         }
-        $oCharset = $this->field($oTop[0], 'CHAR');
-        if ($oCharset !== '' && strtoupper($oCharset) !== 'UTF-8') {
+        $sCharset = strtoupper(trim($this->field($oTop[0], 'CHAR')));
+        if (!$this->bLegacy && ($this->sEncoding !== 'UTF-8' || !in_array($sCharset, ['', 'UTF-8'], true))) {
             throw new \InvalidArgumentException('GEDCOM 7 must use UTF-8 encoding.');
+        }
+        if ($this->bLegacy) {
+            $this->normalizeLegacy();
         }
         foreach ($this->aNodes as $oNode) {
             $oExpected = ['FAMC' => 'FAM', 'FAMS' => 'FAM', 'HUSB' => 'INDI', 'WIFE' => 'INDI',
@@ -116,6 +139,54 @@ public function __construct() {}
             if ($oNode['tag'] === 'REPO' && $oNode['value'] !== '') $oExpected = 'REPO';
             if ($oExpected !== null && $oNode['parent'] !== null) $this->pointer($oNode['value'], $oExpected);
         }
+    }
+
+    /**
+     * @brief Přizpůsobí uzly 5.x společnému importéru. Původní řádky zůstávají beze změny.
+     * @return void
+     */
+    private function normalizeLegacy(): void {
+        $aKnown = array_flip(explode(' ', 'HEAD GEDC VERS CHAR FORM TRLR INDI FAM NAME GIVN SURN SEX '
+            . 'BIRT DEAT DATE PLAC FAMC FAMS HUSB WIFE CHIL PEDI STAT MARR DIV NOTE CONT CONC '
+            . 'SOUR REPO TITL TEXT AUTH PUBL PAGE DATA OBJE FILE UID'));
+        $aCounts = [];
+        foreach ($this->aNodes as $nIndex => $aNode) {
+            $sTag = $aNode['tag'];
+            $nParent = $aNode['parent'];
+            $sParent = $nParent === null ? '' : $this->aNodes[$nParent]['tag'];
+            $bPointer = preg_match('/^@[^@\\s]+@$/D', $aNode['value']) === 1;
+            if ($sTag === 'NOTE' && ($nParent === null || $bPointer)) {
+                $this->aNodes[$nIndex]['tag'] = 'SNOTE';
+            } elseif ($sTag === '_UID' && in_array($sParent, ['INDI', 'FAM'], true)
+                && $this->one($nParent, 'UID') === null) {
+                $this->aNodes[$nIndex]['tag'] = 'UID';
+                continue;
+            } elseif ($sTag === 'SOUR' && $nParent !== null && $sParent !== 'HEAD' && !$bPointer) {
+                // Volný popis pramene není odkaz na záznam SOUR.
+                $this->aNodes[$nIndex]['tag'] = $sTag = '_INLINE_SOURCE';
+            }
+            if ($sTag === 'FILE' && $sParent === 'OBJE' && !preg_match('~^(https?|ftp)://~i', $aNode['value'])) {
+                $this->nLocalFiles++;
+            }
+            if (!isset($aKnown[$sTag]) || ($sParent === 'INDI' && $sTag === 'NAME'
+                && $this->one($nParent, 'NAME') !== $nIndex)) {
+                $sLabel = $sTag === '_INLINE_SOURCE' ? 'SOUR (text)' : $sTag;
+                $sKey = ($sParent === '' ? '' : $sParent . '.') . $sLabel;
+                if (count($this->aExamples[$sKey] ?? []) < 3 && count($this->aExamples) < 100) {
+                    $nRoot = $nIndex;
+                    while ($this->aNodes[$nRoot]['parent'] !== null) {
+                        $nRoot = $this->aNodes[$nRoot]['parent'];
+                    }
+                    $sRef = $this->aNodes[$nRoot]['id'];
+                    if ($sRef !== '') {
+                        $this->aExamples[$sKey][] = mb_substr($sRef, 0, 80, 'UTF-8');
+                    }
+                }
+                $aCounts[$sKey] = ($aCounts[$sKey] ?? 0) + 1;
+            }
+        }
+        arsort($aCounts);
+        $this->aReview = $aCounts;
     }
 
     /**
@@ -152,7 +223,13 @@ fn(int $nI): bool => $this->aNodes[$nI]['tag'] === $sTag));
  * @param string $sTag Značka typu pole nebo události GEDCOM.
  * @return string Výsledný text nebo přenosová reprezentace dat.
  */
-    private function field(int $nIndex, string $sTag): string { return $this->value($this->one($nIndex, $sTag)); }
+    private function field(int $nIndex, string $sTag): string {
+        $nChild = $this->one($nIndex, $sTag);
+        if ($this->bLegacy && $nChild !== null && in_array($sTag, ['TITL', 'TEXT', 'PUBL', 'AUTH'], true)) {
+            return $this->text($nChild);
+        }
+        return $this->value($nChild);
+    }
 
     /**
  * @brief Vyřeší referenci GEDCOM na konkrétní uzel a ověří její použitelnost.
@@ -371,8 +448,18 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
         int $nOrdinal, string $sSourceId = '', string $sCitationId = ''): void {
         foreach ($this->children($nObject, 'FILE') as $oFileOrdinal => $oFile) {
             $sRaw = $this->value($oFile);
+            if ($this->bLegacy && !preg_match('~^(https?|ftp)://~i', $sRaw)) {
+                continue;
+            }
             $sPath = $this->filePath($sRaw);
             $oForm = $this->field($oFile, 'FORM');
+            if ($this->bLegacy) {
+                $oForm = match (strtolower($oForm)) {
+                    'jpg', 'jpeg' => 'image/jpeg',
+                    'png', 'gif', 'webp' => 'image/' . strtolower($oForm),
+                    default => $oForm,
+                };
+            }
             $sMediaType = $this->one($oFile, 'FORM');
             $sKind = $sMediaType === null ? '' : $this->field($sMediaType, 'MEDI');
             $oSupported = $oForm === '' || in_array(strtolower($oForm), ['image/jpeg','image/png','image/gif','image/webp'], true);
@@ -423,7 +510,7 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
     private function convert(): void {
-        $this->aData = ['schema_version' => '1.0', 'format' => 'FamilySearch GEDCOM 7',
+        $this->aData = ['schema_version' => '1.0', 'format' => $this->bLegacy ? 'GEDCOM ' . $this->sVersion : 'FamilySearch GEDCOM 7',
             'persons' => [], 'relationships' => [], 'events' => [], 'facts' => [], 'sources' => [],
             'citations' => [], 'media' => [], 'places' => [], 'research' => [],
             'research_facts' => [], 'notes' => [], 'note_links' => [], 'families' => []];
@@ -450,6 +537,9 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
             $oSurname = $sName === null ? '' : $this->field($sName, 'SURN');
             if ($sName !== null && (!$oGiven || !$oSurname) && preg_match('~^(.*?)\s*/(.*?)/~u', $this->value($sName), $oM)) {
                 $oGiven = $oGiven ?: trim($oM[1]); $oSurname = $oSurname ?: trim($oM[2]);
+            }
+            if ($this->bLegacy && $sName !== null && !$oGiven && !$oSurname) {
+                $oGiven = trim($this->value($sName));
             }
             $oBirth = $this->one($nIndex, 'BIRT'); $oDeath = $this->one($nIndex, 'DEAT');
             $this->aData['persons'][] = ['person_id' => $sId, 'given_names' => $oGiven, 'surname_best' => $oSurname,
@@ -736,15 +826,24 @@ fn(array $oL): bool => in_array($oL['owner_type'], ['person','family','event'], 
  * @param string $sText Textový obsah.
  * @param array $aFiles Součásti importovaného archivu.
  * @param bool $bGedzip Příznak formátu GEDZIP.
+ * @param string $sEncoding Volba převodu nebo AUTO.
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
-    public static function validateFiles(string $sText, array $aFiles, bool $bGedzip): void {
-        $oParser = new self(); $oParser->aFiles = $aFiles; $oParser->bGedzip = $bGedzip; $oParser->read($sText);
-        foreach ($oParser->aNodes as $oNode) if ($oNode['parent'] !== null
-            && (($oNode['tag'] === 'FILE' && $oParser->aNodes[$oNode['parent']]['tag'] === 'OBJE')
-                || ($oNode['tag'] === 'TRAN' && $oParser->aNodes[$oNode['parent']]['tag'] === 'FILE'))) {
-            $sPath = $oParser->filePath($oNode['value']);
-            if ($sPath !== null && !array_key_exists($sPath, $aFiles)) {
+    public static function validateFiles(string $sText, array $aFiles, bool $bGedzip, string $sEncoding = 'AUTO'): void {
+        $oParser = new self(); $oParser->aFiles = $aFiles; $oParser->bGedzip = $bGedzip; $oParser->read($sText, $sEncoding);
+        $oParser->checkMediaFiles();
+    }
+
+    /** @brief Ověří přiložené soubory nad již načtenými uzly. */
+    private function checkMediaFiles(): void {
+        if ($this->bLegacy) {
+            return;
+        }
+        foreach ($this->aNodes as $oNode) if ($oNode['parent'] !== null
+            && (($oNode['tag'] === 'FILE' && $this->aNodes[$oNode['parent']]['tag'] === 'OBJE')
+                || ($oNode['tag'] === 'TRAN' && $this->aNodes[$oNode['parent']]['tag'] === 'FILE'))) {
+            $sPath = $this->filePath($oNode['value']);
+            if ($sPath !== null && !array_key_exists($sPath, $this->aFiles)) {
                 throw new \InvalidArgumentException('Package does not contain the referenced file: ' . $sPath);
             }
         }
