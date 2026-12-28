@@ -1,3 +1,4 @@
+/* 2026-12-27 / 1.6.20 – předvolba nových osob, překladová data. */
 /* 2026-12-18 / 1.6.19 – osobní klasický pohled, překladová data. */
 /* 2026-12-16 / 1.6.18 – osobní a dočasné narovnání spojnic. */
 /* 2026-12-15 / 1.6.17 – lokalizace bezpečného vedení spojnic. */
@@ -594,6 +595,7 @@ OC.L10N.register("hc_familytree", {
   "Link to relationships and unions": "Пов’язати зі зв’язками та союзами",
   "Linked evidence": "Пов’язані докази",
   "Live view": "Перегляд наживо",
+  "Mark new people as living by default": "За замовчуванням позначати нових осіб як живих",
   "Living person": "Жива особа",
   "Load external photo preview": "Завантажити попередній перегляд зовнішнього фото",
   "Loading family tree…": "Завантаження родинного дерева…",

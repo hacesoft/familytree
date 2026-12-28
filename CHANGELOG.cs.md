@@ -1,3 +1,13 @@
+## 1.6.21 (2026-12-27)
+
+- Při přidání vztahu nebo výběru existujícího sourozence se hned zobrazí seznam seřazený podle příjmení a jména. Klikněte na osobu nebo seznam zúžte zadáním jména, příjmení či rodného příjmení i bez diakritiky. Jmenovce rozlišíte podle roku narození nebo #ID. Vymazáním dotazu obnovíte celý seznam.
+
+## 1.6.20 (2026-12-27)
+
+- Na kartě osoby patří tlačítko Přidat vztah do oddílu Vztahy. Pro sourozence zůstává samostatná akce.
+- Při přidání vztahu nebo výběru existujícího sourozence napište část jména, příjmení či rodného příjmení i bez diakritiky. Jmenovce rozlišíte podle data narození a ID. Kliknutím potvrďte konkrétní osobu.
+- V Nastavení aplikace → Zobrazení můžete zapnout volbu „U nových osob předem zaškrtnout Žijící osoba“. Výchozí stav je vypnuto. Platí také pro nové děti a sourozence. Úpravy stávajících osob ani import se nemění.
+
 ## 1.6.19 (2026-12-18)
 
 - Osobní klasický pohled: absolutní zámky jednotlivých karet a skupin, lokální optimalizace výběru bez přesouvání okolních karet a skrývání/obnova vybraných osob i potomků.

@@ -83,3 +83,7 @@ FamilyTree uses internal Nextcloud HTTP routes. Paths below are relative to `/in
 `GET /api/trees/{id}` also returns `classicView: { hidden: number[], positions: { id: number, x: number, y: number, locked: boolean }[] }`. The underlying people and relationships remain complete.
 
 `PUT /api/trees/{id}/classic-view` accepts `{ classicView: ... }` and returns the confirmed preference. Requires access to the tree (read permission suffices) and normal Nextcloud authentication/CSRF protection. Person IDs must belong to the same tree; the root cannot be hidden. Coordinates are integers 0–10,000,000. Limits: 10,000 hidden people, 1,000 positions and 60,000 bytes. Invalid input returns HTTP 400; inaccessible tree returns 403. Writes affect only the account's private configuration, not genealogical records.
+
+## 1.6.20 – GET / PUT `/api/preferences`
+
+`defaultLiving` (boolean) – Personal preference for new people, default `false`.

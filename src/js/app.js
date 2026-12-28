@@ -1,3 +1,5 @@
+/* 2026-12-27 / 1.6.21 – abecední seznam osob. a pole, b bool, fn funkce, h DOM, n číslo, o objekt, s text. */
+/* 2026-12-27 / 1.6.20 – karta osoby a předvolba žijících osob. a pole, b bool, fn funkce, h DOM, n číslo, o objekt, s text. */
 /* 2026-12-18 / 1.6.19 – osobní klasický pohled, skrytí větví, zámky a místní optimalizace; a pole, b bool, fn funkce, h DOM, n číslo, o objekt, s řetězec. */
 /* 2026-12-16 / 1.6.18 – trvalé osobní narovnání spojnic a jednorázová volba v liště; b bool, n číslo, o objekt, h DOM, s řetězec, fn funkce. */
 /* 2026-12-15 / 1.6.17 – lokální bezpečné narovnání rodinných spojnic; a pole, b bool, fn funkce, h DOM, n číslo, o objekt, s řetězec. */
@@ -1020,6 +1022,7 @@
         "⬇ Export": "⬇ Export"
     } /* LEGACY_KEYS_END */;
     const oCzechCatalog = /* CS_CATALOG_START */ {
+        "Mark new people as living by default": "U nových osob předem zaškrtnout „Žijící osoba“",
         "Advanced layout": "Pokročilé rozložení",
         "Advanced layout may take a long time on large family trees.": "U velkých rodokmenů může výpočet pokročilého rozložení trvat velmi dlouho.",
         "Layout progress": "Průběh rozložení",
@@ -10015,7 +10018,7 @@
      * @returns {void} Zobrazí formulář a připojí jeho obsluhu.
      */
     function personForm(oP25) {
-        oP25 = oP25 || { is_living: 1, gender: 'other' };
+        oP25 = oP25 || { is_living: oTreePrefs.defaultLiving === true, gender: 'other' };
         openModal(oP25.id ? fnTr("Edit person") : fnTr("Add person"), fnHtml `<form id="hc-familytree-person-form" class="hc-familytree-form"><div class="hc-familytree-photo-preview">${personPhotoSource(oP25) ? fnHtml `<img src="${fnEsc(personPhotoSource(oP25))}" alt="">` : '👤'}</div>${personPhotoPanelHtml(oP25)}<div class="hc-familytree-grid"><label>First name<input name="given_name" value="${fnEsc(oP25.given_name)}"></label><label>Last name<input name="surname" value="${fnEsc(oP25.surname)}"></label><label>Birth surname<input name="birth_surname" value="${fnEsc(oP25.birth_surname)}"></label><label>Gender<select name="gender"><option value="other">Unspecified</option><option value="female" ${oP25.gender === 'female' ? 'selected' : ''}>Woman</option><option value="male" ${oP25.gender === 'male' ? 'selected' : ''}>Man</option></select></label><label>Date of birth<input name="birth_date" value="${fnEsc(oP25.birth_date)}" placeholder="e.g. 12 Mar 1948"></label><label>Place of birth<input name="birth_place" value="${fnEsc(oP25.birth_place)}"></label><label>Date of death<input name="death_date" value="${fnEsc(oP25.death_date)}"></label><label>Place of death<input name="death_place" value="${fnEsc(oP25.death_place)}"></label><label>Occupation<input name="occupation" value="${fnEsc(oP25.occupation)}"></label><label>${fnTr("External photo URL (optional)")}<input name="photo_url" ${String(oP25.photo_url || " ").startsWith("Rodokmen/") ? "readonly" : ""} value="${fnEsc(oP25.photo_url)}"></label></div><label class="hc-familytree-check"><input type="checkbox" name="is_living" ${+oP25.is_living ? 'checked' : ''}> Living person</label><label>Notes</label><div id="hc-familytree-notes-editor"></div><textarea name="notes" hidden>${fnEsc(oP25.notes)}</textarea><div class="hc-familytree-form-actions">${oP25.id ? fnLoc("<button type=\"button\" class=\"danger\" id=\"hc-familytree-delete-person\">Delete</button>") : ''}<button type="button" data-close>Cancel</button><button class="primary">Save</button></div></form>`);
         const oNotesEditor = oCore.editor.create(fnValue('hc-familytree-notes-editor'), { value: String(oP25.notes || ''), label: fnTr("Notes"),
 
@@ -12351,9 +12354,8 @@
                  * Vstup: bez parametrů.
                  * @returns {*} Výsledek podle výše popsané operace.
                  */
-                () => { const nX21 = byId(+oR55.person1_id === nId27 ? oR55.person2_id : oR55.person1_id); return nX21 ? (nX21.given_name + ' ' + nX21.surname) : ''; })())}</b><small>${docsFor('relation', oR55.id).length} ${fnTr("documents")}</small></span>${['parent', 'partner'].includes(oR55.type) ? `<button type="button" data-parent-review-id="${Number(oR55.id)}" title="${fnEsc(fnTr(oR55.type === 'partner' ? 'Partnership verification' : 'Parent link verification'))}">${parentLinkStatusMarkup(Number(oR55.id))}</button>` : ''}${oState.canEdit ? fnHtml `<button data-del-rel="${oR55.id}">×</button>` : ''}</div>`).join('') || fnLoc("<p>No relationships yet.</p>")}${`<h4>${fnEsc(fnTr('Siblings'))}</h4>` +
-            (aSiblings.length ? aSiblings.map(oSibling => `<div class="hc-familytree-row"><button type="button" data-open-sibling="${Number(oSibling.id)}">${fnEsc((oSibling.given_name + ' ' + oSibling.surname).trim())}</button></div>`).join('') : `<p>${fnEsc(fnTr('No siblings recorded.'))}</p>`) +
-            (oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-rel\">＋ Add relationship</button>") : '')}<h3>Events</h3>${aEv.map(nX22 => fnHtml `<div class="hc-familytree-row"><span><b>${fnEsc(fnEventTitle(nX22.title || nX22.type))}</b><small>${fnEsc(nX22.event_date)} · ${fnEsc(nX22.place)} · ${docsFor('event', nX22.id).length} ${fnTr("documents")}</small></span>${oState.canEdit ? fnHtml `<button data-del-event="${nX22.id}">×</button>` : ''}</div>`).join('')}${oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-event\">＋ Add event</button>") : ''}<h3>Documents</h3>${oDocs.map(documentRow).join('') || fnLoc("<p>No documents yet.</p>")}${oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-doc\">＋ Attach document</button>") : ''}</div></div>`);
+                () => { const nX21 = byId(+oR55.person1_id === nId27 ? oR55.person2_id : oR55.person1_id); return nX21 ? (nX21.given_name + ' ' + nX21.surname) : ''; })())}</b><small>${docsFor('relation', oR55.id).length} ${fnTr("documents")}</small></span>${['parent', 'partner'].includes(oR55.type) ? `<button type="button" data-parent-review-id="${Number(oR55.id)}" title="${fnEsc(fnTr(oR55.type === 'partner' ? 'Partnership verification' : 'Parent link verification'))}">${parentLinkStatusMarkup(Number(oR55.id))}</button>` : ''}${oState.canEdit ? fnHtml `<button data-del-rel="${oR55.id}">×</button>` : ''}</div>`).join('') || fnLoc("<p>No relationships yet.</p>")}${(oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-rel\">＋ Add relationship</button>") : '')}${`<h4>${fnEsc(fnTr('Siblings'))}</h4>` +
+            (aSiblings.length ? aSiblings.map(oSibling => `<div class="hc-familytree-row"><button type="button" data-open-sibling="${Number(oSibling.id)}">${fnEsc((oSibling.given_name + ' ' + oSibling.surname).trim())}</button></div>`).join('') : `<p>${fnEsc(fnTr('No siblings recorded.'))}</p>`)}<h3>Events</h3>${aEv.map(nX22 => fnHtml `<div class="hc-familytree-row"><span><b>${fnEsc(fnEventTitle(nX22.title || nX22.type))}</b><small>${fnEsc(nX22.event_date)} · ${fnEsc(nX22.place)} · ${docsFor('event', nX22.id).length} ${fnTr("documents")}</small></span>${oState.canEdit ? fnHtml `<button data-del-event="${nX22.id}">×</button>` : ''}</div>`).join('')}${oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-event\">＋ Add event</button>") : ''}<h3>Documents</h3>${oDocs.map(documentRow).join('') || fnLoc("<p>No documents yet.</p>")}${oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-doc\">＋ Attach document</button>") : ''}</div></div>`);
         fnValue('hc-familytree-note-preview').replaceChildren(oCore.editor.render(oP32.notes || fnTr("No notes")));
         researchDetail(nId27);
         // CZ: Přechody z detailu zachovávají vybranou osobu; pouze domeček resetuje vývod.
@@ -12502,7 +12504,9 @@
         const aPartners3 = oState.people.filter(nX26 => +nX26.id !== +oP34.id).sort((oA27, oB27) => Number(oPartnerIds.has(+oB27.id)) - Number(oPartnerIds.has(+oA27.id)));
         const aPreferred = aPartners3.filter(nX27 => oPartnerIds.has(+nX27.id));
         openModal(fnTr("Add child"), fnHtml `<form id="hc-familytree-child-form" class="hc-familytree-form"><p>${fnTr("Parent:")} <strong>${fnEsc((oP34.given_name + ' ' + oP34.surname).trim())}</strong></p><label>Second parent / partner<select name="parent2_id"><option value="0">No second parent</option>${aPartners3.map(nX28 => fnHtml `<option value="${nX28.id}" ${aPreferred.length === 1 && +nX28.id === +aPreferred[0].id ? 'selected' : ''}>${fnEsc((nX28.given_name + ' ' + nX28.surname).trim())}</option>`).join('')}</select></label><div class="hc-familytree-grid"><label>First name<input name="given_name" autocomplete="off"></label><label>Last name<input name="surname" value="${fnEsc(oP34.surname)}" autocomplete="off"></label><label>Gender<select name="gender"><option value="other">Unspecified</option><option value="female">Woman</option><option value="male">Man\
-</option></select></label><label>Date of birth<input name="birth_date" placeholder="e.g. 12 Mar 2020"></label></div><p class="hc-familytree-hint">${fnTr("You can edit the child later like any other person.")}</p><div class="hc-familytree-form-actions"><button type="button" data-close>Cancel</button><button type="submit" class="primary">Add child</button></div></form>`);
+</option></select></label><label>Date of birth<input name="birth_date" placeholder="e.g. 12 Mar 2020"></label></div> 
+<label class="hc-familytree-check"><input type="checkbox" name="is_living" ${oTreePrefs.defaultLiving === true ? 'checked' : ''}> ${fnEsc(fnTr('Living person'))}</label>
+<p class="hc-familytree-hint">${fnTr("You can edit the child later like any other person.")}</p><div class="hc-familytree-form-actions"><button type="button" data-close>Cancel</button><button type="submit" class="primary">Add child</button></div></form>`);
         fnValue('hc-familytree-child-form').onsubmit =
 
             //** -------------------------------------------------------------------
@@ -12515,7 +12519,7 @@
                 oE23.preventDefault();
                 const oForm3 = oE23.target, oD5 = fnFormData(oForm3), hButton7 = oForm3.querySelector('button.primary'), oOriginal4 = hButton7.textContent;
                 oD5.parent1_id = +oP34.id;
-                oD5.is_living = true;
+                oD5.is_living = oForm3.elements.is_living.checked;
                 if (!String(oD5.given_name || '').trim() && !String(oD5.surname || '').trim())
                     return fnToast(fnTr("Enter a first or last name."), 'error');
                 hButton7.disabled = true;
@@ -12662,6 +12666,155 @@
 
     //** -------------------------------------------------------------------
     /**
+     * @brief Vytvoří vyhledávací pole a samostatnou hodnotu pro ID vybrané osoby.
+     * @param {string} sField Název pole pro API.
+     * @returns {string} Obsah části formuláře.
+     */
+    function personPickerMarkup(sField) {
+        return `<label>${fnEsc(fnTr('Person'))}
+            <input type="search" data-ft-person-query autocomplete="off" placeholder="${fnEsc(fnTr('Search for a person'))}">
+        </label>
+        <input type="hidden" name="${fnEsc(sField)}">
+        <div class="hc-ft-person-results" aria-live="polite"></div>`;
+    }
+
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Hledá i podle rodného příjmení, data a ID. Změna textu ruší výběr.
+     * @param {HTMLInputElement} hId Skryté ID osoby.
+     * @param {Array} aPeople Dostupné osoby bez výchozí osoby.
+     * @param {number} nPreferred Předvolený sourozenec.
+     * @returns {void} Připojí obsluhu k formuláři.
+     */
+    function bindPersonPicker(hId, aPeople, nPreferred = 0) {
+        const hSearch = hId.form.querySelector('[data-ft-person-query]');
+        const hResults = hId.form.querySelector('.hc-ft-person-results');
+        const aIndex = [];
+
+        /** @brief Sjednotí velikost písmen a odstraní diakritiku pro porovnání. */
+        const fnFold = sText => sText.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
+        for (const oPerson of aPeople) {
+            const nId = Number(oPerson.id);
+            const sName = [oPerson.given_name, oPerson.surname].filter(Boolean).join(' ');
+            const sBirth = oPerson.birth_surname && oPerson.birth_surname !== oPerson.surname
+                ? '(' + oPerson.birth_surname + ')' : '';
+            const sDate = oPerson.birth_date ? '* ' + oPerson.birth_date : '';
+            const sLabel = [sName, sBirth, sDate, '#' + nId].filter(Boolean).join(' · ');
+            const sKey = fnFold(sName + ' ' + sBirth);
+            const sNumbers = sDate + ' #' + nId;
+            aIndex.push({
+                nId, sLabel, sKey, sNumbers,
+                sSurname: oPerson.surname || oPerson.birth_surname || '',
+                sGiven: oPerson.given_name || ''
+            });
+            if (nId === Number(nPreferred)) {
+                hId.value = String(nId);
+                hSearch.value = sLabel;
+            }
+        }
+
+        const sLanguage = sAppLanguage.split(/[-_]/)[0];
+        const oCollator = new Intl.Collator(/^[a-z]{2,3}$/.test(sLanguage) ? sLanguage : undefined);
+
+        /** @brief Řadí podle příjmení a jména, jmenovce podle ID. */
+        aIndex.sort((oLeft, oRight) =>
+            oCollator.compare(oLeft.sSurname, oRight.sSurname) ||
+            oCollator.compare(oLeft.sGiven, oRight.sGiven) ||
+            oLeft.nId - oRight.nId
+        );
+
+        /** @brief Potvrdí volbu a aktualizuje nabídku společných rodičů. */
+        const fnChoose = oItem => {
+            hId.value = String(oItem.nId);
+            hSearch.value = oItem.sLabel;
+            hResults.replaceChildren();
+            hId.dispatchEvent(new Event('change'));
+            hSearch.focus();
+        };
+
+        /** @brief Zobrazí další skupinu shod bez vytváření celého seznamu v DOM. */
+        function appendMatches(aMatches, nStart) {
+            const nEnd = Math.min(nStart + 25, aMatches.length);
+            for (const oItem of aMatches.slice(nStart, nEnd)) {
+                const hButton = document.createElement('button');
+                hButton.type = 'button';
+                hButton.textContent = oItem.sLabel;
+                /** @brief Vybere osobu podle ID bez ohledu na shodu jmen. */
+                hButton.onclick = () => fnChoose(oItem);
+                hResults.append(hButton);
+            }
+            if (nEnd < aMatches.length) {
+                const hMore = document.createElement('button');
+                hMore.type = 'button';
+                hMore.textContent = '+ ' + Math.min(25, aMatches.length - nEnd) + ' (' + nEnd + '/' + aMatches.length + ')';
+                /** @brief Zpřístupní další shody také z klávesnice. */
+                hMore.onclick = () => {
+                    hMore.remove();
+                    appendMatches(aMatches, nEnd);
+                    hResults.children[nEnd].focus();
+                };
+                hResults.append(hMore);
+            }
+        }
+
+        /** @brief Filtruje již načtené osoby po každé změně dotazu. */
+        hSearch.oninput = () => {
+            if (hId.value) {
+                hId.value = '';
+                hId.dispatchEvent(new Event('change'));
+            }
+            hResults.replaceChildren();
+            hResults.scrollTop = 0;
+            const sQuery = fnFold(hSearch.value.trim());
+            const aWords = sQuery.split(/\s+/);
+
+            /** @brief Text hledá ve jménech, čísla také v datu a ID. */
+            function matchesPerson(oItem) {
+                for (const sWord of aWords) {
+                    if (oItem.sKey.includes(sWord))
+                        continue;
+                    if (!/\d/.test(sWord) || !oItem.sNumbers.includes(sWord))
+                        return false;
+                }
+                return true;
+            }
+
+            const aMatches = sQuery ? aIndex.filter(matchesPerson) : aIndex;
+            if (!aMatches.length)
+                hResults.textContent = fnTr('No matching records.');
+            else
+                appendMatches(aMatches, 0);
+        };
+
+        if (!hId.value)
+            hSearch.oninput();
+
+        /** @brief Enter na dotazu přesune fokus na první shodu bez odeslání. */
+        hSearch.onkeydown = oEvent => {
+            if (!oEvent.isComposing && (oEvent.key === 'ArrowDown' || (oEvent.key === 'Enter' && !hId.value))) {
+                oEvent.preventDefault();
+                hResults.firstElementChild?.focus();
+            }
+        };
+
+        /** @brief Prochází výsledky šipkami, Escape vrátí kurzor do hledání. */
+        hResults.onkeydown = oEvent => {
+            if (!['ArrowDown', 'ArrowUp', 'Escape'].includes(oEvent.key))
+                return;
+            oEvent.preventDefault();
+            oEvent.stopPropagation();
+            if (oEvent.key === 'ArrowDown')
+                oEvent.target.nextElementSibling?.focus();
+            else if (oEvent.key === 'ArrowUp')
+                (oEvent.target.previousElementSibling || hSearch).focus();
+            else
+                hSearch.focus();
+        };
+    }
+
+    //** -------------------------------------------------------------------
+    /**
      * @brief Přidá existující či novou osobu jako sourozence a nabídne společné rodiče.
      * @param {object} oReference Výchozí osoba.
      * @param {number} nPreferredSibling Předvybraný sourozenec, pokud je znám.
@@ -12669,20 +12822,19 @@
      */
     function siblingForm(oReference, nPreferredSibling = 0) {
         const aOtherPeople = oState.people.filter(oPerson => Number(oPerson.id) !== Number(oReference.id));
-        const sOptions = aOtherPeople.map(oPerson => `<option value="${Number(oPerson.id)}" ${Number(oPerson.id) === nPreferredSibling ? 'selected' : ''}>${fnEsc((oPerson.given_name + ' ' + oPerson.surname).trim())}</option>`).join('');
         openModal(fnTr('Add sibling'), `<form id="hc-familytree-sibling-form" class="hc-familytree-form">
  <p>${fnEsc(fnTr('Reference person:'))} <strong>${fnEsc((oReference.given_name + ' ' + oReference.surname).trim())}</strong></p>
  <label>${fnEsc(fnTr('Sibling record'))}<select name="mode">
  <option value="existing">${fnEsc(fnTr('Choose an existing person'))}</option>
  <option value="new">${fnEsc(fnTr('Create a new person'))}</option>
  </select></label>
- <div data-ft-sibling-existing><label>${fnEsc(fnTr('Person'))}<select name="sibling_id"><option value="">${fnEsc(fnTr('Choose an existing person'))}</option>${sOptions}</select></label></div>
+ <div data-ft-sibling-existing>${personPickerMarkup('sibling_id')}</div>
  <div data-ft-sibling-new hidden><div class="hc-familytree-grid">
  <label>${fnEsc(fnTr('First name'))}<input name="given_name" maxlength="255" autocomplete="off"></label>
  <label>${fnEsc(fnTr('Last name'))}<input name="surname" maxlength="255" value="${fnEsc(oReference.surname || '')}" autocomplete="off"></label>
  <label>${fnEsc(fnTr('Gender'))}<select name="gender"><option value="other">${fnEsc(fnTr('Unspecified'))}</option><option value="female">${fnEsc(fnTr('Woman'))}</option><option value="male">${fnEsc(fnTr('Man'))}</option></select></label>
  <label>${fnEsc(fnTr('Date of birth'))}<input name="birth_date" maxlength="64"></label>
- </div><label><input type="checkbox" name="is_living" checked> ${fnEsc(fnTr('Living person'))}</label></div>
+ </div><label><input type="checkbox" name="is_living" ${oTreePrefs.defaultLiving === true ? 'checked' : ''}> ${fnEsc(fnTr('Living person'))}</label></div>
  ${siblingParentFields()}
  <div class="hc-familytree-form-actions"><button type="button" data-close>${fnEsc(fnTr('Cancel'))}</button><button type="submit" class="primary">${fnEsc(fnTr('Add sibling'))}</button></div>
  </form>`, { closeOnBackdrop: false });
@@ -12703,6 +12855,7 @@
             populateSiblingParents(hForm, oReference, bExisting ? Number(hPerson.value) : 0);
         };
         hMode.onchange = fnMode;
+        bindPersonPicker(hPerson, aOtherPeople, nPreferredSibling);
         hPerson.onchange = fnMode;
         fnMode();
         hForm.onsubmit =
@@ -12750,10 +12903,9 @@
         const aOthers = oState.people.filter(oPerson => Number(oPerson.id) !== Number(oReference.id));
         if (!aOthers.length)
             return fnToast(fnTr('Add another person first.'), 'warning');
-        const sOptions = aOthers.map(oPerson => `<option value="${Number(oPerson.id)}">${fnEsc((oPerson.given_name + ' ' + oPerson.surname).trim())}</option>`).join('');
         openModal(fnTr('Add relationship'), `<form id="hc-familytree-rel-form" class="hc-familytree-form">
  <label>${fnEsc(fnTr('Type'))}<select name="type"><option value="parent">${fnEsc(fnTr('This person is the selected person’s parent'))}</option><option value="partner">${fnEsc(fnTr('Partner / spouse'))}</option><option value="sibling">${fnEsc(fnTr('Sibling of selected person'))}</option></select></label>
- <label>${fnEsc(fnTr('Person'))}<select name="person2_id">${sOptions}</select></label>
+ ${personPickerMarkup('person2_id')}
  <div data-ft-sibling-fields hidden>${siblingParentFields()}</div>
  <div data-ft-other-relation><label>${fnEsc(fnTr('From'))}<input name="start_date"></label><label>${fnEsc(fnTr('To'))}<input name="end_date"></label><label>${fnEsc(fnTr('Note'))}<textarea name="notes"></textarea></label></div>
  <div class="hc-familytree-form-actions"><button type="button" data-close>${fnEsc(fnTr('Cancel'))}</button><button type="submit" class="primary">${fnEsc(fnTr('Add'))}</button></div></form>`, { closeOnBackdrop: false });
@@ -12773,6 +12925,7 @@
                 populateSiblingParents(hForm, oReference, Number(hPerson.value));
         };
         hType.onchange = fnRefresh;
+        bindPersonPicker(hPerson, aOthers);
         hPerson.onchange = fnRefresh;
         fnRefresh();
         hForm.onsubmit =
@@ -12785,6 +12938,8 @@
              */
             async (oEvent) => {
             oEvent.preventDefault();
+            if (!Number(hPerson.value))
+                return fnToast(fnTr('Choose an existing person.'), 'warning');
             if (hType.value === 'sibling') {
                 const aSelected = selectedSiblingParents(hForm);
                 if (!aSelected)
@@ -15226,7 +15381,9 @@
      */
     function openSettingsDialog() {
         const nStraightenSettingsTreeId = nCurrent;
-        openModal(fnTr("Application settings"), fnHtml `<div class="hc-familytree-settings-dialog"><div class="hc-familytree-settings-tabs" role="tablist" aria-label="${fnTr("Settings tabs")}"><button type="button" class="active" role="tab" aria-selected="true" data-settings-tab="display">${fnTr("Appearance")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="trees">${fnTr("Tree list and startup")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="attachments">${fnTr("Attachments")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="touch">${fnTr("Mobile and touch")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="about">${fnTr("About")}</button></div><section class="hc-familytree-settings-panel active" data-settings-panel="display"><div class="hc-familytree-settings-card"><h3>${fnTr("Tree appearance")}</h3><label class="hc-familytree-touch-option"><input id="hc-ft-guide-toggle" type="checkbox" ${oTreePrefs.showGuideShortcuts !== false ? 'checked' : ''}> ${fnTr('Open the full user guide in windows')}</label><p class="hc-familytree-hint">${fnTr('The global menu always offers the guide. Closing the guide returns to the original window without discarding unsaved changes.')}</p><label class="hc-familytree-touch-option"><input id="hc-familytree-evidence-toggle" type="checkbox" ${bShowEvidenceBadges ? 'checked' : ''}> ${fnTr("Show parent-link verification badges by names")}</label><label class="hc-familytree-touch-option"><input id="hc-familytree-toolbar-summary-toggle" type="checkbox" ${bShowToolbarSummary ? 'checked' : ''}> ${fnTr("Show people, relationships and branches summary in the top bar")}</label><p class="hc-familytree-hint">${fnTr("Off by default. Counts appear in the toolbar instead of on the family tree canvas.")}</p><label class="hc-familytree-touch-option"><input id="hc-familytree-legend-drag-toggle" type="checkbox" ${bAllowLegendDrag ? 'checked' : ''}> ${fnTr("Allow moving the legend anywhere in the workspace")}</label><p class="hc-familytree-hint">${fnTr("The legend can also be placed in unused sidebar or toolbar space. Its position is saved in this browser.")}</p><button id="hc-familytree-legend-reset" type="button">${fnTr("Reset legend position")}</button></div><div class="hc-familytree-settings-card"><h3>${fnTr('Connection routing')}</h3>
+        openModal(fnTr("Application settings"), fnHtml `<div class="hc-familytree-settings-dialog"><div class="hc-familytree-settings-tabs" role="tablist" aria-label="${fnTr("Settings tabs")}"><button type="button" class="active" role="tab" aria-selected="true" data-settings-tab="display">${fnTr("Appearance")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="trees">${fnTr("Tree list and startup")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="attachments">${fnTr("Attachments")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="touch">${fnTr("Mobile and touch")}</button><button type="button" role="tab" aria-selected="false" data-settings-tab="about">${fnTr("About")}</button></div><section class="hc-familytree-settings-panel active" data-settings-panel="display"><div class="hc-familytree-settings-card"><h3>${fnTr("Tree appearance")}</h3> 
+<label class="hc-familytree-touch-option"><input id="hc-ft-default-living" type="checkbox" ${oTreePrefs.defaultLiving === true ? 'checked' : ''}> ${fnTr('Mark new people as living by default')}</label>
+<label class="hc-familytree-touch-option"><input id="hc-ft-guide-toggle" type="checkbox" ${oTreePrefs.showGuideShortcuts !== false ? 'checked' : ''}> ${fnTr('Open the full user guide in windows')}</label><p class="hc-familytree-hint">${fnTr('The global menu always offers the guide. Closing the guide returns to the original window without discarding unsaved changes.')}</p><label class="hc-familytree-touch-option"><input id="hc-familytree-evidence-toggle" type="checkbox" ${bShowEvidenceBadges ? 'checked' : ''}> ${fnTr("Show parent-link verification badges by names")}</label><label class="hc-familytree-touch-option"><input id="hc-familytree-toolbar-summary-toggle" type="checkbox" ${bShowToolbarSummary ? 'checked' : ''}> ${fnTr("Show people, relationships and branches summary in the top bar")}</label><p class="hc-familytree-hint">${fnTr("Off by default. Counts appear in the toolbar instead of on the family tree canvas.")}</p><label class="hc-familytree-touch-option"><input id="hc-familytree-legend-drag-toggle" type="checkbox" ${bAllowLegendDrag ? 'checked' : ''}> ${fnTr("Allow moving the legend anywhere in the workspace")}</label><p class="hc-familytree-hint">${fnTr("The legend can also be placed in unused sidebar or toolbar space. Its position is saved in this browser.")}</p><button id="hc-familytree-legend-reset" type="button">${fnTr("Reset legend position")}</button></div><div class="hc-familytree-settings-card"><h3>${fnTr('Connection routing')}</h3>
  <label class="hc-familytree-touch-option"><input id="hc-ft-auto-straighten" type="checkbox" ${fnSavedStraightening(nStraightenSettingsTreeId) ? 'checked' : ''} ${!nStraightenSettingsTreeId || Number(oState?.tree?.id) !== nStraightenSettingsTreeId || bStraighteningSavePending ? 'disabled' : ''}> ${fnTr('Automatically straighten safe branches for this tree')}</label>
  <p class="hc-familytree-hint">${fnEsc(fnTr('This personal setting is saved for the selected tree and applies after reloading and when printing. Turn it off to restore original routing.'))}</p>
  <p class="hc-familytree-hint">${fnEsc(fnTr('Straighten only branches that can be changed without moving cards or creating new collisions. Other branches remain unchanged.'))}</p>
@@ -15457,6 +15614,25 @@
                 hPanel.hidden = !bActive5;
                 hPanel.classList.toggle('active', bActive5);
             });
+        };
+        const hLiving = fnValue('hc-ft-default-living');
+        /** @brief Uloží osobní předvolbu a při chybě obnoví potvrzenou hodnotu. */
+        hLiving.onchange = async () => {
+            hLiving.disabled = true;
+            try {
+                const oSaved = await fnApi('/api/preferences', {
+                    method: 'PUT', body: JSON.stringify({ defaultLiving: hLiving.checked })
+                });
+                oTreePrefs.defaultLiving = oSaved.defaultLiving === true;
+                fnToast(fnTr('View preference saved.'), 'success');
+            }
+            catch (oError) {
+                fnToast(fnTr('Could not save view preference.') + ' ' + oError.message, 'error');
+            }
+            finally {
+                hLiving.checked = oTreePrefs.defaultLiving === true;
+                hLiving.disabled = false;
+            }
         };
         fnValue('hc-ft-guide-toggle').onchange = () => { void saveGuideShortcuts(fnValue('hc-ft-guide-toggle')); };
         fnValue('hc-familytree-touch-drag').onchange =

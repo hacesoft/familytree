@@ -1,3 +1,4 @@
+/* 2026-12-27 / 1.6.20 – předvolba nových osob, překladová data. */
 /* 2026-12-18 / 1.6.19 – osobní klasický pohled, překladová data. */
 /* 2026-12-16 / 1.6.18 – osobní a dočasné narovnání spojnic. */
 /* 2026-12-15 / 1.6.17 – lokalizace bezpečného vedení spojnic. */
@@ -594,6 +595,7 @@ OC.L10N.register("hc_familytree", {
   "Link to relationships and unions": "Powiąż z relacjami i związkami",
   "Linked evidence": "Powiązane dowody",
   "Live view": "Widok na żywo",
+  "Mark new people as living by default": "Domyślnie oznaczaj nowe osoby jako żyjące",
   "Living person": "Osoba żyjąca",
   "Load external photo preview": "Wczytaj podgląd zewnętrznego zdjęcia",
   "Loading family tree…": "Wczytywanie drzewa genealogicznego…",

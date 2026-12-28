@@ -83,3 +83,7 @@ FamilyTree používá interní HTTP rozhraní Nextcloudu. Níže uvedené cesty 
 `GET /api/trees/{id}` vrací navíc `classicView: { hidden: number[], positions: { id: number, x: number, y: number, locked: boolean }[] }`. Pole `people` a `relationships` zůstávají úplná.
 
 `PUT /api/trees/{id}/classic-view` přijímá objekt `{ classicView: ... }` a vrací potvrzenou konfiguraci. Vyžaduje oprávnění alespoň ke čtení daného rodokmenu a běžnou autentizaci/CSRF Nextcloudu. ID musí patřit do téhož stromu, kořen nelze skrýt, hodnoty souřadnic jsou celá čísla 0–10 000 000. Platí limity 10 000 skrytých osob, 1 000 poloh a 60 000 bajtů. Neplatný vstup: HTTP 400, nepřístupný strom: 403. Zápis mění pouze osobní konfiguraci účtu, nikoli osoby nebo vazby.
+
+## 1.6.20 – GET / PUT `/api/preferences`
+
+`defaultLiving` (boolean) – Osobní volba pro nové osoby, výchozí hodnota `false`.

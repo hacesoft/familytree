@@ -1,3 +1,13 @@
+## 1.6.21 (2026-12-27)
+
+- When adding a relationship or choosing an existing sibling, browse people sorted by surname and given name. Select a person directly or filter by given name, surname or birth surname with or without accents. Use the birth year or #ID to distinguish namesakes. Clear the query to restore the list.
+
+## 1.6.20 (2026-12-27)
+
+- Add relationship now appears in Relationships, above Siblings.
+- When adding a relationship or selecting an existing sibling, type part of a name or birth surname with or without accents. Use the birth date and ID to distinguish namesakes, then select the person.
+- Application settings → Appearance → Mark new people as living by default is off initially. This personal setting applies to new people, children and siblings. Edits and imports are unchanged.
+
 ## 1.6.19 (2026-12-18)
 
 - Personal classic view: absolute locks for cards and groups, selected-only local optimization and hiding/restoring selected people and descendants.

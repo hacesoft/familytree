@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-27 / 1.6.20 – osobní předvolba pro přidávání osob. b bool, a pole, s text, o objekt. */
 /* 2026-12-18 / 1.6.19 – osobní pohled klasického stromu; a pole, b bool, n číslo, o objekt, s text. */
 /* 2026-12-16 / 1.6.18 – osobní narovnání spojnic pro každý rodokmen; a pole, b bool, n číslo, s text. */
 /* 2026-12-15 / 1.6.13 – osobní volba algoritmu; s text, n číslo, a pole, o objekt, b bool. */
@@ -515,6 +516,7 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     'relationshipCrossing'=>$this->relationshipCrossing(),
     'layoutMode'=>$this->layoutMode(),
     'straightenedTrees'=>(object)$aStraightenedTrees,
+    'defaultLiving' => $this->oConfig->getUserValue($this->sUid, 'hc_familytree', 'default_living', '0') === '1',
     'showGuideShortcuts'=>$this->oConfig->getUserValue($this->sUid,'hc_familytree','show_guide_shortcuts','1')!=='0',
     'isAdmin'=>$this->oGroups->isAdmin($this->sUid),
    ]);
@@ -548,6 +550,13 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
     }
     $nStraightenTreeId = $aBody['straightenTreeId'];
     $bStraightenConnections = $aBody['straightenConnections'];
+   }
+   $bDefaultLiving = null;
+   if (array_key_exists('defaultLiving', $aBody)) {
+    if (!is_bool($aBody['defaultLiving'])) {
+     return new DataResponse(['error' => $this->oL10n->t('Invalid view preference.')], 400);
+    }
+    $bDefaultLiving = $aBody['defaultLiving'];
    }
    $bShowGuideShortcuts=null;
    if(array_key_exists('showGuideShortcuts',$aBody)){
@@ -698,6 +707,9 @@ fn($nA,$aB)=>(int)$aB['updated_at']<=>(int)$nA['updated_at']);return new DataRes
    }
    if ($nStraightenTreeId !== null) {
     $this->oConfig->setUserValue($this->sUid, 'hc_familytree', 'straighten_connections_'.$nStraightenTreeId, $bStraightenConnections ? '1' : '0');
+   }
+   if ($bDefaultLiving !== null) {
+    $this->oConfig->setUserValue($this->sUid, 'hc_familytree', 'default_living', $bDefaultLiving ? '1' : '0');
    }
    if($bShowGuideShortcuts!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','show_guide_shortcuts',$bShowGuideShortcuts?'1':'0');
    if($aRelationshipMono!==null)$this->oConfig->setUserValue($this->sUid,'hc_familytree','relationship_mono',json_encode($aRelationshipMono,JSON_THROW_ON_ERROR));
