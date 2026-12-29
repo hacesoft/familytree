@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace OCA\HcFamilyTree\Service;
 
 /**
+ * 2026-12-29 / 1.7.1 – oprava UTF-8 znaků rozdělených exportem MyHeritage (#9).
  * 2026-12-28 / 1.7.0 – bezpečný převod textu starších rodokmenů.
  * s text, n číslo, a pole, b logická hodnota, o objekt.
  */
@@ -26,9 +27,12 @@ final class GedcomEncoding {
 
     /**
      * @brief Zjistí kódování z BOM a hlavičky, při nejasnosti vyžádá ruční volbu.
-     * @return array Dvojice textu v UTF-8 a použitého kódování.
+     * @param string $sInput Původní bajty GEDCOM.
+     * @param string $sChoice Ruční volba kódování nebo AUTO.
+     * @param bool $bLegacyRepair Povolení opravy samostatného GEDCOM 5.x.
+     * @return array Text v UTF-8, použité kódování a počet opravených znaků.
      */
-    public static function decode(string $sInput, string $sChoice): array {
+    public static function decode(string $sInput, string $sChoice, bool $bLegacyRepair = false): array {
         if (strlen($sInput) > 10 * 1024 * 1024) {
             throw new \InvalidArgumentException('GEDCOM > 10 MiB');
         }
@@ -55,6 +59,12 @@ final class GedcomEncoding {
             throw new \InvalidArgumentException(self::ERROR);
         }
 
+        $nRepaired = 0;
+        if ($bLegacyRepair && $sEncoding === 'UTF-8' && !mb_check_encoding($sInput, 'UTF-8')
+            && self::hasLegacyHeader($sInput)) {
+            [$sInput, $nRepaired] = self::repairSplitUtf8($sInput);
+        }
+
         if (isset(self::TABLES[$sEncoding])) {
             $aMap = array_combine(range(128, 255), mb_str_split(self::TABLES[$sEncoding], 1, 'UTF-8'));
             $aBytes = [];
@@ -73,8 +83,96 @@ final class GedcomEncoding {
         if (str_contains($sText, "\0") || str_contains($sText, "\u{FFFD}") || !preg_match('//u', $sText)) {
             throw new \InvalidArgumentException(self::ERROR);
         }
-        return [$sText, $sEncoding];
+        return [$sText, $sEncoding, $nRepaired];
     }
+
+    /**
+     * @brief Ověří verzi přímo v části HEAD.GEDC; verze zdrojového programu nestačí.
+     * @param string $sInput Bajty ještě před dekódováním.
+     * @return bool Zda jde o podporovanou starší verzi GEDCOM.
+     */
+    private static function hasLegacyHeader(string $sInput): bool {
+        $aLines = preg_split('/\r\n|\n|\r/', substr($sInput, 0, 65536));
+        if (($aLines[0] ?? '') !== '0 HEAD') {
+            return false;
+        }
+
+        $bGedc = false;
+        foreach (array_slice($aLines, 1) as $sLine) {
+            if (str_starts_with($sLine, '0 ')) {
+                break;
+            }
+            if (str_starts_with($sLine, '1 ')) {
+                $bGedc = $sLine === '1 GEDC' || str_starts_with($sLine, '1 GEDC ');
+            }
+            if ($bGedc && preg_match('/^2 VERS (5\.(?:[0-4]|5(?:\.[15])?))$/D', $sLine)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+
+    /**
+     * @brief Přesune pouze chybějící bajty jednoho UTF-8 znaku z navazujícího CONC.
+     * Zachová úrovně, značky, konce řádků i veškeré textové bajty.
+     * Již platné znaky, CONT a jiné poškození nemění; celý výsledek se znovu validuje.
+     * @param string $sInput Nevalidní UTF-8 v podporovaném samostatném GEDCOM 5.x.
+     * @return array Opravená pracovní kopie a počet opravených znaků.
+     */
+    private static function repairSplitUtf8(string $sInput): array {
+        if (substr_count($sInput, "\n") + substr_count($sInput, "\r")
+            - substr_count($sInput, "\r\n") > 180000) {
+            throw new \InvalidArgumentException('GEDCOM > 180 000 lines');
+        }
+
+        $aLines = preg_split('/(\r\n|\n|\r)/', $sInput, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $nRepaired = 0;
+        $nLines = count($aLines);
+        for ($nIndex = 2; $nIndex < $nLines; $nIndex += 2) {
+            $sCurrent = $aLines[$nIndex];
+            if (!preg_match('/^(\d{1,3}) CONC ([\x80-\xbf]{1,3})/', $sCurrent, $aCurrent)) {
+                continue;
+            }
+
+            $sPrevious = $aLines[$nIndex - 2];
+            if (!preg_match('/^(\d{1,3}) (?:@[^@\s]+@ )?([A-Za-z0-9_]+) /', $sPrevious, $aPrevious)
+                || !preg_match('/([\xc2-\xf4][\x80-\xbf]{0,2})$/D', $sPrevious, $aTail)) {
+                continue;
+            }
+
+            $nLevel = (int)$aCurrent[1];
+            $nPreviousLevel = (int)$aPrevious[1];
+            $bPreviousContinuation = in_array($aPrevious[2], ['CONC', 'CONT'], true);
+            if ($nLevel < 1 || $nLevel > 100
+                || $nLevel !== $nPreviousLevel + ($bPreviousContinuation ? 0 : 1)) {
+                continue;
+            }
+
+            $sTail = $aTail[1];
+            $nLead = ord($sTail[0]);
+            $nLength = $nLead <= 0xdf ? 2 : ($nLead <= 0xef ? 3 : 4);
+            $nMissing = $nLength - strlen($sTail);
+            if ($nMissing < 1 || strlen($aCurrent[2]) < $nMissing) {
+                continue;
+            }
+
+            $sBytes = substr($aCurrent[2], 0, $nMissing);
+            // Přesná validace vylučuje i přebytečné, nadbytečné, surrogate a mimo rozsah.
+            if (!mb_check_encoding($sTail . $sBytes, 'UTF-8')) {
+                continue;
+            }
+
+            $nOffset = strlen($aCurrent[0]) - strlen($aCurrent[2]);
+            $aLines[$nIndex - 2] .= $sBytes;
+            $aLines[$nIndex] = substr_replace($sCurrent, '', $nOffset, $nMissing);
+            $nRepaired++;
+        }
+
+        return [implode('', $aLines), $nRepaired];
+    }
+
 
     /** @brief Čte jen CHAR v záznamu HEAD. Neurčité ANSI neodhaduje. */
     private static function declared(string $sInput): string {

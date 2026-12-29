@@ -2,6 +2,8 @@
 declare(strict_types=1);
 /**
  * 2026-12-28 / 1.6.22 – import GEDCOM 5.5.1 a upozornění v náhledu.
+ * 2026-12-29 / 1.7.2 – bezpečný import jednoznačného GEDCOM v běžném ZIP, archivace originálu.
+ * 2026-12-29 / 1.7.1 – počet oprav UTF-8 v náhledu importu (#9).
  * 2026-12-28 / 1.7.0 – náhled a potvrzení stejného převodu, možné duplicity.
  * @file Kód aplikace FamilyTree pro Nextcloud.
  * Maďarská notace proměnných: s = string, n = int/float,
@@ -116,62 +118,151 @@ public function __construct(
  * @return array Strukturované výsledky operace; u volitelného návratu může být null.
  */
     private function package(): array {
-        $oUploaded = $this->oRequest->getUploadedFile('package');
-        if (!is_array($oUploaded) || ($oUploaded['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
-            || !is_file((string)($oUploaded['tmp_name'] ?? ''))) {
-            throw new \InvalidArgumentException('Vyberte GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged) nebo GEDZIP (.gdz).');
+        $aUploaded = $this->oRequest->getUploadedFile('package');
+        if (!is_array($aUploaded) || ($aUploaded['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
+            || !is_file((string)($aUploaded['tmp_name'] ?? ''))) {
+            throw new \InvalidArgumentException('Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.');
         }
-        $sPath = (string)$oUploaded['tmp_name'];
-        $nSize = (int)($oUploaded['size'] ?? 0);
-        if ($nSize < 1 || $nSize > 64 * 1024 * 1024) throw new \InvalidArgumentException('The package must be smaller than 64 MB.');
-        $sName = strtolower((string)($oUploaded['name'] ?? ''));
+        $sPath = (string)$aUploaded['tmp_name'];
+        $nSize = (int)($aUploaded['size'] ?? 0);
+        if ($nSize < 1 || $nSize > 64 * 1024 * 1024) {
+            throw new \InvalidArgumentException('The package must be smaller than 64 MB.');
+        }
+        $sName = strtolower((string)($aUploaded['name'] ?? ''));
         $sSource = file_get_contents($sPath);
-        if (!is_string($sSource)) throw new \InvalidArgumentException('File cannot be read.');
+        if (!is_string($sSource)) {
+            throw new \InvalidArgumentException('File cannot be read.');
+        }
         $aFiles = [];
+        $sContainer = '';
+        $sGedEntry = '';
+        $sExtension = 'ged';
+        $bGedzip = false;
+
         if (str_ends_with($sName, '.ged') || str_ends_with($sName, '.gedcom')) {
-            $oGed = $sSource;
-            $bGedzip = false;
+            $sGed = $sSource;
         } elseif (str_ends_with($sName, '.gdz') || str_ends_with($sName, '.zip')) {
-            $bGedzip = true;
-            if (!class_exists(\ZipArchive::class)) throw new \InvalidArgumentException('PHP ZIP extension is missing on the server.');
+            $bGedzip = str_ends_with($sName, '.gdz');
+            $sExtension = $bGedzip ? 'gdz' : 'zip';
+            $sContainer = $bGedzip ? 'GEDZIP' : 'ZIP';
+            if (!class_exists(\ZipArchive::class)) {
+                throw new \InvalidArgumentException('PHP ZIP extension is missing on the server.');
+            }
             $oZip = new \ZipArchive();
-            if ($oZip->open($sPath) !== true) throw new \InvalidArgumentException('Cannot open ZIP archive.');
+            if ($oZip->open($sPath) !== true) {
+                throw new \InvalidArgumentException('Cannot open ZIP archive.');
+            }
             try {
-                if ($oZip->numFiles > 300) throw new \InvalidArgumentException('Archive contains too many files.');
-                $oGed = null; $nTotal = 0;
+                if ($oZip->numFiles > 300) {
+                    throw new \InvalidArgumentException('Archive contains too many files.');
+                }
+                $nTotal = 0;
                 for ($nI = 0; $nI < $oZip->numFiles; $nI++) {
-                    $oStat = $oZip->statIndex($nI);
-                    if ($oStat === false) throw new \InvalidArgumentException('Invalid archive entry.');
-                    $oEntry = $oStat['name'];
-                    if (str_contains($oEntry, '\\') || str_starts_with($oEntry, '/')
-                        || preg_match('~(^|/)\.{1,2}(/|$)|[\x00-\x1f]~', $oEntry)) {
+                    $aStat = $oZip->statIndex($nI);
+                    if ($aStat === false) {
+                        throw new \InvalidArgumentException('Invalid archive entry.');
+                    }
+                    $sEntry = $aStat['name'];
+                    if (str_contains($sEntry, '\\') || str_starts_with($sEntry, '/')
+                        || preg_match('/^[a-zA-Z]:/', $sEntry)
+                        || preg_match('~(^|/)\.{1,2}(/|$)|[\x00-\x1f]~', $sEntry)) {
                         throw new \InvalidArgumentException('Archive contains an unsafe path.');
                     }
-                    $oBytes = (int)$oStat['size']; $nTotal += $oBytes;
-                    if ($nTotal > 96 * 1024 * 1024 || $oBytes > 16 * 1024 * 1024) {
+                    $nBytes = (int)$aStat['size'];
+                    $nTotal += $nBytes;
+                    if ($nTotal > 96 * 1024 * 1024 || $nBytes > 16 * 1024 * 1024) {
                         throw new \InvalidArgumentException('Unpacked archive is too large.');
                     }
-                    if (method_exists($oZip, 'getExternalAttributesIndex') && $oZip->getExternalAttributesIndex($nI, $oOpsys, $oAttributes)
-                        && ((($oAttributes >> 16) & 0170000) === 0120000)) {
+                    if (method_exists($oZip, 'getExternalAttributesIndex') && $oZip->getExternalAttributesIndex($nI, $nOpsys, $nAttributes)
+                        && ((($nAttributes >> 16) & 0170000) === 0120000)) {
                         throw new \InvalidArgumentException('Symbolic links in archives are not allowed.');
                     }
-                    if (str_ends_with($oEntry, '/')) continue;
-                    if (array_key_exists($oEntry, $aFiles)) throw new \InvalidArgumentException('Archive contains a duplicate path.');
+                    if (str_ends_with($sEntry, '/')) {
+                        continue;
+                    }
+                    if (array_key_exists($sEntry, $aFiles)) {
+                        throw new \InvalidArgumentException('Archive contains a duplicate path.');
+                    }
                     $sContent = $oZip->getFromIndex($nI);
-                    if (!is_string($sContent) || strlen($sContent) !== $oBytes) throw new \InvalidArgumentException('File in archive cannot be read.');
-                    $aFiles[$oEntry] = $sContent;
+                    if (!is_string($sContent) || strlen($sContent) !== $nBytes) {
+                        throw new \InvalidArgumentException('File in archive cannot be read.');
+                    }
+                    $aFiles[$sEntry] = $sContent;
                 }
-                $oGed = $aFiles['gedcom.ged'] ?? null;
-                unset($aFiles['gedcom.ged']);
-                if (!is_string($oGed)) throw new \InvalidArgumentException('GEDZIP is missing root-level gedcom.ged.');
-            } finally { $oZip->close(); }
+            } finally {
+                $oZip->close();
+            }
+
+            [$sGedEntry, $sGed, $aFiles] = self::selectArchiveGedcom($aFiles, $bGedzip);
         } else {
-            throw new \InvalidArgumentException('GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz, .zip with gedcom.ged) is supported.');
+            throw new \InvalidArgumentException('Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.');
         }
         $sEncoding = (string)$this->oRequest->getParam('encoding', 'AUTO');
-        $oParsed = Gedcom7Package::parse($oGed, $aFiles, $bGedzip, $sEncoding);
-        $oParsed['previewHash'] = hash('sha256', ($sEncoding === 'AUTO' ? '' : $sEncoding . "\0") . $sSource);
-        return $oParsed + ['source' => $sSource, 'filename' => $bGedzip ? (str_ends_with($sName, '.zip') ? 'zip' : 'gdz') : 'ged'];
+        $aParsed = Gedcom7Package::parse($sGed, $aFiles, $bGedzip, $sEncoding);
+        // Běžný ZIP s kanonickým názvem GEDCOM 7 je stále rozpoznán jako GEDZIP.
+        if ($sContainer === 'ZIP' && $aParsed['version'] === '7') {
+            if ($aParsed['encodingRepairs'] > 0) {
+                throw new \InvalidArgumentException('GEDCOM 7 must use UTF-8 encoding.');
+            }
+            if ($sGedEntry === 'gedcom.ged') {
+                $sContainer = 'GEDZIP';
+            }
+        }
+
+        $aParsed['previewHash'] = hash('sha256', ($sEncoding === 'AUTO' ? '' : $sEncoding . "\0") . $sSource);
+        return $aParsed + [
+            'source' => $sSource,
+            'filename' => $sExtension,
+            'container' => $sContainer,
+        ];
+    }
+
+
+    /**
+     * @brief Vybere jeden GEDCOM v běžném ZIP, nebo povinný kořenový soubor v GEDZIP.
+     * @param array $aFiles Již bezpečně načtené soubory archivu (cesta => bajty).
+     * @param bool $bGedzip Zda přípona .gdz výslovně vyžaduje standard GEDZIP.
+     * @return array Cesta GEDCOM, jeho původní bajty a přidružené soubory relativně k němu.
+     */
+    private static function selectArchiveGedcom(array $aFiles, bool $bGedzip): array {
+        if ($bGedzip) {
+            $sGedEntry = 'gedcom.ged';
+            if (!isset($aFiles[$sGedEntry])) {
+                throw new \InvalidArgumentException('GEDZIP is missing root-level gedcom.ged.');
+            }
+        } else {
+            $aGedEntries = [];
+            foreach (array_keys($aFiles) as $sEntry) {
+                if (preg_match('/\.(ged|gedcom)$/iD', (string)$sEntry)) {
+                    $aGedEntries[] = $sEntry;
+                }
+            }
+
+            if (count($aGedEntries) === 0) {
+                throw new \InvalidArgumentException('ZIP archive contains no .ged or .gedcom file.');
+            }
+            if (count($aGedEntries) > 1) {
+                throw new \InvalidArgumentException('ZIP archive contains multiple GEDCOM files. Extract and select one file.');
+            }
+            $sGedEntry = $aGedEntries[0];
+        }
+
+        $sGed = $aFiles[$sGedEntry];
+        unset($aFiles[$sGedEntry]);
+        $nSlash = strrpos($sGedEntry, '/');
+        if ($nSlash !== false) {
+            // Odkazy FILE se u vnořeného GEDCOM řeší pouze vůči jeho vlastní složce.
+            $sPrefix = substr($sGedEntry, 0, $nSlash + 1);
+            $aRelativeFiles = [];
+            foreach ($aFiles as $sEntry => $sContent) {
+                if (str_starts_with((string)$sEntry, $sPrefix)) {
+                    $aRelativeFiles[substr((string)$sEntry, strlen($sPrefix))] = $sContent;
+                }
+            }
+            $aFiles = $aRelativeFiles;
+        }
+
+        return [$sGedEntry, $sGed, $aFiles];
     }
 
     /**
@@ -440,10 +531,11 @@ fn(array $aR): bool => str_contains(strtolower((string)$aR['verification_status'
         $oResult = $this->validate($oPackage['data'], $oPackage['media'], $this->existing($nTreeId, $sOrigin), $sMode, $nTreeId);
         return $this->inspectPeople($oPackage['data']['persons']) + [
             'origin' => $sOrigin, 'review' => $oPackage['review'], 'examples' => $oPackage['examples'],
-            'encoding' => $oPackage['encoding'], 'program' => $oPackage['program'],
+            'encoding' => $oPackage['encoding'], 'encodingRepairs' => $oPackage['encodingRepairs'],
+            'program' => $oPackage['program'],
             'inputVersion' => $oPackage['inputVersion'],
             'localFiles' => $oPackage['localFiles'],
-            'format' => 'GEDCOM ' . $oPackage['version'] . ($oPackage['filename'] !== 'ged' ? ' / GEDZIP' : ''),
+            'format' => 'GEDCOM ' . $oPackage['version'] . ($oPackage['container'] !== '' ? ' / ' . $oPackage['container'] : ''),
             'sha256' => $oPackage['previewHash'], 'mode' => $sMode,
             'warnings' => $oPackage['warnings']] + $oResult;
     }

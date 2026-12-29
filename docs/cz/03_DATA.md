@@ -4,6 +4,10 @@
 
 Aplikace přijímá FamilySearch GEDCOM 7 (`.ged`) a GEDZIP (`.gdz`). V archivu musí ležet `gedcom.ged` v kořeni. Každá lokální cesta `FILE` musí být bezpečná a odkazovaný soubor musí v GEDZIP skutečně existovat. Pro obrázky se před zápisem kontroluje obsah a deklarovaný MIME typ; chybějící či neplatný obrázek import zastaví. PNG, JPEG, GIF a WebP se ukládají do Souborů a zpřístupní v detailu osoby nebo události. Ostatní typy médií mají záznam s metadaty a zůstávají v archivovaném originálu.
 
+Import běžných archivů ZIP obsahujících právě jeden soubor .ged nebo .gedcom (i v podsložce); archivy s více soubory GEDCOM se odmítnou bez automatického výběru. Původní ZIP se archivuje beze změny. GEDZIP (.gdz) nadále vyžaduje gedcom.ged v kořeni a GEDCOM 7. Pro běžný ZIP lze ručně zvolit kódování.
+
+U GEDCOM 7 v podsložce se relativní cesty místních médií vyhodnocují vůči této složce, ne vůči jiné části ZIPu. Pro místní média GEDCOM 5.x nadále platí dosavadní omezení staršího importu. Bezpečnostní a velikostní limity ZIPu zůstávají v platnosti.
+
 ## Import do nového stromu
 
 1. V nabídce **⋮ → Import rodokmenu / zálohy → GEDCOM 7 / GEDZIP** vyberte soubor a zvolte založení nového rodokmenu nebo import do prázdného rodokmenu.
@@ -23,7 +27,7 @@ Standardní `NAME`, `BIRT`, `MARR` a další opakované údaje mají vlastní z�
 
 Sdílené poznámky `@NF_…@ SNOTE` se převádějí na jednotlivá výzkumná tvrzení `Fxxxxx`, `@NP_…@ SNOTE` na katalog míst a `@NR_…@ SNOTE` na úkoly a CHECKPOINTy. Pokračování `CONT` patří k předchozímu tvrzení, dokud nezačne nové `Fxxxxx —`. Stav tvrzení, jistota, původní text, zdroj i lokátor zůstanou oddělené. Vazby `SNOTE` na osoby, rodiny, události, prameny a citace se zachovají. Neznámé `NOTE/SNOTE` jsou v **Výzkumných záznamech → Poznámky / ostatní výzkumná data** a nepřicházejí o původní text a podstrom.
 
-Při přijetí balíčku se původní `.ged`/`.gdz` ukládá beze změn do **Soubory/Rodokmen/Import/ID_stromu/**. Originál uchovávejte jako podklad pro další přenos či obnovu. Aplikace zatím nevytváří plný zpětný GEDZIP export; pro zálohu si ponechte originál a zálohujte databázi i Soubory.
+Při přijetí balíčku se původní `.ged`/`.gdz`/`.zip` ukládá beze změn do **Soubory/Rodokmen/Import/ID_stromu/**. Originál uchovávejte jako podklad pro další přenos či obnovu. Aplikace zatím nevytváří plný zpětný GEDZIP export; pro zálohu si ponechte originál a zálohujte databázi i Soubory.
 
 ### Odstranění importovaného záznamu
 Při smazání osoby, vztahu nebo události z rodokmenu se původní badatelský záznam zachová; odpojí se jeho vazba na odstraněnou položku. Při pozdějším výslovném importu stejného zdroje může být osoba nebo vztah znovu vytvořen, pokud jej import obsahuje. Starší neplatné odkazy se automaticky neopravují.

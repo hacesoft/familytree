@@ -1,3 +1,5 @@
+/* 2026-12-29 / 1.7.2 – běžný ZIP, volba kódování a ochrana před null v překladech. n číslo, a pole, s text, h DOM, o objekt, b boolean, fn funkce. */
+/* 2026-12-29 / 1.7.1 – viditelné upozornění na opravu UTF-8 (#9). n číslo, a pole, s text, h DOM, o objekt, fn funkce. */
 /* 2026-12-28 / 1.7.0 – import 5.x. n číslo, a pole, s text, h DOM, o objekt, fn funkce. */
 /* 2026-12-28 / 1.6.22 – ID osoby a náhled 5.5.1. a pole, b bool, fn funkce, h DOM, n číslo, o objekt, s text. */
 /* 2026-12-27 / 1.6.21 – abecední seznam osob. a pole, b bool, fn funkce, h DOM, n číslo, o objekt, s text. */
@@ -1024,6 +1026,12 @@
         "⬇ Export": "⬇ Export"
     } /* LEGACY_KEYS_END */;
     const oCzechCatalog = /* CS_CATALOG_START */ {
+        "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.": "Podporovány jsou archivy ZIP s právě jedním souborem .ged nebo .gedcom, i ve složce. GEDZIP (.gdz) nadále vyžaduje gedcom.ged v kořeni.",
+        "Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Vyberte GEDCOM 5.x nebo 7 (.ged, .gedcom), GEDZIP (.gdz) nebo .zip s právě jedním souborem GEDCOM. Před importem zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují.",
+        "Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.": "Vyberte soubor .ged, .gedcom, .gdz nebo .zip s právě jedním souborem GEDCOM.",
+        "ZIP archive contains no .ged or .gedcom file.": "Archiv ZIP neobsahuje žádný soubor .ged ani .gedcom.",
+        "ZIP archive contains multiple GEDCOM files. Extract and select one file.": "Archiv ZIP obsahuje více souborů GEDCOM. Rozbalte jej a vyberte jeden soubor.",
+        "Repaired UTF-8 characters split across CONC lines: {count}. The original file will be archived unchanged.": "Opravené UTF-8 znaky rozdělené mezi řádky CONC: {count}. Původní soubor bude archivován beze změny.",
         "File encoding": "Kódování souboru",
         "Automatic": "Automaticky",
         "Source program": "Zdrojový program",
@@ -2366,8 +2374,12 @@
             ? sSource // Kanonický anglický klíč má přednost před historickou českou aliasovou mapou.
             : (Object.prototype.hasOwnProperty.call(oLegacyKeyMap, sSource) ? oLegacyKeyMap[sSource] : sSource);
         const oNative = typeof window.t === 'function' ? window.t(sAPP, sKey) : sKey;
-        if (oNative !== sKey)
+        // Některé překladové implementace vracejí null, undefined nebo prázdný řetězec.
+        // Takové hodnoty nesmí proniknout do popisků a placeholderů formulářů.
+        if (typeof oNative === 'string' && oNative.trim() !== ''
+            && !['null', 'undefined'].includes(oNative.trim()) && oNative !== sKey) {
             return oNative;
+        }
         // Missing translations fall back to the English source; never to Czech.
         if (sAppLanguage.startsWith('cs'))
             return oCzechCatalog[sKey] ?? sKey;
@@ -2392,6 +2404,8 @@
         }
         let oMatch;
         // Server uses canonical English error templates. Keep the variable portion unchanged.
+        if ((oMatch = /^Repaired UTF-8 characters split across CONC lines: (\d+)\. The original file will be archived unchanged\.$/u.exec(sSource2)))
+            return fnTr('Repaired UTF-8 characters split across CONC lines: {count}. The original file will be archived unchanged.').replace('{count}', oMatch[1]);
         if ((oMatch = /^Modified record (.+) cannot be synchronized safely without a UID\.$/u.exec(sSource2)))
             return fnTr('Modified record {type} cannot be synchronized safely without a UID.').replace('{type}', oMatch[1]);
         if ((oMatch = /^Changing relationship members (.+) requires manual review; no changes were imported\.$/u.exec(sSource2)))
@@ -2821,6 +2835,7 @@
                 "Family tree import, export and backup",
                 [
                     "Use the tree menu to share a tree with users or groups and choose their permissions. For a complete backup use the native ZIP export; GEDCOM is an interchange format and does not preserve all evidence, attachments or settings. Restore a backup as a new tree and check the result. Protect exports containing personal data.",
+                    "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.",
                     "Before a major import, export a native ZIP backup. Use GEDCOM to exchange genealogy, native ZIP to preserve the available stored files and application records, and journal import to add research material. Validate the import preview and prefer a new tree when testing. Updates by UID do not automatically delete missing records. The owner may need to approve older attachment links before a complete export. Grant read or edit access only to intended users or groups; a shared tree may contain sensitive information about living people. Do not publish private backups. Restore and check a backup before relying on it."
                 ]
             ]
@@ -13599,7 +13614,7 @@
 <small>Preview matched people, new relatives, events, evidence images and research journal; no duplicates or overwriting.</small></label>` : ''}
  <label><input name="hc-transfer-import-format" type="radio" value="native"><strong> Complete FamilyTree backup (.zip)</strong>\
 <small>Only archives created by the complete FamilyTree backup export. Restoration creates separate trees with new IDs and overwrites nothing.</small></label></div>
- <p class="hc-familytree-hint">An ordinary ZIP can be imported as GEDZIP if it contains GEDCOM 7 in a root-level gedcom.ged file. Arbitrary ZIP archives are not supported.</p>
+ <p class="hc-familytree-hint">ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.</p>
  <div class="hc-familytree-form-actions"><button type="button" data-close>Cancel</button><button type="button" id="hc-transfer-import-next" class="primary">Continue</button></div></div>`);
         fnValue('hc-transfer-import-next').onclick =
 
@@ -13947,7 +13962,7 @@
         const bCanCurrent = !!nCurrent && !!oState?.canEdit;
         openModal(fnTr("Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 / GEDZIP"), fnHtml `<div class="hc-familytree-gedcom hc-familytree-transfer-dialog">
  <p class="hc-familytree-hint">GEDCOM 5.0–5.5, 5.5.1, 5.5.5 · .ged / .gedcom · ≤ 10 MiB</p>
- <p>Select GEDCOM 5.0–5.5, 5.5.1, 5.5.5 / 7 (.ged, .gedcom) or GEDZIP (.gdz or .zip containing gedcom.ged). A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.</p>
+ <p>Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.</p>
  <label>File<input id="hc-familytree-research-file" type="file" accept=".ged,.gedcom,.gdz,.zip,text/plain,application/zip"></label>
  <label>${fnEsc(fnTr('File encoding'))}
    <select id="hc-ft-ged-encoding">
@@ -14025,9 +14040,9 @@
              */
             () => {
                 hEncoding.value = 'AUTO';
-                hEncoding.disabled = /\.(zip|gdz)$/i.test(oFile3.files[0]?.name || '');
+                hEncoding.disabled = /\.gdz$/i.test(oFile3.files[0]?.name || '');
                 if (oFile3.files[0] && (!oNewName.value.trim() || bNameAutofilled)) {
-                    oNewName.value = oFile3.files[0].name.replace(/\.(ged|gedcom|gdz|zip)$/i, '').replace(/[_-]+/g, ' ').trim().slice(0, 200) || fnTr("New family tree");
+                    oNewName.value = oFile3.files[0].name.replace(/\.(gdz|zip)$/i, '').replace(/\.(ged|gedcom)$/i, '').replace(/[_-]+/g, ' ').trim().slice(0, 200) || fnTr("New family tree");
                     bNameAutofilled = true;
                 }
                 fnReset();
@@ -14080,7 +14095,7 @@
              */
             async () => {
                 if (!oFile3.files.length)
-                    return fnToast(fnTr("Select a .ged, .gdz, or .zip archive containing gedcom.ged."), 'warning');
+                    return fnToast(fnTr("Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file."), 'warning');
                 if (fnIsNew() && !oNewName.value.trim()) {
                     oResult4.textContent = fnTr("Enter a name for the new family tree.");
                     return;
@@ -14122,7 +14137,7 @@
      <ul>${Object.entries(oData5.review).map(([sTag, nCount]) =>
          `<li><code>${fnEsc(sTag)}</code> × ${Number(nCount)} ${fnEsc((oData5.examples?.[sTag] || []).join(', '))}</li>`).join('')}</ul>
    </details>` : ''}
-   ${oData5.warnings?.length ? fnHtml `<details><summary>${fnTr("Warnings")} (${oData5.warnings.length})</summary><ul>${oData5.warnings.map(nX37 => fnHtml `<li>${fnEsc(fnTrServer(nX37))}</li>`).join('')}</ul></details>` : ''}`;
+   ${oData5.warnings?.length ? fnHtml `<details ${Number(oData5.encodingRepairs) > 0 ? 'open' : ''}><summary>${fnTr("Warnings")} (${oData5.warnings.length})</summary><ul>${oData5.warnings.map(nX37 => fnHtml `<li>${fnEsc(fnTrServer(nX37))}</li>`).join('')}</ul></details>` : ''}`;
                     hImportButton.disabled = false;
                 }
                 catch (oError19) {

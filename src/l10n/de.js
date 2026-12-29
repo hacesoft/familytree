@@ -1,3 +1,5 @@
+/* 2026-12-29 / 1.7.2 – ZIP s jedním GEDCOM, překladová data bez proměnných. */
+/* 2026-12-29 / 1.7.1 – upozornění na opravu UTF-8 (#9), překladová data bez proměnných. */
 /* 2026-12-28 / 1.7.0 – import 5.x. Překlady bez proměnných. */
 /* 2026-12-28 / 1.6.22 – náhled GEDCOM 5.5.1, překladová data bez proměnných. */
 /* 2026-12-27 / 1.6.20 – předvolba nových osob, překladová data. */
@@ -22,6 +24,12 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+  "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.": "ZIP-Archive mit genau einer .ged- oder .gedcom-Datei werden unterstützt, auch in einem Ordner. GEDZIP (.gdz) benötigt weiterhin gedcom.ged im Stammverzeichnis.",
+  "Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Wählen Sie GEDCOM 5.x oder 7 (.ged, .gedcom), GEDZIP (.gdz) oder eine .zip-Datei mit genau einer GEDCOM-Datei. Die Vorschau zeigt Personen, Beziehungen und Medien. Bestehende Stammbäume werden nicht automatisch überschrieben.",
+  "Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.": "Wählen Sie eine .ged-, .gedcom-, .gdz- oder .zip-Datei mit genau einer GEDCOM-Datei.",
+  "ZIP archive contains no .ged or .gedcom file.": "Das ZIP-Archiv enthält keine .ged- oder .gedcom-Datei.",
+  "ZIP archive contains multiple GEDCOM files. Extract and select one file.": "Das ZIP-Archiv enthält mehrere GEDCOM-Dateien. Entpacken Sie es und wählen Sie eine Datei.",
+  "Repaired UTF-8 characters split across CONC lines: {count}. The original file will be archived unchanged.": "Reparierte UTF-8-Zeichen, die über CONC-Zeilen verteilt waren: {count}. Die Originaldatei wird unverändert archiviert.",
   "File encoding": "Dateikodierung",
   "Automatic": "Automatisch",
   "Source program": "Quellprogramm",

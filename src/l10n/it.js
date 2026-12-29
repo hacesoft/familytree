@@ -1,3 +1,5 @@
+/* 2026-12-29 / 1.7.2 – ZIP s jedním GEDCOM, překladová data bez proměnných. */
+/* 2026-12-29 / 1.7.1 – upozornění na opravu UTF-8 (#9), překladová data bez proměnných. */
 /* 2026-12-28 / 1.7.0 – import 5.x. Překlady bez proměnných. */
 /* 2026-12-28 / 1.6.22 – náhled GEDCOM 5.5.1, překladová data bez proměnných. */
 /* 2026-12-27 / 1.6.20 – předvolba nových osob, překladová data. */
@@ -22,6 +24,12 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+  "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.": "Sono supportati gli archivi ZIP contenenti esattamente un file .ged o .gedcom, anche in una cartella. GEDZIP (.gdz) richiede ancora gedcom.ged nella radice.",
+  "Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Seleziona GEDCOM 5.x o 7 (.ged, .gedcom), GEDZIP (.gdz) o un .zip contenente esattamente un file GEDCOM. L’anteprima mostra il numero di persone, relazioni e media. Gli alberi esistenti non vengono sovrascritti automaticamente.",
+  "Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.": "Seleziona un file .ged, .gedcom, .gdz o .zip contenente esattamente un file GEDCOM.",
+  "ZIP archive contains no .ged or .gedcom file.": "L’archivio ZIP non contiene file .ged o .gedcom.",
+  "ZIP archive contains multiple GEDCOM files. Extract and select one file.": "L’archivio ZIP contiene più file GEDCOM. Estrailo e seleziona un file.",
+  "Repaired UTF-8 characters split across CONC lines: {count}. The original file will be archived unchanged.": "Caratteri UTF-8 riparati perché suddivisi tra righe CONC: {count}. Il file originale verrà archiviato senza modifiche.",
   "File encoding": "Codifica del file",
   "Automatic": "Automatica",
   "Source program": "Programma di origine",

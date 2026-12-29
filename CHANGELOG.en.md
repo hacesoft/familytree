@@ -1,3 +1,13 @@
+## 1.7.2 (2026-12-29)
+
+- #9 — Import ordinary ZIP archives containing exactly one .ged or .gedcom file (also in a subfolder); multiple GEDCOM files are rejected instead of guessed. The original ZIP is archived unchanged. GEDZIP (.gdz) still requires root-level gedcom.ged and GEDCOM 7. Manual character encoding selection works for ordinary ZIP archives.
+- Includes the UTF-8 repair from 1.7.1 for characters split across CONC lines, with the repair count shown in the import preview.
+- Invalid null values returned by the translation interface no longer appear in the search placeholder or other localized elements; automatically generated tree names omit both extensions of .ged.zip.
+
+## 1.7.1 (2026-12-29)
+
+- #9 — GEDCOM 5.x imports automatically repair valid UTF-8 characters split across adjacent CONC lines by MyHeritage exports, before final encoding validation. The preview reports the number of repaired characters. The original file is archived unchanged; other invalid UTF-8 is still rejected.
+
 ## 1.7.0 (2026-12-28)
 
 - Import GEDCOM 5.5 and 5.5.1 with encoding selection and a sample of names. Versions 5.0 through 5.4 and 5.5.5 have partial support. Preview the source program, possible duplicates and sample record identifiers for tags to review. Export is unchanged.

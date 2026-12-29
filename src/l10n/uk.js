@@ -1,3 +1,5 @@
+/* 2026-12-29 / 1.7.2 – ZIP s jedním GEDCOM, překladová data bez proměnných. */
+/* 2026-12-29 / 1.7.1 – upozornění na opravu UTF-8 (#9), překladová data bez proměnných. */
 /* 2026-12-28 / 1.7.0 – import 5.x. Překlady bez proměnných. */
 /* 2026-12-28 / 1.6.22 – náhled GEDCOM 5.5.1, překladová data bez proměnných. */
 /* 2026-12-27 / 1.6.20 – předvolba nových osob, překladová data. */
@@ -22,6 +24,12 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+  "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.": "Підтримуються ZIP-архіви з рівно одним файлом .ged або .gedcom, зокрема в папці. GEDZIP (.gdz) і надалі потребує gedcom.ged у корені.",
+  "Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Виберіть GEDCOM 5.x або 7 (.ged, .gedcom), GEDZIP (.gdz) чи .zip із рівно одним файлом GEDCOM. Попередній перегляд показує кількість осіб, зв’язків і медіа. Наявні дерева не перезаписуються автоматично.",
+  "Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.": "Виберіть файл .ged, .gedcom, .gdz або .zip із рівно одним файлом GEDCOM.",
+  "ZIP archive contains no .ged or .gedcom file.": "ZIP-архів не містить файлів .ged або .gedcom.",
+  "ZIP archive contains multiple GEDCOM files. Extract and select one file.": "ZIP-архів містить кілька файлів GEDCOM. Розпакуйте його й виберіть один файл.",
+  "Repaired UTF-8 characters split across CONC lines: {count}. The original file will be archived unchanged.": "Виправлені символи UTF-8, розділені між рядками CONC: {count}. Початковий файл буде заархівовано без змін.",
   "File encoding": "Кодування файлу",
   "Automatic": "Автоматично",
   "Source program": "Вихідна програма",

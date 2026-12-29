@@ -8,6 +8,7 @@
 | **Deník JSON v1** | Výzkumné úkoly, pokusy o hledání, kandidátní či přepsané důkazy | Osoby, vztahy, události, historické SQL auditní záznamy, návrhy změn, přílohy | Výzkumná vlákna a přenos průběžných výsledků |
 | **GEDCOM 7 (.ged)** | Standardizované osoby, vztahy, události a poznámky | Garanci úplného přenosu vlastních polí, archivu, historie a médií | Výměna mezi genealogickými programy |
 | **GEDZIP (.gdz)** | GEDCOM a podporovaná média podle obsahu archivu | Garantovanou úplnou zálohu FamilyTree | Import z jiných genealogických nástrojů |
+| **Běžný ZIP s GEDCOM (.zip)** | Právě jeden soubor .ged nebo .gedcom, i v podsložce; média dle podpory parseru | Úplnou nativní zálohu; automatický výběr více souborů GEDCOM | Import bez ručního rozbalování |
 
 ## A. Úplná nativní záloha ZIP — `hc-familytree-native-backup`, `formatVersion: 2`
 

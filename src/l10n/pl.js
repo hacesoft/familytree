@@ -1,3 +1,5 @@
+/* 2026-12-29 / 1.7.2 – ZIP s jedním GEDCOM, překladová data bez proměnných. */
+/* 2026-12-29 / 1.7.1 – upozornění na opravu UTF-8 (#9), překladová data bez proměnných. */
 /* 2026-12-28 / 1.7.0 – import 5.x. Překlady bez proměnných. */
 /* 2026-12-28 / 1.6.22 – náhled GEDCOM 5.5.1, překladová data bez proměnných. */
 /* 2026-12-27 / 1.6.20 – předvolba nových osob, překladová data. */
@@ -22,6 +24,12 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+  "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.": "Obsługiwane są archiwa ZIP zawierające dokładnie jeden plik .ged lub .gedcom, również w folderze. GEDZIP (.gdz) nadal wymaga gedcom.ged w katalogu głównym.",
+  "Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Wybierz GEDCOM 5.x lub 7 (.ged, .gedcom), GEDZIP (.gdz) lub .zip zawierający dokładnie jeden plik GEDCOM. Podgląd pokazuje liczby osób, relacji i mediów. Istniejące drzewa nie są automatycznie nadpisywane.",
+  "Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.": "Wybierz plik .ged, .gedcom, .gdz lub .zip zawierający dokładnie jeden plik GEDCOM.",
+  "ZIP archive contains no .ged or .gedcom file.": "Archiwum ZIP nie zawiera pliku .ged ani .gedcom.",
+  "ZIP archive contains multiple GEDCOM files. Extract and select one file.": "Archiwum ZIP zawiera kilka plików GEDCOM. Rozpakuj je i wybierz jeden plik.",
+  "Repaired UTF-8 characters split across CONC lines: {count}. The original file will be archived unchanged.": "Naprawione znaki UTF-8 podzielone między wiersze CONC: {count}. Oryginalny plik zostanie zarchiwizowany bez zmian.",
   "File encoding": "Kodowanie pliku",
   "Automatic": "Automatycznie",
   "Source program": "Program źródłowy",

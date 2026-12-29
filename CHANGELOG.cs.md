@@ -1,3 +1,13 @@
+## 1.7.2 (2026-12-29)
+
+- #9 — Import běžných archivů ZIP obsahujících právě jeden soubor .ged nebo .gedcom (i v podsložce); archivy s více soubory GEDCOM se odmítnou bez automatického výběru. Původní ZIP se archivuje beze změny. GEDZIP (.gdz) nadále vyžaduje gedcom.ged v kořeni a GEDCOM 7. Pro běžný ZIP lze ručně zvolit kódování.
+- Obsahuje i opravu rozdělených znaků UTF-8 mezi řádky CONC z verze 1.7.1, včetně počtu oprav v náhledu importu.
+- Opraveno zobrazení neplatné hodnoty null v popisku vyhledávání a dalších lokalizovaných prvcích při chybějícím překladu; název rodokmenu ze souboru .ged.zip se tvoří bez obou přípon.
+
+## 1.7.1 (2026-12-29)
+
+- #9 — Import GEDCOM 5.x automaticky opraví platné UTF-8 znaky rozdělené exportem MyHeritage mezi navazující řádky CONC před konečnou kontrolou kódování. V náhledu se zobrazí počet oprav. Originál se archivuje beze změny; jiné neplatné UTF-8 zůstává odmítnuté.
+
 ## 1.7.0 (2026-12-28)
 
 - Import souborů GEDCOM 5.5 a 5.5.1 s volbou kódování a náhledem jmen. Pro verze 5.0 až 5.4 a 5.5.5 je k dispozici částečná podpora. Náhled ukazuje zdrojový program, možné duplicity a příklady identifikátorů u značek ke kontrole. Export zůstává beze změny.

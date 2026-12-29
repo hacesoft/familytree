@@ -4,7 +4,13 @@
 
 Import souborů GEDCOM 5.5 a 5.5.1 s volbou kódování a náhledem jmen. Pro verze 5.0 až 5.4 a 5.5.5 je k dispozici částečná podpora. Náhled ukazuje zdrojový program, možné duplicity a příklady identifikátorů u značek ke kontrole. Export zůstává beze změny.
 
-Pro soubory `.ged` a `.gedcom` použijte nejprve automatickou volbu. Pokud soubor uvádí jen ANSI nebo jména vypadají chybně, zvolte kódování ručně a zopakujte náhled. Pro český Windows zkuste Windows-1250, pro starší DOS CP852. Převod probíhá v paměti. Při importu se archivuje původní soubor.
+Import GEDCOM 5.x automaticky opraví platné UTF-8 znaky rozdělené exportem MyHeritage mezi navazující řádky CONC před konečnou kontrolou kódování. V náhledu se zobrazí počet oprav. Originál se archivuje beze změny; jiné neplatné UTF-8 zůstává odmítnuté.
+
+Import běžných archivů ZIP obsahujících právě jeden soubor .ged nebo .gedcom (i v podsložce); archivy s více soubory GEDCOM se odmítnou bez automatického výběru. Původní ZIP se archivuje beze změny. GEDZIP (.gdz) nadále vyžaduje gedcom.ged v kořeni a GEDCOM 7. Pro běžný ZIP lze ručně zvolit kódování.
+
+U GEDCOM 7 v podsložce se relativní cesty místních médií vyhodnocují vůči této složce, ne vůči jiné části ZIPu. Pro místní média GEDCOM 5.x nadále platí dosavadní omezení staršího importu. Bezpečnostní a velikostní limity ZIPu zůstávají v platnosti.
+
+Pro soubory `.ged`, `.gedcom` a běžný ZIP s jedním GEDCOMem použijte nejprve automatickou volbu. Pokud soubor uvádí jen ANSI nebo jména vypadají chybně, zvolte kódování ručně a zopakujte náhled. Pro český Windows zkuste Windows-1250, pro starší DOS CP852. Převod probíhá v paměti. Při importu se archivuje původní soubor.
 
 V náhledu ověřte jména, počty osob a vazeb i nestandardní značky. Ukázkové identifikátory pocházejí ze souboru GEDCOM. Shodné jméno, příjmení a neprázdné datum narození tvoří skupinu možných duplicit pouze v tomto souboru. Zobrazí se nejvýše 50 skupin po deseti odkazech. Osoby se automaticky neslučují. Lokální odkazy na fotografie u starších verzí se vynechají. Volné popisy pramenů se nepřevedou na samostatné citace.
 
@@ -34,10 +40,10 @@ Ukázkový GEDCOM/GEDZIP není úplná nativní záloha FamilyTree; vzorový sou
 
 V nabídce aplikace **⋯ → Import rodokmenu / zálohy** i u jednotlivého stromu se otevře volba typu souboru:
 
-1. **GEDCOM 7 / GEDZIP:** `.ged`, `.gedcom`, `.gdz` a `.zip` s `gedcom.ged` v kořeni archivu. Ze souboru lze **založit nový rodokmen přímo v importním dialogu**, bez předchozího vytvoření prázdného stromu. Existující rodokmen je možné aktualizovat podle UID samostatnou volbou. Import má kontrolní náhled.
+1. **GEDCOM 5.x / 7 / GEDZIP:** `.ged`, `.gedcom`, `.gdz` a `.zip` s právě jedním souborem GEDCOM v kořeni nebo podsložce. Ze souboru lze **založit nový rodokmen přímo v importním dialogu**, bez předchozího vytvoření prázdného stromu. Existující rodokmen je možné aktualizovat podle UID samostatnou volbou. Import má kontrolní náhled.
 2. **Úplná záloha FamilyTree:** pouze původní `.zip` vytvořený nativním exportem FamilyTree (`manifest.json`, `data.json`, `files/<SHA256>`). Obnoví rodokmeny pod novými ID. Nepřepisuje existující data.
 
-Některé ZIPy mohou obsahovat obvyklé přílohy a tabulky nad rámec GEDCOMu; ty zůstávají součástí archivovaného originálu, ale do genealogických tabulek se importují **jen údaje, které skutečně zpracovává parser GEDCOM 7**. Libovolný ZIP bez GEDCOMu ani bez nativního manifestu není podporován.
+Některé ZIPy mohou obsahovat obvyklé přílohy a tabulky nad rámec GEDCOMu; ty zůstávají součástí archivovaného originálu, ale do genealogických tabulek se importují **jen údaje, které skutečně zpracovává parser GEDCOM**. Libovolný ZIP bez GEDCOMu ani bez nativního manifestu není podporován.
 
 Při importu do **nového** rodokmenu se nejprve ověří celý soubor a poté se založí strom. Pokud server během zápisu ohlásí chybu nebo přeruší spojení, vytvořený strom se preventivně nemaže, protože jeho data už mohla být částečně/úplně přijata; nejprve zkontrolujte výsledek.
 

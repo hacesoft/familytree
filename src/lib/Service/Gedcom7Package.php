@@ -2,6 +2,7 @@
 declare(strict_types=1);
 /**
  * 2026-12-28 / 1.6.22 – import GEDCOM 5.5.1 a upozornění v náhledu.
+ * 2026-12-29 / 1.7.1 – diagnostika opravy rozdělených UTF-8 znaků (#9).
  * 2026-12-28 / 1.7.0 – verze, kódování a diagnostika importu.
  * @file Kód aplikace FamilyTree pro Nextcloud.
  * Maďarská notace proměnných: s = string, n = int/float,
@@ -19,6 +20,7 @@ final class Gedcom7Package {
     private string $sVersion = '';
     private string $sProgram = '';
     private string $sEncoding = '';
+    private int $nEncodingRepairs = 0;
     private array $aExamples = [];
     private bool $bLegacy = false;
     private array $aReview = [];
@@ -56,7 +58,7 @@ public function __construct() {}
         $oParser->convert();
         return ['version' => $oParser->bLegacy ? $oParser->sVersion : '7',
             'inputVersion' => $oParser->sVersion, 'program' => $oParser->sProgram,
-            'encoding' => $oParser->sEncoding, 'examples' => $oParser->aExamples,
+            'encoding' => $oParser->sEncoding, 'encodingRepairs' => $oParser->nEncodingRepairs, 'examples' => $oParser->aExamples,
             'review' => $oParser->aReview, 'localFiles' => $oParser->nLocalFiles,
             'data' => $oParser->aData, 'media' => $oParser->aMedia, 'warnings' => array_values(array_unique($oParser->aWarnings))];
     }
@@ -77,7 +79,15 @@ public function __construct() {}
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
     private function read(string $sText, string $sChoice = 'AUTO'): void {
-        [$sText, $this->sEncoding] = GedcomEncoding::decode($sText, $sChoice);
+        [$sText, $this->sEncoding, $this->nEncodingRepairs] =
+            GedcomEncoding::decode($sText, $sChoice, !$this->bGedzip);
+        if ($this->nEncodingRepairs > 0) {
+            $this->aWarnings[] = strtr(
+                'Repaired UTF-8 characters split across CONC lines: {count}. The original file will be archived unchanged.',
+                ['{count}' => (string)$this->nEncodingRepairs]
+            );
+        }
+
         if (substr_count($sText, "\n") + substr_count($sText, "\r") - substr_count($sText, "\r\n") > 180000) {
             throw new \InvalidArgumentException('GEDCOM > 180 000 lines');
         }

@@ -4,6 +4,12 @@
 
 Import GEDCOM 5.5 and 5.5.1 with encoding selection and a sample of names. Versions 5.0 through 5.4 and 5.5.5 have partial support. Preview the source program, possible duplicates and sample record identifiers for tags to review. Export is unchanged.
 
+GEDCOM 5.x imports automatically repair valid UTF-8 characters split across adjacent CONC lines by MyHeritage exports, before final encoding validation. The preview reports the number of repaired characters. The original file is archived unchanged; other invalid UTF-8 is still rejected.
+
+Import ordinary ZIP archives containing exactly one .ged or .gedcom file (also in a subfolder); multiple GEDCOM files are rejected instead of guessed. The original ZIP is archived unchanged. GEDZIP (.gdz) still requires root-level gedcom.ged and GEDCOM 7. Manual character encoding selection works for ordinary ZIP archives.
+
+For GEDCOM 7 in a subfolder, relative local media references are resolved within that folder, not elsewhere in the ZIP. GEDCOM 5.x local media remain subject to the existing legacy import limitations. The existing ZIP safety and size limits apply.
+
 Start with automatic detection for `.ged` and `.gedcom`. If the file only specifies ANSI or names look wrong, choose the encoding manually and preview again. Try Windows-1250 for older Central European Windows exports or CP852 for DOS. Conversion runs in memory. The original file is archived during import.
 
 Check the names, person and relationship counts and unusual tags. Sample references identify records in the source file. Matching given names, surnames and nonempty birth dates within this file produce possible duplicate groups. The preview lists up to 50 groups with ten references each. No automatic merging occurs. Legacy local image paths are skipped. Inline source descriptions are not converted into separate citations.
@@ -28,7 +34,7 @@ GEDCOM/GEDZIP is not a full native FamilyTree backup; the actual sample file is 
 
 ## Choosing an import format
 
-Open **⋯ → Import family tree / backup** and choose GEDCOM 7 / GEDZIP (`.ged`, `.gedcom`, `.gdz`, or `.zip` containing `gedcom.ged` at its root) or the complete native FamilyTree backup (`.zip` with the documented FamilyTree manifest). GEDCOM can create a **new tree** directly after preflight, or import into an editable selected tree. Native backup restoration always creates separate trees and retains current records. An arbitrary ZIP is not a recognized import format. Only GEDCOM structures supported by the parser are projected into the database; auxiliary archive files remain in the archived original.
+Open **⋯ → Import family tree / backup** and choose GEDCOM 5.x / 7 / GEDZIP (`.ged`, `.gedcom`, `.gdz`, or `.zip` with exactly one GEDCOM file) or the complete native FamilyTree backup (`.zip` with the documented FamilyTree manifest). GEDCOM can create a **new tree** directly after preflight, or import into an editable selected tree. Native backup restoration always creates separate trees and retains current records. A ZIP with no GEDCOM or multiple GEDCOM files is rejected in GEDCOM import mode. Only GEDCOM structures supported by the parser are projected into the database; auxiliary archive files remain in the archived original.
 
 
 ## Reviewing older attachments before a full backup

@@ -31,7 +31,7 @@ Keep family history in your own Nextcloud instance. Create, explore and share fa
 - Interactive classic and circular ancestor views (2–6 generations), siblings, relatives and events
 - Personal circular chart settings: sectors, pastel colors, text orientation and rotation
 - Photos, documents, sources, citations and research notes
-- GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 and GEDZIP import with research records
+- GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 and GEDZIP import with research records; direct import of ZIP with one GEDCOM file and targeted UTF-8 repair for MyHeritage 5.x exports
 - Access-controlled sharing and safe ownership transfer to another Nextcloud user
 - Responsive layout with multilingual interface
 - Independent verification of parent and partner links with official documents or personal testimony
@@ -54,7 +54,7 @@ Správa a sdílení rodinné historie na vlastním Nextcloudu bez zveřejňován
 - Klasický i kruhový rodokmen (2–6 generací), sourozenci, příbuzenské vztahy a události
 - Osobní nastavení kruhu: výseče, pastelové barvy, směr textu a natočení
 - Fotografie, dokumenty, prameny, citace a badatelské poznámky
-- Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 a GEDZIP
+- Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 a GEDZIP; přímý import ZIP s jedním GEDCOM a cílená oprava rozdělených znaků UTF-8 v exportech MyHeritage 5.x
 - Sdílení s oprávněními a bezpečné předání vlastnictví jinému uživateli Nextcloudu
 - Responzivní vícejazyčné rozhraní
 - Samostatné ověřování rodičovství a partnerství úředním dokladem či osobním svědectvím
@@ -71,7 +71,7 @@ FamilyTree nainstalujte přes Aplikace v administraci Nextcloudu. Návody k inst
 - Hacesoft Shared App Core 0.20.9 nebo novější, nainstalovaný a povolený</description>
     <description lang="de"># FamilyTree
 
-Verwalten und teilen Sie Ihre Familiengeschichte in Nextcloud. Interaktive klassische und kreisförmige Ansichten (2–6 Generationen), Verwandtschaft, Ereignisse, Fotos, Dokumente, Quellen und Forschungsnotizen. Import von GEDCOM 7 und GEDZIP, sichere Freigaben und Übertragung der Eigentümerschaft.
+Verwalten und teilen Sie Ihre Familiengeschichte in Nextcloud. Interaktive klassische und kreisförmige Ansichten (2–6 Generationen), Verwandtschaft, Ereignisse, Fotos, Dokumente, Quellen und Forschungsnotizen. Import von GEDCOM 5.x, 7, GEDZIP und ZIP mit einer GEDCOM-Datei, sichere Freigaben und Übertragung der Eigentümerschaft.
 
 Beziehungen können mit amtlichen Dokumenten oder persönlichen Aussagen geprüft werden. Individuelle Farben, vier Kreuzungsarten, Prüfzeichen, Schwarzweiß-Linienstile, Vektordruck (A4–A0), PDF über den Browser, vollständige ZIP-Sicherung und Wiederherstellung sowie ein integriertes durchsuchbares Benutzerhandbuch.
 
@@ -80,7 +80,7 @@ Beziehungen können mit amtlichen Dokumenten oder persönlichen Aussagen geprüf
 https://github.com/hacesoft/familytree</description>
     <description lang="es"># FamilyTree
 
-Gestiona y comparte tu historia familiar en Nextcloud. Vistas clásicas y circulares interactivas (2–6 generaciones), parentescos, eventos, fotos, documentos, fuentes y notas de investigación. Importación GEDCOM 7 y GEDZIP, uso compartido con permisos y transferencia de propiedad.
+Gestiona y comparte tu historia familiar en Nextcloud. Vistas clásicas y circulares interactivas (2–6 generaciones), parentescos, eventos, fotos, documentos, fuentes y notas de investigación. Importación de GEDCOM 5.x, 7, GEDZIP y ZIP con un archivo GEDCOM, uso compartido con permisos y transferencia de propiedad.
 
 Verificación de parentescos y parejas mediante documentos oficiales o testimonios personales. Colores configurables, cuatro modos de cruce, marcas de verificación, estilos de líneas en blanco y negro, impresión vectorial (A4–A0), PDF desde el navegador, copia ZIP completa y restauración, y manual integrado con búsqueda.
 
@@ -89,7 +89,7 @@ Verificación de parentescos y parejas mediante documentos oficiales o testimoni
 https://github.com/hacesoft/familytree</description>
     <description lang="fr"># FamilyTree
 
-Gérez et partagez votre histoire familiale dans Nextcloud. Vues classiques et circulaires interactives (2 à 6 générations), parentés, événements, photos, documents, sources et notes de recherche. Import GEDCOM 7 et GEDZIP, partage sécurisé et transfert de propriété.
+Gérez et partagez votre histoire familiale dans Nextcloud. Vues classiques et circulaires interactives (2 à 6 générations), parentés, événements, photos, documents, sources et notes de recherche. Import GEDCOM 5.x, 7, GEDZIP et ZIP avec un seul fichier GEDCOM, partage sécurisé et transfert de propriété.
 
 Vérification des liens de parenté et des couples par documents officiels ou témoignages personnels. Couleurs personnalisables, quatre modes de croisement, marques de vérification, styles de lignes monochromes, impression vectorielle (A4–A0), PDF via le navigateur, sauvegarde ZIP complète et restauration, et guide intégré avec recherche.
 
@@ -98,7 +98,7 @@ Vérification des liens de parenté et des couples par documents officiels ou t�
 https://github.com/hacesoft/familytree</description>
     <description lang="it"># FamilyTree
 
-Gestisci e condividi la storia familiare in Nextcloud. Viste classiche e circolari interattive (2–6 generazioni), parentele, eventi, foto, documenti, fonti e note di ricerca. Importazione GEDCOM 7 e GEDZIP, condivisione protetta e trasferimento della proprietà.
+Gestisci e condividi la storia familiare in Nextcloud. Viste classiche e circolari interattive (2–6 generazioni), parentele, eventi, foto, documenti, fonti e note di ricerca. Importazione GEDCOM 5.x, 7, GEDZIP e ZIP con un file GEDCOM, condivisione protetta e trasferimento della proprietà.
 
 Verifica di legami di parentela e coppie tramite documenti ufficiali o testimonianze personali. Colori personalizzabili, quattro modalità di incrocio, simboli di verifica, stili di linea in bianco e nero, stampa vettoriale (A4–A0), PDF dal browser, backup ZIP completo e ripristino, e guida integrata con ricerca.
 
@@ -107,7 +107,7 @@ Verifica di legami di parentela e coppie tramite documenti ufficiali o testimoni
 https://github.com/hacesoft/familytree</description>
     <description lang="nl"># FamilyTree
 
-Beheer en deel familiegeschiedenis in Nextcloud. Interactieve klassieke en cirkelvormige weergaven (2–6 generaties), verwantschappen, gebeurtenissen, foto’s, documenten, bronnen en onderzoeksnotities. GEDCOM 7- en GEDZIP-import, beveiligd delen en eigendomsoverdracht.
+Beheer en deel familiegeschiedenis in Nextcloud. Interactieve klassieke en cirkelvormige weergaven (2–6 generaties), verwantschappen, gebeurtenissen, foto’s, documenten, bronnen en onderzoeksnotities. Import van GEDCOM 5.x, 7, GEDZIP en ZIP met één GEDCOM-bestand, beveiligd delen en eigendomsoverdracht.
 
 Verificatie van ouder-kind- en partnerrelaties met officiële documenten of persoonlijke getuigenissen. Instelbare kleuren, vier kruisingsmodi, verificatiesymbolen, zwart-witlijnstijlen, vectorafdrukken (A4–A0), PDF via de browser, volledige ZIP-back-up en herstel, en een ingebouwde doorzoekbare handleiding.
 
@@ -116,7 +116,7 @@ Verificatie van ouder-kind- en partnerrelaties met officiële documenten of pers
 https://github.com/hacesoft/familytree</description>
     <description lang="pl"># FamilyTree
 
-Zarządzaj historią rodziny w Nextcloud. Interaktywne widoki klasyczne i kołowe (2–6 pokoleń), pokrewieństwa, wydarzenia, zdjęcia, dokumenty, źródła i notatki badawcze. Import GEDCOM 7 i GEDZIP, udostępnianie z uprawnieniami i przekazywanie własności.
+Zarządzaj historią rodziny w Nextcloud. Interaktywne widoki klasyczne i kołowe (2–6 pokoleń), pokrewieństwa, wydarzenia, zdjęcia, dokumenty, źródła i notatki badawcze. Import GEDCOM 5.x, 7, GEDZIP i ZIP z jednym plikiem GEDCOM, udostępnianie z uprawnieniami i przekazywanie własności.
 
 Weryfikacja relacji rodzic–dziecko i partnerstwa dokumentami urzędowymi lub świadectwami osobistymi. Konfigurowalne kolory, cztery tryby skrzyżowań, oznaczenia weryfikacji, czarno-białe style linii, druk wektorowy (A4–A0), PDF z przeglądarki, pełna kopia ZIP i przywracanie oraz wbudowany podręcznik z wyszukiwaniem.
 
@@ -125,7 +125,7 @@ Weryfikacja relacji rodzic–dziecko i partnerstwa dokumentami urzędowymi lub �
 https://github.com/hacesoft/familytree</description>
     <description lang="pt"># FamilyTree
 
-Gira e partilhe a história familiar no Nextcloud. Vistas clássicas e circulares interativas (2–6 gerações), parentescos, eventos, fotografias, documentos, fontes e notas de investigação. Importação GEDCOM 7 e GEDZIP, partilha segura e transferência de propriedade.
+Gira e partilhe a história familiar no Nextcloud. Vistas clássicas e circulares interativas (2–6 gerações), parentescos, eventos, fotografias, documentos, fontes e notas de investigação. Importação GEDCOM 5.x, 7, GEDZIP e ZIP com um ficheiro GEDCOM, partilha segura e transferência de propriedade.
 
 Verificação de relações parentais e conjugais por documentos oficiais ou testemunhos pessoais. Cores configuráveis, quatro modos de cruzamento, marcas de verificação, estilos de linhas a preto e branco, impressão vetorial (A4–A0), PDF pelo navegador, cópia ZIP completa e restauro, e manual integrado com pesquisa.
 
@@ -134,7 +134,7 @@ Verificação de relações parentais e conjugais por documentos oficiais ou tes
 https://github.com/hacesoft/familytree</description>
     <description lang="sk"># FamilyTree
 
-Spravujte a zdieľajte rodinnú históriu v Nextcloude. Interaktívne klasické a kruhové zobrazenie (2–6 generácií), príbuzenské vzťahy, udalosti, fotografie, dokumenty, zdroje a bádateľské poznámky. Import GEDCOM 7 a GEDZIP, zdieľanie s oprávneniami a prenos vlastníctva.
+Spravujte a zdieľajte rodinnú históriu v Nextcloude. Interaktívne klasické a kruhové zobrazenie (2–6 generácií), príbuzenské vzťahy, udalosti, fotografie, dokumenty, zdroje a bádateľské poznámky. Import GEDCOM 5.x, 7, GEDZIP a ZIP s jedným súborom GEDCOM, zdieľanie s oprávneniami a prenos vlastníctva.
 
 Overovanie rodičovských a partnerských väzieb úradnými dokumentmi alebo osobným svedectvom. Nastaviteľné farby, štyri režimy križovania, značky overenia, čiernobiele štýly čiar, vektorová tlač (A4–A0), PDF cez prehliadač, úplná ZIP záloha s obnovou a vstavaná vyhľadávateľná príručka.
 
@@ -143,14 +143,14 @@ Overovanie rodičovských a partnerských väzieb úradnými dokumentmi alebo os
 https://github.com/hacesoft/familytree</description>
     <description lang="uk"># FamilyTree
 
-Керуйте сімейною історією в Nextcloud і діліться нею. Інтерактивні класичні й кругові схеми (2–6 поколінь), спорідненість, події, фотографії, документи, джерела та дослідницькі нотатки. Імпорт GEDCOM 7 і GEDZIP, захищений спільний доступ та передавання власності.
+Керуйте сімейною історією в Nextcloud і діліться нею. Інтерактивні класичні й кругові схеми (2–6 поколінь), спорідненість, події, фотографії, документи, джерела та дослідницькі нотатки. Імпорт GEDCOM 5.x, 7, GEDZIP і ZIP з одним файлом GEDCOM, захищений спільний доступ та передавання власності.
 
 Перевірка батьківських і партнерських зв’язків за офіційними документами або особистими свідченнями. Налаштовувані кольори, чотири режими перетину ліній, позначки перевірки, чорно-білі стилі ліній, векторний друк (A4–A0), PDF через браузер, повне резервне копіювання ZIP і відновлення та вбудований посібник із пошуком.
 
 **Вимоги:** Nextcloud 35; HC Shared App Core 0.20.9+.
 
 https://github.com/hacesoft/familytree</description>
-    <version>1.7.0</version>
+    <version>1.7.2</version>
     <licence>AGPL-3.0-or-later</licence>
     <author homepage="https://github.com/hacesoft">hacesoft</author>
     <namespace>HcFamilyTree</namespace>
