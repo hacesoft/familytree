@@ -5,7 +5,7 @@ This additive import is different from GEDCOM UID synchronization and native ZIP
 1. Create a complete FamilyTree native backup, and back up your Nextcloud database and files.
 2. Open an existing **editable** family tree, then choose **Import → Import findings into the existing family tree (.zip)**.
 3. Select a findings bundle ZIP (for example `familytree-findings-example.zip`), not an individual journal JSON file.
-4. Preview matched/new people, relationships, events, images, journal entries, warnings and conflicts. Manually match ambiguous identities using stable person IDs, then preview again.
+4. Preview matched/new people, relationships, events, images, journal entries, warnings and conflicts. Manually match ambiguous identities by typing a name, birth surname, birth date, database ID (e.g. #35) or stable ID and selecting the correct suggestion. Use dates and IDs to distinguish namesakes. Use automatic mapping clears the manual choice. Preview again after changes.
 5. Only if there are no conflicts, confirm that you reviewed the plan and made a backup, and apply the import.
 6. Review imported documents, genealogy, journal, evidence and audit history afterwards.
 

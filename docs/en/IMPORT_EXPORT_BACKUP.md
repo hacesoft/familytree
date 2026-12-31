@@ -1,5 +1,8 @@
 # Native backup and journal interchange
 
+- #9 — GEDCOM 5.5.x: normalize untagged note continuations before UTF-8 validation, retain literal U+FFFD with a warning and recover one-sided FAMC links with PEDI adopted/foster. The original file is archived unchanged. Only an unambiguous birth family (or a single untyped family) is projected into the tree; other variants are retained in research records with PEDI. Other inconsistent links and invalid encodings remain rejected.
+
+
 ## GEDCOM 5.x
 
 Import GEDCOM 5.5 and 5.5.1 with encoding selection and a sample of names. Versions 5.0 through 5.4 and 5.5.5 have partial support. Preview the source program, possible duplicates and sample record identifiers for tags to review. Export is unchanged.

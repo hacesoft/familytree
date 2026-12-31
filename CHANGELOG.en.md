@@ -1,3 +1,116 @@
+## 1.7.29 (2026-12-31)
+
+- Archive, tasks, search log, evidence, proposals, history and file catalogue group records by the actual person IDs. A shared record appears once in its exact group and is found by filtering any associated person.
+- Assign multiple persons or restore original links on tasks, search entries, findings and eligible archival records. Original claims, citations, relationships and verification remain intact. Unassigned records are grouped separately.
+- Manual assignments are preserved in full ZIP backups with stable ID remapping; journal interchange JSON does not transfer these working assignments.
+
+## 1.7.28 (2026-12-31)
+
+- Personal mourning ribbon preference for deceased persons in classic and side tree views.
+- Unified **Documents, registers and photographs** catalog with person/ID, type, approval and unassigned filters, and an index of all persons. Owners can set a working title and exact person assignments without changing the original file, archival citations or evidence.
+- Research ZIP masks living persons and persons without a recorded death year, keeps identifiers and visible relationships, and excludes notes, diary, history, events and unapproved files. Only individually approved local files assigned to deceased persons with a recorded death year are permitted, verified by server-side SHA-256. Full private backup remains separate.
+
+## 1.7.27 (2026-12-30)
+
+- Person profiles always display IDs of parents, siblings, partners, children, godparents and godchildren. Relationship details also show IDs.
+- Godparenthood is a separate directional relationship. Link an existing person or create a new one; the reverse godchildren list is automatic. It does not change parentage, tree generations or connecting lines. Native backups preserve godparenthood; existing GEDCOM exports do not transfer it.
+
+## 1.7.26 (2026-12-30)
+
+- Fixed rejection of valid downloads when Content-Disposition is missing or rewritten. ZIP is checked by its binary signature, with a fallback name based on the person ID; individual files use their stored filename. HTML/JSON errors are not saved as files. Ownership checks are unchanged.
+
+## 1.7.25 (2026-12-30)
+
+- In the person profile **Attachments** panel, the tree owner can download individual local documents and imported scans, or all in one ZIP. The server verifies ownership and file membership in the tree. Shared users retain preview access; external links are excluded from ZIP.
+
+## 1.7.24 (2026-12-30)
+
+- Under **Settings → Family navigation and person view**, enable **Show person IDs on tree cards**. IDs match the person details and search. This personal preference is off by default and applies to all classic and side tree directions.
+
+## 1.7.23 (2026-12-30)
+
+- **Name or ID** matches names and birth surnames regardless of letter case, accents or word order. Use 140, #140, ID 140, ID140 or id_140 for an exact ID match. The main search shows the first 25 matches. Click a result or use the arrow keys and Enter. Press Enter for a single match.
+
+## 1.7.22 (2026-12-30)
+
+- Select **Arrange tree → Generation spacing → By last generation** to double the ancestor spacing with each step towards younger generations. Missing ancestors retain their slots without creating records. This setting applies to classic and side views and is remembered per account and tree in this browser.
+
+## 1.7.21 (2026-12-30)
+
+- The tree carries spacing across generations, including slots for missing parents. The widest row has about two cards of padding on either side. Drag empty space with the left button to pan, select with the right button and Shift-drag to move the selection. The group button has been removed from the toolbar.
+
+## 1.7.20 (2026-12-30)
+
+- Relationship names, verification states and removal controls align in consistent columns. Narrow dialogs show the status below the name.
+
+## 1.7.19 (2026-12-30)
+
+- Classic and side views start at the widest generation of each connected component. Ties favor the older generation. A lone parent has an empty partner slot in the layout only. Cards are placed from the center outwards in the configured partner order.
+
+## 1.7.18 (2026-12-30)
+
+- Side layout allocates space by branch span. Improved mouse panning, top profile toolbar, expandable attachments and document usage in the research journal.
+
+## 1.7.17 (2026-12-30)
+
+- Final family-block ordering after applying partner order considers individual parent and child anchors, route crossings and overlaps. Both algorithms use bounded local refinement for connected components of up to 400 people; horizontal trunks have independent lanes. Generation levels and stored manual offsets are preserved.
+
+## 1.7.16 (2026-12-30)
+
+- Independent classic, circular and side navigation modes in the toolbar and default navigation settings. Separate tree directions and migration of the previously saved side orientation without changing tree data.
+
+## 1.7.15 (2026-12-30)
+
+- Four classic tree directions exclusively in Appearance settings. Both layout algorithms use the orientation for generation traversal and use swapped card dimensions in side mode. Independent male/female order preferences for unambiguous couples and co-parent pairs. Connection routing, evidence marks, print and drag coordinates follow the selected axes; switching direction does not rewrite manual offsets.
+
+## 1.7.14 (2026-12-30)
+
+- Person-specific dialogs display the reference name and ID in the header when adding relationships, setting parents, adding children or siblings, using quick-add, editing a person, adding events or managing documents. Selecting another person does not change the header.
+
+## 1.7.13 (2026-12-30)
+
+- Quick family overview displays existing parents, siblings, partners and children with individual relationship evidence marks, navigation and add actions. Hidden links are counted separately. Classic tree direction is directly accessible in the toolbar and Appearance settings; this personal preference does not change tree data.
+
+## 1.7.12 (2026-12-30)
+
+- Distinguish existing relationships suppressed by the import filter from ordinary duplicates. Person details list suppressed links; explicit confirmation includes the existing link in the tree while retaining identity, documents, original claims and verification. Reject a third displayed parent or a cycle; later conflicts do not silently override other links. The separate display choice is audited and retained in full ZIP backups.
+
+## 1.7.11 (2026-12-30)
+
+- Personal classic tree direction (ancestors above or below) in Arrange tree. Saved per account; relationships and stored coordinates are unchanged. Fix the search placeholder and retain up to 50 shared manual layout changes in the browser per account and tree. Previously unrecorded changes cannot be restored; incompatible structure or offsets invalidate history.
+
+## 1.7.10 (2026-12-30)
+
+- Restore deleted parent and partner links from audit history, retaining their stable UID, with identity, duplicate, cycle and existing-parent checks. Restore evidence when safely identifiable; older direct document links may be unavailable. Recognized imported text is separated from personal notes; resolved F claims remain archived and can be reopened without changing original confidence.
+
+## 1.7.9 (2026-12-30)
+
+- Individual parent and partner relationship marks in the classic tree and print: ★ verified, ◇ sourced, ! disputed. Person overview displays a mark for the specific relative; sibling evidence is derived only from supported links to a shared parent. Evidence status is unchanged.
+
+## 1.7.8 (2026-12-29)
+
+- Residence entries have notes. Person cards support repeatable historical marital status and age at marriage with optional date and notes. Partnership review has separate wedding date, municipality, house number, parish and religion fields; these do not verify a relationship. Native ZIP preserves all fields; GEDCOM exports person details and family MARR with supplemental notes.
+
+## 1.7.7 (2026-12-29)
+
+- People have an Addresses section supporting multiple residences and optional dates or periods. Person and residence changes are transactional; existing events and links are retained. Addresses are included in native ZIP backups and GEDCOM RESI/ADDR export; import recognizes RESI/PLAC and RESI/ADDR.
+
+## 1.7.6 (2026-12-29)
+
+- Classic tree cards wrap the full person name without ellipsis; evidence badges, dates and the quick-add relative control occupy a separate row. Card width and connection behavior are unchanged.
+
+## 1.7.5 (2026-12-29)
+
+- Manual person matching in research findings import: suggestions by name, birth surname, birth date, database ID or stable ID. Explicit selection and a fresh preview are required after changes. Choosing another ZIP clears previous manual matches.
+
+## 1.7.4 (2026-12-29)
+
+- #9 — GEDCOM 5.5.x: normalize untagged note continuations before UTF-8 validation, retain literal U+FFFD with a warning and recover one-sided FAMC links with PEDI adopted/foster. The original file is archived unchanged. Only an unambiguous birth family (or a single untyped family) is projected into the tree; other variants are retained in research records with PEDI. Other inconsistent links and invalid encodings remain rejected.
+
+## 1.7.3 (2026-12-29)
+
+- Classic tree cards distinguish recorded gender with a colored accent. The + button opens a quick relationship menu for parents, siblings, children and additional partners. New people and links are saved atomically; existing people can be selected. Existing parents and evidence are preserved.
+
 ## 1.7.2 (2026-12-29)
 
 - #9 — Import ordinary ZIP archives containing exactly one .ged or .gedcom file (also in a subfolder); multiple GEDCOM files are rejected instead of guessed. The original ZIP is archived unchanged. GEDZIP (.gdz) still requires root-level gedcom.ged and GEDCOM 7. Manual character encoding selection works for ordinary ZIP archives.

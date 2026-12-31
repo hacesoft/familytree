@@ -1,4 +1,9 @@
 <?php
+/* 2026-12-31 / 1.7.29 – cesta přiřazení osob deníku. */
+/* 2026-12-31 / 1.7.28 – cesta správy příloh. */
+/* 2026-12-30 / 1.7.25 – chráněná cesta stažení příloh. */
+/* 2026-12-30 / 1.7.10 – obnova a stav tvrzení; a pole, b bool, n číslo, o objekt, s text. */
+/* 2026-12-29 / 1.7.3 – cesta transakčního přidání příbuzného; bez proměnných. */
 /* 2026-12-18 / 1.6.19 – osobní klasický pohled; definice cest bez proměnných. */
 /* 2026-12-12 / 1.5.7 – ruční ověření rodičovské vazby; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /* 2026-12-12 / 1.5.5 – cesty příloh deníku. */
@@ -26,14 +31,19 @@ return ['routes'=>[
  ['name'=>'genealogy#addEvidence','url'=>'/api/trees/{treeId}/journal/evidence','verb'=>'POST'],
  ['name'=>'genealogy#addProposal','url'=>'/api/trees/{treeId}/journal/proposals','verb'=>'POST'],
  ['name'=>'genealogy#reviewProposal','url'=>'/api/journal/proposals/{id}/review','verb'=>'POST'],
+ ['name'=>'genealogy#reviewResearchClaim','url'=>'/api/research/{id}/review','verb'=>'POST'],
  ['name'=>'genealogy#revertHistory','url'=>'/api/journal/history/{id}/revert','verb'=>'POST'],
  ['name'=>'genealogy#transferTree','url'=>'/api/trees/{id}/transfer','verb'=>'POST'],
+ ['name'=>'genealogy#setJournalPersons','url'=>'/api/trees/{treeId}/journal/persons','verb'=>'PUT'],
+ ['name'=>'genealogy#curateFile','url'=>'/api/trees/{treeId}/attachments/curation','verb'=>'PUT'],
+ ['name'=>'genealogy#downloadPersonFiles','url'=>'/api/trees/{treeId}/attachments/download','verb'=>'POST'],
  ['name'=>'genealogy#documentFile','url'=>'/api/documents/{id}/file','verb'=>'GET'],
  ['name'=>'genealogy#importSourceFile','url'=>'/api/trees/{id}/import-source','verb'=>'GET'],
  ['name'=>'genealogy#updateClassicView','url'=>'/api/trees/{id}/classic-view','verb'=>'PUT'],
  ['name'=>'genealogy#tree','url'=>'/api/trees/{id}','verb'=>'GET'],['name'=>'genealogy#updateTree','url'=>'/api/trees/{id}','verb'=>'PUT'],['name'=>'genealogy#deleteTree','url'=>'/api/trees/{id}','verb'=>'DELETE'],
  ['name'=>'genealogy#createPerson','url'=>'/api/trees/{treeId}/people','verb'=>'POST'],['name'=>'genealogy#updatePerson','url'=>'/api/people/{id}','verb'=>'PUT'],['name'=>'genealogy#deletePerson','url'=>'/api/people/{id}','verb'=>'DELETE'],
  ['name'=>'genealogy#createChild','url'=>'/api/trees/{treeId}/children','verb'=>'POST'],
+ ['name'=>'genealogy#createRelative','url'=>'/api/trees/{treeId}/relatives','verb'=>'POST'],
  ['name'=>'genealogy#createSibling','url'=>'/api/trees/{treeId}/siblings','verb'=>'POST'],
  ['name'=>'genealogy#setParents','url'=>'/api/people/{id}/parents','verb'=>'POST'],
  ['name'=>'genealogy#movePerson','url'=>'/api/people/{id}/position','verb'=>'PUT'],['name'=>'genealogy#movePeople','url'=>'/api/trees/{treeId}/positions','verb'=>'POST'],['name'=>'genealogy#resetLayout','url'=>'/api/trees/{treeId}/layout/reset','verb'=>'POST'],

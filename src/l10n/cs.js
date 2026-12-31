@@ -1,3 +1,24 @@
+/* 2026-12-31 / 1.7.29 – volby přiřazení osob. */
+/* 2026-12-31 / 1.7.28 – překlady správy souborů a soukromí. */
+/* 2026-12-30 / 1.7.27 – překlady kmotrovství. */
+/* 2026-12-30 / 1.7.26 – překlad diagnostiky stažení. */
+/* 2026-12-30 / 1.7.25 – překlady stahování. */
+/* 2026-12-30 / 1.7.24 – volitelné ID osoby na kartě. s text, o objekt, h DOM, fn funkce, b bool. */
+/* 2026-12-30 / 1.7.23 – vyhledávání jménem a ID. a pole, n číslo, s text, o objekt, h DOM, fn funkce, b bool. */
+/* 2026-12-30 / 1.7.22 – rozteč podle poslední generace. a pole, n číslo, s text, o objekt, fn funkce, b bool. */
+/* 2026-12-30 / 1.7.21 – výběr myší, překladová data bez proměnných. */
+/* 2026-12-30 / 1.7.18 – použití příloh; překladová data. */
+/* 2026-12-30 / 1.7.16 – samostatný boční režim; překladová data. */
+/* 2026-12-30 / 1.7.15 – orientace a pořadí partnerů; překladová data. */
+/* 2026-12-30 / 1.7.13 – přehled příbuzných; bez lokálních proměnných. */
+/* 2026-12-30 / 1.7.12 – skryté vztahy; bez lokálních proměnných. */
+/* 2026-12-30 / 1.7.11 – směr stromu; bez lokálních proměnných. */
+/* 2026-12-30 / 1.7.10 – obnova vazeb a pracovní stav tvrzení; bez lokálních proměnných. */
+/* 2026-12-29 / 1.7.8 – překlad údajů sňatku; bez lokálních proměnných. */
+/* 2026-12-29 / 1.7.7 – překlady adres; bez lokálních proměnných. */
+/* 2026-12-29 / 1.7.5 – vyhledávání podle jména nebo ID; překladová data. */
+/* 2026-12-29 / 1.7.4 – varování importu a PEDI; překladová data. */
+/* 2026-12-29 / 1.7.3 – rychlé přidání příbuzných, překladová data. */
 /* 2026-12-29 / 1.7.2 – ZIP s jedním GEDCOM, překladová data bez proměnných. */
 /* 2026-12-29 / 1.7.1 – upozornění na opravu UTF-8 (#9), překladová data bez proměnných. */
 /* 2026-12-28 / 1.7.0 – import 5.x. Překlady bez proměnných. */
@@ -24,6 +45,135 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+    "Assign persons": "Přiřadit osoby",
+    "Use original links": "Obnovit původní přiřazení",
+
+    "Deceased person": "Zemřelá osoba",
+    "Show mourning ribbon on deceased persons": "Zobrazovat smuteční pásku u zemřelých osob",
+    "Research copy (ZIP)": "Výzkumná kopie bez soukromých údajů (ZIP)",
+    "Private persons are masked. Only individually approved files of persons with a recorded death date are included. No diary, notes, history or unreviewed files.": "Žijící osoby a osoby bez doloženého data úmrtí jsou skryté pod náhradním jménem. Pouze jednotlivě schválené přílohy zemřelých. Bez deníku, poznámek, historie a neschválených souborů.",
+    "This backup contains private records and files, including living persons. Keep it private.": "Tato záloha obsahuje soukromé záznamy i soubory žijících osob. Uchovávejte ji soukromě.",
+    "Documents, registers and photographs": "Dokumenty, matriky a fotografie",
+    "Imported scans": "Importované skeny",
+    "Research export": "Výzkumný export",
+    "Reviewed for export": "Schváleno pro export",
+    "Private or unreviewed": "Soukromé nebo nezkontrolované",
+    "All person IDs and attachments": "Soupis všech ID osob a příloh",
+    "Select the exact persons this file documents. Original archival references remain preserved.": "Vyberte přesně osoby, kterých se soubor týká. Původní archivní odkazy zůstanou zachovány.",
+    "Reviewed: allow this file in research export": "Zkontrolováno: povolit soubor ve výzkumném exportu",
+    "Only approve if the file, filename and title contain no private information about living persons. All selected persons must have a recorded death date.": "Schvalujte pouze soubory, jejichž obsah, název souboru i pracovní název neobsahují soukromé údaje žijících osob. Všechny vybrané osoby musí mít uvedené datum úmrtí.",
+    "Original name": "Původní název",
+    "Journal assignment": "Přiřazení v deníku",
+    "Research export requires assigned persons with a recorded death date.": "Výzkumný export vyžaduje přiřazení k osobám s uvedeným datem úmrtí.",
+    "Attachment approval has changed. Review it again.": "Schválená příloha se změnila. Zkontrolujte ji znovu.",
+    "Invalid export privacy mode.": "Neplatný režim soukromí exportu.",
+
+    "Godparents": "Kmotři",
+    "Godchildren": "Kmotřenci",
+    "Godparent": "Kmotr / kmotra",
+    "Godchild": "Kmotřenec / kmotřenka",
+    "Add godparent": "Přidat kmotra / kmotru",
+    "Add godchild": "Přidat kmotřence / kmotřenku",
+    "Godparent relationship": "Kmotrovství",
+    "This person is the selected person’s godparent": "Tato osoba je kmotrem vybrané osoby",
+    "Selected person is this person’s godparent": "Vybraná osoba je kmotrem této osoby",
+    "Download all files (ZIP)": "Stáhnout všechny přílohy (ZIP)",
+    "Only locally stored files are included in ZIP.": "Do ZIPu se zahrnují pouze místně uložené soubory.",
+    "Preparing attachments…": "Připravuji přílohy…",
+    "Files are ready to download.": "Přílohy jsou připravené ke stažení.",
+    "The server did not return a downloadable file.": "Server nevrátil soubor ke stažení.",
+    "Attachment download failed.": "Stažení přílohy se nezdařilo.",
+    "Invalid attachment selection.": "Neplatný výběr příloh.",
+    "Attachment ZIP could not be created.": "ZIP příloh se nepodařilo vytvořit.",
+    "Attachment ZIP exceeds 256 MiB.": "ZIP příloh překračuje limit 256 MiB.",
+    "No displayed relationships.": "Zatím žádné zobrazené vztahy.",
+    "Hidden relationships": "Vztahy nezobrazené ve stromu",
+    "These relationships exist but were excluded from the tree by the imported research data.": "Tyto vztahy v databázi existují, ale importované badatelské údaje je nezařadily do stromu.",
+    "Show in tree": "Zařadit do stromu",
+    "Show existing relationship?": "Zařadit existující vztah do stromu?",
+    "This relationship is already stored, but is not displayed because of the imported research data. Only proceed if you have checked which parental or partner relationship is correct. The original evidence is retained; showing it does not verify it.": "Vztah je již uložen, ale kvůli importovaným badatelským údajům se nezobrazuje. Pokračujte pouze tehdy, pokud jste prověřili správnost rodičovství či partnerství (včetně biologických, adoptivních nebo pěstounských vazeb). Původní důkazy zůstanou zachovány; zařazení do stromu není ověřením.",
+    "The hidden relationship has changed. Reload the tree.": "Skrytý vztah se mezitím změnil. Načtěte rodokmen znovu.",
+    "The hidden relationship cannot be displayed safely.": "Skrytý vztah nelze bezpečně zařadit do stromu.",
+    "Invalid relationship display data.": "Neplatné údaje o zobrazení vztahu.",
+    "Manually included in tree": "Ručně zařazeno do stromu",
+
+    "Family overview": "Přehled příbuzných",
+    "Ancestors on the right – descendants on the left": "Předci vpravo – potomci vlevo",
+    "Ancestors on the left – descendants on the right": "Předci vlevo – potomci vpravo",
+    "Partner order in top/bottom tree": "Pořadí partnerů ve stromu shora/dola",
+    "Partner order in side tree": "Pořadí partnerů v bočním stromu",
+    "Man on the left, woman on the right": "Muž vlevo, žena vpravo",
+    "Woman on the left, man on the right": "Žena vlevo, muž vpravo",
+    "Man above, woman below": "Muž nahoře, žena dole",
+    "Woman above, man below": "Žena nahoře, muž dole",
+    "Automatic partner order": "Automatické pořadí partnerů",
+    "Via shared source": "Přes společný pramen",
+    "Unavailable document": "Nedostupný doklad",
+    "Side tree": "Boční rodokmen",
+    "Classic tree direction": "Směr klasického rodokmenu",
+    "Side tree direction": "Směr bočního rodokmenu",
+    "Selected navigation": "Výchozí navigaci rodokmenem",
+    "Tree direction": "Směr rodokmenu",
+    "Ancestors above – descendants below": "Předci nahoře – potomci dole",
+    "Ancestors below – descendants above": "Předci dole – potomci nahoře",
+
+  "Research claim changed. Reload the person.": "Badatelské tvrzení se změnilo. Znovu načtěte osobu.",
+  "Original imported notes": "Původní importované poznámky",
+  "The original text is preserved. Review individual claims in the person details.": "Původní text je zachován. Jednotlivá tvrzení vyřiďte v detailu osoby.",
+  "To review": "K prověření",
+  "Resolved claims": "Vyřízená tvrzení",
+  "Reopen claim": "Vrátit k prověření",
+  "Mark claim as resolved": "Označit jako vyřízené",
+  "Restore relationship": "Obnovit vazbu",
+  "Relationship restored.": "Vazba obnovena.",
+  "Restored research records": "Obnovené badatelské záznamy",
+  "Some original attachments or evidence may need manual review.": "Některé původní přílohy nebo důkazy mohou vyžadovat ruční kontrolu.",
+  "Original relationship identity cannot be verified.": "Nelze ověřit původní identitu vazby.",
+  "This relationship has already changed since its deletion.": "Tato vazba se od odstranění již změnila.",
+  "Original relationship people no longer exist or their identity cannot be verified.": "Původní osoby již neexistují nebo nelze ověřit jejich identitu.",
+  "This relationship already exists. No data was replaced.": "Tato vazba již existuje. Žádné údaje nebyly přepsány.",
+  "Marriage details": "Údaje při sňatku",
+  "Status and age at marriage": "Stav a věk při sňatku",
+  "e.g. Single, 28 years old": "např. Svobodný, 28 let",
+  "Wedding date": "Datum svatby",
+  "Add marriage detail": "Přidat údaje při sňatku",
+  "Invalid marriage details.": "Neplatné údaje při sňatku.",
+  "Remove marriage detail?": "Odstranit údaje při sňatku?",
+  "The event and its links will be removed.": "Událost a její odkazy budou odstraněny.",
+  "Wedding": "Sňatek",
+  "Wedding municipality": "Obec",
+  "House number": "Číslo domu",
+  "Parish": "Farnost",
+  "Religion": "Náboženství",
+  "Addresses": "Adresy",
+  "Address": "Adresa",
+  "Date or period": "Datum nebo období",
+  "Add address": "Přidat adresu",
+  "Invalid residence data.": "Neplatné údaje o bydlišti.",
+  "Remove address?": "Odstranit adresu?",
+  "The residence event and its links will be removed.": "Událost bydliště a její odkazy budou odstraněny.",
+  "Some residence address details remain in the archived original.": "Některé podrobnosti adresy bydliště zůstávají v archivovaném originálu.",
+  "Search by name or ID": "Hledat podle jména nebo ID",
+  "Converted untagged note lines to CONT: {count}.": "Neoznačené řádky poznámek převedené na CONT: {count}.",
+  "Original replacement characters (U+FFFD) retained: {count}. Lost characters cannot be recovered.": "Zachované původní náhradní znaky (U+FFFD): {count}. Ztracené znaky nelze obnovit.",
+  "Recovered missing reciprocal CHIL links for adopted or foster children: {count}.": "Obnovené chybějící zpětné odkazy CHIL u adoptovaných nebo pěstounských dětí: {count}.",
+  "Non-birth pedigree variants remain in research records; the ancestor tree uses only an unambiguous birth family.": "Nebiologické varianty příbuznosti zůstávají v badatelských záznamech. Strom předků používá jen jednoznačnou biologickou rodinu.",
+  "Parent links retained in research records without display in the tree: {count}.": "Rodičovské vazby uložené v badatelských záznamech mimo zobrazení stromu: {count}.",
+  "Pedigree (PEDI)": "Typ příbuznosti (PEDI)",
+  "Biological parentage": "Biologické rodičovství",
+  "Adoptive parentage": "Adoptivní rodičovství",
+  "Foster parentage": "Pěstounská péče",
+
+  "Add relative": "Přidat příbuzného",
+  "Add father": "Přidat otce",
+  "Add mother": "Přidat matku",
+  "Add brother": "Přidat bratra",
+  "Add sister": "Přidat sestru",
+  "Add son": "Přidat syna",
+  "Add daughter": "Přidat dceru",
+  "Add another partner": "Přidat dalšího partnera / partnerku",
+  "Back": "Zpět",
+
   "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.": "Podporovány jsou archivy ZIP s právě jedním souborem .ged nebo .gedcom, i ve složce. GEDZIP (.gdz) nadále vyžaduje gedcom.ged v kořeni.",
   "Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Vyberte GEDCOM 5.x nebo 7 (.ged, .gedcom), GEDZIP (.gdz) nebo .zip s právě jedním souborem GEDCOM. Před importem zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují.",
   "Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.": "Vyberte soubor .ged, .gedcom, .gdz nebo .zip s právě jedním souborem GEDCOM.",
@@ -84,6 +234,10 @@ OC.L10N.register("hc_familytree", {
   "Advanced layout (optimized)": "Pokročilé rozložení (optimalizované)",
   "Advanced layout cancelled. Classic layout is displayed.": "Pokročilé rozložení bylo zrušeno. Zobrazuje se klasické rozložení.",
   "Advanced layout limited: some branches use classic layout.": "Pokročilé rozložení bylo omezeno: některé větve používají klasické rozložení.",
+  "Generation spacing": "Rozestupy generací",
+  "By last generation": "Podle poslední generace",
+  "Compact spacing": "Kompaktní rozestupy",
+  "The oldest generation sets the spacing. Empty branches keep their space. Deep trees can be very wide. Trees beyond 16 generations use compact spacing.": "Rozestupy určuje nejstarší generace. Prázdné větve si ponechají své místo. Hluboké stromy mohou být velmi široké. Nad 16 generací se použijí kompaktní rozestupy.",
   "Advanced layout may take a long time on large family trees.": "U velkých rodokmenů může výpočet pokročilého rozložení trvat velmi dlouho.",
   "Advanced layout unavailable. Classic layout is displayed.": "Pokročilé rozložení není dostupné. Zobrazuje se klasické rozložení.",
   "Aligning families": "Zarovnávání rodin",
@@ -392,6 +546,7 @@ OC.L10N.register("hc_familytree", {
   "Family Tree": "Rodokmen",
   "Family Tree could not be loaded.": "Rodokmen nelze načíst.",
   "Family Tree stores private data in the Nextcloud database.": "Rodokmen používá soukromá data uložená v databázi Nextcloudu.",
+  "Show person IDs on tree cards": "Zobrazovat ID osob na kartách stromu",
   "Family navigation and person view": "Navigace rodokmenu a zobrazení osoby",
   "Family relationships": "Rodinné vazby",
   "Family testimony": "Rodinné svědectví",
@@ -996,6 +1151,7 @@ OC.L10N.register("hc_familytree", {
   "Search attempts": "Pokusy",
   "Search description is required.": "Popis hledání je povinný.",
   "Search entries": "Hledat v záznamech",
+  "Name or ID": "Jméno nebo ID",
   "Search for a person": "Hledat osobu",
   "Search for a user or group": "Hledat uživatele nebo skupinu",
   "Search for a user or group…": "Hledat uživatele nebo skupinu…",
@@ -1356,6 +1512,6 @@ OC.L10N.register("hc_familytree", {
   "Unlock selected cards": "Odemknout vybrané karty",
   "Unlocked personal positions are cleared; locked positions remain.": "Odemčené osobní polohy se zruší, zamčené polohy zůstanou zachovány.",
   "While personal view changes are active, dragging changes only your own view. Clear unlocked personal positions to return to automatic layout.": "Při aktivních úpravách osobního pohledu mění přetahování pouze váš pohled. Zrušením odemčených osobních poloh se vrátíte k automatickému rozložení.",
-  "Select cards using the group selection tool or the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.": "Karty vyberte nástrojem pro výběr skupiny nebo pravým tlačítkem myši. V nabídce Vybrané karty a větve je zamkněte, optimalizujte nebo skryjte. Ve stejné nabídce obnovíte skryté osoby.",
+  "Select cards with the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.": "Karty vyberte pravým tlačítkem myši. V nabídce Vybrané karty a větve je zamkněte, optimalizujte nebo skryjte. Ve stejné nabídce obnovíte skryté osoby.",
   "Personal view changes are saved for your account and tree. Local optimization keeps generations and other cards in place. Printing uses the visible tree; exports and circular navigation keep all people.": "Úpravy osobního pohledu se ukládají pro váš účet a rodokmen. Místní optimalizace zachovává generace a ostatní karty na místě. Tisk využívá viditelný strom; export a kruhová navigace zachovávají všechny osoby."
 }, "nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;");

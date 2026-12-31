@@ -28,7 +28,8 @@
 Keep family history in your own Nextcloud instance. Create, explore and share family trees without publishing personal records to an external service.
 
 ## Features
-- Interactive classic and circular ancestor views (2–6 generations), siblings, relatives and events
+- Interactive classic, side and circular ancestor views (2–6 circular generations), siblings, relatives and events
+- Gender accents on classic tree cards and quick creation of parents, children, siblings and additional partners
 - Personal circular chart settings: sectors, pastel colors, text orientation and rotation
 - Photos, documents, sources, citations and research notes
 - GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 and GEDZIP import with research records; direct import of ZIP with one GEDCOM file and targeted UTF-8 repair for MyHeritage 5.x exports
@@ -51,7 +52,8 @@ Install FamilyTree through Nextcloud Apps. Read the user guides in the project r
 Správa a sdílení rodinné historie na vlastním Nextcloudu bez zveřejňování osobních záznamů na externích službách.
 
 ## Funkce
-- Klasický i kruhový rodokmen (2–6 generací), sourozenci, příbuzenské vztahy a události
+- Klasický, boční i kruhový rodokmen (2–6 generací kruhu), sourozenci, příbuzenské vztahy a události
+- Barevné akcenty osob v klasickém stromu a rychlé přidávání rodičů, dětí, sourozenců a dalších partnerů
 - Osobní nastavení kruhu: výseče, pastelové barvy, směr textu a natočení
 - Fotografie, dokumenty, prameny, citace a badatelské poznámky
 - Import GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 a GEDZIP; přímý import ZIP s jedním GEDCOM a cílená oprava rozdělených znaků UTF-8 v exportech MyHeritage 5.x
@@ -134,7 +136,7 @@ Verificação de relações parentais e conjugais por documentos oficiais ou tes
 https://github.com/hacesoft/familytree</description>
     <description lang="sk"># FamilyTree
 
-Spravujte a zdieľajte rodinnú históriu v Nextcloude. Interaktívne klasické a kruhové zobrazenie (2–6 generácií), príbuzenské vzťahy, udalosti, fotografie, dokumenty, zdroje a bádateľské poznámky. Import GEDCOM 5.x, 7, GEDZIP a ZIP s jedným súborom GEDCOM, zdieľanie s oprávneniami a prenos vlastníctva.
+Spravujte a zdieľajte rodinnú históriu v Nextcloude. Interaktívne klasické, bočné a kruhové zobrazenie (2–6 generácií kruhu), príbuzenské vzťahy, udalosti, fotografie, dokumenty, zdroje a bádateľské poznámky. Import GEDCOM 5.x, 7, GEDZIP a ZIP s jedným súborom GEDCOM, zdieľanie s oprávneniami a prenos vlastníctva.
 
 Overovanie rodičovských a partnerských väzieb úradnými dokumentmi alebo osobným svedectvom. Nastaviteľné farby, štyri režimy križovania, značky overenia, čiernobiele štýly čiar, vektorová tlač (A4–A0), PDF cez prehliadač, úplná ZIP záloha s obnovou a vstavaná vyhľadávateľná príručka.
 
@@ -150,7 +152,7 @@ https://github.com/hacesoft/familytree</description>
 **Вимоги:** Nextcloud 35; HC Shared App Core 0.20.9+.
 
 https://github.com/hacesoft/familytree</description>
-    <version>1.7.2</version>
+    <version>1.7.29</version>
     <licence>AGPL-3.0-or-later</licence>
     <author homepage="https://github.com/hacesoft">hacesoft</author>
     <namespace>HcFamilyTree</namespace>

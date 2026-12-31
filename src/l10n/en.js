@@ -1,3 +1,24 @@
+/* 2026-12-31 / 1.7.29 – volby přiřazení osob. */
+/* 2026-12-31 / 1.7.28 – překlady správy souborů a soukromí. */
+/* 2026-12-30 / 1.7.27 – překlady kmotrovství. */
+/* 2026-12-30 / 1.7.26 – překlad diagnostiky stažení. */
+/* 2026-12-30 / 1.7.25 – překlady stahování. */
+/* 2026-12-30 / 1.7.24 – volitelné ID osoby na kartě. s text, o objekt, h DOM, fn funkce, b bool. */
+/* 2026-12-30 / 1.7.23 – vyhledávání jménem a ID. a pole, n číslo, s text, o objekt, h DOM, fn funkce, b bool. */
+/* 2026-12-30 / 1.7.22 – rozteč podle poslední generace. a pole, n číslo, s text, o objekt, fn funkce, b bool. */
+/* 2026-12-30 / 1.7.21 – výběr myší, překladová data bez proměnných. */
+/* 2026-12-30 / 1.7.18 – použití příloh; překladová data. */
+/* 2026-12-30 / 1.7.16 – samostatný boční režim; překladová data. */
+/* 2026-12-30 / 1.7.15 – orientace a pořadí partnerů; překladová data. */
+/* 2026-12-30 / 1.7.13 – přehled příbuzných; bez lokálních proměnných. */
+/* 2026-12-30 / 1.7.12 – skryté vztahy; bez lokálních proměnných. */
+/* 2026-12-30 / 1.7.11 – směr stromu; bez lokálních proměnných. */
+/* 2026-12-30 / 1.7.10 – obnova vazeb a pracovní stav tvrzení; bez lokálních proměnných. */
+/* 2026-12-29 / 1.7.8 – překlad údajů sňatku; bez lokálních proměnných. */
+/* 2026-12-29 / 1.7.7 – překlady adres; bez lokálních proměnných. */
+/* 2026-12-29 / 1.7.5 – vyhledávání podle jména nebo ID; překladová data. */
+/* 2026-12-29 / 1.7.4 – varování importu a PEDI; překladová data. */
+/* 2026-12-29 / 1.7.3 – rychlé přidání příbuzných, překladová data. */
 /* 2026-12-29 / 1.7.2 – ZIP s jedním GEDCOM, překladová data bez proměnných. */
 /* 2026-12-29 / 1.7.1 – upozornění na opravu UTF-8 (#9), překladová data bez proměnných. */
 /* 2026-12-28 / 1.7.0 – import 5.x. Překlady bez proměnných. */
@@ -24,6 +45,135 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+    "Assign persons": "Assign persons",
+    "Use original links": "Use original links",
+
+    "Deceased person": "Deceased person",
+    "Show mourning ribbon on deceased persons": "Show mourning ribbon on deceased persons",
+    "Research copy (ZIP)": "Research copy (ZIP)",
+    "Private persons are masked. Only individually approved files of persons with a recorded death date are included. No diary, notes, history or unreviewed files.": "Private persons are masked. Only individually approved files of persons with a recorded death date are included. No diary, notes, history or unreviewed files.",
+    "This backup contains private records and files, including living persons. Keep it private.": "This backup contains private records and files, including living persons. Keep it private.",
+    "Documents, registers and photographs": "Documents, registers and photographs",
+    "Imported scans": "Imported scans",
+    "Research export": "Research export",
+    "Reviewed for export": "Reviewed for export",
+    "Private or unreviewed": "Private or unreviewed",
+    "All person IDs and attachments": "All person IDs and attachments",
+    "Select the exact persons this file documents. Original archival references remain preserved.": "Select the exact persons this file documents. Original archival references remain preserved.",
+    "Reviewed: allow this file in research export": "Reviewed: allow this file in research export",
+    "Only approve if the file, filename and title contain no private information about living persons. All selected persons must have a recorded death date.": "Only approve if the file, filename and title contain no private information about living persons. All selected persons must have a recorded death date.",
+    "Original name": "Original name",
+    "Journal assignment": "Journal assignment",
+    "Research export requires assigned persons with a recorded death date.": "Research export requires assigned persons with a recorded death date.",
+    "Attachment approval has changed. Review it again.": "Attachment approval has changed. Review it again.",
+    "Invalid export privacy mode.": "Invalid export privacy mode.",
+
+    "Godparents": "Godparents",
+    "Godchildren": "Godchildren",
+    "Godparent": "Godparent",
+    "Godchild": "Godchild",
+    "Add godparent": "Add godparent",
+    "Add godchild": "Add godchild",
+    "Godparent relationship": "Godparent relationship",
+    "This person is the selected person’s godparent": "This person is the selected person’s godparent",
+    "Selected person is this person’s godparent": "Selected person is this person’s godparent",
+    "Download all files (ZIP)": "Download all files (ZIP)",
+    "Only locally stored files are included in ZIP.": "Only locally stored files are included in ZIP.",
+    "Preparing attachments…": "Preparing attachments…",
+    "Files are ready to download.": "Files are ready to download.",
+    "The server did not return a downloadable file.": "The server did not return a downloadable file.",
+    "Attachment download failed.": "Attachment download failed.",
+    "Invalid attachment selection.": "Invalid attachment selection.",
+    "Attachment ZIP could not be created.": "Attachment ZIP could not be created.",
+    "Attachment ZIP exceeds 256 MiB.": "Attachment ZIP exceeds 256 MiB.",
+    "No displayed relationships.": "No displayed relationships.",
+    "Hidden relationships": "Hidden relationships",
+    "These relationships exist but were excluded from the tree by the imported research data.": "These relationships exist but were excluded from the tree by the imported research data.",
+    "Show in tree": "Show in tree",
+    "Show existing relationship?": "Show existing relationship?",
+    "This relationship is already stored, but is not displayed because of the imported research data. Only proceed if you have checked which parental or partner relationship is correct. The original evidence is retained; showing it does not verify it.": "This relationship is already stored, but is not displayed because of the imported research data. Only proceed if you have checked which parental or partner relationship is correct. The original evidence is retained; showing it does not verify it.",
+    "The hidden relationship has changed. Reload the tree.": "The hidden relationship has changed. Reload the tree.",
+    "The hidden relationship cannot be displayed safely.": "The hidden relationship cannot be displayed safely.",
+    "Invalid relationship display data.": "Invalid relationship display data.",
+    "Manually included in tree": "Manually included in tree",
+
+    "Family overview": "Family overview",
+    "Ancestors on the right – descendants on the left": "Ancestors on the right – descendants on the left",
+    "Ancestors on the left – descendants on the right": "Ancestors on the left – descendants on the right",
+    "Partner order in top/bottom tree": "Partner order in top/bottom tree",
+    "Partner order in side tree": "Partner order in side tree",
+    "Man on the left, woman on the right": "Man on the left, woman on the right",
+    "Woman on the left, man on the right": "Woman on the left, man on the right",
+    "Man above, woman below": "Man above, woman below",
+    "Woman above, man below": "Woman above, man below",
+    "Automatic partner order": "Automatic partner order",
+    "Via shared source": "Via shared source",
+    "Unavailable document": "Unavailable document",
+    "Side tree": "Side tree",
+    "Classic tree direction": "Classic tree direction",
+    "Side tree direction": "Side tree direction",
+    "Selected navigation": "Selected navigation",
+    "Tree direction": "Tree direction",
+    "Ancestors above – descendants below": "Ancestors above – descendants below",
+    "Ancestors below – descendants above": "Ancestors below – descendants above",
+
+  "Research claim changed. Reload the person.": "Research claim changed. Reload the person.",
+  "Original imported notes": "Original imported notes",
+  "The original text is preserved. Review individual claims in the person details.": "The original text is preserved. Review individual claims in the person details.",
+  "To review": "To review",
+  "Resolved claims": "Resolved claims",
+  "Reopen claim": "Reopen claim",
+  "Mark claim as resolved": "Mark claim as resolved",
+  "Restore relationship": "Restore relationship",
+  "Relationship restored.": "Relationship restored.",
+  "Restored research records": "Restored research records",
+  "Some original attachments or evidence may need manual review.": "Some original attachments or evidence may need manual review.",
+  "Original relationship identity cannot be verified.": "Original relationship identity cannot be verified.",
+  "This relationship has already changed since its deletion.": "This relationship has already changed since its deletion.",
+  "Original relationship people no longer exist or their identity cannot be verified.": "Original relationship people no longer exist or their identity cannot be verified.",
+  "This relationship already exists. No data was replaced.": "This relationship already exists. No data was replaced.",
+  "Marriage details": "Marriage details",
+  "Status and age at marriage": "Status and age at marriage",
+  "e.g. Single, 28 years old": "e.g. Single, 28 years old",
+  "Wedding date": "Wedding date",
+  "Add marriage detail": "Add marriage detail",
+  "Invalid marriage details.": "Invalid marriage details.",
+  "Remove marriage detail?": "Remove marriage detail?",
+  "The event and its links will be removed.": "The event and its links will be removed.",
+  "Wedding": "Wedding",
+  "Wedding municipality": "Wedding municipality",
+  "House number": "House number",
+  "Parish": "Parish",
+  "Religion": "Religion",
+  "Addresses": "Addresses",
+  "Address": "Address",
+  "Date or period": "Date or period",
+  "Add address": "Add address",
+  "Invalid residence data.": "Invalid residence data.",
+  "Remove address?": "Remove address?",
+  "The residence event and its links will be removed.": "The residence event and its links will be removed.",
+  "Some residence address details remain in the archived original.": "Some residence address details remain in the archived original.",
+  "Search by name or ID": "Search by name or ID",
+  "Converted untagged note lines to CONT: {count}.": "Converted untagged note lines to CONT: {count}.",
+  "Original replacement characters (U+FFFD) retained: {count}. Lost characters cannot be recovered.": "Original replacement characters (U+FFFD) retained: {count}. Lost characters cannot be recovered.",
+  "Recovered missing reciprocal CHIL links for adopted or foster children: {count}.": "Recovered missing reciprocal CHIL links for adopted or foster children: {count}.",
+  "Non-birth pedigree variants remain in research records; the ancestor tree uses only an unambiguous birth family.": "Non-birth pedigree variants remain in research records; the ancestor tree uses only an unambiguous birth family.",
+  "Parent links retained in research records without display in the tree: {count}.": "Parent links retained in research records without display in the tree: {count}.",
+  "Pedigree (PEDI)": "Pedigree (PEDI)",
+  "Biological parentage": "Biological parentage",
+  "Adoptive parentage": "Adoptive parentage",
+  "Foster parentage": "Foster parentage",
+
+  "Add relative": "Add relative",
+  "Add father": "Add father",
+  "Add mother": "Add mother",
+  "Add brother": "Add brother",
+  "Add sister": "Add sister",
+  "Add son": "Add son",
+  "Add daughter": "Add daughter",
+  "Add another partner": "Add another partner",
+  "Back": "Back",
+
   "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.": "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.",
   "Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.",
   "Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.": "Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.",
@@ -84,6 +234,10 @@ OC.L10N.register("hc_familytree", {
   "Advanced layout (optimized)": "Advanced layout (optimized)",
   "Advanced layout cancelled. Classic layout is displayed.": "Advanced layout cancelled. Classic layout is displayed.",
   "Advanced layout limited: some branches use classic layout.": "Advanced layout limited: some branches use classic layout.",
+  "Generation spacing": "Generation spacing",
+  "By last generation": "By last generation",
+  "Compact spacing": "Compact spacing",
+  "The oldest generation sets the spacing. Empty branches keep their space. Deep trees can be very wide. Trees beyond 16 generations use compact spacing.": "The oldest generation sets the spacing. Empty branches keep their space. Deep trees can be very wide. Trees beyond 16 generations use compact spacing.",
   "Advanced layout may take a long time on large family trees.": "Advanced layout may take a long time on large family trees.",
   "Advanced layout unavailable. Classic layout is displayed.": "Advanced layout unavailable. Classic layout is displayed.",
   "Aligning families": "Aligning families",
@@ -392,6 +546,7 @@ OC.L10N.register("hc_familytree", {
   "Family Tree": "Family Tree",
   "Family Tree could not be loaded.": "Family Tree could not be loaded.",
   "Family Tree stores private data in the Nextcloud database.": "Family Tree stores private data in the Nextcloud database.",
+  "Show person IDs on tree cards": "Show person IDs on tree cards",
   "Family navigation and person view": "Family navigation and person view",
   "Family relationships": "Family relationships",
   "Family testimony": "Family testimony",
@@ -996,6 +1151,7 @@ OC.L10N.register("hc_familytree", {
   "Search attempts": "Search attempts",
   "Search description is required.": "Search description is required.",
   "Search entries": "Search entries",
+  "Name or ID": "Name or ID",
   "Search for a person": "Search for a person",
   "Search for a user or group": "Search for a user or group",
   "Search for a user or group…": "Search for a user or group…",
@@ -1356,6 +1512,6 @@ OC.L10N.register("hc_familytree", {
   "Unlock selected cards": "Unlock selected cards",
   "Unlocked personal positions are cleared; locked positions remain.": "Unlocked personal positions are cleared; locked positions remain.",
   "While personal view changes are active, dragging changes only your own view. Clear unlocked personal positions to return to automatic layout.": "While personal view changes are active, dragging changes only your own view. Clear unlocked personal positions to return to automatic layout.",
-  "Select cards using the group selection tool or the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.": "Select cards using the group selection tool or the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.",
+  "Select cards with the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.": "Select cards with the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.",
   "Personal view changes are saved for your account and tree. Local optimization keeps generations and other cards in place. Printing uses the visible tree; exports and circular navigation keep all people.": "Personal view changes are saved for your account and tree. Local optimization keeps generations and other cards in place. Printing uses the visible tree; exports and circular navigation keep all people."
 }, "nplurals=2; plural=(n != 1);");

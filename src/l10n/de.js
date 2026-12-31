@@ -1,3 +1,8 @@
+/* 2026-12-30 / 1.7.21 – výběr myší, překladová data bez proměnných. */
+/* 2026-12-29 / 1.7.8 – překlad údajů sňatku; bez lokálních proměnných. */
+/* 2026-12-29 / 1.7.7 – překlady adres; bez lokálních proměnných. */
+/* 2026-12-29 / 1.7.5 – vyhledávání podle jména nebo ID; překladová data. */
+/* 2026-12-29 / 1.7.3 – rychlé přidání příbuzných, překladová data. */
 /* 2026-12-29 / 1.7.2 – ZIP s jedním GEDCOM, překladová data bez proměnných. */
 /* 2026-12-29 / 1.7.1 – upozornění na opravu UTF-8 (#9), překladová data bez proměnných. */
 /* 2026-12-28 / 1.7.0 – import 5.x. Překlady bez proměnných. */
@@ -24,6 +29,38 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+  "Marriage details": "Angaben zur Eheschließung",
+  "Status and age at marriage": "Stand und Alter bei Eheschließung",
+  "e.g. Single, 28 years old": "z. B. Ledig, 28 Jahre",
+  "Wedding date": "Hochzeitsdatum",
+  "Add marriage detail": "Angaben zur Eheschließung hinzufügen",
+  "Invalid marriage details.": "Ungültige Angaben zur Eheschließung.",
+  "Remove marriage detail?": "Angaben zur Eheschließung entfernen?",
+  "The event and its links will be removed.": "Das Ereignis und seine Verknüpfungen werden entfernt.",
+  "Wedding": "Eheschließung",
+  "Wedding municipality": "Trauungsort",
+  "House number": "Hausnummer",
+  "Parish": "Pfarrei",
+  "Religion": "Religion",
+  "Addresses": "Adressen",
+  "Address": "Adresse",
+  "Date or period": "Datum oder Zeitraum",
+  "Add address": "Adresse hinzufügen",
+  "Invalid residence data.": "Ungültige Wohnortdaten.",
+  "Remove address?": "Adresse entfernen?",
+  "The residence event and its links will be removed.": "Das Wohnortereignis und seine Verknüpfungen werden entfernt.",
+  "Some residence address details remain in the archived original.": "Einige Adressdetails verbleiben im archivierten Original.",
+  "Search by name or ID": "Nach Name oder ID suchen",
+  "Add relative": "Verwandte hinzufügen",
+  "Add father": "Vater hinzufügen",
+  "Add mother": "Mutter hinzufügen",
+  "Add brother": "Bruder hinzufügen",
+  "Add sister": "Schwester hinzufügen",
+  "Add son": "Sohn hinzufügen",
+  "Add daughter": "Tochter hinzufügen",
+  "Add another partner": "Weiteren Partner hinzufügen",
+  "Back": "Zurück",
+
   "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.": "ZIP-Archive mit genau einer .ged- oder .gedcom-Datei werden unterstützt, auch in einem Ordner. GEDZIP (.gdz) benötigt weiterhin gedcom.ged im Stammverzeichnis.",
   "Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Wählen Sie GEDCOM 5.x oder 7 (.ged, .gedcom), GEDZIP (.gdz) oder eine .zip-Datei mit genau einer GEDCOM-Datei. Die Vorschau zeigt Personen, Beziehungen und Medien. Bestehende Stammbäume werden nicht automatisch überschrieben.",
   "Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.": "Wählen Sie eine .ged-, .gedcom-, .gdz- oder .zip-Datei mit genau einer GEDCOM-Datei.",
@@ -1356,6 +1393,6 @@ OC.L10N.register("hc_familytree", {
   "Unlock selected cards": "Ausgewählte Karten entsperren",
   "Unlocked personal positions are cleared; locked positions remain.": "Nicht gesperrte persönliche Positionen werden gelöscht; gesperrte bleiben erhalten.",
   "While personal view changes are active, dragging changes only your own view. Clear unlocked personal positions to return to automatic layout.": "Bei aktiven Änderungen an der persönlichen Ansicht wirkt sich Ziehen nur auf die eigene Ansicht aus. Nicht gesperrte persönliche Positionen löschen, um zum automatischen Layout zurückzukehren.",
-  "Select cards using the group selection tool or the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.": "Karten mit der Gruppenauswahl oder der rechten Maustaste auswählen. Im Menü Ausgewählte Karten und Zweige können sie gesperrt, optimiert oder ausgeblendet werden. Ausgeblendete Personen lassen sich dort wieder anzeigen.",
+  "Select cards with the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.": "Karten mit der rechten Maustaste auswählen. Im Menü Ausgewählte Karten und Zweige können sie gesperrt, optimiert oder ausgeblendet werden. Ausgeblendete Personen lassen sich dort wieder anzeigen.",
   "Personal view changes are saved for your account and tree. Local optimization keeps generations and other cards in place. Printing uses the visible tree; exports and circular navigation keep all people.": "Änderungen werden für Ihr Konto und Ihren Stammbaum gespeichert. Die lokale Optimierung lässt Generationen und andere Karten an ihrem Platz. Der Druck verwendet den sichtbaren Baum; Exporte und Kreisnavigation behalten alle Personen."
 }, "nplurals=2; plural=(n != 1);");

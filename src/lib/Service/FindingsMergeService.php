@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-29 / 1.7.8 – zachování poznámek bydliště a samostatných údajů o stavu při sňatku; a pole, s text, b bool. */
 /**
  * @file Bezpečný, inkrementální import badatelských nálezů do existujícího stromu.
  * Typové prefixy: s = řetězec, n = číslo, b = bool, a = pole, o = objekt, fn = callback.
@@ -342,7 +343,8 @@ final class FindingsMergeService {
                 $bFound = false; $bDifferent = false;
                 foreach ($aEvents as $aOld) {
                     if (!$nNative || (int)$aOld['person_id'] !== $nNative || (string)$aOld['type'] !== $sKind) continue;
-                    if ($this->date((string)$aOld['event_date']) === $sDate && mb_strtolower(trim((string)$aOld['place'])) === mb_strtolower(trim((string)$aEvent['place']))) $bFound = true;
+                    $bSameDescription = $sKind !== 'marriage_details' || trim((string)($aOld['description']??'')) === trim((string)($aEvent['description']??'')."\n".(string)($aEvent['notes']??''));
+                    if ($this->date((string)$aOld['event_date']) === $sDate && mb_strtolower(trim((string)$aOld['place'])) === mb_strtolower(trim((string)$aEvent['place'])) && $bSameDescription) $bFound = true;
                     else $bDifferent = true;
                 }
                 if ($bDifferent && !$bFound && in_array($sKind, ['birth','death'], true)) {
@@ -575,7 +577,7 @@ final class FindingsMergeService {
                 if ($aE['action'] === 'create') {
                     $nEvent=$this->insert('hc_familytree_events',['tree_id'=>$nTreeId,'person_id'=>$aNative[$aE['person']],
                         'type'=>$aE['type'],'title'=>$aE['type'],'event_date'=>$aE['date'],'place'=>$aE['place'],
-                        'description'=>(string)($aData['description']??'')],$nTreeId,$sActor);
+                        'description'=>in_array($aE['type'],['marriage_details','residence','resi'],true)?trim((string)($aData['description']??'')."\n".(string)($aData['notes']??'')):(string)($aData['description']??'')],$nTreeId,$sActor);
                     $aResult['created_events']++;
                 }
                 $this->record($nTreeId,$sOrigin,'events',(string)$aE['source_id'].':'.$aE['person'],$aData,$nEvent,$sActor);

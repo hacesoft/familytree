@@ -9,7 +9,7 @@ Tento režim slouží k **doplnění stávajícího rodokmenu** o nově dohledan
 3. V hlavní nabídce aplikace nebo nabídce stromu zvolte **Import → Importovat nálezy do existujícího rodokmenu (ZIP)**.
 4. Vyberte celý výzkumný ZIP, například `familytree-findings-example.zip` – **nikoli** jednotlivý JSON deníku.
 5. Klikněte na **Zkontrolovat nálezy**. Zkontrolujte počet existujících a nových osob, vztahy, události, obrázky, nové a existující položky deníku a upozornění.
-6. Nejasnou osobu lze přiřadit ručně ke stabilnímu ID ze stávajícího stromu. Po změně mapování vždy zopakujte náhled. Nepotvrzujte import, dokud jsou konflikty.
+6. Nejasnou osobu lze přiřadit ručně: napište jméno, rodné příjmení, datum narození, databázové ID (např. #35) nebo stabilní ID a klikněte na správnou osobu v nabídce. Jmenovce rozlište podle data a identifikátorů. Tlačítko Použít automatické přiřazení zruší ruční volbu. Po změně mapování vždy zopakujte náhled. Nepotvrzujte import, dokud jsou konflikty.
 7. Potvrďte kontrolu a zálohu, potom klikněte na **Importovat schválené nálezy**.
 8. Po importu projděte rodokmen, dokumenty, výzkumný deník, návrhy a historii. Především zkontrolujte rodiče a důkazy.
 

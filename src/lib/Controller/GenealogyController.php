@@ -1,4 +1,9 @@
 <?php
+/* 2026-12-31 / 1.7.29 – předání přiřazení osob; n číslo. */
+/* 2026-12-31 / 1.7.28 – správa příloh; a pole, n číslo. */
+/* 2026-12-30 / 1.7.25 – stažení souborů a ZIP vlastníkem. n číslo. */
+/* 2026-12-30 / 1.7.10 – obnova a stav tvrzení; a pole, b bool, n číslo, o objekt, s text. */
+/* 2026-12-29 / 1.7.3 – transakční přidání osoby a vazby; n číslo, o objekt. */
 /* 2026-12-18 / 1.6.19 – uložení osobního klasického pohledu; n číslo, o objekt. */
 declare(strict_types=1);
 /* 2026-12-12 / 1.6.8 – rozšíření stávajícího API ověření; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
@@ -117,6 +122,14 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
      * @return DataResponse Výsledek převodu.
      */
     #[NoAdminRequired] public function transferTree(int $id): DataResponse { return $this->oService->transferTree($id); }
+    /**
+     * @brief Stáhne vybrané přílohy rodokmenu po kontrole vlastnictví v objektové službě.
+     * @param int $treeId ID rodokmenu z cesty.
+     * @return Response Soubor, ZIP nebo chyba.
+     */
+    #[NoAdminRequired] public function downloadPersonFiles(int $treeId): Response {
+        return $this->oService->downloadPersonFiles($treeId);
+    }
     /** @brief Vrátí přístupnému uživateli přílohu záznamu rodokmenu.
      * @param int $id ID dokumentu.
      * @return Response Ověřená příloha.
@@ -187,6 +200,8 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
  * @return DataResponse HTTP odpověď s výslednými daty nebo chybovou zprávou ve formátu JSON.
  */
     #[NoAdminRequired] public function reviewProposal(int $id): DataResponse { return $this->oService->reviewProposal($id); }
+    /** @brief Uloží stav vyřízení archivovaného tvrzení. @param int $id ID tvrzení. @return DataResponse Výsledek. */
+    #[NoAdminRequired] public function reviewResearchClaim(int $id): DataResponse { return $this->oService->reviewResearchClaim($id); }
     /**
  * @brief Vytvoří kompenzační změnu při vrácení historické úpravy.
  * @param int $id Identifikátor cílového záznamu.
@@ -210,6 +225,8 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
      * @param int $treeId Identifikátor rodokmenu, k němuž má uživatel právo zápisu.
      * @return DataResponse Vytvořená osoba a navázané rodičovské vztahy.
      */
+    /** @brief Vytvoří příbuzného a vazbu v jediné transakci. @param int $treeId ID rodokmenu. @return DataResponse Výsledek. */
+    #[NoAdminRequired] public function createRelative(int $treeId): DataResponse { return $this->oService->createRelative($treeId); }
     #[NoAdminRequired] public function createSibling(int $treeId): DataResponse { return $this->oService->createSibling($treeId); }
     /**
  * @brief Nastaví rodiče osoby s ověřením oprávnění.
@@ -356,6 +373,10 @@ public function __construct(IRequest $oRequest, private GenealogyService $oServi
  * @brief Předběžně ověří nativní ZIP zálohu.
  * @return Response HTTP odpověď předaná klientovi.
  */
+    /** @brief Uloží pracovní metadata souboru, oprávnění kontroluje služba. */
+    /** @brief Předá kontrolované přiřazení osob služby deníku. */
+    #[NoAdminRequired] public function setJournalPersons(int $treeId): DataResponse { return $this->oService->setJournalPersons($treeId); }
+    #[NoAdminRequired] public function curateFile(int $treeId): DataResponse { return $this->oService->curateFile($treeId); }
     #[NoAdminRequired] public function previewNative(): Response { return $this->oService->previewNative(); }
     /**
  * @brief Obnoví zálohu jako nové kopie rodokmenů.

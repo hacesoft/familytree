@@ -48,7 +48,7 @@ Each family branch is considered independently when redrawn. Cards and manual of
 
 ### Personal view: locks, local optimization and hidden branches
 
-In the classic tree, select one or several cards with the right mouse button or the **Select group** tool (also available for touch input). Open **Selected cards and branches** in the selection bar or the **Arrange tree** menu.
+In the classic tree, select one or several cards with the right mouse button (on touch devices use **Selected cards and branches**). Open **Selected cards and branches** in the selection bar or the **Arrange tree** menu.
 
 - **Lock selected card positions** displays a lock and preserves absolute canvas coordinates across either layout algorithm, manual offset changes and page reloads. Locked cards cannot be dragged. Unlocking retains the personal position until it is cleared.
 - **Optimize selected cards only** runs a bounded local algorithm that reduces horizontal distances to relatives. Generations, locked cards and unselected cards stay in place during the operation. A move is accepted only if it improves the score without hitting another card; global connector improvements are not guaranteed. Limits: 200 selected unlocked people, 10,000 visible people and 100,000 relationships.

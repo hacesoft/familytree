@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-29 / 1.7.8 – údaje sňatku oddělené od stavu ověření; a pole, s text, n číslo. */
 /* 2026-12-12 / 1.6.7 – osobní svědectví; a pole, s text, n číslo, b bool. */
 /* 2026-12-12 / 1.6.6 – důkaz z dokumentů rodokmenu; a pole, s text, n číslo, b bool, o objekt. */
 /**
@@ -58,6 +59,23 @@ final class ParentLinkVerification {
             'witness_person_id'=>$aWitness===null?null:(int)$aWitness['id'],
             'witness_stable_id'=>$aWitness===null?'':(string)$aWitness['stable_id'],
             'witness_name'=>$aWitness===null?'':trim((string)($aWitness['given_name']??'').' '.(string)($aWitness['surname']??'')),'reviewed_by'=>$sActor,'reviewed_at'=>$nNow];
+    }
+
+    /**
+     * @brief Načte historické údaje o sňatku bez ovlivnění ověření; chybějící pole staršího klienta zachová.
+     * @param array $aBody Vstup ověřovacího formuláře.
+     * @param array $aPrevious Dříve uložené údaje o sňatku.
+     * @return array Ověřené údaje, nezávislé na stavu a prameni.
+     */
+    public static function marriageFields(array $aBody,array $aPrevious=[]):array {
+        $aFields=['wedding_date'=>32,'wedding_place'=>255,'wedding_house'=>255,'wedding_parish'=>255,'wedding_religion'=>255];
+        $aResult=[];
+        foreach($aFields as $sKey=>$nLimit){
+            if(array_key_exists($sKey,$aBody)&&!is_string($aBody[$sKey]))
+                throw new \InvalidArgumentException('Invalid verification data.');
+            $aResult[$sKey]=self::text(array_key_exists($sKey,$aBody)?$aBody:$aPrevious,$sKey,$nLimit);
+        }
+        return $aResult;
     }
 
     /** @brief Přemapuje aktivní přílohu při obnově; odstraněný soubor zůstane pouze v textové historii.

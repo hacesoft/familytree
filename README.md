@@ -6,7 +6,8 @@
 
 ## Features
 
-- **Family trees and people:** interactive classic and circular ancestor views, parent-child, sibling and partner relationships, life events and person details.
+- Classic tree cards distinguish recorded gender with a colored accent. The + button opens a quick relationship menu for parents, siblings, children and additional partners. New people and links are saved atomically; existing people can be selected. Existing parents and evidence are preserved.
+- **Family trees and people:** interactive classic, side and circular ancestor views, parent-child, sibling and partner relationships, life events and person details.
 - **Photos and documents:** personal photo galleries, portrait cropping and rotation, source documents and archival materials.
 - **Genealogy research:** a research journal, evidence, citations, tasks, searches and tree statistics.
 - **Import and backup:** GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 / GEDZIP import, incorporation of research findings into existing trees, and native backup and restore. GEDCOM 5.x imports automatically repair valid UTF-8 characters split across adjacent CONC lines by MyHeritage exports, before final encoding validation. The preview reports the number of repaired characters. The original file is archived unchanged; other invalid UTF-8 is still rejected. Import ordinary ZIP archives containing exactly one .ged or .gedcom file (also in a subfolder); multiple GEDCOM files are rejected instead of guessed. The original ZIP is archived unchanged. GEDZIP (.gdz) still requires root-level gedcom.ged and GEDCOM 7. Manual character encoding selection works for ordinary ZIP archives.

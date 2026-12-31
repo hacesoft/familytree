@@ -1,5 +1,8 @@
 # Úplná záloha FamilyTree, GEDCOM a export/import výzkumného deníku
 
+- #9 — GEDCOM 5.5.x: oprava neoznačených pokračování poznámek před validací UTF-8, ponechání původních U+FFFD s upozorněním, doplnění jednostranných FAMC s PEDI adopted/foster. Původní soubor zůstává archivován beze změny. Biologické rodiče vybíráme jen z jednoznačné rodiny; nezobrazené varianty zůstávají v badatelských záznamech s typem PEDI. Ostatní nekonzistentní odkazy i neplatné kódování zůstávají odmítány.
+
+
 ## GEDCOM 5.x
 
 Import souborů GEDCOM 5.5 a 5.5.1 s volbou kódování a náhledem jmen. Pro verze 5.0 až 5.4 a 5.5.5 je k dispozici částečná podpora. Náhled ukazuje zdrojový program, možné duplicity a příklady identifikátorů u značek ke kontrole. Export zůstává beze změny.

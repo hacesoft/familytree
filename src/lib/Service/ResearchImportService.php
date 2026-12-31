@@ -1,7 +1,11 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-30 / 1.7.12 – ruční zobrazení archivní vazby s kontrolou rodičů a cyklů; a pole, b bool, n číslo, o objekt, s text. */
+/* 2026-12-29 / 1.7.8 – osobní údaje při sňatku; s text. */
+/* 2026-12-29 / 1.7.7 – popis bydliště v událostech; s text. */
 /**
  * 2026-12-28 / 1.6.22 – import GEDCOM 5.5.1 a upozornění v náhledu.
+ * 2026-12-29 / 1.7.4 – výběr jednoznačné rodičovské rodiny podle PEDI; a pole, o objekt, s text, n číslo, b bool.
  * 2026-12-29 / 1.7.2 – bezpečný import jednoznačného GEDCOM v běžném ZIP, archivace originálu.
  * 2026-12-29 / 1.7.1 – počet oprav UTF-8 v náhledu importu (#9).
  * 2026-12-28 / 1.7.0 – náhled a potvrzení stejného převodu, možné duplicity.
@@ -458,6 +462,8 @@ fn(array $aR): bool => str_contains(strtolower((string)$aR['verification_status'
             $oAlternatives['name:' . $aR['subject_id']] = ($oAlternatives['name:' . $aR['subject_id']] ?? 0) + 1;
         }
         foreach ($aData['events'] as $aR) {
+            // Více bydlišť v průběhu života není samo o sobě alternativní tvrzení.
+            if (in_array($aR['event_type'], ['residence','resi','marriage_details'], true)) continue;
             $sKey = 'event:' . $aR['person_id'] . ':' . $aR['event_type'];
             $oAlternatives[$sKey] = ($oAlternatives[$sKey] ?? 0) + 1;
         }
@@ -531,13 +537,13 @@ fn(array $aR): bool => str_contains(strtolower((string)$aR['verification_status'
         $oResult = $this->validate($oPackage['data'], $oPackage['media'], $this->existing($nTreeId, $sOrigin), $sMode, $nTreeId);
         return $this->inspectPeople($oPackage['data']['persons']) + [
             'origin' => $sOrigin, 'review' => $oPackage['review'], 'examples' => $oPackage['examples'],
-            'encoding' => $oPackage['encoding'], 'encodingRepairs' => $oPackage['encodingRepairs'],
+            'encoding' => $oPackage['encoding'], 'encodingRepairs' => $oPackage['encodingRepairs'], 'rawNoteRepairs' => $oPackage['rawNoteRepairs'], 'replacementChars' => $oPackage['replacementChars'],
             'program' => $oPackage['program'],
             'inputVersion' => $oPackage['inputVersion'],
             'localFiles' => $oPackage['localFiles'],
             'format' => 'GEDCOM ' . $oPackage['version'] . ($oPackage['container'] !== '' ? ' / ' . $oPackage['container'] : ''),
             'sha256' => $oPackage['previewHash'], 'mode' => $sMode,
-            'warnings' => $oPackage['warnings']] + $oResult;
+            'warnings' => array_merge($oPackage['warnings'], $this->parentProjectionWarnings($oPackage['data']['relationships']))] + $oResult;
     }
 
     /**
@@ -627,28 +633,47 @@ fn(array $aR): bool => str_contains(strtolower((string)$aR['verification_status'
             && ($aR['verification_status'] ?? '') !== 'disproven'
             && empty($aR['absent_in_current_file'])) $oByChild[$aR['person2_id']][] = $aR;
         $oSelected = [];
-        foreach ($oByChild as $oOptions) {
-            usort($oOptions, static /**
- * @brief Zpracuje anonymní callback při importu, kontrole nebo převodu dat FamilyTree; vstupní data nepřepisuje bez volající operace.
- * @param array $aA Vstupní hodnota $aA použitá v callbacku.
- * @param array $aB Vstupní hodnota $aB použitá v callbacku.
- * @return int Výsledek callbacku pro volající operaci.
- */
-function (array $aA, array $aB): int {
-                $oScore = static /**
- * @brief Zpracuje anonymní callback při importu, kontrole nebo převodu dat FamilyTree; vstupní data nepřepisuje bez volající operace.
- * @param array $aR Vstupní hodnota $aR použitá v callbacku.
- * @return int Výsledek callbacku pro volající operaci.
- */
-fn(array $aR): int => (str_starts_with((string)($aR['verification_status'] ?? ''), 'confirmed_primary') ? 1000 : 0)
-                    + (($aR['verification_status'] ?? '') === 'proven' ? 1000 : 0)
-                    + (($aR['verification_status'] ?? '') === 'challenged' ? -500 : 0)
-                    + (str_contains((string)($aR['verification_status'] ?? ''), 'conflict') ? -1000 : 0);
-                return ($oScore($aB) <=> $oScore($aA)) ?: strcmp($aA['relationship_id'], $aB['relationship_id']);
-            });
-            foreach (array_slice($oOptions, 0, 2) as $aR) $oSelected[$aR['relationship_id']] = true;
+        foreach ($oByChild as $aOptions) {
+            $bTyped = false;
+            foreach ($aOptions as $aR) {
+                if (trim((string)($aR['pedigree'] ?? '')) !== '') $bTyped = true;
+            }
+            $aGroups = [];
+            foreach ($aOptions as $aR) {
+                $sPedigree = strtolower(trim((string)($aR['pedigree'] ?? '')));
+                // Nemíchat explicitní biologické, adoptivní, pěstounské ani neznámé rodiny.
+                if ($bTyped && $sPedigree !== 'birth') continue;
+                $sFamily = (string)($aR['family_id'] ?? '');
+                $aGroups[$sFamily][] = $aR;
+            }
+            // Nezvolit náhodně mezi dvěma rodinami. Starší data bez family_id
+            // lze zobrazit jen pokud z nich vychází nejvýše dvojice různých rodičů.
+            if (count($aGroups) !== 1) continue;
+            $aGroup = reset($aGroups);
+            $aUnique = [];
+            foreach ($aGroup as $aR) {
+                $sParent = (string)$aR['person1_id'];
+                $aUnique[$sParent] ??= $aR;
+            }
+            if (count($aUnique) > 2) continue;
+            foreach ($aUnique as $aR) $oSelected[$aR['relationship_id']] = true;
         }
         return $oSelected;
+    }
+
+    /**
+     * @brief Upozorní na rodičovské vazby nezařazené do běžného stromu.
+     * @param array $aRelations Badatelské vztahy z importu.
+     * @return array Seznam upozornění.
+     */
+    private function parentProjectionWarnings(array $aRelations): array {
+        $aSelected = $this->selectedParentIds($aRelations);
+        $nHidden = 0;
+        foreach ($aRelations as $aR) {
+            if ($aR['relationship_type'] === 'parent_child' && !isset($aSelected[$aR['relationship_id']])) $nHidden++;
+        }
+        return $nHidden ? [strtr('Parent links retained in research records without display in the tree: {count}.',
+            ['{count}' => (string)$nHidden])] : [];
     }
 
     /**
@@ -658,6 +683,14 @@ fn(array $aR): int => (str_starts_with((string)($aR['verification_status'] ?? ''
  * @return array Strukturované výsledky operace; u volitelného návratu může být null.
  */
     public function visibleRelations(array $aNativeRows, array $aResearchRows): array {
+        $aManual = [];
+        foreach ($aResearchRows as $aRow) {
+            if (($aRow['entity_type'] ?? '') === 'relationship_display'
+                && ($aRow['origin_key'] ?? '') === 'local_relationship_display'
+                && ($aRow['data']['show'] ?? false) === true && !empty($aRow['native_id'])) {
+                $aManual[(int)$aRow['native_id']] = (string)($aRow['external_id'] ?? '');
+            }
+        }
         $oByOrigin = [];
         foreach ($aResearchRows as $aRow) if ($aRow['entity_type'] === 'relationships') {
             $oByOrigin[$aRow['origin_key']][] = $aRow;
@@ -700,7 +733,54 @@ fn(array $aRow): bool => !isset($oSuppressed[(int)$aRow['id']]) || isset($oDispl
 fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 'other';
         }
         unset($aRow);
+        // Ruční výběr je oddělen od původních tvrzení; nikdy automaticky nevytlačí jiné rodiče.
+        $aVisibleIds = array_fill_keys(array_map('intval', array_column($bVisible, 'id')), true);
+        $aCandidates = [];
+        foreach ($aNativeRows as $aRow) {
+            $nId = (int)$aRow['id'];
+            if (!isset($aVisibleIds[$nId]) && isset($aManual[$nId])
+                && $aManual[$nId] !== '' && $aManual[$nId] === ($aRow['stable_id'] ?? null)) {
+                $aCandidates[$nId] = $aRow;
+            }
+        }
+        ksort($aCandidates, SORT_NUMERIC);
+        foreach ($aCandidates as $aRow) {
+            if (self::displayConflict($aRow, $bVisible) !== null) continue;
+            $aRow['manual_display'] = true;
+            $bVisible[] = $aRow;
+        }
         return $bVisible;
+    }
+
+    /**
+     * @brief Prověří, zda se vztah vejde do právě zobrazeného grafu bez nahrazení rodičů a bez cyklu.
+     * @param array $aCandidate Nová nebo dosud skrytá vazba.
+     * @param array $aVisible Aktuálně zobrazené vazby.
+     * @return ?string Lokalizační klíč konfliktu, jinak null.
+     */
+    public static function displayConflict(array $aCandidate, array $aVisible): ?string {
+        if (($aCandidate['type'] ?? '') !== 'parent') return null;
+        $nFirst = (int)$aCandidate['person1_id'];
+        $nSecond = (int)$aCandidate['person2_id'];
+        $aParents = []; $aChildren = [];
+        foreach ($aVisible as $aRow) {
+            if (($aRow['type'] ?? '') !== 'parent') continue;
+            $nParent = (int)$aRow['person1_id']; $nChild = (int)$aRow['person2_id'];
+            if ($nChild === $nSecond) $aParents[$nParent] = true;
+            $aChildren[$nParent][] = $nChild;
+        }
+        if (!isset($aParents[$nFirst]) && count($aParents) >= 2)
+            return 'The person already has two other parents. No existing parent was replaced.';
+        $aQueue = [$nSecond]; $aVisited = [$nSecond => true];
+        for ($nIndex = 0; $nIndex < count($aQueue); $nIndex++) {
+            foreach ($aChildren[$aQueue[$nIndex]] ?? [] as $nChild) {
+                if (!isset($aVisited[$nChild])) {
+                    $aVisited[$nChild] = true;
+                    $aQueue[] = $nChild;
+                }
+            }
+        }
+        return isset($aVisited[$nFirst]) ? 'A parent cannot be this person’s descendant.' : null;
     }
 
     /**
@@ -715,7 +795,7 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
         $sTitle = match ($sType) {
             'birth', 'birt' => 'Birth', 'marriage', 'marr' => 'Svatba',
             'baptism', 'bapm', 'chr' => 'Baptism', 'death', 'deat' => 'Death',
-            'occupation', 'occu' => 'Occupation', default => 'Event',
+            'occupation', 'occu' => 'Occupation', 'residence', 'resi' => 'Residence', 'marriage_details' => 'Marriage details', default => 'Event',
         };
         $oDescription = trim((string)($aE['description'] ?? '') . "\n" . (string)($aE['notes'] ?? ''));
         return $this->insert('hc_familytree_events', ['tree_id' => $nTreeId, 'person_id' => $nPersonId,
@@ -734,7 +814,7 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
         $sTitle = match ($sType) {
             'birth', 'birt' => 'Birth', 'marriage', 'marr' => 'Svatba',
             'baptism', 'bapm', 'chr' => 'Baptism', 'death', 'deat' => 'Death',
-            'occupation', 'occu' => 'Occupation', default => 'Event',
+            'occupation', 'occu' => 'Occupation', 'residence', 'resi' => 'Residence', 'marriage_details' => 'Marriage details', default => 'Event',
         };
         return ['type' => substr($sType, 0, 64), 'title' => $sTitle,
             'event_date' => (string)($aE['date_value'] ?? ''), 'place' => (string)($aE['place'] ?? ''),
@@ -781,7 +861,7 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
         $oPreview = $this->validate($aData, $oPackage['media'], $aExisting, $sMode, $nTreeId);
         try { $this->saveBackup($sOwnerUid, $nTreeId, $sOrigin, $oPackage['source'], $oPackage['filename']); }
         catch (\Throwable) { throw new \InvalidArgumentException('Original GEDCOM/GEDZIP cannot be archived in Files. Import was not started.'); }
-        $aWarnings = $oPackage['warnings']; $oMediaStored = 0; $oMediaPaths = []; $aNewFiles = [];
+        $aWarnings = array_merge($oPackage['warnings'], $this->parentProjectionWarnings($aData['relationships'])); $oMediaStored = 0; $oMediaPaths = []; $aNewFiles = [];
         try {
             foreach ($aData['media'] as $aM) {
                 $sContent = $oPackage['media'][$aM['file_name']] ?? null;

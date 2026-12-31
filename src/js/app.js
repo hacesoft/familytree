@@ -1,3 +1,30 @@
+/* 2026-12-31 / 1.7.29 – skupiny deníku podle všech osob, ruční přiřazení; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-31 / 1.7.28 – katalog příloh, výzkumný export a smuteční páska; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.27 – ID všech příbuzných a samostatné kmotrovství. a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.26 – odolné stažení příloh při změně HTTP hlaviček. a pole, b bool, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.25 – stahování příloh vlastníkem. a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.24 – volitelné ID osoby na kartě. s text, o objekt, h DOM, fn funkce, b bool. */
+/* 2026-12-30 / 1.7.23 – vyhledávání jménem a ID. a pole, n číslo, s text, o objekt, h DOM, fn funkce, b bool. */
+/* 2026-12-30 / 1.7.22 – rozteč podle poslední generace. a pole, n číslo, s text, o objekt, fn funkce, b bool. */
+/* 2026-12-30 / 1.7.21 – prostor větví, okraje a posun. a pole, b bool, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.20 – vlastní třída řádku vztahu. a pole, o objekt, fn funkce. */
+/* 2026-12-30 / 1.7.19 – středové rozmístění generací. a pole, b bool, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.18 – boční větve, posun a dohledání dokladů; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.17 – závěrečné řazení rodinných větví; a pole, b bool, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.16 – samostatný boční režim a osobní předvolby; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.15 – čtyři směry klasického stromu, řazení párů a geometrie os; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.14 – jméno a ID v záhlaví osobních formulářů; o objekt, s text, n číslo, fn funkce. */
+/* 2026-12-30 / 1.7.13 – přehled uložených příbuzných a dostupný směr stromu; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.12 – rozlišení skrytých vazeb, vědomé obnovení zobrazení; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.11 – směr klasického stromu, trvalá historie posunů a hledání; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.10 – obnova vazeb a vyřízení badatelských tvrzení; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-30 / 1.7.9 – značky jednotlivých vazeb v grafu, tisku a přehledu osoby; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-29 / 1.7.8 – poznámky adres, stav při sňatku a údaje o svatbě v ověření; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-29 / 1.7.7 – více bydlišť v kartě osoby; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-29 / 1.7.6 – celé jméno na kartě a samostatná řádka nástrojů; s text, n číslo, a pole, o objekt, h DOM, b bool, fn funkce. */
+/* 2026-12-29 / 1.7.5 – vyhledávání osob v importu nálezů; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2026-12-29 / 1.7.4 – varování GEDCOM a typ příbuznosti PEDI; s text, n číslo, a pole, o objekt. */
+/* 2026-12-29 / 1.7.3 – rozlišení pohlaví a rychlé vztahy; n číslo, a pole, s text, h DOM, o objekt, b boolean, fn funkce. */
 /* 2026-12-29 / 1.7.2 – běžný ZIP, volba kódování a ochrana před null v překladech. n číslo, a pole, s text, h DOM, o objekt, b boolean, fn funkce. */
 /* 2026-12-29 / 1.7.1 – viditelné upozornění na opravu UTF-8 (#9). n číslo, a pole, s text, h DOM, o objekt, fn funkce. */
 /* 2026-12-28 / 1.7.0 – import 5.x. n číslo, a pole, s text, h DOM, o objekt, fn funkce. */
@@ -1026,6 +1053,46 @@
         "⬇ Export": "⬇ Export"
     } /* LEGACY_KEYS_END */;
     const oCzechCatalog = /* CS_CATALOG_START */ {
+        "Deceased person": "Zemřelá osoba",
+        "Show mourning ribbon on deceased persons": "Zobrazovat smuteční pásku u zemřelých osob",
+        "Research copy (ZIP)": "Výzkumná kopie bez soukromých údajů (ZIP)",
+        "Private persons are masked. Only individually approved files of persons with a recorded death date are included. No diary, notes, history or unreviewed files.": "Žijící osoby a osoby bez doloženého data úmrtí jsou skryté pod náhradním jménem. Pouze jednotlivě schválené přílohy zemřelých. Bez deníku, poznámek, historie a neschválených souborů.",
+        "This backup contains private records and files, including living persons. Keep it private.": "Tato záloha obsahuje soukromé záznamy i soubory žijících osob. Uchovávejte ji soukromě.",
+        "Documents, registers and photographs": "Dokumenty, matriky a fotografie",
+        "Imported scans": "Importované skeny",
+        "Research export": "Výzkumný export",
+        "Reviewed for export": "Schváleno pro export",
+        "Private or unreviewed": "Soukromé nebo nezkontrolované",
+        "All person IDs and attachments": "Soupis všech ID osob a příloh",
+        "Select the exact persons this file documents. Original archival references remain preserved.": "Vyberte přesně osoby, kterých se soubor týká. Původní archivní odkazy zůstanou zachovány.",
+        "Reviewed: allow this file in research export": "Zkontrolováno: povolit soubor ve výzkumném exportu",
+        "Only approve if the file, filename and title contain no private information about living persons. All selected persons must have a recorded death date.": "Schvalujte pouze soubory, jejichž obsah, název souboru i pracovní název neobsahují soukromé údaje žijících osob. Všechny vybrané osoby musí mít uvedené datum úmrtí.",
+        "Original name": "Původní název",
+        "Journal assignment": "Přiřazení v deníku",
+        "Research export requires assigned persons with a recorded death date.": "Výzkumný export vyžaduje přiřazení k osobám s uvedeným datem úmrtí.",
+        "Attachment approval has changed. Review it again.": "Schválená příloha se změnila. Zkontrolujte ji znovu.",
+        "Invalid export privacy mode.": "Neplatný režim soukromí exportu.",
+
+        "Converted untagged note lines to CONT: {count}.": "Neoznačené řádky poznámek převedené na CONT: {count}.",
+        "Original replacement characters (U+FFFD) retained: {count}. Lost characters cannot be recovered.": "Zachované původní náhradní znaky (U+FFFD): {count}. Ztracené znaky nelze obnovit.",
+        "Recovered missing reciprocal CHIL links for adopted or foster children: {count}.": "Obnovené chybějící zpětné odkazy CHIL u adoptovaných nebo pěstounských dětí: {count}.",
+        "Non-birth pedigree variants remain in research records; the ancestor tree uses only an unambiguous birth family.": "Nebiologické varianty příbuznosti zůstávají v badatelských záznamech. Strom předků používá jen jednoznačnou biologickou rodinu.",
+        "Parent links retained in research records without display in the tree: {count}.": "Rodičovské vazby uložené v badatelských záznamech mimo zobrazení stromu: {count}.",
+        "Pedigree (PEDI)": "Typ příbuznosti (PEDI)",
+        "Biological parentage": "Biologické rodičovství",
+        "Adoptive parentage": "Adoptivní rodičovství",
+        "Foster parentage": "Pěstounská péče",
+
+        "Add relative": "Přidat příbuzného",
+        "Add father": "Přidat otce",
+        "Add mother": "Přidat matku",
+        "Add brother": "Přidat bratra",
+        "Add sister": "Přidat sestru",
+        "Add son": "Přidat syna",
+        "Add daughter": "Přidat dceru",
+        "Add another partner": "Přidat dalšího partnera / partnerku",
+        "Back": "Zpět",
+
         "ZIP archives containing exactly one .ged or .gedcom file are supported, including files in a folder. GEDZIP (.gdz) still requires gedcom.ged at its root.": "Podporovány jsou archivy ZIP s právě jedním souborem .ged nebo .gedcom, i ve složce. GEDZIP (.gdz) nadále vyžaduje gedcom.ged v kořeni.",
         "Select GEDCOM 5.x or 7 (.ged, .gedcom), GEDZIP (.gdz), or a .zip containing exactly one GEDCOM file. A preview shows people, relationships and media counts. Existing trees are not overwritten automatically.": "Vyberte GEDCOM 5.x nebo 7 (.ged, .gedcom), GEDZIP (.gdz) nebo .zip s právě jedním souborem GEDCOM. Před importem zobrazíme počty osob, vztahů a médií. Existující rodokmeny se samy nepřepisují.",
         "Select a .ged, .gedcom, .gdz or .zip file containing exactly one GEDCOM file.": "Vyberte soubor .ged, .gedcom, .gdz nebo .zip s právě jedním souborem GEDCOM.",
@@ -1043,6 +1110,10 @@
         "Local media references skipped": "Vynechané odkazy na místní soubory médií",
         "Mark new people as living by default": "U nových osob předem zaškrtnout „Žijící osoba“",
         "Advanced layout": "Pokročilé rozložení",
+        "Generation spacing": "Rozestupy generací",
+        "By last generation": "Podle poslední generace",
+        "Compact spacing": "Kompaktní rozestupy",
+        "The oldest generation sets the spacing. Empty branches keep their space. Deep trees can be very wide. Trees beyond 16 generations use compact spacing.": "Rozestupy určuje nejstarší generace. Prázdné větve si ponechají své místo. Hluboké stromy mohou být velmi široké. Nad 16 generací se použijí kompaktní rozestupy.",
         "Advanced layout may take a long time on large family trees.": "U velkých rodokmenů může výpočet pokročilého rozložení trvat velmi dlouho.",
         "Layout progress": "Průběh rozložení",
         "Cancel and use classic layout": "Zrušit a použít klasické rozložení",
@@ -1404,6 +1475,7 @@
         "Family Tree": "Rodokmen",
         "Family Tree could not be loaded.": "Rodokmen nelze načíst.",
         "Family Tree stores private data in the Nextcloud database.": "Rodokmen používá soukromá data uložená v databázi Nextcloudu.",
+        "Show person IDs on tree cards": "Zobrazovat ID osob na kartách stromu",
         "Family navigation and person view": "Navigace rodokmenu a zobrazení osoby",
         "Family relationships": "Rodinné vazby",
         "Family testimony": "Rodinné svědectví",
@@ -1809,6 +1881,21 @@
         "People, basic relationships, events, and notes. Research assertions, internal IDs, and attachments are not fully portable.": "Osoby, základní vztahy, události a poznámky. Výzkumná tvrzení, interní ID a přílohy nejsou plně přenositelné.",
         "Permission": "Oprávnění",
         "Person": "Osoba",
+        "Research claim changed. Reload the person.": "Badatelské tvrzení se změnilo. Znovu načtěte osobu.",
+        "Original imported notes": "Původní importované poznámky",
+        "The original text is preserved. Review individual claims in the person details.": "Původní text je zachován. Jednotlivá tvrzení vyřiďte v detailu osoby.",
+        "To review": "K prověření",
+        "Resolved claims": "Vyřízená tvrzení",
+        "Reopen claim": "Vrátit k prověření",
+        "Mark claim as resolved": "Označit jako vyřízené",
+        "Restore relationship": "Obnovit vazbu",
+        "Relationship restored.": "Vazba obnovena.",
+        "Restored research records": "Obnovené badatelské záznamy",
+        "Some original attachments or evidence may need manual review.": "Některé původní přílohy nebo důkazy mohou vyžadovat ruční kontrolu.",
+        "Original relationship identity cannot be verified.": "Nelze ověřit původní identitu vazby.",
+        "This relationship has already changed since its deletion.": "Tato vazba se od odstranění již změnila.",
+        "Original relationship people no longer exist or their identity cannot be verified.": "Původní osoby již neexistují nebo nelze ověřit jejich identitu.",
+        "This relationship already exists. No data was replaced.": "Tato vazba již existuje. Žádné údaje nebyly přepsány.",
         "Person details": "Údaje osoby",
         "Person does not belong to this family tree.": "Osoba do tohoto rodokmenu nepatří.",
         "Person field is too long: ": "Příliš dlouhé pole osoby: ",
@@ -1996,6 +2083,26 @@
         "Search attempts": "Pokusy",
         "Search description is required.": "Popis hledání je povinný.",
         "Search entries": "Hledat v záznamech",
+        "Family overview": "Přehled příbuzných",
+        "Ancestors on the right – descendants on the left": "Předci vpravo – potomci vlevo",
+        "Ancestors on the left – descendants on the right": "Předci vlevo – potomci vpravo",
+        "Partner order in top/bottom tree": "Pořadí partnerů ve stromu shora/dola",
+        "Partner order in side tree": "Pořadí partnerů v bočním stromu",
+        "Man on the left, woman on the right": "Muž vlevo, žena vpravo",
+        "Woman on the left, man on the right": "Žena vlevo, muž vpravo",
+        "Man above, woman below": "Muž nahoře, žena dole",
+        "Woman above, man below": "Žena nahoře, muž dole",
+        "Automatic partner order": "Automatické pořadí partnerů",
+        "Via shared source": "Přes společný pramen",
+        "Unavailable document": "Nedostupný doklad",
+        "Side tree": "Boční rodokmen",
+        "Classic tree direction": "Směr klasického rodokmenu",
+        "Side tree direction": "Směr bočního rodokmenu",
+        "Selected navigation": "Výchozí navigaci rodokmenem",
+        "Tree direction": "Směr rodokmenu",
+        "Ancestors above – descendants below": "Předci nahoře – potomci dole",
+        "Ancestors below – descendants above": "Předci dole – potomci nahoře",
+        "Name or ID": "Jméno nebo ID",
         "Search for a person": "Hledat osobu",
         "Search for a user or group": "Hledat uživatele nebo skupinu",
         "Search for a user or group…": "Hledat uživatele nebo skupinu…",
@@ -2150,6 +2257,16 @@
         "This permanently deletes all family trees you own, including people, relationships, document links and shares. Trees shared with you by other owners will remain.": "Neodvolatelně odstraníte všechny své rodokmeny, osoby, vztahy, dokumentové vazby a sdílení. Cizí sdílené stromy zůstanou zachované.",
         "This person has more than two parent records. Additional links stay in research history, but saving parents removes them from the graph.": "Tato osoba má více než dva rodičovské záznamy. Další vazby zůstanou ve výzkumné historii, ale ruční uložení rodičů je odebere ze stromu.",
         "This person is the selected person’s parent": "Tato osoba je rodičem vybrané osoby",
+        "Hidden relationships": "Vztahy nezobrazené ve stromu",
+        "No displayed relationships.": "Zatím žádné zobrazené vztahy.",
+        "These relationships exist but were excluded from the tree by the imported research data.": "Tyto vztahy v databázi existují, ale importované badatelské údaje je nezařadily do stromu.",
+        "Show in tree": "Zařadit do stromu",
+        "Show existing relationship?": "Zařadit existující vztah do stromu?",
+        "This relationship is already stored, but is not displayed because of the imported research data. Only proceed if you have checked which parental or partner relationship is correct. The original evidence is retained; showing it does not verify it.": "Vztah je již uložen, ale kvůli importovaným badatelským údajům se nezobrazuje. Pokračujte pouze tehdy, pokud jste prověřili správnost rodičovství či partnerství (včetně biologických, adoptivních nebo pěstounských vazeb). Původní důkazy zůstanou zachovány; zařazení do stromu není ověřením.",
+        "The hidden relationship has changed. Reload the tree.": "Skrytý vztah se mezitím změnil. Načtěte rodokmen znovu.",
+        "The hidden relationship cannot be displayed safely.": "Skrytý vztah nelze bezpečně zařadit do stromu.",
+        "Invalid relationship display data.": "Neplatné údaje o zobrazení vztahu.",
+        "Manually included in tree": "Ručně zařazeno do stromu",
         "This relationship already exists.": "Tento vztah už existuje.",
         "This setting controls verification markers on people in the tree in this browser.": "Volba ovlivní značky u osob ve stromu v tomto prohlížeči.",
         "Title, signature, text, person…": "Název, signatura, text, osoba…",
@@ -2358,8 +2475,26 @@
         "Unlock selected cards": "Odemknout vybrané karty",
         "Unlocked personal positions are cleared; locked positions remain.": "Odemčené osobní polohy se zruší, zamčené polohy zůstanou zachovány.",
         "While personal view changes are active, dragging changes only your own view. Clear unlocked personal positions to return to automatic layout.": "Při aktivních úpravách osobního pohledu mění přetahování pouze váš pohled. Zrušením odemčených osobních poloh se vrátíte k automatickému rozložení.",
-        "Select cards using the group selection tool or the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.": "Karty vyberte nástrojem pro výběr skupiny nebo pravým tlačítkem myši. V nabídce Vybrané karty a větve je zamkněte, optimalizujte nebo skryjte. Ve stejné nabídce obnovíte skryté osoby.",
-        "Personal view changes are saved for your account and tree. Local optimization keeps generations and other cards in place. Printing uses the visible tree; exports and circular navigation keep all people.": "Úpravy osobního pohledu se ukládají pro váš účet a rodokmen. Místní optimalizace zachovává generace a ostatní karty na místě. Tisk využívá viditelný strom; export a kruhová navigace zachovávají všechny osoby."
+        "Select cards with the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.": "Karty vyberte pravým tlačítkem myši. V nabídce Vybrané karty a větve je zamkněte, optimalizujte nebo skryjte. Ve stejné nabídce obnovíte skryté osoby.",
+        "Personal view changes are saved for your account and tree. Local optimization keeps generations and other cards in place. Printing uses the visible tree; exports and circular navigation keep all people.": "Úpravy osobního pohledu se ukládají pro váš účet a rodokmen. Místní optimalizace zachovává generace a ostatní karty na místě. Tisk využívá viditelný strom; export a kruhová navigace zachovávají všechny osoby.",
+        "Download all files (ZIP)": "Stáhnout všechny přílohy (ZIP)",
+        "Only locally stored files are included in ZIP.": "Do ZIPu se zahrnují pouze místně uložené soubory.",
+        "Preparing attachments…": "Připravuji přílohy…",
+        "Files are ready to download.": "Přílohy jsou připravené ke stažení.",
+        "Godparents": "Kmotři",
+        "Godchildren": "Kmotřenci",
+        "Godparent": "Kmotr / kmotra",
+        "Godchild": "Kmotřenec / kmotřenka",
+        "Add godparent": "Přidat kmotra / kmotru",
+        "Add godchild": "Přidat kmotřence / kmotřenku",
+        "Godparent relationship": "Kmotrovství",
+        "This person is the selected person’s godparent": "Tato osoba je kmotrem vybrané osoby",
+        "Selected person is this person’s godparent": "Vybraná osoba je kmotrem této osoby",
+        "The server did not return a downloadable file.": "Server nevrátil soubor ke stažení.",
+        "Attachment download failed.": "Stažení přílohy se nezdařilo.",
+        "Invalid attachment selection.": "Neplatný výběr příloh.",
+        "Attachment ZIP could not be created.": "ZIP příloh se nepodařilo vytvořit.",
+        "Attachment ZIP exceeds 256 MiB.": "ZIP příloh překračuje limit 256 MiB.",
     } /* CS_CATALOG_END */;
 
     //** -------------------------------------------------------------------
@@ -2406,6 +2541,14 @@
         // Server uses canonical English error templates. Keep the variable portion unchanged.
         if ((oMatch = /^Repaired UTF-8 characters split across CONC lines: (\d+)\. The original file will be archived unchanged\.$/u.exec(sSource2)))
             return fnTr('Repaired UTF-8 characters split across CONC lines: {count}. The original file will be archived unchanged.').replace('{count}', oMatch[1]);
+        // Číselné šablony dalších upozornění GEDCOM; text mimo číslo musí přesně odpovídat.
+        for (const sTemplate of ["Converted untagged note lines to CONT: {count}.", "Original replacement characters (U+FFFD) retained: {count}. Lost characters cannot be recovered.", "Recovered missing reciprocal CHIL links for adopted or foster children: {count}.", "Parent links retained in research records without display in the tree: {count}."]) {
+            const [sPrefix, sSuffix] = sTemplate.split('{count}');
+            if (sSource2.startsWith(sPrefix) && sSource2.endsWith(sSuffix)) {
+                const sCount = sSource2.slice(sPrefix.length, sSource2.length - sSuffix.length);
+                if (/^\d+$/.test(sCount)) return fnTr(sTemplate).replace('{count}', sCount);
+            }
+        }
         if ((oMatch = /^Modified record (.+) cannot be synchronized safely without a UID\.$/u.exec(sSource2)))
             return fnTr('Modified record {type} cannot be synchronized safely without a UID.').replace('{type}', oMatch[1]);
         if ((oMatch = /^Changing relationship members (.+) requires manual review; no changes were imported\.$/u.exec(sSource2)))
@@ -2494,10 +2637,10 @@
 <button id="hc-familytree-open-nav" type="button" aria-controls="hc-familytree-sidebar" aria-expanded="false" aria-label="Open menu">☰</button><div>\
 <h1 id="hc-familytree-title">Select a family tree</h1><p id="hc-familytree-subtitle"></p></div>\
 <output id="hc-familytree-toolbar-status" class="hc-familytree-toolbar-status" aria-live="off" hidden></output><div class="hc-familytree-actions">\
-<input id="hc-familytree-search" type="search" placeholder="Search for a person"><nav id="hc-familytree-core-toolbar"></nav></div></header>\
+<input id="hc-familytree-search" type="search" autocomplete="off" placeholder="Name or ID" aria-label="Name or ID"><nav id="hc-familytree-core-toolbar"></nav></div></header>\
 <div id="hc-familytree-empty" class="hc-familytree-empty hc-shared-app-core-scroll-area"><span>🌱</span><h2>Create your first family tree</h2>\
 <p>Your family data stays in your Nextcloud.</p></div><div id="hc-familytree-stage" class="hc-familytree-stage" hidden>\
-<div id="hc-familytree-canvas-wrap" class="hc-familytree-canvas-wrap hc-shared-app-core-surface hc-shared-app-core-scroll-area"><div class="hc-familytree-pan">\
+<div id="hc-familytree-canvas-wrap" class="hc-familytree-canvas-wrap hc-shared-app-core-surface"><div class="hc-familytree-pan">\
 <div id="hc-familytree-canvas" class="hc-familytree-canvas"></div></div></div>
 <section id="hc-ft-layout-progress" class="hc-ft-layout-progress" hidden aria-label="${fnEsc(fnTr('Advanced layout'))}">
 <strong>${fnEsc(fnTr('Advanced layout'))}</strong><p>${fnEsc(fnTr('Advanced layout may take a long time on large family trees.'))}</p>
@@ -2521,7 +2664,7 @@
 <button id="hc-familytree-zoom-out" type="button" aria-label="Zoom out">−</button><button id="hc-familytree-zoom-label" type="button" title="Actual size">100 %</button>\
 <button id="hc-familytree-zoom-in" type="button" aria-label="Zoom in">+</button><button id="hc-familytree-fit" type="button">Entire tree</button>\
 <button id="hc-familytree-reflow" type="button" hidden>Arrange tree</button>\
-<button id="hc-familytree-select" type="button" aria-pressed="false" title="Right-click to select a group; Shift-drag to move it">Select group</button></div>\
+</div>\
 <div id="hc-familytree-tree-status" class="hc-familytree-tree-status" role="status"></div>\
 <button id="hc-ft-personal-summary" type="button" hidden aria-label="${fnEsc(fnTr("Selected cards and branches"))}"></button>\
 <div id="hc-familytree-selection-status" class="hc-familytree-selection-status" hidden><span></span><button id="hc-ft-selection-tools" type="button">${fnEsc(fnTr("Selected cards and branches"))}</button><button id="hc-familytree-clear-selection" type="button">Clear selection\
@@ -2742,7 +2885,7 @@
             sHtml += `<div><span class="hc-familytree-evidence-badge ${sClass}" aria-hidden="true">${sSymbol}</span><span>${fnEsc(fnTr(sLabel))}</span></div>`;
         }
         sHtml += '<small>' + fnEsc(fnTr('A disputed parent link takes precedence. Otherwise a question mark takes precedence over a sourced mark. A star by a name requires all entered parent links to be verified; mixed evidence uses the neutral star.')) + '</small>';
-        sHtml += '<small>' + fnEsc(fnTr('Each star beside a line marks one verified relationship. Two stars above a child mean two verified parent links; a star on a partnership line verifies only that partnership.')) + '</small>';
+        sHtml += '<small>' + fnEsc(fnTr('Each star beside a line marks one verified relationship.') + ' · ◇ ' + fnTr('Sourced link')) + '</small>';
         sHtml += '</section>';
         return sHtml;
     }
@@ -2818,7 +2961,7 @@
                     "In Application settings, Appearance, Connection routing, enable automatic straightening for the current tree. If disabled, Arrange tree offers temporary straightening and restoration of the original routing. If enabled, Arrange tree shows that no extra action is needed.",
                     "This personal setting is saved for the selected tree and applies after reloading and when printing. Turn it off to restore original routing.",
                     "Straighten only branches that can be changed without moving cards or creating new collisions. Other branches remain unchanged.",
-                    "Select cards using the group selection tool or the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.",
+                    "Select cards with the right mouse button. Open Selected cards and branches to lock, optimize or hide them. Restore hidden people from the same menu.",
                     "Personal view changes are saved for your account and tree. Local optimization keeps generations and other cards in place. Printing uses the visible tree; exports and circular navigation keep all people.",
                     "Advanced layout may take a long time on large family trees.",
                     "The global menu always offers the guide. Closing the guide returns to the original window without discarding unsaved changes."
@@ -3329,6 +3472,7 @@
     }
     // RELATIONSHIP_COLORS_END
     // CZ: Pohled a počet generací jsou osobní preference ukládané na serveru Nextcloudu.
+    let bSideView = false;
     let bRadialView = false, nRadialGenerations = 4, nRadialCenterId = 0, sRadialDetailSide = 'right', bViewPreferenceInitialized = false;
     let nRadialRotationAngle = 0, oRadialRightWheelGesture = null;
     let oRadialRotationSaveQueue = Promise.resolve();
@@ -3337,6 +3481,61 @@
     let bTreeOrderBusy = false, nDraggingTreeId = 0, oTouchTreeDrag = null;
     const oSelectedIds = new Set();
     const oLayoutHistory = new Map();
+    let nClassicMirrorHeight = 0;
+    let bClassicSide = false;
+
+    /**
+     * @brief Vrátí klíč historie izolovaný podle účtu, instalace a rodokmenu.
+     * @param {number|string} nTreeId Identifikátor rodokmenu.
+     * @returns {string} Klíč; prázdný při nedostupné identitě.
+     */
+    function fnLayoutHistoryKey(nTreeId) {
+        const sUid = window.OC?.getCurrentUser?.()?.uid || window.OC?.currentUser;
+        return typeof sUid === 'string' && sUid ? 'hc_familytree:layout:v1:' +
+            encodeURIComponent(String(window.OC.generateUrl('/'))) + ':' + encodeURIComponent(sUid) + ':' + nTreeId : '';
+    }
+
+    /**
+     * @brief Načte pouze strukturované, číselné záznamy odpovídající aktuální struktuře stromu.
+     * @param {number} nTreeId ID stromu.
+     * @param {string} sSignature Podpis struktury.
+     * @returns {object|null} Bezpečná historie nebo null.
+     */
+    function fnReadLayoutHistory(nTreeId, sSignature) {
+        try {
+            const sKey = fnLayoutHistoryKey(nTreeId);
+            const oSaved = sKey ? JSON.parse(localStorage.getItem(sKey)) : null;
+            const fnPoints = aPoints => Array.isArray(aPoints) && aPoints.length > 0 && aPoints.length <= 10000 &&
+                aPoints.every(oPoint => oPoint && Number.isSafeInteger(oPoint.id) && oPoint.id > 0 &&
+                    Number.isSafeInteger(oPoint.x) && Number.isSafeInteger(oPoint.y));
+            const fnChanges = aChanges => Array.isArray(aChanges) && aChanges.length <= 50 &&
+                aChanges.every(oChange => oChange && fnPoints(oChange.before) && fnPoints(oChange.after) &&
+                    oChange.before.length === oChange.after.length &&
+                    oChange.before.every((oPoint, nIndex) => oPoint.id === oChange.after[nIndex].id) &&
+                    new Set(oChange.before.map(oPoint => oPoint.id)).size === oChange.before.length);
+            if (oSaved?.signature === sSignature && fnChanges(oSaved.undo) && fnChanges(oSaved.redo)) {
+                return oSaved;
+            }
+        } catch (oError) { /* Nedostupné úložiště nebrání práci. */ }
+        return null;
+    }
+
+    /**
+     * @brief Uloží omezenou historii posunů, případně odstraní její lokální kopii.
+     * @param {number} nTreeId ID stromu.
+     * @param {object|null} oHistory Historie nebo null.
+     * @returns {void}
+     */
+    function fnStoreLayoutHistory(nTreeId, oHistory) {
+        try {
+            const sKey = fnLayoutHistoryKey(nTreeId);
+            if (sKey) {
+                if (oHistory) localStorage.setItem(sKey, JSON.stringify(oHistory));
+                else localStorage.removeItem(sKey);
+            }
+        } catch (oError) { /* Historie zůstává dostupná v paměti. */ }
+    }
+
     let bLayoutBusy = false;
     //** -------------------------------------------------------------------
     /**
@@ -3362,8 +3561,9 @@
         const oSignature = layoutSignature(oTreeState2);
         let oHistory = oLayoutHistory.get(nTreeId);
         if (!oHistory || oHistory.signature !== oSignature) {
-            oHistory = { signature: oSignature, undo: [], redo: [] };
+            oHistory = (!oHistory && fnReadLayoutHistory(nTreeId, oSignature)) || { signature: oSignature, undo: [], redo: [] };
             oLayoutHistory.set(nTreeId, oHistory);
+            fnStoreLayoutHistory(nTreeId, oHistory);
         }
         return oHistory;
     }
@@ -3407,6 +3607,7 @@
         if (oHistory3.undo.length > 50)
             oHistory3.undo.shift();
         oHistory3.redo.length = 0;
+        fnStoreLayoutHistory(nTreeId2, oHistory3);
         updateHistoryButtons();
     }
     //** -------------------------------------------------------------------
@@ -3446,6 +3647,7 @@
             oItem => { const oPerson2 = byId(oItem.id); return !oPerson2 || (+oPerson2.layout_x || 0) !== oItem.x || (+oPerson2.layout_y || 0) !== oItem.y; })) {
             oHistory4.undo.length = 0;
             oHistory4.redo.length = 0;
+            fnStoreLayoutHistory(nCurrent, oHistory4);
             updateHistoryButtons();
             fnToast(fnTr("Card positions have changed. Reload the tree."), 'warning');
             return;
@@ -3462,6 +3664,7 @@
             }
             oFrom.pop();
             (oDirection === 'undo' ? oHistory4.redo : oHistory4.undo).push(oChange);
+            fnStoreLayoutHistory(nTreeAtStart, oHistory4);
             if (nCurrent === nTreeAtStart) {
                 if (oState === oTreeState4)
                     render();
@@ -3600,7 +3803,7 @@
     function printOriginalCard(hCard, oPerson, oBox, bRoot) {
         const { nX, nY, nW, nH } = oBox, hGroup = printSvg('g', { 'data-print-card': 'original' }), oStyle = getComputedStyle(hCard);
         const nRadius = Math.min(nH / 2, parseFloat(oStyle.borderRadius) || 12), nBorder = parseFloat(oStyle.borderTopWidth) || 2;
-        hGroup.append(printSvg('rect', { x: nX, y: nY, width: nW, height: nH, rx: nRadius, fill: '#fff', stroke: bRoot ? '#47705a' : '#d6d6cb', 'stroke-width': nBorder }));
+        hGroup.append(printSvg('rect', { x: nX, y: nY, width: nW, height: nH, rx: nRadius, fill: '#fff', stroke: oPerson.gender === 'male' ? '#237a96' : oPerson.gender === 'female' ? '#a64c79' : bRoot ? '#47705a' : '#d6d6cb', 'stroke-width': nBorder }));
         const nPad = Math.min(9, nW / 10), nAvatar = Math.min(52, nH - 2 * nPad, nW / 3), nAx = nX + nPad, nAy = nY + (nH - nAvatar) / 2;
         const hAvatar = printSvg('g', { 'data-print-avatar': 'true' }), hPhoto = hCard.querySelector('img'), sPhoto = printPortrait(hPhoto);
         hAvatar.append(printSvg('circle', { cx: nAx + nAvatar / 2, cy: nAy + nAvatar / 2, r: nAvatar / 2, fill: '#ecebe4', stroke: 'none' }));
@@ -3734,7 +3937,7 @@
         }
         for (const hMark of hCanvas.querySelectorAll('.hc-ft-link-verification')) {
             const hText = hMark.querySelector('text'), sKind = hMark.dataset.ftVerificationKind, nX = Number(hText.getAttribute('x')), nY = Number(hText.getAttribute('y'));
-            hLinks.append(printSvg('text', { x: nX, y: nY, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 15, 'font-weight': 700, fill: normalizeVerificationColors(oTreePrefs.verificationColors)[sKind], 'data-print-link-verification': sKind }, '★'));
+            hLinks.append(printSvg('text', { x: nX, y: nY, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 15, 'font-weight': 700, fill: normalizeVerificationColors(oTreePrefs.verificationColors)[sKind] || ({ cited: '#3c619f', challenged: '#9f5d00' })[sKind] || '#646b75', 'data-print-link-verification': sKind }, hText.textContent));
             nLeft = Math.min(nLeft, nX - 10);
             nTop = Math.min(nTop, nY - 10);
             nRight = Math.max(nRight, nX + 10);
@@ -3743,8 +3946,9 @@
         // Popisky a jemné generační linky přebírají skutečné pozice; neprodlužují se do prázdné plochy.
         for (const hLine of hCanvas.querySelectorAll('.hc-familytree-generation-line')) {
             const nY = (hLine.getBoundingClientRect().top - oCanvasRect.top) / nZoom;
-            if (Number.isFinite(nY))
-                hLabels.append(printSvg('path', { d: `M ${nLeft} ${nY} H ${nRight}`, fill: 'none', stroke: '#d6d6cb', 'stroke-width': 1, 'stroke-dasharray': '4 5' }));
+            const nX = (hLine.getBoundingClientRect().left - oCanvasRect.left) / nZoom;
+            if (Number.isFinite(nY) && Number.isFinite(nX))
+                hLabels.append(printSvg('path', { d: hCanvas.dataset.sideTree === '1' ? `M ${nX} ${nTop} V ${nBottom}` : `M ${nLeft} ${nY} H ${nRight}`, fill: 'none', stroke: '#d6d6cb', 'stroke-width': 1, 'stroke-dasharray': '4 5' }));
         }
         for (const hLabel of hCanvas.querySelectorAll('.hc-familytree-graph-label')) {
             const oRect = hLabel.getBoundingClientRect(), nX = (oRect.left - oCanvasRect.left) / nZoom, nY = (oRect.top - oCanvasRect.top) / nZoom, nW = oRect.width / nZoom, nH = oRect.height / nZoom;
@@ -3860,7 +4064,7 @@
                         oAttr['data-print-verification-legend'] = sKind;
                     hLegend.append(printSvg('text', oAttr, sSymbol), printText(fnTr(sLabel), { x: nX + 48, y: nY, fill: '#222', 'font-size': 12 }, nColW - 50));
                 }
-                hLegend.append(printText(fnTr('Each star beside a line marks one verified relationship.'), { x: nMargin, y: nH - nMargin - 4, fill: '#222', 'font-size': 12 }, nW - 2 * nMargin));
+                hLegend.append(printText(fnTr('Each star beside a line marks one verified relationship.') + ' · ◇ ' + fnTr('Sourced link'), { x: nMargin, y: nH - nMargin - 4, fill: '#222', 'font-size': 12 }, nW - 2 * nMargin));
             }
             hPage.append(hLegend);
         }
@@ -4098,6 +4302,9 @@
              * @returns {void} Zachová výběr osoby; nezapisuje výchozí režim.
              */
             onClick: () => { void setRadialView(true); } },
+        { id: "view-side", label: fnTr("Side tree"), icon: "↦", compact: true, hidden: !oState,
+            /** @brief Přepne na boční rodokmen bez změny výchozí preference. */
+            onClick: () => { void setNavigationView('side'); } },
         { id: "add-person", label: fnTr("Add person"), icon: "＋", variant: "primary", hidden: !oState?.canEdit,
 
             //** -------------------------------------------------------------------
@@ -4125,7 +4332,7 @@
              * @returns {void} Bez návratové hodnoty.
              */
             onClick: () => { const hR = oTreeView.getBoundingClientRect(); zoomTree(nTreeZoom / 1.25, hR.left + hR.width / 2, hR.top + hR.height / 2); } },
-        { id: "zoom-label", label: Math.round(nTreeZoom * 100) + ' %', compact: true, hidden: !oState,
+        { id: "zoom-label", label: (nTreeZoom<.01 ? +(nTreeZoom*100).toPrecision(2) : Math.round(nTreeZoom*100)) + ' %', compact: true, hidden: !oState,
 
             //** -------------------------------------------------------------------
             /**
@@ -4161,15 +4368,6 @@
              * @returns {*} Výsledek podle výše popsané operace.
              */
             onClick: () => fitTree() },
-        { id: "select", label: fnTr("Select group"), icon: "⬚", compact: true, hidden: !oState || bRadialView,
-
-            //** -------------------------------------------------------------------
-            /**
-             * @brief Provede vloženou callback operaci ve zpracovávaném rodokmenu.
-             * Vstup: bez parametrů.
-             * @returns {*} Výsledek podle výše popsané operace.
-             */
-            onClick: () => toggleSelectionMode() },
     ];
     // Běžné úspěšné uložení proběhne tiše. Oznámení je vyhrazené pro chybu, varování nebo výsledek dlouhé operace.
 
@@ -4248,6 +4446,21 @@
         });
         return oBody;
     }
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Doplní do titulku formuláře jméno a ID výchozí osoby (prostý text).
+     * @param {string} sTitle Přeložený název operace.
+     * @param {object|null} oPerson Výchozí osoba; při založení bez kontextu nepovinná.
+     * @returns {string} Titulek pro dialog, nezávislý na výběru příbuzného.
+     */
+    function fnPersonDialogTitle(sTitle, oPerson) {
+        const nId = Number(oPerson?.id);
+        if (!Number.isSafeInteger(nId) || nId <= 0)
+            return sTitle;
+        const sName = [oPerson.given_name, oPerson.surname].map(sPart => String(sPart ?? '').trim()).filter(Boolean).join(' ');
+        return sTitle + ' · ' + (sName || fnTr('Unknown person')) + ' · ID ' + nId;
+    }
+
     //** -------------------------------------------------------------------
     /**
      * @brief Zavře dialog v uživatelském rozhraní FamilyTree.
@@ -4367,6 +4580,7 @@
             nRadialRotationAngle = radialRotationForCurrentTree();
         if (!bViewPreferenceInitialized) {
             bRadialView = oPrefs.viewMode === 'radial';
+            bSideView = oPrefs.viewMode === 'side';
             bViewPreferenceInitialized = true;
         }
         nRadialGenerations = Math.max(2, Math.min(6, Number(oPrefs.radialGenerations) || 4));
@@ -4776,7 +4990,13 @@
      */
     function docsFor(sType3, nId6) {
         const aIds2 = new Set((oState.documentLinks || []).filter(nX2 => nX2.link_type === sType3 && +nX2.target_id === +nId6).map(nX3 => +nX3.document_id));
-        return oState.documents.filter(nX4 => aIds2.has(+nX4.id));
+        return oState.documents.filter(nX4 => {
+            if(sType3==='person' && nX4.document_type!=='person_photo'){
+                const oCuration=fnFileCuration('document',nX4);
+                if(oCuration&&Array.isArray(oCuration.person_uids))return oCuration.person_uids.includes(byId(nId6)?.stable_id);
+            }
+            return aIds2.has(+nX4.id);
+        });
     }
 
     //** -------------------------------------------------------------------
@@ -4940,6 +5160,23 @@
 
     //** -------------------------------------------------------------------
     /**
+     * @brief Vrátí prezentační značku jedné skutečné vazby, nikoliv souhrn osoby.
+     * @param {number} nRelationId ID vazby.
+     * @returns {object|null} Značka a lokalizovaný popis, nebo nic u neověřené vazby.
+     */
+    function linkEvidenceMark(nRelationId) {
+        const sStatus = parentLinkStatus(nRelationId);
+        if (sStatus === 'verified') {
+            const sKind = parentVerificationKind(nRelationId);
+            return { sKind, sSymbol: '★', sLabel: verificationKindLabel(sKind) };
+        }
+        if (sStatus === 'cited' || sStatus === 'challenged')
+            return { sKind: sStatus, sSymbol: sStatus === 'cited' ? '◇' : '!', sLabel: parentLinkStatusLabel(nRelationId) };
+        return null;
+    }
+
+    //** -------------------------------------------------------------------
+    /**
      * @brief Zobrazí ověření vztahu, výběr existujícího dokladu rodokmenu a serverem uložené údaje o posouzení.
      * @param {number} nRelationId ID vazby.
      * @param {number} nPersonId Návrat do detailu osoby.
@@ -4977,6 +5214,9 @@
       ${bMissing ? `<p>${fnEsc(fnTr('Attachment file is missing.'))} ${fnEsc(oReview.document_title)}</p>` : ''}
       ${bWitnessMissing ? `<p>${fnEsc(fnTr('Witness is no longer available.'))} ${fnEsc(oReview.witness_name || '')}</p>` : ''}
       <fieldset class="hc-familytree-parent-review-fields" ${bEdit ? '' : 'disabled'}>
+      ${bPartner ? `<section class="hc-ft-partner-marriage"><h3>${fnEsc(fnTr('Wedding'))}</h3><div class="hc-familytree-grid">
+        ${[['wedding_date','Wedding date',32],['wedding_place','Wedding municipality',255],['wedding_house','House number',255],['wedding_parish','Parish',255],['wedding_religion','Religion',255]].map(([sKey,sLabel,nLimit]) => `<label>${fnEsc(fnTr(sLabel))}<input name="${sKey}" maxlength="${nLimit}" value="${fnEsc(oReview.marriage?.[sKey] || '')}"></label>`).join('')}
+      </div></section>` : ''}
       <label>${fnEsc(fnTr('Verification status'))}<select name="status">${aStatuses.map(aItem => `<option value="${aItem[0]}" ${sStatus === aItem[0] ? 'selected' : ''}>${fnEsc(fnTr(aItem[1]))}</option>`).join('')}</select></label>
       <label>${fnEsc(fnTr('Source type'))}<select name="source_type">${aTypes.map(aItem => `<option value="${aItem[0]}" ${sType === aItem[0] ? 'selected' : ''}>${fnEsc(fnTr(aItem[1]))}</option>`).join('')}</select></label>
       <label>${fnEsc(fnTr('Source URL'))}<input name="source_url" type="url" maxlength="1024" value="${fnEsc(oReview.source_url || '')}"></label>
@@ -5048,7 +5288,7 @@
                      */
                     oEntry => {
                     const oData = oEntry.verification || {}, aStatus = aStatuses.find(aItem => aItem[0] === oData.status);
-                    return `<article class="hc-familytree-journal-item"><b>${fnEsc(fnTr(aStatus?.[1] || 'Unverified'))}</b><small>${fnEsc(oEntry.actor_uid)} · ${fnEsc(new Date(Number(oEntry.created_at) * 1000).toLocaleString())}</small><p>${fnEsc(oData.reason_code && oData.reason_code !== 'custom' ? fnTr(aReasons.find(aItem => aItem[0] === oData.reason_code)?.[1] || 'Custom reason') : '')}${oData.reason_code && oData.reason_code !== 'custom' && oData.reason ? ' · ' : ''}${fnEsc(oData.reason || '')}</p><p>${fnEsc([oData.archive, oData.signature, oData.image_number, oData.source_url, oData.document_title, oData.witness_name ? fnTr('Witness') + ': ' + oData.witness_name : ''].filter(Boolean).join(' · '))}</p></article>`;
+                    return `<article class="hc-familytree-journal-item"><b>${fnEsc(fnTr(aStatus?.[1] || 'Unverified'))}</b><small>${fnEsc(oEntry.actor_uid)} · ${fnEsc(new Date(Number(oEntry.created_at) * 1000).toLocaleString())}</small><p>${fnEsc(oData.reason_code && oData.reason_code !== 'custom' ? fnTr(aReasons.find(aItem => aItem[0] === oData.reason_code)?.[1] || 'Custom reason') : '')}${oData.reason_code && oData.reason_code !== 'custom' && oData.reason ? ' · ' : ''}${fnEsc(oData.reason || '')}</p><p>${fnEsc([oData.archive, oData.signature, oData.image_number, oData.source_url, oData.document_title, oData.witness_name ? fnTr('Witness') + ': ' + oData.witness_name : ''].filter(Boolean).join(' · '))}</p>${bPartner && oData.marriage ? `<p>${fnEsc([oData.marriage.wedding_date,oData.marriage.wedding_place,oData.marriage.wedding_house,oData.marriage.wedding_parish,oData.marriage.wedding_religion].filter(Boolean).join(' · '))}</p>` : ''}</article>`;
                 }).join('') || '—';
             }
             catch (oError) {
@@ -5167,7 +5407,24 @@
     function card(oP4, nX5, nY) {
         const oImported = importedPhoto(oP4), oPhoto = personPhotoSource(oP4) ? fnHtml `<img src="${fnEsc(personPhotoSource(oP4))}" alt="">` : oImported ? fnHtml `<img src="${fnEsc(researchMediaUrl(oImported.id))}" alt="">` : fnHtml `<span class="hc-familytree-avatar">${oP4.gender === 'female' ? '👩' : oP4.gender === 'male' ? '👨' : '👤'}</span>`;
         const nDx = Number.isFinite(+oP4.layout_x) ? +oP4.layout_x : 0, nDy = Number.isFinite(+oP4.layout_y) ? +oP4.layout_y : 0, oEvidence = relationshipEvidence(oP4.id);
-        return fnHtml `<button class="hc-familytree-person ${+oP4.id === +oState.tree.root_person_id ? 'root' : ''} ${oSelectedIds.has(+oP4.id) ? 'selected' : ''}" data-person="${oP4.id}" style="left:${Math.round(nX5)}px;top:${Math.round(nY)}px;--hc-familytree-dx:${nDx}px;--hc-familytree-dy:${nDy}px" title="${oState.canEdit ? fnTr("Drag to reposition") : ''}">${oPhoto}<span class="hc-familytree-person-info"><span class="hc-familytree-person-title"><strong>${fnEsc((oP4.given_name + ' ' + oP4.surname).trim())}</strong><span class="hc-familytree-evidence-badge ${oEvidence.kind}" role="img" aria-label="${fnEsc(oEvidence.label)}" title="${fnEsc(oEvidence.label)}">${oEvidence.symbol}</span></span><small>${fnEsc(years(oP4) || oP4.birth_place || '')}</small></span></button>`;
+        const sName = [oP4.given_name, oP4.surname].filter(Boolean).join(' ').trim() || fnTr('Unknown person');
+        const sEscName = fnEsc(sName);
+        const sCardId = oTreePrefs.showTreePersonIds===true ? 'ID '+Number(oP4.id) : '';
+        const sCardLabel = sEscName + (sCardId ? ' · '+sCardId : '');
+        return fnHtml `<div class="hc-familytree-person hc-ft-readable-card hc-ft-gender-${oP4.gender === 'male' ? 'male' : oP4.gender === 'female' ? 'female' : 'other'} ${+oP4.id === +oState.tree.root_person_id ? 'root' : ''} ${oSelectedIds.has(+oP4.id) ? 'selected' : ''}" data-person="${oP4.id}" style="left:${Math.round(nX5)}px;top:${Math.round(nY)}px;--hc-familytree-dx:${nDx}px;--hc-familytree-dy:${nDy}px" title="${sCardLabel}${oState.canEdit ? ' · ' + fnEsc(fnTr('Drag to reposition')) : ''}">
+            ${oPhoto}
+            ${oTreePrefs.showDeceasedRibbon===true && [false,0,'0'].includes(oP4.is_living) ? '<span class="hc-ft-deceased-ribbon" role="img" aria-label="'+fnEsc(fnTr('Deceased person'))+'" title="'+fnEsc(fnTr('Deceased person'))+'"></span>' : ''}
+            <span class="hc-familytree-person-info">
+                <span class="hc-familytree-person-title"><strong>${sEscName}</strong></span>
+            </span>
+            <span class="hc-ft-card-meta">
+                ${sCardId ? `<span class="hc-ft-card-id">${sCardId}</span>` : ''}
+                <small>${fnEsc(years(oP4) || oP4.birth_place || '')}</small>
+                <span class="hc-familytree-evidence-badge ${oEvidence.kind}" role="img" aria-label="${fnEsc(oEvidence.label)}" title="${fnEsc(oEvidence.label)}">${oEvidence.symbol}</span>
+                ${oState.canEdit ? `<button type="button" class="hc-ft-card-add" data-quick-relative aria-label="${fnEsc(fnTr('Add relative'))}" title="${fnEsc(fnTr('Add relative'))}">+</button>` : ''}
+            </span>
+            <button type="button" class="hc-ft-card-open" aria-label="${sCardLabel}"></button>
+        </div>`;
     }
     //** -------------------------------------------------------------------
     /**
@@ -5584,6 +5841,12 @@
     }
 
     //** -------------------------------------------------------------------
+    /** @brief Transponuje ortogonální trasu před výpočtem křížení. */
+    function fnTransposeRoute(sPath) {
+        return sPath.replace(/([ML])\s+(-?[\d.]+)\s+(-?[\d.]+)|([HV])\s+(-?[\d.]+)/g,
+            (sMatch, sCommand, sX, sY, sAxis, sValue) => sCommand ? sCommand + ' ' + sY + ' ' + sX : (sAxis === 'H' ? 'V' : 'H') + ' ' + sValue);
+    }
+
     /**
      * @brief Vytvoří SVG spojnice rodin z aktuálních pozic karet. Přímé sourozenecké úseky jsou odlišeny od rodičovských větví.
      * @param {Map} aPoints Mapa ID osob na souřadnice a rozměry karet.
@@ -5591,7 +5854,7 @@
      * @param {?object} oStats Volitelný výstup s počty úspěšných úprav a limitem práce.
      * @returns {string} SVG značky spojnic; nemění pozice ani genealogická data.
      */
-    function familyConnections(aPoints, bStraighten = false, oStats = null) {
+    function familyConnections(aPoints, bStraighten = false, oStats = null, bSide = false) {
         const oByChild = new Map(), aPartners = [];
         for (const oRelation4 of oState.relationships) {
             const nA = +oRelation4.person1_id, nB = +oRelation4.person2_id;
@@ -5654,7 +5917,35 @@
                 oB8.children.reduce((oSum2, oPoint4) => oSum2 + oPoint4.cx, 0) / oB8.children.length);
             oUses.forEach((oRoute3, nIndex3) => oRoute3.parentOffsets.set(sId6, (nIndex3 - (oUses.length - 1) / 2) * 18));
         }
-        const aLinks = [], aNodes = [], aStraighten = [];
+        // CZ: Vodorovné kmeny mají vlastní koleje. Nezávislé rozsahy
+        // mohou sdílet výšku; překrývající se dostanou odlišnou výšku.
+        const oTrunkRows = new Map();
+        for (const oRoute of aRoutes) {
+            const aAnchors=oRoute.family.parents.map(nId=>{
+                const oP=aPoints.get(String(nId));
+                return Math.max(oP.left+5,Math.min(oP.right-5,oP.cx+(oRoute.parentOffsets.get(nId)||0)));
+            });
+            oRoute.nTrunkP=(Math.min(...aAnchors)+Math.max(...aAnchors))/2;
+            oRoute.nTrunkC=(oRoute.children[0].cx+oRoute.children.at(-1).cx)/2;
+            if(!oTrunkRows.has(oRoute.row))oTrunkRows.set(oRoute.row,[]);
+            oTrunkRows.get(oRoute.row).push(oRoute);
+        }
+        for(const aRow of oTrunkRows.values()) {
+            const aLevels=[];
+            // Při pohybu doprava vede pravější kmen blíže rodičům;
+            // při pohybu doleva naopak levější. Tím se omezí kolize ramen.
+            aRow.sort((oA,oB)=>(oA.nTrunkP<=oA.nTrunkC?0:1)-(oB.nTrunkP<=oB.nTrunkC?0:1) ||
+                (oA.nTrunkP<=oA.nTrunkC?oB.nTrunkP-oA.nTrunkP:oA.nTrunkP-oB.nTrunkP));
+            for(const oRoute of aRow) {
+                const nLo=Math.min(oRoute.nTrunkP,oRoute.nTrunkC),nHi=Math.max(oRoute.nTrunkP,oRoute.nTrunkC);
+                let nLevel=0;
+                while(aLevels[nLevel]?.some(oOther=>nLo<oOther.nHi+.5&&nHi>oOther.nLo-.5))nLevel++;
+                (aLevels[nLevel]??=[]).push({nLo,nHi});
+                oRoute.nTrunkLevel=nLevel;
+            }
+            for(const oRoute of aRow)oRoute.nTrunkLevels=aLevels.length;
+        }
+        const aLinks = [], aNodes = [], aStraighten = [], oRelationPaths = new Map();
 
         //** -------------------------------------------------------------------
         /**
@@ -5680,6 +5971,7 @@
                 for (const nChild of oFamily.children)
                     for (const nParent of oFamily.parents) {
                         const bChallenged = oFamily.relations.get(nParent + '|' + nChild)?.research_status === 'challenged';
+                        oRelationPaths.set(Number(oFamily.relations.get(nParent + '|' + nChild)?.id), { nIndex: aLinks.length, bFirst: false });
                         fnAdd(connectionPath(aPoints.get(String(nParent)), aPoints.get(String(nChild)), 'parent'), 'parent', `${fnTr('Parent')}: ${relationshipLabel(nParent)} → ${relationshipLabel(nChild)}${bChallenged ? ' · ' + fnTr('challenged link') : ''}`, sGroup, bChallenged ? 'challenged' : '');
                     }
                 continue;
@@ -5701,9 +5993,13 @@
             for (const nParent of oFamily.parents) {
                 const oP = aPoints.get(String(nParent)), nAnchor = Math.max(oP.left + 5, Math.min(oP.right - 5, oP.cx + (oOffsets.get(nParent) || 0))), bChallenged = oFamily.children.some(nChild => oFamily.relations.get(nParent + '|' + nChild)?.research_status === 'challenged');
                 aArmAnchors.push({ nX: nAnchor, nY: bAbove ? oP.top : oP.bottom });
+                if (oFamily.children.length === 1)
+                    oRelationPaths.set(Number(oFamily.relations.get(nParent + '|' + oFamily.children[0])?.id), { nIndex: aLinks.length, bFirst: true });
                 fnAdd(`M ${nAnchor} ${bAbove ? oP.top : oP.bottom} V ${nParentY}${nAnchor === nParentX ? '' : ` H ${nParentX}`}`, 'parent', `${fnTr('Parent')}: ${relationshipLabel(nParent)} → ${sChildNames}${bChallenged ? ' · ' + fnTr('challenged link') : ''}`, sGroup, bChallenged ? 'challenged' : '');
             }
-            const nMidY = (nParentY + nChildY) / 2;
+            // CZ: Rozdílné koleje nesmějí sdílet stejný vodorovný kmen.
+            const nLaneCount=oRoute.nTrunkLevels;
+            const nMidY = (nParentY + nChildY) / 2 + nDir*nGap*(nLaneCount>1?(oRoute.nTrunkLevel/(nLaneCount-1)-.5)*.12:0);
             const nTrunk = aLinks.length;
             fnAdd(`M ${nParentX} ${nParentY}${nParentX === nChildX ? ` V ${nChildY}` : ` V ${nMidY} H ${nChildX} V ${nChildY}`}`, 'branch', sLabel, sGroup);
             if (aChildren.length > 1)
@@ -5753,6 +6049,12 @@
             fnAdd(connectionPath(aPoints.get(String(oRelation.person1_id)), aPoints.get(String(oRelation.person2_id)), 'partner'), 'partner', `${fnTr('Partnership')}: ${relationshipLabel(+oRelation.person1_id)} ↔ ${relationshipLabel(+oRelation.person2_id)}`, 'partner-' + oRelation.person1_id + '-' + oRelation.person2_id);
         const sMode = typeof oTreePrefs === 'undefined' ? 'classic' : oTreePrefs.relationshipCrossing;
         const aFinalNodes = bStraighten ? fnStraightenFamilyBranches(aLinks, aNodes, aStraighten, aPoints, oStats) : aNodes;
+        if (oStats)
+            oStats.oRelationPaths = new Map([...oRelationPaths].map(([nId, oPath]) => [nId, { sPath: aLinks[oPath.nIndex].sPath, bFirst: oPath.bFirst }]));
+        if (bSide) {
+            for (const oLink of aLinks) oLink.sPath = fnTransposeRoute(oLink.sPath);
+            for (const oNode of aFinalNodes) [oNode.nX, oNode.nY] = [oNode.nY, oNode.nX];
+        }
         const aPaths = relationshipCrossPaths(aLinks, sMode, aFinalNodes);
         let sMarkup = aLinks.map((oLink, nI) => svgLink(aPaths[nI], oLink.sKind, oLink.sLabel, oLink.sExtra)).join('');
         if (sMode === 'dot') {
@@ -5836,7 +6138,7 @@
          * @returns {void} Bez návratové hodnoty.
          */
         () => {
-        if (!oDrag)
+        if (!oDrag && !bClassicSide && !nClassicMirrorHeight)
             spaceRenderedCards(fnValue('hc-familytree-canvas'));
         scheduleConnections();
     }) : null;
@@ -5908,65 +6210,92 @@
         hSvg.style.width = nW + 'px';
         hSvg.style.height = nH + 'px';
         const oStats = { nTotal: 0, nChanged: 0, bLimited: false };
-        hSvg.innerHTML = familyConnections(aPoints2, fnStraighteningEnabled(nCurrent), oStats) +
-            parentVerificationMarks(aPoints2, oStats.oChildAnchors);
+        const bSide = bClassicSide;
+        const aRoutingPoints = bSide ? new Map([...aPoints2].map(([sId, oPoint]) =>
+            [sId, { left: oPoint.top, top: oPoint.left, right: oPoint.bottom, bottom: oPoint.right, cx: oPoint.cy, cy: oPoint.cx }])) : aPoints2;
+        hSvg.innerHTML = familyConnections(aRoutingPoints, fnStraighteningEnabled(nCurrent), oStats, bSide) +
+            parentVerificationMarks(aRoutingPoints, oStats.oChildAnchors, oStats.oRelationPaths, bSide);
         return oStats;
     }
 
     //** -------------------------------------------------------------------
     /**
-     * @brief Vykreslí samostatnou značku každé ověřené rodičovské vazby u vstupu do karty dítěte.
-     * Společná větev sama nedostává značku: mohla by označit i neověřeného rodiče.
+     * @brief Umístí značku vedle skutečného úseku spojnice.
+     * @param {string} sPath Ortogonální trasa.
+     * @param {boolean} bFirst Upřednostnit samostatné rameno u rodiče.
+     * @returns {object|null} Souřadnice značky.
+     */
+    function linkEvidencePosition(sPath, bFirst = false) {
+        const aSegments = relationshipSegments(sPath);
+        const oSegment = bFirst ? aSegments[0] : aSegments.reduce((oBest, oCurrent) =>
+            !oBest || oCurrent.nHi - oCurrent.nLo > oBest.nHi - oBest.nLo ? oCurrent : oBest, null);
+        if (!oSegment)
+            return null;
+        const nMid = (oSegment.nLo + oSegment.nHi) / 2;
+        return { nX: oSegment.bH ? nMid : oSegment.nFixed + 12, nY: oSegment.bH ? oSegment.nFixed - 12 : nMid };
+    }
+
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Vykreslí samostatnou značku konkrétního rodičovského či partnerského vztahu.
+     * @param {object} oRelation Vazba.
+     * @param {object} oMark Stav důkazu.
+     * @param {object} oPosition Poloha.
+     * @returns {string} Bezpečné SVG s přesným popisem vazby.
+     */
+    function linkEvidenceSvg(oRelation, oMark, oPosition) {
+        const { sKind, sSymbol, sLabel } = oMark, { nX, nY } = oPosition;
+        const sTitle = relationshipLabel(oRelation.person1_id) + (oRelation.type === 'partner' ? ' ↔ ' : ' → ') + relationshipLabel(oRelation.person2_id) + ' · ' + sLabel;
+        return `<g class="hc-ft-link-verification ${sKind}" data-ft-verification-kind="${sKind}" data-ft-verification-id="${Number(oRelation.id)}" tabindex="0" role="img" aria-label="${fnEsc(sTitle)}"><title>${fnEsc(sTitle)}</title><text x="${nX}" y="${nY}" text-anchor="middle" dominant-baseline="central">${sSymbol}</text></g>`;
+    }
+
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Zobrazí doložené, ověřené a zpochybněné vazby odděleně.
+     * Na společném rameni více dětí nelze potvrdit všechny vazby jedinou značkou.
      * @param {Map} aPoints Souřadnice karet.
-     * @param {Map} oChildAnchors Přesunuté kotvy bezpečně narovnaných samostatných vazeb.
+     * @param {Map} oChildAnchors Kotvy narovnaných vazeb.
+     * @param {Map} oRelationPaths Samostatné skutečné trasy jednotlivých vazeb.
      * @returns {string} SVG značky s popisem konkrétní vazby.
      */
-    function parentVerificationMarks(aPoints, oChildAnchors = new Map()) {
-        const oCandidates = new Set();
-        for (const oRow of oState.research || [])
-            if (['parent_verification', 'partner_verification', 'relationships'].includes(oRow.entity_type))
-                oCandidates.add(Number(oRow.native_id));
+    function parentVerificationMarks(aPoints, oChildAnchors = new Map(), oRelationPaths = new Map(), bSide = false) {
+        const oCandidates = new Set((oState.research || []).filter(oRow =>
+            ['parent_verification', 'partner_verification', 'relationships'].includes(oRow.entity_type)).map(oRow => Number(oRow.native_id)));
         if (!oCandidates.size)
             return '';
         const oByChild = new Map();
         let sMarkup = '';
         for (const oRelation of oState.relationships) {
-            if (oRelation.type === 'partner' && oCandidates.has(Number(oRelation.id))) {
-                const oFirst = aPoints.get(String(oRelation.person1_id)), oSecond = aPoints.get(String(oRelation.person2_id)), sKind = parentVerificationKind(Number(oRelation.id));
-                if (!oFirst || !oSecond || !sKind)
-                    continue;
-                // CZ: Hvězdička u nejdelšího úseku partnerské spojnice, mimo samotnou čáru.
-                const aSegments = relationshipSegments(connectionPath(oFirst, oSecond, 'partner'));
-                let oLongest = null;
-                for (const oSegment of aSegments)
-                    if (!oLongest || oSegment.nHi - oSegment.nLo > oLongest.nHi - oLongest.nLo)
-                        oLongest = oSegment;
-                if (!oLongest)
-                    continue;
-                const nMid = (oLongest.nLo + oLongest.nHi) / 2, nX = oLongest.bH ? nMid : oLongest.nFixed + 10, nY = oLongest.bH ? oLongest.nFixed - 10 : nMid;
-                const sLabel = relationshipLabel(oRelation.person1_id) + ' ↔ ' + relationshipLabel(oRelation.person2_id) + ' · ' + verificationKindLabel(sKind);
-                sMarkup += `<g class="hc-ft-link-verification ${sKind}" data-ft-verification-kind="${sKind}" data-ft-verification-id="${Number(oRelation.id)}" role="img" aria-label="${fnEsc(sLabel)}"><title>${fnEsc(sLabel)}</title><text x="${nX}" y="${nY}" text-anchor="middle" dominant-baseline="central">★</text></g>`;
+            if (!['parent', 'partner'].includes(oRelation.type) || !oCandidates.has(Number(oRelation.id)))
+                continue;
+            const oFirst = aPoints.get(String(oRelation.person1_id)), oSecond = aPoints.get(String(oRelation.person2_id));
+            if (!oFirst || !oSecond)
+                continue;
+            const oMark = linkEvidenceMark(Number(oRelation.id));
+            if (!oMark)
+                continue;
+            const oPath = oRelationPaths.get(Number(oRelation.id));
+            const oPosition = oRelation.type === 'partner' ? linkEvidencePosition(connectionPath(oFirst, oSecond, 'partner')) :
+                oPath ? linkEvidencePosition(oPath.sPath, oPath.bFirst) : null;
+            if (oPosition) {
+                sMarkup += linkEvidenceSvg(oRelation, oMark, bSide ? { nX: oPosition.nY, nY: oPosition.nX } : oPosition);
                 continue;
             }
-            if (oRelation.type !== 'parent' || !oCandidates.has(Number(oRelation.id)))
+            if (oRelation.type !== 'parent')
                 continue;
-            const oChild = aPoints.get(String(oRelation.person2_id)), oParent = aPoints.get(String(oRelation.person1_id));
-            if (!oChild || !oParent)
-                continue;
-            const sKind = parentVerificationKind(Number(oRelation.id));
-            if (!sKind)
-                continue;
-            const bAbove = oParent.cy < oChild.cy, sKey = String(oRelation.person2_id) + '|' + String(bAbove);
+            const bAbove = oFirst.cy < oSecond.cy, sKey = String(oRelation.person2_id) + '|' + String(bAbove);
             if (!oByChild.has(sKey))
                 oByChild.set(sKey, []);
-            oByChild.get(sKey).push({ oRelation, oChild, bAbove, sKind });
+            oByChild.get(sKey).push({ oRelation, oChild: oSecond, oParent: oFirst, bAbove, oMark });
         }
-        for (const [sKey, aMarks] of oByChild)
-            for (const [nI, { oRelation, oChild, bAbove, sKind }] of aMarks.entries()) {
-                const nX = (oChildAnchors.get(sKey) ?? oChild.cx) + 12 + (nI - (aMarks.length - 1) / 2) * 17, nY = bAbove ? oChild.top - 10 : oChild.bottom + 10;
-                const sLabel = relationshipLabel(oRelation.person1_id) + ' → ' + relationshipLabel(oRelation.person2_id) + ' · ' + verificationKindLabel(sKind);
-                sMarkup += `<g class="hc-ft-link-verification ${sKind}" data-ft-verification-kind="${sKind}" data-ft-verification-id="${Number(oRelation.id)}" role="img" aria-label="${fnEsc(sLabel)}"><title>${fnEsc(sLabel)}</title><text x="${nX}" y="${nY}" text-anchor="middle" dominant-baseline="central">★</text></g>`;
+        for (const [sKey, aMarks] of oByChild) {
+            aMarks.sort((oA, oB) => oA.oParent.cx - oB.oParent.cx || Number(oA.oRelation.id) - Number(oB.oRelation.id));
+            for (const [nI, { oRelation, oChild, bAbove, oMark }] of aMarks.entries()) {
+                const nX = (oChildAnchors.get(sKey) ?? oChild.cx) + 12 + (nI - (aMarks.length - 1) / 2) * 19;
+                const nY = bAbove ? oChild.top - 12 : oChild.bottom + 12;
+                sMarkup += linkEvidenceSvg(oRelation, oMark, bSide ? { nX: nY, nY: nX } : { nX, nY });
             }
+        }
         return sMarkup;
     }
     // Partner groups share a generation. A sibling group is kept together within it.
@@ -5996,7 +6325,7 @@
      */
     function couplesLayout(aIds, oRanks, oParentsByPerson, oChildrenByPerson,
         oPartnersByPerson, oMembers, nStep, nGap, oStartX, fnYear,
-        fnCardWidth = () => 210, nDeadline = Infinity, fnProgress = () => {}) {
+        fnCardWidth = () => 210, nDeadline = Infinity, fnProgress = () => {}, bReverse = false, nNominalWidth = 210) {
 
         const nMaxPeople = 10000;
         const nMaxLinks = 100000;
@@ -6020,7 +6349,7 @@
         try {
             if (!Array.isArray(aIds) || !aIds.length || aIds.length > nMaxPeople ||
                 !(nEnd === Infinity || Number.isFinite(nEnd)) || performance.now() >= nEnd ||
-                !Number.isFinite(nStep) || nStep < 210 || nStep > 4000 ||
+                !Number.isFinite(nStep) || nStep < 40 || nStep > 4000 ||
                 !Number.isFinite(nGap) || nGap < 0 || nGap > 4000 ||
                 oMembers.size !== aIds.length || new Set(aIds).size !== aIds.length) {
                 return oEmpty;
@@ -6052,7 +6381,7 @@
             }
             const oResult = fnComputeCouplesLayout(aIds, oRanks, oParentsByPerson,
                 oChildrenByPerson, oPartnersByPerson, oMembers, nStep, nGap,
-                oStartX, fnYear, nId => oWidths.get(nId), fnCheckDeadline, fnProgress);
+                oStartX, fnYear, nId => oWidths.get(nId), fnCheckDeadline, fnProgress, bReverse, nNominalWidth);
             fnProgress(7);
             if (performance.now() >= nEnd || oResult.size !== aIds.length) {
                 return oEmpty;
@@ -6104,12 +6433,12 @@
      * @param {function(number):void} fnProgress Oznámení fáze optimalizace.
      * @returns {Map<number,number>} Levá souřadnice každé osoby.
      */
-    function fnComputeCouplesLayout(aIds, oRanks, oParentsByPerson, oChildrenByPerson, oPartnersByPerson, oMembers, nStep, nGap, oStartX, fnYear, fnCardWidth, fnCheckDeadline, fnProgress = () => {}) {
+    function fnComputeCouplesLayout(aIds, oRanks, oParentsByPerson, oChildrenByPerson, oPartnersByPerson, oMembers, nStep, nGap, oStartX, fnYear, fnCardWidth, fnCheckDeadline, fnProgress = () => {}, bReverse = false, nNominalWidth = 210) {
         fnProgress(2);
         if (!aIds.length) {
             return new Map();
         }
-        const nCardGap = Math.max(18, nStep - 210);
+        const nCardGap = Math.max(18, nStep - nNominalWidth);
         const oRoot = new Map(aIds.map(n => [n, n]));
 
         //** -------------------------------------------------------------------
@@ -6563,7 +6892,7 @@
             }
             for (let nPass = 0, nStale = 0; nPass < 30 && nStale < 6; nPass++) {
                 fnCheckDeadline();
-                const bDown = nPass % 2 === 0;
+                const bDown = (nPass % 2 === 0) !== bReverse;
                 for (const r of (bDown ? aRanks : [...aRanks].reverse())) {
                     fnCheckDeadline();
                     fnSweepRowOrder(r, bDown);
@@ -6951,7 +7280,7 @@
         const fnMean = a => a.reduce((s, v) => s + v, 0) / a.length;
         for (let nPass = 0; nPass < 40; nPass++) {
             fnCheckDeadline();
-            const aOrder = nPass % 2 === 0 ? aRanks : [...aRanks].reverse();
+            const aOrder = (nPass % 2 === 0) !== bReverse ? aRanks : [...aRanks].reverse();
             for (const r of aOrder) {
                 fnCheckDeadline();
                 fnPlaceRow(oRows.get(r), o => {
@@ -7449,6 +7778,542 @@
     const oCpCardW = new Map();
     let nCpRelayouts = 0;
     let nCpMeasuredTreeId = null;
+    /**
+     * @brief Sestaví strom od nejpočetnější generace v obou osách. Každý člověk
+     * má jeden slot, sourozenci se společnými rodiči sdílejí jejich větev.
+     * @param {Map} oX Pozice v logické příčné ose.
+     * @param {Map} oLayers Osoby po generacích.
+     * @param {Map} oRanks Generace podle ID.
+     * @param {Map} oParents Rodiče podle ID.
+     * @param {Map} oPartners Partneři a společní rodiče.
+     * @param {Function} fnWidth Rozměr karty v příčné ose.
+     * @param {Map} oPeople Osoby podle ID.
+     * @param {string} sFirst Pohlaví na první straně páru.
+     * @param {boolean} bLast Zahrnout i celé neznámé větve předků.
+     * @param {number} nPreferred Výchozí osoba stromu.
+     * @returns {object|undefined} Virtuální hranice vývodu, pokud jsou aktivní.
+     */
+    function fnCenteredPedigree(oX, oLayers, oRanks, oParents, oPartners, fnWidth, oPeople, sFirst, bLast=false, nPreferred=0) {
+        const aRanks = [...oLayers.keys()].sort((nA,nB) => nA-nB);
+        const oBlocks = new Map(), oOwner = new Map(), oOrder = new Map();
+        // Pořadí partnerů je již zvoleno. Přesouváme vždy celé dvojice.
+        for (const nRank of aRanks) {
+            const aRow = [...oLayers.get(nRank)].sort((nA,nB) => oX.get(nA)-oX.get(nB) || nA-nB);
+            const aBlocks = [];
+            for (const nId of aRow) {
+                if (oOwner.has(nId)) continue;
+                // Vícenásobné partnerství zachová jako jediný blok v původním pořadí.
+                const oGroup=new Set([nId]);
+                for (const nMember of oGroup) {
+                    for (const nOther of oPartners.get(nMember)||[]) {
+                        if (oRanks.get(nOther)!==nRank) continue;
+                        if (oOwner.has(nOther)) return;
+                        oGroup.add(nOther);
+                    }
+                }
+                const aIds=[...oGroup].sort((nA,nB)=>oX.get(nA)-oX.get(nB) || nA-nB);
+                const oBlock = { aIds, aChildren:[], nIndex:aBlocks.length };
+                for (const nMember of aIds) oOwner.set(nMember,oBlock);
+                aBlocks.push(oBlock);
+            }
+            oBlocks.set(nRank,aBlocks);
+        }
+        for (const [nId,oBlock] of oOwner) {
+            const aParents = [...new Set(oParents.get(nId))];
+            if (aParents.some(nP => oRanks.get(nP)!==oRanks.get(nId)+1)) return;
+            for (const oParent of new Set(aParents.map(nP=>oOwner.get(nP)))) oParent.aChildren.push(nId);
+        }
+        // Řazení od potomků zachová sled mateřské a otcovské větve.
+        for (const nRank of aRanks) {
+            const aBlocks = oBlocks.get(nRank);
+            const aLinked = aBlocks.filter(oBlock=>oBlock.aChildren.length);
+            for (const oBlock of aLinked) {
+                oBlock.nTarget = oBlock.aChildren.reduce((nSum,nId)=>nSum+oOrder.get(nId),0)/oBlock.aChildren.length;
+            }
+            aLinked.sort((oA,oB)=>oA.nTarget-oB.nTarget || oA.nIndex-oB.nIndex);
+            let nIndex=0, nLinked=0;
+            const aSorted=aBlocks.map(oBlock=>oBlock.aChildren.length?aLinked[nLinked++]:oBlock);
+            for (const oBlock of aSorted) for (const nId of oBlock.aIds) oOrder.set(nId,nIndex++);
+            oBlocks.set(nRank,aSorted);
+        }
+        // Jeden společný krok pro všechny generace této souvislé rodiny.
+        const oRows = new Map(), oResult = new Map();
+        let nAnchor = 0, nHalf = 0, nStep = 0;
+        for (const [nIndex,nRank] of aRanks.entries()) {
+            const aSlots = [];
+            for (const oBlock of oBlocks.get(nRank)) {
+                const bMissing = oBlock.aIds.length === 1 && oBlock.aChildren.length > 0;
+                const sGender = oPeople.get(oBlock.aIds[0])?.gender;
+                const bSecond = bMissing && ['male','female'].includes(sGender) && sGender !== sFirst;
+                oBlock.nStart = aSlots.length;
+                if (bSecond) aSlots.push(null);
+                for (const nId of oBlock.aIds) {
+                    nStep = Math.max(nStep,fnWidth(nId)+26);
+                    aSlots.push(nId);
+                }
+                if (bMissing && !bSecond) aSlots.push(null);
+                oBlock.nEnd = aSlots.length-1;
+            }
+            oRows.set(nRank,aSlots);
+            // Shodný počet míst rozhodne ve prospěch starší generace.
+            if (aSlots.length >= nHalf*2) {
+                nHalf = aSlots.length/2;
+                nAnchor = nIndex;
+            }
+        }
+
+        // Nejprve změříme potřebné mezery. I prázdný slot zabírá jeden krok.
+        // Mezery mezi středy rodin přenášíme k potomkům, nikoli do všech
+        // teoretických pozic úplného binárního stromu.
+        const oDistances = new Map(), oSlot = new Map();
+        for (const [nRank,aSlots] of oRows) {
+            const aDistances = new Array(aSlots.length).fill(1);
+            oDistances.set(nRank,aDistances);
+            aSlots.forEach((nId,nI)=>{ if (nId!==null) oSlot.set(nId,nI); });
+        }
+        let nExtent = nHalf*2;
+        for (let nIndex=aRanks.length-1;nIndex>=0;nIndex--) {
+            const nRank = aRanks[nIndex], aGaps = oDistances.get(nRank);
+            const aAxis = [0];
+            for (let nI=1;nI<aGaps.length;nI++) aAxis.push(aAxis[nI-1]+aGaps[nI]);
+            oDistances.set(nRank,aAxis);
+            const nWidth = aAxis[aAxis.length-1]+1;
+            if (nWidth>nExtent) { nExtent=nWidth; nAnchor=nIndex; }
+            if (!nIndex) continue;
+            const aBelow = oDistances.get(aRanks[nIndex-1]);
+            let oPrevious = null;
+            for (const oBlock of oBlocks.get(nRank)) {
+                if (!oBlock.aChildren.length) continue;
+                const aKids = oBlock.aChildren.map(nId=>oSlot.get(nId)).sort((nA,nB)=>nA-nB);
+                const nChild = aKids[Math.floor((aKids.length-1)/2)];
+                const nMid = (aAxis[oBlock.nStart]+aAxis[oBlock.nEnd])/2;
+                oBlock.aKids = aKids;
+                oBlock.nAxisMid = nMid;
+                if (oPrevious && nChild>oPrevious.nChild) {
+                    const nNeed = nMid-oPrevious.nMid-(nChild-oPrevious.nChild);
+                    if (nNeed>0) aBelow[Math.floor((nChild+oPrevious.nChild)/2)+1] += nNeed;
+                }
+                oPrevious = {nChild,nMid};
+            }
+        }
+
+        // Středy rodičů kotvíme k dítěti, u sourozenců ke středu jejich rozsahu.
+        // Posun celého páru zachová i místo po chybějícím rodiči.
+        const oPositions = new Map();
+        for (const nRank of aRanks) {
+            const aAxis = oDistances.get(nRank), aBlocks = oBlocks.get(nRank);
+            const aBelow = oPositions.get(nRank-1);
+            const aPlaced = new Array(aAxis.length);
+            const aRuns = [];
+            for (const oBlock of aBlocks) {
+                if (!oBlock.aKids) continue;
+                const aKids = oBlock.aKids;
+                const nTarget = (aBelow[aKids[0]]+aBelow[aKids[aKids.length-1]])/2;
+                const oRun = {nSum:nTarget-oBlock.nAxisMid,nCount:1};
+                // Při sdílených předcích rozdělíme potřebný posun mezi sousedy.
+                while (aRuns.length) {
+                    const oLast = aRuns[aRuns.length-1];
+                    if (oLast.nSum/oLast.nCount <= oRun.nSum/oRun.nCount) break;
+                    oRun.nSum += oLast.nSum;
+                    oRun.nCount += oLast.nCount;
+                    aRuns.pop();
+                }
+                aRuns.push(oRun);
+            }
+            const aShifts = [];
+            for (const oRun of aRuns)
+                for (let nI=0;nI<oRun.nCount;nI++) aShifts.push(oRun.nSum/oRun.nCount);
+            let nNext = 0, nShift = aShifts[0] ?? -aAxis[aAxis.length-1]/2;
+            for (const oBlock of aBlocks) {
+                if (oBlock.aKids) nShift = aShifts[nNext++];
+                for (let nI=oBlock.nStart;nI<=oBlock.nEnd;nI++) aPlaced[nI]=aAxis[nI]+nShift;
+            }
+            oPositions.set(nRank,aPlaced);
+        }
+
+        // Výchozí osa pro všechny řady je střed nejširšího pásu včetně mezer.
+        const aBase = oPositions.get(aRanks[nAnchor]);
+        const nOrigin = (aBase[0]+aBase[aBase.length-1])/2;
+        /** @brief Umístí viditelné osoby od středu střídavě na obě strany. */
+        const fnPlace = nIndex => {
+            const nRank = aRanks[nIndex], aSlots = oRows.get(nRank), aAxis = oPositions.get(nRank);
+            let nRight = aAxis.findIndex(nX=>nX>=nOrigin);
+            if (nRight<0) nRight=aAxis.length;
+            for (let nLeft=nRight-1;nLeft>=0 || nRight<aSlots.length;nLeft--,nRight++) {
+                for (const nI of [nLeft,nRight]) {
+                    const nId = aSlots[nI];
+                    if (nId==null) continue;
+                    oResult.set(nId,(aAxis[nI]-nOrigin)*nStep-fnWidth(nId)/2);
+                }
+            }
+        };
+        fnPlace(nAnchor);
+        for (let nD=1;nD<aRanks.length;nD++) {
+            if (nAnchor>=nD) fnPlace(nAnchor-nD);
+            if (nAnchor+nD<aRanks.length) fnPlace(nAnchor+nD);
+        }
+        if (oResult.size!==oOwner.size || ![...oResult.values()].every(Number.isFinite)) return;
+        if (bLast && aRanks.length>1 && aRanks.length<=16) {
+            // U více potomků vybereme nejúplnější vývod nejmladší řady.
+            // Při shodě rozhodne výchozí osoba, potom stabilní ID.
+            const oWeight = new Map(), oNeighbors = new Map();
+            for (const nId of oOwner.keys()) oNeighbors.set(nId,new Set(oPartners.get(nId)));
+            for (const nRank of [...aRanks].reverse()) {
+                for (const nId of oLayers.get(nRank)) {
+                    let nWeight=1;
+                    for (const nParent of new Set(oParents.get(nId))) {
+                        nWeight += oWeight.get(nParent) || 0;
+                        oNeighbors.get(nParent).add(nId);
+                        oNeighbors.get(nId).add(nParent);
+                    }
+                    oWeight.set(nId,Math.min(Number.MAX_SAFE_INTEGER,nWeight));
+                }
+            }
+            const nRoot = [...oLayers.get(aRanks[0])].sort((nA,nB)=>
+                oWeight.get(nB)-oWeight.get(nA) || Number(nB===nPreferred)-Number(nA===nPreferred) || nA-nB)[0];
+            // Jednotkou je polovina poslední rozteče. K výpočtu stačí skutečná ID.
+            const oFixed = new Map([[nRoot,0]]), aQueue = [nRoot], oUsed = new Map();
+            const nDepth = aRanks.length-1;
+            /** @brief Zamkne skutečné či chybějící místo v příslušné generaci. */
+            const fnReserve = (nRank,nPos) => {
+                if (!oUsed.has(nRank)) oUsed.set(nRank,new Set());
+                const oTaken = oUsed.get(nRank);
+                for (const nDelta of [-1,0,1]) oTaken.add(nPos+nDelta);
+            };
+            fnReserve(aRanks[0],0);
+            for (let nI=0;nI<aQueue.length;nI++) {
+                const nId = aQueue[nI], nRank = oRanks.get(nId);
+                const aIds = [...new Set(oParents.get(nId))];
+                if (!aIds.length || aIds.length>2) continue;
+                const nDistance = 2 ** (aRanks[nDepth]-nRank-1);
+                /** @brief U neurčeného pohlaví zůstává pořadí stabilní. */
+                const fnOrder = nP => {
+                    const sGender = oPeople.get(nP)?.gender;
+                    return sGender===sFirst ? -1 : ['male','female'].includes(sGender) ? 1 : 0;
+                };
+                aIds.sort((nA,nB)=>fnOrder(nA)-fnOrder(nB) || nA-nB);
+                if (aIds.length===1 && fnOrder(aIds[0])===1) aIds.unshift(null);
+                for (const nSide of [0,1]) {
+                    const nP = aIds[nSide], nPos = oFixed.get(nId)+(nSide?1:-1)*nDistance;
+                    fnReserve(nRank+1,nPos);
+                    if (nP==null || oFixed.has(nP)) continue;
+                    oFixed.set(nP,nPos);
+                    aQueue.push(nP);
+                }
+            }
+            const oPrimary = new Set(aQueue);
+            const oLineChild = new Map();
+            for (const nChild of aQueue) {
+                for (const nP of oParents.get(nChild)) oLineChild.set(nP,nChild);
+            }
+            const oOffshoot = new Map();
+            // Vedlejší příbuzní se řadí k nejbližší již umístěné osobě.
+            // Při shodě předka ve dvou liniích má osoba stále jedinou kartu.
+            for (let nI=0;nI<aQueue.length;nI++) {
+                const nId=aQueue[nI];
+                for (const nOther of oNeighbors.get(nId)) {
+                    if (oFixed.has(nOther) || !oOwner.has(nOther)) continue;
+                    const nRank=oRanks.get(nOther);
+                    const nDelta=Math.round(2*(oResult.get(nOther)-oResult.get(nId))/nStep);
+                    let nDir=nDelta<0?-1:1;
+                    let nPos=oFixed.get(nId)+nDelta;
+                    if (oParents.get(nOther).includes(nId)) {
+                        // Sourozence umístíme po vnější straně páru. U dvou
+                        // různých rodin zachováme stejné pořadí jako u rodičů.
+                        const nP = oLineChild.has(nId) ? nId :
+                            oPartners.get(nId).find(nPeer=>oLineChild.has(nPeer));
+                        if (nP!=null) {
+                            const nSibling=oLineChild.get(nP);
+                            const nPeer=oPartners.get(nSibling).find(nOtherId=>oPrimary.has(nOtherId));
+                            const nBase=oFixed.get(nSibling);
+                            if (nP!==nId) nDir=Math.sign(oFixed.get(nId)-oFixed.get(nP)) || nDir;
+                            else if (nPeer!=null) nDir=Math.sign(nBase-oFixed.get(nPeer)) || nDir;
+                            nPos=nBase+nDir*2;
+                            if (nPeer!=null && (oFixed.get(nPeer)-nBase)*nDir>0)
+                                nPos=oFixed.get(nPeer)+nDir*2;
+                        }
+                    }
+                    const nMate=oPartners.get(nOther).find(nP=>!oFixed.has(nP));
+                    if (nMate!=null && oParents.get(nOther).includes(nId)) {
+                        const nMateSide = oResult.get(nMate)<oResult.get(nOther)?-1:1;
+                        if (nMateSide!==nDir) nPos+=nDir*2;
+                        oOffshoot.set(nMate,nMateSide);
+                    }
+                    if (oOffshoot.has(nOther) && oPartners.get(nId).includes(nOther)) {
+                        nDir=oOffshoot.get(nOther);
+                        nPos=oFixed.get(nId)+2*nDir;
+                    }
+                    const aKnown=oParents.get(nOther).filter(nP=>oFixed.has(nP));
+                    if (aKnown.length===2) nPos=Math.round((oFixed.get(aKnown[0])+oFixed.get(aKnown[1]))/2);
+                    const oTaken=oUsed.get(nRank);
+                    while (oTaken?.has(nPos)) nPos+=nDir;
+                    fnReserve(nRank,nPos);
+                    oFixed.set(nOther,nPos);
+                    aQueue.push(nOther);
+                }
+            }
+            if (oFixed.size===oResult.size) {
+                for (const [nId,nPos] of oFixed) oX.set(nId,nPos*nStep/2-fnWidth(nId)/2);
+                // Zachovat okraje i při úplně prázdné levé či pravé polovině.
+                const nHalfSpan=(2 ** nDepth-1)*nStep/2;
+                return {min:-nHalfSpan-(nStep-26)/2,max:nHalfSpan-(nStep-26)/2};
+            }
+        }
+        for (const [nId,nX] of oResult) oX.set(nId,nX);
+
+    }
+
+    /**
+     * @brief Závěrečné řazení skutečných rodinných větví po uplatnění pořadí partnerů.
+     * Počítá inverze a překryvy tras podle rodičovských a dětských kotev, nikoli
+     * podle středů partnerských bloků. Přijímá jen zlepšující změny.
+     * @param {Map<number,number>} oX Základní pozice karet.
+     * @param {Map<number,number[]>} oLayers Generace.
+     * @param {Map<number,number>} oRanks Generace osob.
+     * @param {Map<number,number[]>} oParents Rodiče osob.
+     * @param {Map<number,number[]>} oPartners Partnerské vazby.
+     * @param {function(number):number} fnWidth Skutečná šířka na logické ose.
+     * @param {boolean} bReverse Obrácený směr generací.
+     * @param {number} nDeadline Volitelný časový rozpočet.
+     * @param {number} nBandHeight Nominální mezera mezi kartami na logické ose.
+     * @returns {void} Mění výhradně základní souřadnice, nikoli data či ruční posuny.
+     */
+    function fnRefineFamilyBranches(oX, oLayers, oRanks, oParents, oPartners, fnWidth, bReverse, nDeadline = Infinity, nBandHeight = 196) {
+        // Omezené lokální hledání: velké komponenty zůstávají u původního algoritmu.
+        if (oX.size < 4 || oX.size > 400 || performance.now() >= nDeadline) return;
+        const oFamilies = new Map(), oBands = new Map(), oTouches = new Map();
+        const nGap = 18, nMaxWork = 500000;
+        let nWork = 0;
+        /** @brief Vrátí skutečný střed karty. */
+        const fnCenter = nId => oX.get(nId) + fnWidth(nId) / 2;
+        for (const [nChild,nRank] of oRanks) {
+            const aParents = [...new Set(oParents.get(nChild))].filter(nId => oX.has(nId));
+            if (!aParents.length) continue;
+            const nParentRank = oRanks.get(aParents[0]);
+            // Dlouhé a smíšené mezigenerační vztahy necháme původnímu směrování.
+            if (nParentRank !== nRank + 1 || aParents.some(nId => oRanks.get(nId) !== nParentRank)) continue;
+            aParents.sort((nA,nB) => nA-nB);
+            const sKey = nRank+'|'+aParents.join('|');
+            if (!oFamilies.has(sKey)) oFamilies.set(sKey, { nRank, aParents, aChildren:[] });
+            oFamilies.get(sKey).aChildren.push(nChild);
+        }
+        for (const oFamily of oFamilies.values()) {
+            const nRank = oFamily.nRank;
+            if (!oBands.has(nRank)) oBands.set(nRank, []);
+            oBands.get(nRank).push(oFamily);
+            for (const nId of [...oFamily.aParents,...oFamily.aChildren]) {
+                if (!oTouches.has(nId)) oTouches.set(nId, []);
+                oTouches.get(nId).push(oFamily);
+            }
+        }
+        if (!oFamilies.size) return;
+        /** @brief Vrátí souhrn skutečných kotev rodiny v jedné mezigenerační mezeře. */
+        const fnRange = oFamily => {
+            const aP = oFamily.aParents.map(fnCenter), aC = oFamily.aChildren.map(fnCenter);
+            const nPL = Math.min(...aP), nPR = Math.max(...aP), nCL = Math.min(...aC), nCR = Math.max(...aC);
+            return { oFamily, nP:(nPL+nPR)/2, nC:(nCL+nCR)/2,
+                nPL,nPR,nCL,nCR,nLo:Math.min(nPL,nCL),nHi:Math.max(nPR,nCR) };
+        };
+        /**
+         * @brief Odhadne ortogonální trasu pomocí stejných kotev a kolejí jako SVG.
+         * @param {object} oRange Rozsah rodiny.
+         * @param {number} nLane Číslo koleje.
+         * @param {number} nLevel Kolej kmene.
+         * @param {number} nLevelCount Počet kolejí kmene.
+         * @returns {object[]} Vodorovné a svislé úseky v normalizované mezeře.
+         */
+        const fnSegments = (oRange,nLane,nLevel,nLevelCount) => {
+            const nHeight=nBandHeight, nInset=Math.min(28+nLane*9,nHeight*.42);
+            const nMid=nHeight*(.5+(nLevelCount>1?(nLevel/(nLevelCount-1)-.5)*.12:0));
+            const aSegments=[];
+            /** @brief Přidá nenulový úsek s uspořádanými konci. */
+            const fnAdd = (bH,nFixed,nA,nB) => { if(Math.abs(nA-nB)>.01)aSegments.push({bH,nFixed,nLo:Math.min(nA,nB),nHi:Math.max(nA,nB)}); };
+            for(const nId of oRange.oFamily.aParents) fnAdd(false,fnCenter(nId),0,nInset);
+            fnAdd(true,nInset,oRange.nPL,oRange.nPR);
+            fnAdd(false,oRange.nP,nInset,nMid);
+            fnAdd(true,nMid,oRange.nP,oRange.nC);
+            fnAdd(false,oRange.nC,nMid,nHeight-nInset);
+            fnAdd(true,nHeight-nInset,oRange.nCL,oRange.nCR);
+            for(const nId of oRange.oFamily.aChildren) fnAdd(false,fnCenter(nId),nHeight-nInset,nHeight);
+            return aSegments;
+        };
+        /**
+         * @brief Porovná dvě sousední generační mezery lexikograficky:
+         * geometrická křížení a souběhy, inverze, překryvy větví a délka.
+         */
+        const fnScore = nRank => {
+            let nCross = 0, nInversions = 0, nOverlap = 0, nLength = 0;
+            for (const nBand of [nRank-1,nRank]) {
+                const aRanges=(oBands.get(nBand)||[]).map(fnRange).sort((oA,oB)=>oA.nLo-oB.nLo);
+                const aLanes=[];
+                for(const oRange of aRanges) {
+                    let nLane=0;
+                    while(aLanes[nLane]?.some(oOther=>oRange.nLo<=oOther.nHi+28&&oRange.nHi>=oOther.nLo-28)) nLane++;
+                    (aLanes[nLane]??=[]).push(oRange);
+                    oRange.nLane=nLane;
+                    nLength+=Math.abs(oRange.nP-oRange.nC);
+                }
+                const aTrunkLevels=[];
+                const aTrunkOrder=[...aRanges].sort((oA,oB)=>(oA.nP<=oA.nC?0:1)-(oB.nP<=oB.nC?0:1)||
+                    (oA.nP<=oA.nC?oB.nP-oA.nP:oA.nP-oB.nP));
+                for(const oRange of aTrunkOrder) {
+                    const nLo=Math.min(oRange.nP,oRange.nC),nHi=Math.max(oRange.nP,oRange.nC);
+                    let nLevel=0;
+                    while(aTrunkLevels[nLevel]?.some(oOther=>nLo<oOther.nHi+.5&&nHi>oOther.nLo-.5))nLevel++;
+                    (aTrunkLevels[nLevel]??=[]).push({nLo,nHi});
+                    oRange.nLevel=nLevel;
+                }
+                for(const oRange of aRanges) oRange.aSegments=fnSegments(oRange,oRange.nLane,oRange.nLevel,aTrunkLevels.length);
+                for (let nI=0; nI<aRanges.length; nI++) for (let nJ=nI+1; nJ<aRanges.length; nJ++) {
+                    if(++nWork>=nMaxWork||((nWork&1023)===0&&performance.now()>=nDeadline))return [Infinity,Infinity,Infinity,Infinity];
+                    const oA=aRanges[nI],oB=aRanges[nJ];
+                    if(oB.nLo>oA.nHi+.5) break;
+                    // Společný rodič nepředstavuje nezávislou větev.
+                    if(oA.oFamily.aParents.some(nId=>oB.oFamily.aParents.includes(nId))) continue;
+                    if ((oA.nP-oB.nP)*(oA.nC-oB.nC)<-0.01) nInversions++;
+                    if (Math.min(oA.nHi,oB.nHi)-Math.max(oA.nLo,oB.nLo)>0.5) nOverlap++;
+                    for(const oS of oA.aSegments) for(const oT of oB.aSegments) {
+                        if(++nWork>=nMaxWork||((nWork&1023)===0&&performance.now()>=nDeadline))return [Infinity,Infinity,Infinity,Infinity];
+                        if(oS.bH===oT.bH) {
+                            if(Math.abs(oS.nFixed-oT.nFixed)<.5&&Math.min(oS.nHi,oT.nHi)-Math.max(oS.nLo,oT.nLo)>1)nCross++;
+                        } else {
+                            const oH=oS.bH?oS:oT,oV=oS.bH?oT:oS;
+                            if(oV.nFixed>oH.nLo+.5&&oV.nFixed<oH.nHi-.5&&oH.nFixed>oV.nLo+.5&&oH.nFixed<oV.nHi-.5)nCross++;
+                        }
+                    }
+                }
+            }
+            return [nCross,nInversions,nOverlap,nLength];
+        };
+        /** @brief Striktně porovná prioritní skóre, včetně tolerance délky. */
+        const fnBetter = (aCandidate,aBest) => {
+            for(let nI=0;nI<aCandidate.length;nI++) {
+                const nTolerance=nI===aCandidate.length-1?.5:0;
+                if(aCandidate[nI]+nTolerance<aBest[nI])return true;
+                if(aCandidate[nI]>aBest[nI]+nTolerance)return false;
+            }
+            return false;
+        };
+        /** @brief Zabalí partnerské řetězce do nepřerušitelných bloků včetně případných mezičlánků. */
+        const fnBlocks = aRow => {
+            const oIndex = new Map(aRow.map((nId,nIndex)=>[nId,nIndex]));
+            const aEnds = aRow.map((nId,nIndex)=>Math.max(nIndex,...oPartners.get(nId).filter(nOther=>oIndex.has(nOther)).map(nOther=>oIndex.get(nOther))));
+            const aBlocks = [];
+            for (let nI=0;nI<aRow.length;) {
+                let nEnd=aEnds[nI];
+                for (let nJ=nI+1;nJ<=nEnd;nJ++) nEnd=Math.max(nEnd,aEnds[nJ]);
+                aBlocks.push(aRow.slice(nI,nEnd+1));
+                nI=nEnd+1;
+            }
+            return aBlocks;
+        };
+        /** @brief Vloží bloky do řady bez kolizí při zachování vnitřních rozměrů a mezer. */
+        const fnPlace = (aBlocks,oOriginal,aGaps) => {
+            // Začátek řady nezávisí na permutaci prvního bloku.
+            let nX=Math.min(...oOriginal.values());
+            for (const [nIndex,aBlock] of aBlocks.entries()) {
+                const nStart=oOriginal.get(aBlock[0]);
+                for (const nId of aBlock) oX.set(nId,nX+oOriginal.get(nId)-nStart);
+                const nLast=aBlock.at(-1);
+                nX=oX.get(nLast)+fnWidth(nLast)+(aGaps[nIndex] ?? nGap);
+            }
+        };
+        const aRanks=[...oLayers.keys()].sort((nA,nB)=>bReverse?nB-nA:nA-nB);
+        for (let nPass=0;nPass<6;nPass++) {
+            let bChanged=false;
+            for (const nRank of (nPass%2?[...aRanks].reverse():aRanks)) {
+                if (nWork>=nMaxWork || performance.now()>=nDeadline) return;
+                const aRow=[...oLayers.get(nRank)].sort((nA,nB)=>oX.get(nA)-oX.get(nB)||nA-nB);
+                // Neměnit řadu s původní kolizí nebo poškozenými rozměry.
+                if (aRow.some((nId,nI)=>nI && oX.get(nId)<oX.get(aRow[nI-1])+fnWidth(aRow[nI-1])+nGap-0.01)) continue;
+                let aBlocks=fnBlocks(aRow), aBest=fnScore(nRank);
+                if(!Number.isFinite(aBest[0]))return;
+                // Již čisté řady nemá smysl rozbíjet kvůli pouhému zkracování.
+                if (!aBest[0] && !aBest[1] && !aBest[2]) continue;
+                const oOriginal=new Map(aRow.map(nId=>[nId,oX.get(nId)]));
+                const aGaps=aBlocks.slice(0,-1).map((aBlock,nI)=>Math.max(nGap,oX.get(aBlocks[nI+1][0])-oX.get(aBlock.at(-1))-fnWidth(aBlock.at(-1))));
+                let oBest=new Map(oOriginal);
+                /** @brief Vyzkouší permutaci a uchová pouze striktní zlepšení. */
+                const fnTry = (aCandidate,fnPlacement = () => fnPlace(aCandidate,oOriginal,aGaps)) => {
+                    if (nWork>=nMaxWork || performance.now()>=nDeadline) return;
+                    fnPlacement();
+                    const aScore=fnScore(nRank);
+                    if (Number.isFinite(aScore[0]) && fnBetter(aScore,aBest)) {
+                        aBest=aScore;
+                        aBlocks=aCandidate;
+                        oBest=new Map(aRow.map(nId=>[nId,oX.get(nId)]));
+                        bChanged=true;
+                    }
+                    for (const [nId,nX] of oBest) oX.set(nId,nX);
+                };
+                // Každý blok má cílový střed podle konkrétních příbuzných, nikoliv podle
+                // středu partnerského uzlu, který ztrácí informaci o otcovské/mateřské větvi.
+                /** @brief Určí požadovaný posun bloku podle rodičů nebo potomků. */
+                const fnTarget = (aBlock,bChildren) => {
+                    const aTargets=[];
+                    for (const nId of aBlock) for (const oFamily of oTouches.get(nId)||[]) {
+                        const aOther=bChildren && oFamily.aParents.includes(nId)?oFamily.aChildren:!bChildren && oFamily.aChildren.includes(nId)?oFamily.aParents:[];
+                        if (aOther.length) aTargets.push(aOther.reduce((nSum,nOther)=>nSum+fnCenter(nOther),0)/aOther.length-fnCenter(nId));
+                    }
+                    const nCenter=(fnCenter(aBlock[0])+fnCenter(aBlock.at(-1)))/2;
+                    return nCenter+(aTargets.length?aTargets.reduce((nSum,nValue)=>nSum+nValue,0)/aTargets.length:0);
+                };
+                for (const bChildren of [true,false]) {
+                    const oTargets=new Map(aBlocks.map(aBlock=>[aBlock,fnTarget(aBlock,bChildren)]));
+                    fnTry([...aBlocks].sort((aA,aB)=>oTargets.get(aA)-oTargets.get(aB)));
+                }
+                /**
+                 * @brief Posune celé bloky k jejich přímým větvím s projekcí rozestupů.
+                 * Směr 0 používá obě strany, -1 rodiče a 1 potomky.
+                 */
+                const fnAlign = (aCandidate,nDirection) => {
+                    const oBefore=new Map(aRow.map(nId=>[nId,oX.get(nId)]));
+                    const aOffset=[0],aPools=[];
+                    for (const [nI,aBlock] of aCandidate.entries()) {
+                        if (nI) {
+                            const aPrev=aCandidate[nI-1],nWidth=oBefore.get(aPrev.at(-1))-oBefore.get(aPrev[0])+fnWidth(aPrev.at(-1));
+                            aOffset.push(aOffset[nI-1]+nWidth+Math.min(54,aGaps[nI-1]??nGap));
+                        }
+                        const aDeltas=[];
+                        const oSeen=new Set();
+                        for (const nId of aBlock) for (const oFamily of oTouches.get(nId)||[]) {
+                            if (oSeen.has(oFamily)) continue;
+                            oSeen.add(oFamily);
+                            const oRange=fnRange(oFamily);
+                            if (oFamily.nRank===nRank && nDirection<=0) {
+                                // Dítě má vlastní kotvu, i když jde o sourozence v jednom bloku.
+                                const aOwn=oFamily.aChildren.filter(nChild=>aBlock.includes(nChild));
+                                if (aOwn.length) aDeltas.push(oRange.nP-aOwn.reduce((nSum,nChild)=>nSum+fnCenter(nChild),0)/aOwn.length);
+                            } else if (oFamily.nRank===nRank-1 && nDirection>=0) aDeltas.push(oRange.nC-oRange.nP);
+                        }
+                        const nDelta=aDeltas.length?aDeltas.reduce((nSum,nValue)=>nSum+nValue,0)/aDeltas.length:0;
+                        const nTarget=oBefore.get(aBlock[0])+nDelta-aOffset[nI];
+                        aPools.push({ nFirst:nI,nLast:nI,nSum:nTarget,nCount:1,nMean:nTarget });
+                        while(aPools.length>1 && aPools.at(-2).nMean>aPools.at(-1).nMean) {
+                            const oLast=aPools.pop(),oPrev=aPools.at(-1);
+                            oPrev.nLast=oLast.nLast;oPrev.nSum+=oLast.nSum;oPrev.nCount+=oLast.nCount;oPrev.nMean=oPrev.nSum/oPrev.nCount;
+                        }
+                    }
+                    for (const oPool of aPools) for(let nI=oPool.nFirst;nI<=oPool.nLast;nI++) {
+                        const aBlock=aCandidate[nI],nStart=oBefore.get(aBlock[0]),nX=oPool.nMean+aOffset[nI];
+                        for(const nId of aBlock) oX.set(nId,nX+oBefore.get(nId)-nStart);
+                    }
+                };
+                for (const nDirection of [0,1,-1]) fnTry(aBlocks,()=>fnAlign(aBlocks,nDirection));
+                // Výměna sousedů a vložení vzdálenějšího bloku překoná místní minima.
+                for (let nI=0;nI<aBlocks.length-1;nI++) {
+                    if (nWork>=nMaxWork || performance.now()>=nDeadline) break;
+                    for (let nJ=nI+1;nJ<Math.min(aBlocks.length,nI+5);nJ++) {
+                        const aCandidate=[...aBlocks];
+                        [aCandidate[nI],aCandidate[nJ]]=[aCandidate[nJ],aCandidate[nI]];
+                        fnTry(aCandidate);
+                    }
+                }
+            }
+            if (!bChanged) break;
+        }
+    }
+
     //** -------------------------------------------------------------------
     /**
      * @brief Vypočítá rozložení klasického rodokmenu z osob a vztahů, včetně souřadnic uzlů a rozměrů plochy.
@@ -7467,9 +8332,11 @@
         const fnProgress = oOptions.progress ?? (() => {});
         fnProgress(0, 0, 0);
         let bCoupleFallback = false;
-        const nCardWidth = 210, nStepX = 236, nStepY = 276, nGroupGap = 54;
+        const bSide = ['ancestors-left', 'ancestors-right'].includes(oOptions.direction);
+        const bReverse = ['ancestors-top', 'ancestors-left'].includes(oOptions.direction);
+        const nCardWidth = bSide ? 120 : 210, nStepX = bSide ? 146 : 236, nStepY = bSide ? 340 : 276, nGroupGap = bSide ? 42 : 54;
         // Couple-aware layout: minimum space between different families in a row.
-        const nFamilyGapCp = 300;
+        const nFamilyGapCp = bSide ? 100 : 300;
         const oPersonMap = new Map(aPeople.map(oP17 => [+oP17.id, oP17]));
         const oOriginal = new Map(aPeople.map((oP18, nIndex6) => [+oP18.id, nIndex6]));
         const aAdjacent = new Map(aPeople.map(oP19 => [+oP19.id, []]));
@@ -7504,6 +8371,7 @@
                 oRepresentative.set(nRight2, nLeft2);
         };
         for (const oRelation7 of aRelationships) {
+            if (!['parent','partner'].includes(oRelation7.type)) continue;
             const nA2 = +oRelation7.person1_id, nB2 = +oRelation7.person2_id;
             if (nA2 === nB2 || !oPersonMap.has(nA2) || !oPersonMap.has(nB2))
                 continue;
@@ -7790,10 +8658,9 @@
                 for (const [nRank5, aGroups4] of oInitialUnits)
                     oUnits.set(nRank5, aGroups4.map(oGroup17 => ({ ids: [...oGroup17.ids], order: oGroup17.order })));
                 for (let nPass = 0; nPass < 8; nPass++) {
-                    for (let nRank6 = nMinRank; nRank6 <= nMaxRank; nRank6++)
-                        fnArrange(nRank6);
-                    for (let nRank7 = nMaxRank; nRank7 >= nMinRank; nRank7--)
-                        fnArrange(nRank7);
+                    const aSweep = [...oLayers.keys()].sort((nA, nB) => bReverse ? nB - nA : nA - nB);
+                    for (const nRank6 of aSweep) fnArrange(nRank6);
+                    for (const nRank7 of [...aSweep].reverse()) fnArrange(nRank7);
                 }
                 let nScore = 0;
                 for (const nId17 of aIds4) {
@@ -7830,7 +8697,7 @@
                 const oCp = couplesLayout(aIds4, oRanks, aParents5, aChildren3, aPartners2, oMembers,
                     nStepX, nFamilyGapCp, nX6, fnYearCp,
                     nPersonId => oWidths.get(nPersonId) ?? nCardWidth, nCpDeadline,
-                    nPhase => fnProgress(nBlockIndex + 1, aComponents.length, nPhase));
+                    nPhase => fnProgress(nBlockIndex + 1, aComponents.length, nPhase), bReverse, nCardWidth);
                 if (oCp.size === aIds4.length) {
                     for (const [nPersonId, nPositionX] of oCp) {
                         nX6.set(nPersonId, nPositionX);
@@ -7839,6 +8706,37 @@
                     bCoupleFallback = true;
                 }
             }
+            // CZ: U jednoznačného páru předepsat stranu po optimalizaci, nikoliv měnit genealogii.
+            if (['male-first', 'female-first'].includes(oOptions.pairOrder)) {
+                const sFirst = oOptions.pairOrder === 'male-first' ? 'male' : 'female';
+                const oPeers = new Map(aIds4.map(nId => [nId, [...new Set(aPartners2.get(nId))].filter(nOther => oMembers.has(nOther) && oRanks.get(nOther) === oRanks.get(nId))]));
+                for (const nId of aIds4) {
+                    const aPeers = oPeers.get(nId);
+                    if (aPeers.length !== 1 || oPersonMap.get(nId).gender !== sFirst) continue;
+                    const nOther = aPeers[0], sOther = oPersonMap.get(nOther).gender;
+                    if (oPeers.get(nOther)?.length !== 1 || !['male','female'].includes(sOther) || sOther === sFirst) continue;
+                    if (nX6.get(nId) > nX6.get(nOther)) {
+                        const nPosition = nX6.get(nId);
+                        nX6.set(nId, nX6.get(nOther));
+                        nX6.set(nOther, nPosition);
+                    }
+                }
+            }
+            if (['male-first','female-first'].includes(oOptions.pairOrder)) {
+                for (const aRow of oLayers.values()) {
+                    let nEnd = -Infinity;
+                    for (const nId of [...aRow].sort((nA,nB) => nX6.get(nA)-nX6.get(nB) || nA-nB)) {
+                        const nX = Math.max(nX6.get(nId), nEnd);
+                        nX6.set(nId,nX);
+                        nEnd = nX + (oWidths.get(nId) ?? nCardWidth) + 18;
+                    }
+                }
+            }
+            // CZ: Po předepsaném pořadí partnerů znovu vyhodnotíme jednotlivé větve.
+            fnRefineFamilyBranches(nX6, oLayers, oRanks, aParents5, aPartners2,
+                nId => oWidths.get(nId) ?? nCardWidth, bReverse, nCpDeadline, bSide ? 130 : 196);
+            const oVirtual = fnCenteredPedigree(nX6,oLayers,oRanks,aParents5,aPartners2,
+                nId=>oWidths.get(nId)??nCardWidth,oPersonMap,oOptions.pairOrder==='female-first'?'female':'male',oOptions.lastRow===true,+oRootId);
             const oFamilyRanges = new Map();
             for (const nId18 of aIds4) {
                 const aParentIds3 = [...new Set(aParents5.get(nId18).filter(oParent4 => oMembers.has(oParent4)))].sort((oA18, oB18) => oA18 - oB18);
@@ -7868,9 +8766,9 @@
             }
             const oRowOffsets = new Map([[nMinRank, 0]]);
             for (let nRank9 = nMinRank + 1; nRank9 <= nMaxRank; nRank9++)
-                oRowOffsets.set(nRank9, oRowOffsets.get(nRank9 - 1) + Math.max(nStepY, 180 + 36 * ((oLaneCount.get(nRank9 - 1) || 1) - 1)));
-            const nMinX = Math.min(...nX6.values()), nMaxX = Math.max(...nX6.values());
-            aBlocks.push({ ids: aIds4, layers: oLayers, x: nX6, minX: nMinX, minRank: nMinRank, maxRank: nMaxRank, rowOffsets: oRowOffsets, width: nMaxX - nMinX + nCardWidth + 80, height: oRowOffsets.get(nMaxRank) + 192 });
+                oRowOffsets.set(nRank9, oRowOffsets.get(nRank9 - 1) + Math.max(nStepY, (bSide ? 290 : 180) + 36 * ((oLaneCount.get(nRank9 - 1) || 1) - 1)));
+            const nMinX = Math.min(oVirtual?.min ?? Infinity,...nX6.values()), nMaxX = Math.max(oVirtual?.max ?? -Infinity,...nX6.values());
+            aBlocks.push({ ids: aIds4, layers: oLayers, x: nX6, minX: nMinX, minRank: nMinRank, maxRank: nMaxRank, rowOffsets: oRowOffsets, width: nMaxX - nMinX + nCardWidth + 80, height: oRowOffsets.get(nMaxRank) + (bSide ? 340 : 192) });
         }
         const aNodes = [], aLabels = [], nLimit = Math.max(900, oViewWidth - 80);
         let nCursorX = 40, nCursorY = 40, nRowHeight = 0, nRight3 = 0;
@@ -7898,9 +8796,10 @@
                     aNodes.push({ person: oPersonMap.get(sId27), x: nBaseX + 40 + aBlock.x.get(sId27) - aBlock.minX, y: nTop2 });
             }
         }
+        const nEdge = 2*nStepX;
         const nMinNodeX = Math.min(40, ...aNodes.map(nN3 => nN3.x + (+nN3.person.layout_x || 0)));
         const nMinNodeY = Math.min(40, ...aNodes.map(nN4 => nN4.y + (+nN4.person.layout_y || 0)));
-        const nShiftX = Math.max(0, 40 - nMinNodeX), nShiftY = Math.max(0, 40 - nMinNodeY);
+        const nShiftX = nEdge + Math.max(0, 40 - nMinNodeX), nShiftY = Math.max(0, 40 - nMinNodeY);
         for (const hNode of aNodes) {
             hNode.x += nShiftX;
             hNode.y += nShiftY;
@@ -7909,8 +8808,8 @@
             sLabel3.x += nShiftX;
             sLabel3.y += nShiftY;
         }
-        const nWidth = Math.max(oViewWidth, nRight3 + nShiftX + 40, ...aNodes.map(nN5 => nN5.x + (+nN5.person.layout_x || 0) + nCardWidth + 40));
-        const nHeight = Math.max(nCursorY + nRowHeight + nShiftY + 40, ...aNodes.map(nN6 => nN6.y + (+nN6.person.layout_y || 0) + 125));
+        const nWidth = nEdge + Math.max(oViewWidth, nRight3 + nShiftX + 40, ...aNodes.map(nN5 => nN5.x + (+nN5.person.layout_x || 0) + nCardWidth + 40));
+        const nHeight = Math.max(nCursorY + nRowHeight + nShiftY + 40, ...aNodes.map(nN6 => nN6.y + (+nN6.person.layout_y || 0) + (bSide ? 290 : 125)));
         return { nodes: aNodes, labels: aLabels, width: nWidth, height: nHeight, branches: aBlocks.length, coupleFallback: bCoupleFallback };
     }
     //** -------------------------------------------------------------------
@@ -8041,14 +8940,14 @@
      */
     function fnVisibleClassicTree(oTreeState) {
         const oHidden = new Set(fnClassicView(oTreeState).hidden);
-        if (!oHidden.size) {
+        if (!oHidden.size && !oTreeState.relationships.some(oRelation=>oRelation.type==='godparent')) {
             return oTreeState;
         }
         return {
             ...oTreeState,
             people: oTreeState.people.filter(oPerson => !oHidden.has(+oPerson.id)),
             relationships: oTreeState.relationships.filter(oRelation =>
-                !oHidden.has(+oRelation.person1_id) && !oHidden.has(+oRelation.person2_id))
+                oRelation.type!=='godparent' && !oHidden.has(+oRelation.person1_id) && !oHidden.has(+oRelation.person2_id))
         };
     }
 
@@ -8249,7 +9148,7 @@
      * @param {boolean} bMeasureCouples Zda je povolen přepočet partnerského režimu.
      * @returns {void} Upravuje pouze pozice DOM a šířku plochy, neukládá je do databáze.
      */
-    function spaceRenderedCards(bCanvas3, bMeasureCouples = true) {
+    function spaceRenderedCards(bCanvas3, bMeasureCouples = true, bLogicalSide = false) {
         if (!oState || !bCanvas3)
             return;
         const nScale2 = nTreeZoom;
@@ -8265,8 +9164,8 @@
             const nId20 = +hEl2.dataset.person, oPerson7 = byId(nId20), nDx3 = +oPerson7.layout_x || 0, nDy3 = +oPerson7.layout_y || 0;
             const hRect = hEl2.getBoundingClientRect();
             return { id: nId20, el: hEl2, dx: nDx3, x: (Number.parseFloat(hEl2.style.left) || 0) + nDx3, y: (Number.parseFloat(hEl2.style.top) || 0) + nDy3,
-                w: Math.max(hEl2.offsetWidth || 0, hEl2.scrollWidth || 0, hRect.width / nScale2 || 0, 210),
-                h: Math.max(hEl2.offsetHeight || 0, hEl2.scrollHeight || 0, hRect.height / nScale2 || 0, 78) };
+                w: bLogicalSide ? Math.max(hEl2.offsetHeight || 0, hRect.height / nScale2 || 0, 78) : Math.max(hEl2.offsetWidth || 0, hEl2.scrollWidth || 0, hRect.width / nScale2 || 0, 210),
+                h: bLogicalSide ? Math.max(hEl2.offsetWidth || 0, hRect.width / nScale2 || 0, 210) : Math.max(hEl2.offsetHeight || 0, hEl2.scrollHeight || 0, hRect.height / nScale2 || 0, 78) };
         });
         if (!aCards2.length)
             return;
@@ -8275,7 +9174,7 @@
             let bCpChanged = false;
             for (const oCardW of aCards2) {
                 const nW = Math.ceil(oCardW.w);
-                if (Math.abs((oCpCardW.get(oCardW.id) ?? 210) - nW) > 1) {
+                if (Math.abs((oCpCardW.get(oCardW.id) ?? (bLogicalSide ? 120 : 210)) - nW) > 1) {
                     oCpCardW.set(oCardW.id, nW);
                     bCpChanged = true;
                 }
@@ -8328,8 +9227,6 @@
         const nCount = oSelectedIds.size, oBar = fnValue('hc-familytree-selection-status');
         oBar.hidden = !nCount;
         oBar.querySelector('span').textContent = `${nCount} ${fnTr("selected people")} · ${fnTr("Right-click to adjust the selection; Shift-drag moves the group and opens space.")}`;
-        fnValue('hc-familytree-select').setAttribute('aria-pressed', String(bSelectionMode));
-        fnValue('hc-familytree-select').classList.toggle('active', bSelectionMode);
         fnValue('hc-familytree-canvas').querySelectorAll('[data-person]').forEach(hEl3 => hEl3.classList.toggle('selected', oSelectedIds.has(+hEl3.dataset.person)));
     }
     //** -------------------------------------------------------------------
@@ -8341,11 +9238,11 @@
     function currentTreeName() { return oState?.tree?.name || ''; }
     //** -------------------------------------------------------------------
     /**
-     * @brief Přepne výběr mode v uživatelském rozhraní FamilyTree.
+     * @brief Přepne dotykový výběr v nabídce vybraných karet.
      * Vstup: bez parametrů.
      * @returns {void} Funkce nevrací hodnotu.
      */
-    function toggleSelectionMode() { bSelectionMode = !bSelectionMode; oSelectedIds.clear(); updateSelectionUI(); oToolbarController?.update(fnToolbarActions()); syncToolbarModeButtons(); scheduleConnections(); }
+    function toggleSelectionMode() { bSelectionMode = !bSelectionMode; if (bSelectionMode) oSelectedIds.clear(); updateSelectionUI(); oToolbarController?.update(fnToolbarActions()); syncToolbarModeButtons(); scheduleConnections(); }
     //*****************************************************************************
     // === FamilyTree 1.4.0 – kruhový vývod předků ===
 
@@ -8763,6 +9660,7 @@
         hCanvas.style.width = nSize + 'px';
         hCanvas.style.height = nSize + 'px';
         hCanvas.innerHTML = `<svg class="hc-ft-radial-svg" data-colors="${sColorMode}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${nSize} ${nSize}" width="${nSize}" height="${nSize}" aria-label="${fnEsc(fnTr('Circular ancestors'))}"><defs>${aLabelPaths.join('')}</defs>${aMarkup.join('')}</svg>`;
+        fnHighlightPeople(hCanvas,fnTreeMatches(oState.people,fnValue('hc-familytree-search').value));
         if (bPersonScreen)
             renderRadialDetails(byId(nActivePersonId) || oCenter);
         fnValue('hc-familytree-tree-status').textContent = fnTr('Circular ancestors') + ' · ' + nRadialGenerations + ' ' + fnTr('Generations');
@@ -8789,6 +9687,366 @@
 
     //** -------------------------------------------------------------------
     /**
+     * @brief Sestaví přehled použití z aktuálně dostupného stromu. ID importů
+     * vždy vyhodnocuje v rámci původní sady. Nevytváří nové vazby.
+     * @param {?object} oJournal Načtený deník pro popis jeho příloh.
+     * @returns {object} Index dokumentů a importovaných médií.
+     */
+    function fnFileCuration(sType,oFile) {
+        if(!oFile?.stable_id)return null;
+        return (oState.research||[]).find(oR=>oR.origin_key==='local_file_curation'&&
+            oR.entity_type==='file_curation'&&oR.external_id===sType+':'+oFile.stable_id)?.data||null;
+    }
+
+    /** @brief Pracovní název, původní záznam zůstává beze změny. */
+    function fnCuratedTitle(sType,oFile) {
+        return fnFileCuration(sType,oFile)?.title||(sType==='media'?
+            (oFile.data?.title||oFile.data?.file_name||oFile.external_id):oFile.title)||fnTr('Document');
+    }
+
+    /** @brief Index přiřazení pro přehledy a správu souborů. */
+    function fnFileUsage(oJournal=null) {
+        const oPeople=new Map((oState.people||[]).map(oP=>[+oP.id,oP]));
+        const oEvents=new Map((oState.events||[]).map(oE=>[+oE.id,oE]));
+        const oRelations=new Map([...(oState.hiddenRelationships||[]),...(oState.relationships||[])].map(oR=>[+oR.id,oR]));
+        const oDocs=new Map(), oMedia=new Map(), oResearch=new Map(), oSources=new Map();
+        /** @brief Název s ID rozliší jmenovce. */
+        const fnName=nId=>{
+            const oP=oPeople.get(+nId);
+            return oP ? [oP.given_name,oP.surname].filter(Boolean).join(' ')+' · ID '+oP.id : '';
+        };
+        /** @brief Přidá záznam bez duplicit. */
+        const fnAdd=(oMap,nKey,aIds,sText)=>{
+            if (!nKey) return;
+            if (!oMap.has(nKey)) oMap.set(nKey,{ids:new Set(),labels:new Set()});
+            const oItem=oMap.get(nKey);
+            for (const nId of aIds) if(oPeople.has(+nId)) oItem.ids.add(+nId);
+            if (sText) oItem.labels.add(sText);
+        };
+        /** @brief Zapíše obě strany vztahu společně s typem. */
+        const fnRelation=(nDoc,nId)=>{
+            const oR=oRelations.get(+nId);
+            if (!oR) return;
+            const aIds=[+oR.person1_id,+oR.person2_id];
+            fnAdd(oDocs,nDoc,aIds,fnTr(oR.type==='partner'?'Partnership':oR.type==='godparent'?'Godparent relationship':'Parent')+' · '+aIds.map(fnName).filter(Boolean).join(oR.type==='partner'?' ↔ ':' → '));
+        };
+        for (const oD of oState.documents||[]) {
+            if (oPeople.has(+oD.person_id)) fnAdd(oDocs,+oD.id,[oD.person_id],fnName(oD.person_id));
+        }
+        const oEntries=new Map(),fnResolveJournal=oJournal?fnJournalNativeResolver(oJournal):null;
+        if (oJournal) for (const oEntry of journalAttachmentTargets(oJournal)) oEntries.set(oEntry.value,oEntry.label);
+        for (const oL of oState.documentLinks||[]) {
+            const nDoc=+oL.document_id,nId=+oL.target_id;
+            if (oL.link_type==='person') fnAdd(oDocs,nDoc,[nId],fnName(nId));
+            if (oL.link_type==='relation') fnRelation(nDoc,nId);
+            if (oL.link_type==='event') {
+                const oE=oEvents.get(nId);
+                if (oE) fnAdd(oDocs,nDoc,[oE.person_id],[fnName(oE.person_id),fnEventTitle(oE.title||oE.type),oE.event_date].filter(Boolean).join(' · '));
+            }
+            const sKey=oL.link_type+':'+nId;
+            if (oEntries.has(sKey)) {
+                const oEntry=({task:oJournal.tasks,search:oJournal.searches,evidence:oJournal.evidence})[oL.link_type]?.find(oRow=>+oRow.id===nId);
+                const oTask=oL.link_type==='task'?oEntry:oJournal.tasks.find(oT=>oT.stable_id && oT.stable_id===oEntry?.task_uid);
+                const aIds=oL.link_type==='task'?fnResolveJournal('tasks',oTask):fnResolveJournal(oL.link_type==='search'?'searches':'evidence',oEntry);
+                fnAdd(oDocs,nDoc,aIds,[oEntries.get(sKey),...aIds.map(fnName)].filter(Boolean).join(' · '));
+            }
+        }
+        for (const oR of oState.research||[]) {
+            if (['parent_verification','partner_verification'].includes(oR.entity_type) && oR.origin_key==='local_'+oR.entity_type && +oR.data?.document_id)
+                fnRelation(+oR.data.document_id,oR.native_id);
+            oResearch.set(JSON.stringify([oR.origin_key,oR.entity_type,String(oR.external_id)]),oR);
+            if (oR.entity_type==='citations' && oR.data?.source_id) {
+                const sKey=JSON.stringify([oR.origin_key,String(oR.data.source_id)]);
+                if (!oSources.has(sKey)) oSources.set(sKey,[]);
+                oSources.get(sKey).push(oR);
+            }
+        }
+        const oTypes={person:'persons',event:'events',family:'families',relationship:'relationships',relation:'relationships',research_facts:'research_facts',fact:'facts',citation:'citations'};
+        for (const oM of oState.research||[]) {
+            if (oM.entity_type!=='media') continue;
+            const oData=oM.data||{},oIds=new Set(),oSeen=new Set();
+            /** @brief Sleduje pouze výslovné odkazy stejné datové sady. */
+            const fnVisit=(sType,sId)=>{
+                if (!sId || !oTypes[sType]) return;
+                const sKey=JSON.stringify([oM.origin_key,oTypes[sType],String(sId)]);
+                const oR=oResearch.get(sKey);
+                if (!oR || oSeen.has(sKey)) return;
+                oSeen.add(sKey);
+                const oD=oR.data||{};
+                if (sType==='person') { if(oPeople.has(+oR.native_id))oIds.add(+oR.native_id); return; }
+                if (sType==='family') for(const aList of [oD.parent_ids,oD.child_ids]) {
+                    if (Array.isArray(aList)) for(const sRef of aList) fnVisit('person',sRef);
+                }
+                for (const sRef of [oD.person1_id,oD.person2_id,oD.person_id]) if(sRef) fnVisit('person',sRef);
+                fnVisit(oD.owner_type,oD.owner_id);
+                fnVisit(oD.subject_type,oD.subject_id);
+                fnVisit(oD.linked_entity_type,oD.linked_entity_id);
+            };
+            fnVisit(oData.linked_entity_type,oData.linked_entity_id);
+            fnVisit('citation',oData.citation_id);
+            for(const nId of oM.native_person_ids||[]) if(oPeople.has(+nId))oIds.add(+nId);
+            for(const nId of oIds) fnAdd(oMedia,+oM.id,[nId],fnName(nId));
+            if (!oIds.size && oData.source_id) fnAdd(oMedia,+oM.id,[],fnTr('Source')+' · '+oData.source_id);
+            // Sdílený pramen nemusí znamenat, že daný snímek dokládá všechny osoby.
+            if (!oIds.size && oData.source_id && !oData.citation_id) {
+                for(const oC of oSources.get(JSON.stringify([oM.origin_key,String(oData.source_id)]))||[]) fnVisit('citation',oC.external_id);
+                for(const nId of oIds) fnAdd(oMedia,+oM.id,[nId],fnTr('Via shared source')+' · '+fnName(nId));
+            }
+        }
+        // Ruční seznam nahrazuje odvozenou prezentaci, nikoli citace a důkazy archivního originálu.
+        for(const [sType,aFiles,oMap] of [['document',oState.documents||[],oDocs],['media',(oState.research||[]).filter(oR=>oR.entity_type==='media'),oMedia]]){
+            for(const oFile of aFiles){
+                const oReview=fnFileCuration(sType,oFile);
+                if(!oReview||!Array.isArray(oReview.person_uids))continue;
+                oMap.delete(+oFile.id);
+                for(const oP of oPeople.values())if(oReview.person_uids.includes(oP.stable_id))fnAdd(oMap,+oFile.id,[oP.id],fnName(oP.id));
+            }
+        }
+        return {docs:oDocs,media:oMedia};
+    }
+
+    /** @brief Vypíše všechna doložená použití, uživatelský text vždy escapuje. */
+    function fnUsageText(oItem) {
+        return oItem?.labels.size ? [...oItem.labels].map(sText=>'<small class="hc-ft-file-use">'+fnEsc(sText)+'</small>').join('') :
+            '<small>'+fnEsc(fnTr('Unassigned'))+'</small>';
+    }
+
+    /** @brief Odkazy na soubory včetně dokladu uloženého pouze při ověření vztahu. */
+    function fnEvidenceFiles(nRelation) {
+        const oReview=parentLinkReview(nRelation)||{};
+        const oIds=new Set(docsFor('relation',nRelation).map(oDoc=>+oDoc.id));
+        if (+oReview.document_id) oIds.add(+oReview.document_id);
+        const aDocs=(oState.documents||[]).filter(oDoc=>oIds.has(+oDoc.id));
+        const sUrl=safeSourceUrl(oReview.source_url);
+        const sCitation=[oReview.archive,oReview.signature,oReview.image_number].filter(Boolean).join(' · ');
+        return aDocs.map(oD=>fnFileLink(oD.file_path?documentFileUrl(oD):'',fnCuratedTitle('document',oD))).join('')+
+            (sUrl?fnFileLink(sUrl,fnTr('Open archival source')):'')+
+            (sCitation?'<small>'+fnEsc(sCitation)+'</small>':'')+
+            (oReview.document_title && !aDocs.some(oD=>+oD.id===+oReview.document_id)?'<small>'+fnEsc(fnTr('Unavailable document')+' · '+oReview.document_title)+'</small>':'');
+    }
+
+    /** @brief Zobrazí čitelný odkaz nebo název bez neplatné akce. */
+    function fnFileLink(sUrl,sTitle) {
+        return sUrl?'<a class="hc-ft-file-link" target="_blank" rel="noopener noreferrer" href="'+fnEsc(sUrl)+'">'+fnEsc(sTitle||fnTr('Open document'))+'</a>':
+            '<span class="hc-ft-file-link">'+fnEsc(sTitle||fnTr('Document'))+'</span>';
+    }
+
+    /**
+     * @brief Určí bezpečný název souboru z odpovědi nebo metadat na kartě.
+     * @param {Headers} oHeaders HTTP hlavičky, které může Nextcloud či proxy upravit.
+     * @param {string} sFallback Náhradní název z místních metadat.
+     * @param {boolean} bZip Přípona ZIP musí být zachována.
+     * @returns {string} Plochý název bez cest.
+     */
+    function fnAttachmentDownloadName(oHeaders,sFallback,bZip) {
+        const sDisposition=oHeaders.get('Content-Disposition')||'';
+        const sExplicit=oHeaders.get('X-HC-Familytree-Filename')||'';
+        const aExtended=/\bfilename\*\s*=\s*"?UTF-8'[^']*'([^";]+)"?/i.exec(sDisposition);
+        const aPlain=/\bfilename\s*=\s*(?:"([^"]+)"|([^;]+))/i.exec(sDisposition);
+        let sName='';
+        for (const sEncoded of [sExplicit,aExtended?.[1]]) {
+            if (!sEncoded) continue;
+            try { sName=decodeURIComponent(sEncoded.trim()); } catch {}
+            if (sName) break;
+        }
+        if (!sName) sName=(aPlain?.[1]||aPlain?.[2]||'').trim();
+        if (!sName || /^(attachment|download)$/i.test(sName)) sName=sFallback;
+        sName=String(sName).split(/[\\/]/).pop().replace(/[<>:"|?*\x00-\x1f\x7f]/g,'_').trim().replace(/^[. ]+|[. ]+$/g,'');
+        if (!sName) sName=bZip?'Prilohy.zip':'Priloha';
+        if (bZip&&!/\.zip$/i.test(sName)) sName+='.zip';
+        return sName;
+    }
+
+    /**
+     * @brief Stáhne ověřené lokální soubory přes API vlastníka; chyby nezamění za soubory.
+     * @param {number} nTreeId Strom, ze kterého pochází seznam.
+     * @param {number} nPersonId ID zobrazené osoby.
+     * @param {Array<object>} aItems Typy a ID souborů.
+     * @param {boolean} bZip Vytvořit ZIP i pro jediný soubor.
+     * @returns {Promise<void>} Stažení z prohlížeče nebo vyvolaná chyba.
+     */
+    async function fnDownloadPersonFiles(nTreeId,nPersonId,aItems,bZip) {
+        const oResponse=await fetch(OC.generateUrl('/apps/'+sAPP+'/api/trees/'+nTreeId+'/attachments/download'), {
+            method:'POST', credentials:'same-origin', cache:'no-store',
+            headers:{'Content-Type':'application/json',Accept:bZip?'application/zip':'application/octet-stream',requesttoken:OC.requestToken},
+            body:JSON.stringify({personId:nPersonId,items:aItems,zip:bZip})
+        });
+        if (!oResponse.ok) {
+            const oFailure=await oResponse.json().catch(()=>({}));
+            throw Error(fnTrServer(oFailure.error||('HTTP '+oResponse.status)));
+        }
+        const sType=(oResponse.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase();
+        const sDisposition=oResponse.headers.get('Content-Disposition')||'';
+        const bExplicit=!!oResponse.headers.get('X-HC-Familytree-Filename')||/^\s*attachment(?:\s*;|\s*$)/i.test(sDisposition);
+        const oBlob=await oResponse.blob();
+        let sFallback='Prilohy_ID_'+nPersonId+'.zip';
+        if (bZip) {
+            // ZIP ověřujeme podle obsahu, nikoli podle nestabilní hlavičky Content-Disposition.
+            const aSignature=new Uint8Array(await oBlob.slice(0,4).arrayBuffer());
+            if (oBlob.size<22||aSignature.join(',')!=='80,75,3,4')
+                throw Error(fnTr('The server did not return a ZIP archive.')+' (HTTP '+oResponse.status+'; '+(sType||'Content-Type: —')+')');
+        } else {
+            const oItem=aItems[0];
+            const oRecord=(oItem.type==='document'?oState.documents:researchRows('media'))?.find(oRow=>+oRow.id===+oItem.id);
+            sFallback=String(oRecord?.file_path||oRecord?.media_path||oRecord?.data?.file_name||oRecord?.title||('Priloha_ID_'+oItem.id)).split(/[\\/]/).pop();
+            if (oItem.type==='media') sFallback=sFallback.replace(/^[a-f0-9]{32}-/i,'');
+            const bBinary=/^(application\/(octet-stream|zip|pdf)|image\/(jpeg|png|gif|webp))$/.test(sType);
+            // Přihlašovací stránka nebo chybový JSON s HTTP 200 nesmí být uložen jako příloha.
+            if (!oBlob.size || /^(text\/html|application\/(?:json|problem\+json|xhtml\+xml))$/.test(sType) || (!bExplicit&&!bBinary))
+                throw Error(fnTr('The server did not return a downloadable file.')+' (HTTP '+oResponse.status+'; '+(sType||'Content-Type: —')+')');
+        }
+        downloadArchiveBlob(oBlob,fnAttachmentDownloadName(oResponse.headers,sFallback,bZip));
+    }
+
+    /** @brief Přehled příloh osoby s trvalým stavem pro účet a rodokmen. */
+    function fnPersonFiles(hPanel,nId) {
+        const hFiles=hPanel.querySelector('[data-ft-person-files]');
+        if (!hFiles) return;
+        const oIndex=fnFileUsage(),aRows=[],aItems=[];
+        const bOwner=!!oState.isOwner,nTreeId=Number(nCurrent);
+        /** @brief Přidá existující lokální přílohu a samostatnou akci vlastníka. */
+        const fnRow=(sUrl,sTitle,oUsage,sType,nFileId,bLocal)=>{
+            let sAction='';
+            if (bOwner && bLocal) {
+                const nIndex=aItems.length;
+                aItems.push({type:sType,id:nFileId});
+                sAction='<button type="button" class="hc-ft-file-download" data-ft-download="'+nIndex+'" aria-label="'+
+                    fnEsc(fnTr('Download file')+' · '+sTitle)+'">'+fnEsc(fnTr('Download file'))+'</button>';
+            }
+            aRows.push('<div class="hc-ft-file-head">'+fnFileLink(sUrl,sTitle)+sAction+'</div>'+fnUsageText(oUsage));
+        };
+        for (const oDoc of oState.documents||[]) {
+            const oItem=oIndex.docs.get(+oDoc.id);
+            if (!oItem?.ids.has(nId)) continue;
+            fnRow(oDoc.file_path?documentFileUrl(oDoc):'',fnCuratedTitle('document',oDoc),oItem,'document',+oDoc.id,
+                !!oDoc.file_path && !safeSourceUrl(oDoc.file_path));
+        }
+        for(const oM of researchRows('media')) {
+            const oItem=oIndex.media.get(+oM.id);
+            if (!oItem?.ids.has(nId)) continue;
+            const sUrl=oM.media_path?researchMediaUrl(oM.id):safeSourceUrl(oM.data?.url||legacySourceFor(oM)?.data?.url);
+            fnRow(sUrl,fnCuratedTitle('media',oM),oItem,'media',+oM.id,!!oM.media_path);
+        }
+        const sToolbar=aItems.length?'<div class="hc-ft-file-toolbar"><button class="primary" type="button" data-ft-download="all">'+
+            fnEsc(fnTr('Download all files (ZIP)'))+' · '+aItems.length+'</button>'+
+            (aItems.length<aRows.length?'<small>'+fnEsc(fnTr('Only locally stored files are included in ZIP.'))+'</small>':'')+'<small role="status" data-ft-download-status></small></div>':'';
+        hFiles.innerHTML='<summary>'+fnEsc(fnTr('Attachments'))+' ('+aRows.length+')</summary>'+sToolbar+
+            (aRows.length?aRows.map(sRow=>'<div class="hc-ft-file-row">'+sRow+'</div>').join(''):'<p>'+fnEsc(fnTr('No attachments yet.'))+'</p>');
+        if (aItems.length) {
+            const aButtons=[...hFiles.querySelectorAll('[data-ft-download]')],hStatus=hFiles.querySelector('[data-ft-download-status]');
+            for (const hButton of aButtons) {
+                /** @brief Zamezí souběhu stažení a zobrazuje stav operace. */
+                hButton.onclick=async()=>{
+                    if (!oState?.isOwner || +nCurrent!==nTreeId || hButton.disabled) return;
+                    const bZip=hButton.dataset.ftDownload==='all';
+                    const aSelected=bZip?aItems:[aItems[Number(hButton.dataset.ftDownload)]];
+                    for (const hAction of aButtons) hAction.disabled=true;
+                    hStatus.textContent=fnTr('Preparing attachments…');
+                    try {
+                        await fnDownloadPersonFiles(nTreeId,nId,aSelected,bZip);
+                        hStatus.textContent=fnTr('Files are ready to download.');
+                    } catch(oError) {
+                        hStatus.textContent=oError.message;
+                        fnToast(oError.message,'error');
+                    } finally {
+                        for (const hAction of aButtons) hAction.disabled=false;
+                    }
+                };
+            }
+        }
+        const sBase=fnLayoutHistoryKey(nCurrent),sKey=sBase+':files-open';
+        try { hFiles.open=!!sBase && localStorage.getItem(sKey)==='1'; } catch {}
+        hFiles.ontoggle=()=>{ try { if(sBase && hFiles.isConnected)localStorage.setItem(sKey,hFiles.open?'1':'0'); } catch {} };
+    }
+
+    /**
+     * @brief Rozliší důkaz konkrétního příbuzenského vztahu v přehledu osoby.
+     * Sourozenci jsou odvozeni jen z dvojice doložených vazeb ke stejnému rodiči.
+     * @param {number} nPersonId Zobrazená osoba.
+     * @param {number} nRelativeId Příbuzný.
+     * @param {string} sType Druh vztahu vůči zobrazené osobě.
+     * @returns {Array<object>} Jednotlivé značky s popisem.
+     */
+    function relativeEvidenceMarks(nPersonId, nRelativeId, sType) {
+        if (!['parent','child','partner','sibling'].includes(sType)) return [];
+        if (sType !== 'sibling') {
+            return oState.relationships.filter(oRel => {
+                const nA = Number(oRel.person1_id), nB = Number(oRel.person2_id);
+                if (sType === 'partner')
+                    return oRel.type === 'partner' && ((nA === nPersonId && nB === nRelativeId) || (nA === nRelativeId && nB === nPersonId));
+                return oRel.type === 'parent' && (sType === 'parent' ? nA === nRelativeId && nB === nPersonId : nA === nPersonId && nB === nRelativeId);
+            }).map(oRel => linkEvidenceMark(Number(oRel.id))).filter(Boolean);
+        }
+        const aOwn = oState.relationships.filter(oRel => oRel.type === 'parent' && Number(oRel.person2_id) === nPersonId);
+        const aOther = oState.relationships.filter(oRel => oRel.type === 'parent' && Number(oRel.person2_id) === nRelativeId);
+        const aMarks = [];
+        for (const oOwn of aOwn) {
+            const oOther = aOther.find(oRel => Number(oRel.person1_id) === Number(oOwn.person1_id));
+            if (!oOther)
+                continue;
+            const oA = linkEvidenceMark(Number(oOwn.id)), oB = linkEvidenceMark(Number(oOther.id));
+            if (!oA || !oB || [oA.sKind, oB.sKind].includes('challenged'))
+                continue;
+            const bCited = [oA.sKind, oB.sKind].includes('cited');
+            const sKind = bCited ? 'cited' : oA.sKind === oB.sKind ? oA.sKind : 'other';
+            aMarks.push({ sKind, sSymbol: bCited ? '◇' : '★', sLabel: fnTr('Shared parents') + ': ' + relationshipLabel(oOwn.person1_id) + ' · ' +
+                (bCited ? fnTr('Sourced link') : verificationKindLabel(sKind)) });
+        }
+        return aMarks;
+    }
+
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Vytvoří kompaktní přístupnou značku u konkrétního jména.
+     * @param {object} oMark Značka vztahu.
+     * @returns {string} HTML.
+     */
+    function relativeEvidenceMarkup(oMark) {
+        return `<span class="hc-ft-relative-evidence hc-familytree-evidence-badge ${oMark.sKind === 'cited' || oMark.sKind === 'challenged' ? oMark.sKind : 'verified ' + oMark.sKind}" role="img" aria-label="${fnEsc(oMark.sLabel)}" title="${fnEsc(oMark.sLabel)}">${oMark.sSymbol}</span>`;
+    }
+
+    /**
+     * @brief Najde skutečné kmotry či kmotřence; vazba má směr kmotr → kmotřenec.
+     * @param {number} nPersonId ID osoby.
+     * @param {boolean} bGodchildren Určuje opačný směr.
+     * @returns {Array<object>} Jedinečné existující osoby.
+     */
+    function fnGodparentPeople(nPersonId,bGodchildren=false) {
+        const aIds=new Set();
+        for (const oRel of oState.relationships||[]) {
+            if (oRel.type!=='godparent') continue;
+            if (bGodchildren && +oRel.person1_id===nPersonId) aIds.add(+oRel.person2_id);
+            if (!bGodchildren && +oRel.person2_id===nPersonId) aIds.add(+oRel.person1_id);
+        }
+        aIds.delete(nPersonId);
+        return [...aIds].map(byId).filter(Boolean);
+    }
+
+    /**
+     * @brief Určí název směrového vztahu v detailu podle zobrazené osoby.
+     * @param {object} oRel Vazba.
+     * @param {number} nPersonId Zobrazená osoba.
+     * @returns {string} Překladový klíč.
+     */
+    function fnRelationKind(oRel,nPersonId) {
+        if (oRel.type==='godparent') return +oRel.person2_id===nPersonId?'Godparent':'Godchild';
+        if (oRel.type==='parent') return +oRel.person2_id===nPersonId?'Parent':'Child';
+        return 'Partnership';
+    }
+
+    /**
+     * @brief Odkazy s trvale viditelným ID, důkazy pouze pro odpovídající rodinnou vazbu.
+     * @param {number} nId ID výchozí osoby.
+     * @param {Array<object>} aPeople Seznam příbuzných.
+     * @param {string} sType Druh vazby.
+     * @returns {string} Bezpečné HTML.
+     */
+    function fnProfileRelativeNames(nId,aPeople,sType) {
+        return aPeople.length ? aPeople.map(oRelative => `<span class="hc-ft-relative-entry"><button type="button" class="hc-ft-relative-link" data-ft-relative="${Number(oRelative.id)}">${fnEsc((String(oRelative.given_name || '') + ' ' + String(oRelative.surname || '')).trim())}</button> <small class="hc-ft-relative-id">ID ${Number(oRelative.id)}</small>${relativeEvidenceMarks(nId, Number(oRelative.id), sType).map(relativeEvidenceMarkup).join('')}</span>`).join(', ') : '–';
+    }
+
+    //** -------------------------------------------------------------------
+    /**
      * @brief Ukáže čitelný detail středové osoby a její nejbližší příbuzné.
      * @param {object} oPerson Osoba vybraná ve vývodu předků.
      * @returns {void} Aktualizuje informační panel podle osobní volby pravá/levá.
@@ -8803,6 +10061,7 @@
         const aParents = oState.relationships.filter(oRel => oRel.type === 'parent' && Number(oRel.person2_id) === nId).map(oRel => byId(Number(oRel.person1_id))).filter(Boolean);
         const aChildren = oState.relationships.filter(oRel => oRel.type === 'parent' && Number(oRel.person1_id) === nId).map(oRel => byId(Number(oRel.person2_id))).filter(Boolean);
         const aSiblings = siblingsOf(nId);
+        const nHiddenRelations = (oState.hiddenRelationships || []).filter(oRow => +oRow.person1_id === nId || +oRow.person2_id === nId).length;
         const aPartners = oState.relationships.filter(oRel => oRel.type === 'partner' && (Number(oRel.person1_id) === nId || Number(oRel.person2_id) === nId))
             .map(oRel => byId(Number(oRel.person1_id) === nId ? oRel.person2_id : oRel.person1_id)).filter(Boolean);
 
@@ -8810,30 +10069,41 @@
         /**
          * @brief Vytvoří přístupné odkazy na příbuzné bez provádění nebezpečného HTML.
          * @param {Array<object>} aPeople Příbuzní ze stejného přístupného rodokmenu.
+         * @param {string} sType Druh konkrétního vztahu.
          * @returns {string} Bezpečný HTML řetězec pro navigaci mezi osobami.
          */
-        const fnNames = aPeople => aPeople.length ? aPeople.map(oRelative => `<button type="button" class="hc-ft-relative-link" data-ft-relative="${Number(oRelative.id)}">${fnEsc((String(oRelative.given_name || '') + ' ' + String(oRelative.surname || '')).trim())}</button>`).join(', ') : '–';
+        const fnNames = (aPeople, sType) => fnProfileRelativeNames(nId,aPeople,sType);
+        const aGodparents=fnGodparentPeople(nId),aGodchildren=fnGodparentPeople(nId,true);
         const sPhoto = personPhotoSource(oPerson);
         hPanel.innerHTML = `<div class="hc-ft-person-profile"><div class="hc-ft-person-heading"><span class="hc-ft-person-eyebrow">${fnEsc(fnTr('Person details'))}</span><h3>${fnEsc(sName || fnTr('Unknown ancestor'))} <small class="hc-ft-person-id">ID ${nId}</small></h3></div>` +
             (sPhoto ? `<img class="hc-ft-radial-portrait" src="${fnEsc(sPhoto)}" alt="${fnEsc(sName)}">` : '') +
+            `<div class="hc-ft-person-actions"><button type="button" class="primary" id="hc-familytree-radial-open-person">${fnEsc(fnTr('Open person details'))}</button>` +
+            `<button type="button" id="hc-ft-open-classic">🌳 ${fnEsc(fnTr('Classic tree'))}</button>` +
+            `<button type="button" id="hc-ft-open-circle">◎ ${fnEsc(fnTr('Circular ancestors'))}</button>` +
+            `<button type="button" id="hc-ft-open-side">↦ ${fnEsc(fnTr('Side tree'))}</button>` +
+            `<button type="button" id="hc-ft-open-journal">📖 ${fnEsc(fnTr('Research journal'))}</button>` +
+            `<button type="button" id="hc-ft-person-home">⌂ ${fnEsc(fnTr('Return to starting person'))}</button><button type="button" data-ft-guide-shortcut ${oTreePrefs.showGuideShortcuts === false ? 'hidden' : ''}>📖 ${fnEsc(fnTr('User guide'))}</button></div>` +
             `<dl>` +
             `<dt>${fnEsc(fnTr('Birth'))}</dt><dd>${fnEsc(oPerson.birth_date || '–')} ${fnEsc(oPerson.birth_place || '')}</dd>` +
             `<dt>${fnEsc(fnTr('Death'))}</dt><dd>${fnEsc(oPerson.death_date || '–')} ${fnEsc(oPerson.death_place || '')}</dd>` +
-            `<dt>${fnEsc(fnTr('Parents'))}</dt><dd>${fnNames(aParents)}</dd>` +
-            `<dt>${fnEsc(fnTr('Siblings'))}</dt><dd>${fnNames(aSiblings)}</dd>` +
-            `<dt>${fnEsc(fnTr('Partners'))}</dt><dd>${fnNames(aPartners)}</dd>` +
-            `<dt>${fnEsc(fnTr('Children'))}</dt><dd>${fnNames(aChildren)}</dd></dl>` +
-            `<div class="hc-ft-person-actions"><button type="button" id="hc-familytree-radial-open-person">${fnEsc(fnTr('Open person details'))}</button>` +
-            `<button type="button" id="hc-ft-open-classic">🌳 ${fnEsc(fnTr('Classic tree'))}</button>` +
-            `<button type="button" id="hc-ft-open-circle">◎ ${fnEsc(fnTr('Circular ancestors'))}</button>` +
-            `<button type="button" id="hc-ft-open-journal">📖 ${fnEsc(fnTr('Research journal'))}</button>` +
-            `<button type="button" id="hc-ft-person-home">⌂ ${fnEsc(fnTr('Return to starting person'))}</button><button type="button" data-ft-guide-shortcut ${oTreePrefs.showGuideShortcuts === false ? 'hidden' : ''}>📖 ${fnEsc(fnTr('User guide'))}</button></div></div>`;
+            `<dt>${fnEsc(fnTr('Parents'))}</dt><dd>${fnNames(aParents, 'parent')}</dd>` +
+            `<dt>${fnEsc(fnTr('Siblings'))}</dt><dd>${fnNames(aSiblings, 'sibling')}</dd>` +
+            `<dt>${fnEsc(fnTr('Partners'))}</dt><dd>${fnNames(aPartners, 'partner')}</dd>` +
+            `<dt>${fnEsc(fnTr('Children'))}</dt><dd>${fnNames(aChildren, 'child')}</dd>` +
+            `<dt>${fnEsc(fnTr('Godparents'))}</dt><dd>${fnNames(aGodparents,'godparent')}${oState.canEdit?' <button type="button" data-ft-add-godparent>＋ '+fnEsc(fnTr('Add godparent'))+'</button>':''}</dd>` +
+            `<dt>${fnEsc(fnTr('Godchildren'))}</dt><dd>${fnNames(aGodchildren,'godchild')}</dd></dl>` +
+            (nHiddenRelations ? `<p>${fnEsc(fnTr('Hidden relationships'))}: ${nHiddenRelations}</p>` : '') +
+            `<details class="hc-ft-person-files" data-ft-person-files></details></div>`;
+        fnPersonFiles(hPanel,nId);
         fnValue('hc-familytree-radial-open-person').onclick = () => personDetail(nId);
         fnValue('hc-ft-open-classic').onclick = () => { void setRadialView(false); };
         fnValue('hc-ft-open-circle').onclick = () => { void setRadialView(true, nId); };
+        fnValue('hc-ft-open-side').onclick = () => { void setNavigationView('side', nId); };
         fnValue('hc-ft-open-journal').onclick = () => { void openResearchJournal('archive', nId); };
         fnValue('hc-ft-person-home').onclick = homeTreeView;
         hPanel.querySelector('[data-ft-guide-shortcut]').onclick = openUserGuide;
+        const hAddGodparent=hPanel.querySelector('[data-ft-add-godparent]');
+        if (hAddGodparent) hAddGodparent.onclick=()=>quickRelativeForm(oPerson,'godparent','other','Add godparent');
         hPanel.querySelectorAll('[data-ft-relative]').forEach(hButton => { hButton.onclick = () => openPersonScreen(Number(hButton.dataset.ftRelative)); });
     }
 
@@ -8844,14 +10114,14 @@
      * @returns {void} Synchronizuje přístupné aria-pressed a vzhled ikon v horní liště.
      */
     function syncToolbarModeButtons() {
-        for (const sMode of ['classic', 'radial']) {
+        for (const sMode of ['classic', 'radial', 'side']) {
             const hToolbarButton = oRoot.querySelector(`[data-toolbar-action="view-${sMode}"]`);
             if (!hToolbarButton)
                 continue;
-            const bActive = (sMode === 'radial') === bRadialView;
+            const bActive = sMode === fnActiveViewMode();
             hToolbarButton.setAttribute('aria-pressed', String(bActive));
             hToolbarButton.dataset.ftSelected = String(bActive);
-            hToolbarButton.title = fnTr(sMode === 'radial' ? 'Circular ancestors' : 'Classic tree');
+            hToolbarButton.title = fnTr(sMode === 'radial' ? 'Circular ancestors' : sMode === 'side' ? 'Side tree' : 'Classic tree');
             hToolbarButton.setAttribute('aria-label', hToolbarButton.title);
         }
     }
@@ -8873,7 +10143,7 @@
         fnValue('hc-familytree-radial-detail').hidden = !bPersonScreen;
         const hEar = fnValue('hc-familytree-navigator-ear');
         hEar.hidden = !oState || !bPersonScreen;
-        hEar.textContent = bRadialView ? '◎' : '🌳';
+        hEar.textContent = bRadialView ? '◎' : bSideView ? '↦' : '🌳';
         hEar.title = fnTr(bPersonScreen ? 'Open family navigation' : 'Show selected person');
         hEar.setAttribute('aria-label', hEar.title);
         hEar.setAttribute('aria-expanded', String(bPersonScreen));
@@ -8882,7 +10152,6 @@
         fnValue('hc-familytree-radial-generations').setAttribute('aria-label', fnTr('Generations'));
         syncRadialRotationControls();
         fnValue('hc-familytree-reflow').hidden = bRadialView || !oState;
-        fnValue('hc-familytree-select').hidden = bRadialView;
     }
 
     //** -------------------------------------------------------------------
@@ -9026,9 +10295,33 @@
      * @returns {Promise<void>} Nově vykreslený pohled.
      */
     async function setRadialView(bEnabled, nRequestedCenter = null) {
-        if (!oState)
+        return setNavigationView(bEnabled ? 'radial' : 'classic', nRequestedCenter);
+    }
+
+    /**
+     * @brief Vrátí aktuální navigační režim nezávisle na výchozí předvolbě.
+     * @returns {string} classic, radial nebo side.
+     */
+    function fnActiveViewMode() {
+        return bRadialView ? 'radial' : bSideView ? 'side' : 'classic';
+    }
+
+    /**
+     * @brief Přepne navigaci, zachová vybranou osobu a přepočítá osy.
+     * @param {string} sMode Požadovaný režim.
+     * @param {?number} nRequestedCenter Výslovně vybraná osoba.
+     * @returns {Promise<void>} Dokončené vykreslení.
+     */
+    async function setNavigationView(sMode, nRequestedCenter = null) {
+        if (!oState || oDrag || bLayoutBusy || !['classic','radial','side'].includes(sMode))
             return;
-        bRadialView = !!bEnabled;
+        const oTree = oState;
+        if (bSideView !== (sMode === 'side')) {
+            oCpCardW.clear();
+            nCpRelayouts = 0;
+        }
+        bRadialView = sMode === 'radial';
+        bSideView = sMode === 'side';
         bPersonScreen = false;
         // CZ: Pouze první otevření používá výchozího potomka. Po výběru osoby
         // musí kruh zobrazit její předky, nikoli se vracet na generaci nula.
@@ -9040,7 +10333,9 @@
             }
             nRadialCenterId = (bPersonExplicitlySelected && byId(nActivePersonId) ? nActivePersonId : radialStartingPersonId());
         }
-        Promise.resolve(render()).then(() => requestAnimationFrame(fitTree));
+        await render();
+        if (oTree === oState && fnActiveViewMode() === sMode)
+            requestAnimationFrame(() => { if (oTree === oState && fnActiveViewMode() === sMode) fitTree(); });
     }
 
     //** -------------------------------------------------------------------
@@ -9115,7 +10410,7 @@
     //** -------------------------------------------------------------------
     /**
      * @brief Uloží režim zvolený pro příští otevření aplikace, nemění aktuální náhled.
-     * @param {string} sMode Uložený režim classic nebo radial.
+     * @param {string} sMode Uložený režim classic, radial nebo side.
      * @returns {Promise<void>} Potvrzené osobní preference.
      */
     async function setRadialDefaultMode(sMode) {
@@ -9125,7 +10420,7 @@
     //** -------------------------------------------------------------------
     /**
      * @brief Uloží samostatnou výchozí pracovní plochu pro příští otevření aplikace.
-     * @param {string} sScreen navigator (strom/kruh) nebo person (profil).
+     * @param {string} sScreen navigator (výchozí navigace) nebo person (profil).
      * @returns {Promise<void>} Preference potvrzená serverem Nextcloud.
      */
     async function setStartupScreen(sScreen) {
@@ -9145,7 +10440,7 @@
         self.addEventListener('message', oEvent => {
             try {
                 const { people: aPeople, relationships: aRelations, rootId: nRootId,
-                    width: nWidth, widths: aWidths } = oEvent.data;
+                    width: nWidth, widths: aWidths, direction: sDirection, pairOrder: sPairOrder } = oEvent.data;
                 if (!Array.isArray(aPeople) || aPeople.length > 50000 ||
                     !Array.isArray(aRelations) || aRelations.length > 500000 ||
                     !Array.isArray(aWidths) || aWidths.length > aPeople.length ||
@@ -9175,12 +10470,8 @@
                     nLastReport = nNow;
                     self.postMessage({ type: 'progress', pass: nPass, branch: nBranch, total: nTotal, phase: nPhase });
                 };
-                const oOptions = { couples: true, widths: oWidths, translate: sKey => sKey, progress: fnProgress };
-                let oLayout = graphLayout(aPeople, aRelations, nRootId, nWidth, Infinity, oOptions);
-                if (alignNearbyRows(aPeople, aRelations, oLayout.nodes)) {
-                    nPass = 2;
-                    oLayout = graphLayout(aPeople, aRelations, nRootId, nWidth, Infinity, oOptions);
-                }
+                const oOptions = { couples: true, widths: oWidths, translate: sKey => sKey, progress: fnProgress, lastRow: oEvent.data.lastRow===true, direction: sDirection, pairOrder: sPairOrder };
+                const oLayout = graphLayout(aPeople, aRelations, nRootId, nWidth, Infinity, oOptions);
                 self.postMessage({ type: 'result', layout: oLayout });
             } catch (oError) {
                 // Výjimka se neposílá, protože může obsahovat údaje vstupu.
@@ -9305,12 +10596,13 @@
                 // Worker dostane pouze čísla, rok narození a typ vztahu; žádná jména, fotografie ani dokumenty.
                 const aPeople = oTreeState.people.map(oPerson => ({ id: +oPerson.id,
                     birth_date: /\b(\d{4})\b/.exec(String(oPerson.birth_date || ''))?.[1] || '',
+                    gender: ['male','female'].includes(oPerson.gender) ? oPerson.gender : 'other',
                     layout_x: +oPerson.layout_x || 0, layout_y: +oPerson.layout_y || 0 }));
                 const aRelations = oTreeState.relationships.map(oRelation => ({
                     type: oRelation.type, person1_id: +oRelation.person1_id, person2_id: +oRelation.person2_id }));
                 const oPeopleIds = new Set(aPeople.map(oPerson => oPerson.id));
                 oWorker.postMessage({ people: aPeople, relationships: aRelations,
-                    rootId: +oTreeState.tree.root_person_id, width: nWidth, widths: [...oCpCardW].filter(([nId]) => oPeopleIds.has(nId)) });
+                    rootId: +oTreeState.tree.root_person_id, width: nWidth, ...fnClassicLayoutOptions(), widths: [...oCpCardW].filter(([nId]) => oPeopleIds.has(nId)) });
             } catch (oError) {
                 fnFinishLayoutJob({ type: 'error' });
             }
@@ -9346,15 +10638,28 @@
         }
         for (const oNode of oLayout.nodes) {
             const oPerson = oPeople.get(+oNode.person.id);
-            if ((+oPerson.layout_y || 0) !== (+oNode.person.layout_y || 0)) {
-                oPerson.layout_y = oNode.person.layout_y;
-            }
             oNode.person = oPerson;
         }
         for (const oLabel of oLayout.labels) {
             oLabel.text = oLabel.generation ? oLabel.text.replace(/^Generation(?= )/, fnTr('Generation')) : fnTr(oLabel.text);
         }
         return oLayout;
+    }
+
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Nastaví platný popisek vyhledávacího pole i po aktualizaci lišty.
+     * @param {HTMLElement} hSearch Vyhledávací pole.
+     * @returns {void}
+     */
+    function fnPrepareTreeSearch(hSearch) {
+        const sLabel = fnTr('Name or ID');
+        hSearch.placeholder = sLabel;
+        hSearch.setAttribute('aria-label', sLabel);
+        if (!hSearch.dataset.ftSearchReady) {
+            if (['null', 'undefined'].includes(hSearch.value.trim())) hSearch.value = '';
+            hSearch.dataset.ftSearchReady = '1';
+        }
     }
 
     //** -------------------------------------------------------------------
@@ -9376,6 +10681,7 @@
         fnValue('hc-familytree-title').textContent = oState.tree.name;
         fnValue('hc-familytree-subtitle').textContent = oState.tree.description || `${oState.people.length} ${fnTr("people")}`;
         oToolbarController?.update(fnToolbarActions());
+        fnPrepareTreeSearch(fnValue('hc-familytree-search'));
         fnValue('hc-familytree-empty').hidden = true;
         fnValue('hc-familytree-stage').hidden = false;
         fnValue('hc-familytree-reflow').hidden = bRadialView;
@@ -9392,7 +10698,8 @@
             nCpRelayouts = 0;
             nCpMeasuredTreeId = nCurrent;
         }
-        const nViewWidth = fnValue('hc-familytree-canvas-wrap').clientWidth;
+        const hWrap = fnValue('hc-familytree-canvas-wrap');
+        const nViewWidth = bSideView ? hWrap.clientHeight : hWrap.clientWidth;
         const oVisibleTree = fnVisibleClassicTree(oState);
         if (!couplesLayoutEnabled()) {
             fnPaintLayout(fnClassicLayout(nViewWidth, oVisibleTree));
@@ -9423,12 +10730,103 @@
      * @returns {Object} Geometrie klasického stromu.
      */
     function fnClassicLayout(nViewWidth, oLayoutState = fnVisibleClassicTree(oState)) {
-        const oOptions = { couples: false };
-        let oLayout = graphLayout(oLayoutState.people, oLayoutState.relationships, oLayoutState.tree.root_person_id, nViewWidth, Infinity, oOptions);
-        if (alignNearbyRows(oLayoutState.people, oLayoutState.relationships, oLayout.nodes)) {
-            oLayout = graphLayout(oLayoutState.people, oLayoutState.relationships, oLayoutState.tree.root_person_id, nViewWidth, Infinity, oOptions);
+        const oOptions = { couples: false, ...fnClassicLayoutOptions() };
+        return graphLayout(oLayoutState.people, oLayoutState.relationships, oLayoutState.tree.root_person_id, nViewWidth, Infinity, oOptions);
+    }
+
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Převádí svislý posun mezi uloženými a zobrazenými souřadnicemi.
+     * @param {number} nY Svislý posun.
+     * @returns {number} Posun v opačné soustavě.
+     */
+    function fnClassicOffsetY(nY) {
+        return nClassicMirrorHeight ? -nY : nY;
+    }
+
+    /**
+     * @brief Vrátí směr právě používaného stromu; každý typ má vlastní předvolbu.
+     * @returns {string} Směr generací v aktivním zobrazení.
+     */
+    function fnActiveClassicDirection() {
+        if (bSideView)
+            return oTreePrefs.classicSideDirection === 'ancestors-left' ? 'ancestors-left' : 'ancestors-right';
+        return oTreePrefs.classicDirection === 'ancestors-top' ? 'ancestors-top' : 'ancestors-bottom';
+    }
+
+    const oLastRows = new Map();
+    /** @brief Vrátí osobní volbu rozestupů pro daný strom v tomto prohlížeči. */
+    function fnLastRow(nId) {
+        if (oLastRows.has(nId)) return oLastRows.get(nId);
+        const sKey = fnLayoutHistoryKey(nId);
+        try { return !!sKey && localStorage.getItem(sKey+':last-row')==='1'; }
+        catch { return false; }
+    }
+
+    /** @brief Volby výpočtu odvozené z osobního nastavení. */
+    function fnClassicLayoutOptions() {
+        const sDirection = fnActiveClassicDirection();
+        return { lastRow:fnLastRow(nCurrent), direction: sDirection, pairOrder: (['ancestors-left','ancestors-right'].includes(sDirection) ? oTreePrefs.classicSidePairOrder : oTreePrefs.classicPairOrder) || 'male-first' };
+    }
+
+    /** @brief Převede posun obrazovky na logické osy nebo opačně. */
+    function fnClassicOffset(nX, nY, bCanonical = false) {
+        if (typeof bClassicSide !== 'undefined' && bClassicSide)
+            return bCanonical ? { x: nY, y: fnClassicOffsetY(nX) } : { x: fnClassicOffsetY(nY), y: nX };
+        return { x: nX, y: fnClassicOffsetY(nY) };
+    }
+
+    /** @brief Převede generační souřadnici při zrcadlení. */
+    function fnClassicY(nY, nHeight) {
+        return nClassicMirrorHeight ? nClassicMirrorHeight - nY - nHeight : nY;
+    }
+
+    /** @brief Převede celý obdélník (karty zůstávají čitelné). */
+    function fnClassicRect(oRect, bCanonical = false) {
+        const bSide = typeof bClassicSide !== 'undefined' && bClassicSide;
+        if (bSide)
+            return bCanonical ? { ...oRect, x: oRect.y, y: fnClassicY(oRect.x, oRect.w), w: oRect.h, h: oRect.w } :
+                { ...oRect, x: fnClassicY(oRect.y, oRect.h), y: oRect.x, w: oRect.h, h: oRect.w };
+        return { ...oRect, y: fnClassicY(oRect.y, oRect.h) };
+    }
+
+    /** @brief Promítne logické rozložení se skutečnými rozměry karet do vybraného směru. */
+    function fnApplyClassicDirection(hCanvas, sDirection) {
+        nClassicMirrorHeight = 0;
+        bClassicSide = ['ancestors-left','ancestors-right'].includes(sDirection);
+        const bReverse = ['ancestors-top','ancestors-left'].includes(sDirection);
+        if (hCanvas.dataset) hCanvas.dataset.sideTree = bClassicSide ? '1' : '0';
+        if (!bClassicSide && !bReverse) return;
+        const aCards = [...hCanvas.querySelectorAll('.hc-familytree-person[data-person]')];
+        let nHeight = Number.parseFloat(hCanvas.style.height) || 0;
+        for (const hCard of aCards) {
+            const nY = Number.parseFloat(hCard.style.top) || 0;
+            const nDy = Number.parseFloat(hCard.style.getPropertyValue('--hc-familytree-dy')) || 0;
+            nHeight = Math.max(nHeight, nY + nDy + (bClassicSide ? hCard.offsetWidth : hCard.offsetHeight) + 40);
         }
-        return oLayout;
+        if (bReverse) nClassicMirrorHeight = Math.ceil(nHeight);
+        if (bClassicSide) {
+            const sWidth = hCanvas.style.width;
+            hCanvas.style.width = Math.ceil(nHeight) + 'px';
+            hCanvas.style.height = sWidth;
+        } else hCanvas.style.height = Math.ceil(nHeight) + 'px';
+        for (const hCard of aCards) {
+            const oRect = fnClassicRect({ x: Number.parseFloat(hCard.style.left) || 0, y: Number.parseFloat(hCard.style.top) || 0,
+                w: bClassicSide ? hCard.offsetHeight : hCard.offsetWidth, h: bClassicSide ? hCard.offsetWidth : hCard.offsetHeight });
+            const oOffset = fnClassicOffset(Number.parseFloat(hCard.style.getPropertyValue('--hc-familytree-dx')) || 0, Number.parseFloat(hCard.style.getPropertyValue('--hc-familytree-dy')) || 0);
+            hCard.style.left = oRect.x + 'px';
+            hCard.style.top = oRect.y + 'px';
+            if (bClassicSide) hCard.style.setProperty('--hc-familytree-dx', oOffset.x + 'px');
+            hCard.style.setProperty('--hc-familytree-dy', oOffset.y + 'px');
+        }
+        for (const hLabel of hCanvas.querySelectorAll('.hc-familytree-generation-line, .hc-familytree-graph-label')) {
+            const nTop = Number.parseFloat(hLabel.style.top) || 0;
+            if (bClassicSide) {
+                hLabel.style.top = (Number.parseFloat(hLabel.style.left) || 0) + 'px';
+                hLabel.style.left = fnClassicY(nTop, hLabel.classList?.contains('hc-familytree-generation-line') ? 0 : hLabel.offsetWidth) + 'px';
+                if (hLabel.classList?.contains('hc-familytree-generation-line')) hLabel.style.top = '0px';
+            } else hLabel.style.top = fnClassicY(nTop, hLabel.offsetHeight) + 'px';
+        }
     }
 
     //** -------------------------------------------------------------------
@@ -9438,7 +10836,10 @@
      * @returns {void} Aktualizuje DOM; neukládá genealogické změny.
      */
     function fnPaintLayout(oLayout) {
-        const bCanvas4 = fnValue('hc-familytree-canvas'), oQ = fnValue('hc-familytree-search').value.trim().toLocaleLowerCase();
+        const bCanvas4 = fnValue('hc-familytree-canvas');
+        nClassicMirrorHeight = 0;
+        bClassicSide = false;
+        bCanvas4.dataset.sideTree = "0";
         bCanvas4.dataset.coupleFallback = oLayout.coupleFallback ? '1' : '0';
         if (oLayout.coupleFallback) {
             fnValue('hc-familytree-subtitle').textContent += ' · ' + fnTr(oLayout.notice || 'Advanced layout limited: some branches use classic layout.');
@@ -9451,17 +10852,9 @@
             fnLoc("<svg class=\"hc-familytree-connections\" role=\"group\" aria-label=\"Family relationships\"></svg>") +
             oLayout.labels.map(sLabel6 => fnHtml `<div class="hc-familytree-graph-label" style="left:${Math.round(sLabel6.x)}px;top:${Math.round(sLabel6.y)}px">${fnEsc(sLabel6.text)}</div>`).join('') +
             oLayout.nodes.map(hNode4 => card(hNode4.person, hNode4.x, hNode4.y)).join('') + '<div class="hc-familytree-snap-guide" hidden aria-hidden="true"></div>';
-        spaceRenderedCards(bCanvas4, !oLayout.coupleFallback);
-        if (oQ)
-            bCanvas4.querySelectorAll('[data-person]').forEach(
-
-                //** -------------------------------------------------------------------
-                /**
-                 * @brief Zpracuje jeden prvek kolekce při průchodu záznamy.
-                 * @param {HTMLElement} hEl4 Vstup El (viz zpracování ve funkci).
-                 * @returns {void} Bez návratové hodnoty.
-                 */
-                hEl4 => { const oP24 = byId(+hEl4.dataset.person); hEl4.classList.toggle('dimmed', !(oP24.given_name + ' ' + oP24.surname).toLocaleLowerCase().includes(oQ)); });
+        spaceRenderedCards(bCanvas4, !oLayout.coupleFallback, bSideView);
+        fnApplyClassicDirection(bCanvas4, fnActiveClassicDirection());
+        fnHighlightPeople(bCanvas4,fnTreeMatches(oState.people,fnValue('hc-familytree-search').value));
         const oVisibleTree = fnVisibleClassicTree(oState);
         const oImported2 = researchRows('persons').length, oVariantCount = researchRows('relationships').filter(oR7 => !oR7.native_id).length, oImports = researchRows('package').length;
         fnValue('hc-familytree-tree-status').textContent = `${oVisibleTree.people.length} ${fnTr("people")} · ${oVisibleTree.relationships.length} ${fnTr("displayed relationships")} · ${oLayout.branches} ${fnTr("branches")}` + (oImports ? ` · ${oImports} ${fnTr("imported sets")}` : '') + (oVariantCount ? ` · ${oVariantCount} ${fnTr("research relationship variants")}` : '') + (oImported2 && !oState.relationships.length ? ` · ${fnTr("The import has no displayed links; check FAM families and research records.")}` : '');
@@ -9657,7 +11050,7 @@
             }
         };
     fnValue('hc-familytree-tree-list').addEventListener('scroll', () => closeTreeActionMenu(), { passive: true });
-    fnValue('hc-familytree-search').oninput = render;
+    fnBindTreeSearch(fnValue('hc-familytree-search'));
     fnValue('hc-familytree-new-tree').onclick =
 
         //** -------------------------------------------------------------------
@@ -10039,14 +11432,172 @@
 
     //** -------------------------------------------------------------------
     /**
+     * @brief Rozpozná domácí i importované události bydliště.
+     * @param {Object} oEvent Událost osoby.
+     * @returns {boolean} Zda jde o bydliště.
+     */
+    function isResidenceEvent(oEvent) {
+        return ['residence', 'resi'].includes(String(oEvent.type || '').toLowerCase());
+    }
+
+    /**
+     * @brief Vytvoří samostatný řádek adresy s volitelným datem či obdobím.
+     * @param {Object} oEvent Stávající událost nebo prázdný návrh.
+     * @returns {string} HTML editačního řádku.
+     */
+    function residenceRowMarkup(oEvent = {}) {
+        return `<div class="hc-ft-residence-row" data-residence-id="${Number(oEvent.id || 0)}">
+            <label>${fnEsc(fnTr('Address'))}<input data-residence-place maxlength="255" value="${fnEsc(oEvent.place || '')}"></label>
+            <label>${fnEsc(fnTr('Date or period'))}<input data-residence-date maxlength="32" value="${fnEsc(oEvent.event_date || '')}"></label>
+            ${oEvent.id ? '' : `<button type="button" data-residence-remove aria-label="${fnEsc(fnTr('Remove'))}">×</button>`}
+            <label class="hc-ft-event-notes">${fnEsc(fnTr('Notes'))}<textarea data-residence-note rows="2" maxlength="8192">${fnEsc(oEvent.description || '')}</textarea></label>
+        </div>`;
+    }
+
+    /**
+     * @brief Vrátí pouze přidané nebo změněné adresy; vynechané záznamy se nemažou.
+     * @param {HTMLElement} hRows Kontejner adres.
+     * @returns {Array} Změny určené pro společný zápis osoby.
+     */
+    function collectResidenceChanges(hRows) {
+        const aChanges = [];
+        for (const hRow of hRows.querySelectorAll('[data-residence-id]')) {
+            const nId = Number(hRow.dataset.residenceId);
+            const hPlace = hRow.querySelector('[data-residence-place]');
+            const hDate = hRow.querySelector('[data-residence-date]');
+            const hNote = hRow.querySelector('[data-residence-note]');
+            const bNoteChanged = hNote.value !== hNote.defaultValue;
+            const sPlace = hPlace.value.trim(), sDate = hDate.value.trim();
+            if (nId && hPlace.value === hPlace.defaultValue && hDate.value === hDate.defaultValue && !bNoteChanged)
+                continue;
+            if (!nId && !sPlace && !sDate && !hNote.value.trim())
+                continue;
+            if (!sPlace || [...sPlace].length > 255 || [...sDate].length > 32)
+                throw new Error(fnTr('Invalid residence data.'));
+            const oChange = { id: nId, place: sPlace, event_date: sDate };
+            if (bNoteChanged)
+                oChange.description = hNote.value;
+            aChanges.push(oChange);
+        }
+        return aChanges;
+    }
+
+    /**
+     * @brief Rozpozná samostatné historické údaje osoby při sňatku.
+     * @param {Object} oEvent Událost osoby.
+     * @returns {boolean} Zda jde o údaj při sňatku.
+     */
+    function isMarriageDetail(oEvent) {
+        return oEvent.type === 'marriage_details';
+    }
+
+    /**
+     * @brief Vytvoří samostatný řádek stavu a věku s volitelným datem a poznámkou.
+     * @param {Object} oEvent Stávající údaj nebo prázdný návrh.
+     * @returns {string} HTML řádku.
+     */
+    function marriageDetailMarkup(oEvent = {}) {
+        const [sStatus = '', ...aNotes] = String(oEvent.description || '').split(/\r?\n/);
+        return `<div class="hc-ft-residence-row" data-marriage-detail-id="${Number(oEvent.id || 0)}">
+            <label>${fnEsc(fnTr('Status and age at marriage'))}<input data-marriage-status maxlength="255" placeholder="${fnEsc(fnTr('e.g. Single, 28 years old'))}" value="${fnEsc(sStatus)}"></label>
+            <label>${fnEsc(fnTr('Wedding date'))}<input data-marriage-date maxlength="32" value="${fnEsc(oEvent.event_date || '')}"></label>
+            ${oEvent.id ? '' : `<button type="button" data-marriage-remove aria-label="${fnEsc(fnTr('Remove'))}">×</button>`}
+            <label class="hc-ft-event-notes">${fnEsc(fnTr('Notes'))}<textarea data-marriage-note rows="2" maxlength="8192">${fnEsc(aNotes.join('\n'))}</textarea></label>
+        </div>`;
+    }
+
+    /**
+     * @brief Sesbírá pouze změněné údaje při sňatku, bez automatického vytváření partnerství.
+     * @param {HTMLElement} hRows Kontejner řádků.
+     * @returns {Array} Změny k uložení.
+     */
+    function collectMarriageDetailChanges(hRows) {
+        const aChanges = [];
+        for (const hRow of hRows.querySelectorAll('[data-marriage-detail-id]')) {
+            const nId = Number(hRow.dataset.marriageDetailId);
+            const hStatus = hRow.querySelector('[data-marriage-status]');
+            const hDate = hRow.querySelector('[data-marriage-date]');
+            const hNote = hRow.querySelector('[data-marriage-note]');
+            if (nId && [hStatus, hDate, hNote].every(hInput => hInput.value === hInput.defaultValue))
+                continue;
+            const sStatus = hStatus.value.trim(), sDate = hDate.value.trim(), sNotes = hNote.value.trim();
+            if (!nId && !sStatus && !sDate && !sNotes)
+                continue;
+            if (!sStatus || [...sStatus].length > 255 || [...sDate].length > 32 || [...sNotes].length > 8192)
+                throw new Error(fnTr('Invalid marriage details.'));
+            aChanges.push({ id: nId, status_age: sStatus, event_date: sDate, notes: sNotes });
+        }
+        return aChanges;
+    }
+
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Oddělí rozpoznatelnou původní textovou kopii importu od vlastních poznámek.
+     * Obsah se nemaže; neznámé formáty zůstanou v editoru.
+     * @param {string} sNotes Původní poznámky.
+     * @returns {object} Chráněná textová kopie a zbývající uživatelský text.
+     */
+    function splitImportedPersonNotes(sNotes) {
+        const sText = String(sNotes || '');
+        const oMatch = sText.match(/^(Původní person_id: (P[0-9]+)\.[^\r\n]*\r?\nVýzkumná tvrzení k \2\.[^\r\n]*\r?\n(?:F[0-9]+[ \t]+[—–-][^\r\n]*(?:\r?\n|$))+)/u);
+        if (!oMatch)
+            return { sArchive: '', sNotes: sText };
+        return { sArchive: oMatch[1], sNotes: sText.slice(oMatch[1].length) };
+    }
+
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Vykreslí sbalitelný původní text importu, který zůstane uložený.
+     * @param {string} sArchive Původní text.
+     * @returns {string} Bezpečné HTML.
+     */
+    function importedPersonNotesMarkup(sArchive) {
+        return sArchive ? `<details class="hc-ft-imported-note"><summary>${fnEsc(fnTr('Original imported notes'))}</summary><p class="hc-familytree-hint">${fnEsc(fnTr('The original text is preserved. Review individual claims in the person details.'))}</p><div>${fnEsc(sArchive)}</div></details>` : '';
+    }
+
+    //** -------------------------------------------------------------------
+    /**
      * @brief Otevře formulář pro přidání nebo úpravu osoby včetně fotografie a poznámek.
      * @param {Object|null} oP25 Osoba k úpravě; bez záznamu se zakládá nová osoba.
      * @returns {void} Zobrazí formulář a připojí jeho obsluhu.
      */
     function personForm(oP25) {
         oP25 = oP25 || { is_living: oTreePrefs.defaultLiving === true, gender: 'other' };
-        openModal(oP25.id ? fnTr("Edit person") : fnTr("Add person"), fnHtml `<form id="hc-familytree-person-form" class="hc-familytree-form"><div class="hc-familytree-photo-preview">${personPhotoSource(oP25) ? fnHtml `<img src="${fnEsc(personPhotoSource(oP25))}" alt="">` : '👤'}</div>${personPhotoPanelHtml(oP25)}<div class="hc-familytree-grid"><label>First name<input name="given_name" value="${fnEsc(oP25.given_name)}"></label><label>Last name<input name="surname" value="${fnEsc(oP25.surname)}"></label><label>Birth surname<input name="birth_surname" value="${fnEsc(oP25.birth_surname)}"></label><label>Gender<select name="gender"><option value="other">Unspecified</option><option value="female" ${oP25.gender === 'female' ? 'selected' : ''}>Woman</option><option value="male" ${oP25.gender === 'male' ? 'selected' : ''}>Man</option></select></label><label>Date of birth<input name="birth_date" value="${fnEsc(oP25.birth_date)}" placeholder="e.g. 12 Mar 1948"></label><label>Place of birth<input name="birth_place" value="${fnEsc(oP25.birth_place)}"></label><label>Date of death<input name="death_date" value="${fnEsc(oP25.death_date)}"></label><label>Place of death<input name="death_place" value="${fnEsc(oP25.death_place)}"></label><label>Occupation<input name="occupation" value="${fnEsc(oP25.occupation)}"></label><label>${fnTr("External photo URL (optional)")}<input name="photo_url" ${String(oP25.photo_url || " ").startsWith("Rodokmen/") ? "readonly" : ""} value="${fnEsc(oP25.photo_url)}"></label></div><label class="hc-familytree-check"><input type="checkbox" name="is_living" ${+oP25.is_living ? 'checked' : ''}> Living person</label><label>Notes</label><div id="hc-familytree-notes-editor"></div><textarea name="notes" hidden>${fnEsc(oP25.notes)}</textarea><div class="hc-familytree-form-actions">${oP25.id ? fnLoc("<button type=\"button\" class=\"danger\" id=\"hc-familytree-delete-person\">Delete</button>") : ''}<button type="button" data-close>Cancel</button><button class="primary">Save</button></div></form>`);
-        const oNotesEditor = oCore.editor.create(fnValue('hc-familytree-notes-editor'), { value: String(oP25.notes || ''), label: fnTr("Notes"),
+        const oImportedNotes = splitImportedPersonNotes(oP25.notes);
+        const aResidences = (oState?.events || []).filter(oEvent => +oEvent.person_id === +oP25.id && isResidenceEvent(oEvent));
+        const aMarriageDetails = (oState?.events || []).filter(oEvent => +oEvent.person_id === +oP25.id && isMarriageDetail(oEvent));
+        openModal(fnPersonDialogTitle(oP25.id ? fnTr("Edit person") : fnTr("Add person"), oP25), fnHtml `<form id="hc-familytree-person-form" class="hc-familytree-form"><div class="hc-familytree-photo-preview">${personPhotoSource(oP25) ? fnHtml `<img src="${fnEsc(personPhotoSource(oP25))}" alt="">` : '👤'}</div>${personPhotoPanelHtml(oP25)}<div class="hc-familytree-grid"><label>First name<input name="given_name" value="${fnEsc(oP25.given_name)}"></label><label>Last name<input name="surname" value="${fnEsc(oP25.surname)}"></label><label>Birth surname<input name="birth_surname" value="${fnEsc(oP25.birth_surname)}"></label><label>Gender<select name="gender"><option value="other">Unspecified</option><option value="female" ${oP25.gender === 'female' ? 'selected' : ''}>Woman</option><option value="male" ${oP25.gender === 'male' ? 'selected' : ''}>Man</option></select></label><label>Date of birth<input name="birth_date" value="${fnEsc(oP25.birth_date)}" placeholder="e.g. 12 Mar 1948"></label><label>Place of birth<input name="birth_place" value="${fnEsc(oP25.birth_place)}"></label><label>Date of death<input name="death_date" value="${fnEsc(oP25.death_date)}"></label><label>Place of death<input name="death_place" value="${fnEsc(oP25.death_place)}"></label><label>Occupation<input name="occupation" value="${fnEsc(oP25.occupation)}"></label><label>${fnTr("External photo URL (optional)")}<input name="photo_url" ${String(oP25.photo_url || " ").startsWith("Rodokmen/") ? "readonly" : ""} value="${fnEsc(oP25.photo_url)}"></label></div><section class="hc-ft-residences"><h3>${fnEsc(fnTr('Addresses'))}</h3>
+            <div id="hc-ft-residence-rows">${(aResidences.length ? aResidences : [{}]).map(residenceRowMarkup).join('')}</div>
+            <button type="button" id="hc-ft-residence-add">＋ ${fnEsc(fnTr('Add address'))}</button>
+        </section><section class="hc-ft-residences"><h3>${fnEsc(fnTr('Marriage details'))}</h3>
+            <div id="hc-ft-marriage-rows">${(aMarriageDetails.length ? aMarriageDetails : [{}]).map(marriageDetailMarkup).join('')}</div>
+            <button type="button" id="hc-ft-marriage-add">＋ ${fnEsc(fnTr('Add marriage detail'))}</button>
+        </section><label class="hc-familytree-check"><input type="checkbox" name="is_living" ${+oP25.is_living ? 'checked' : ''}> Living person</label><label>Notes</label><div id="hc-familytree-notes-editor"></div><textarea name="notes" hidden>${fnEsc(oImportedNotes.sNotes)}</textarea>${importedPersonNotesMarkup(oImportedNotes.sArchive)}<div class="hc-familytree-form-actions">${oP25.id ? fnLoc("<button type=\"button\" class=\"danger\" id=\"hc-familytree-delete-person\">Delete</button>") : ''}<button type="button" data-close>Cancel</button><button class="primary">Save</button></div></form>`);
+        const hResidences = fnValue('hc-ft-residence-rows');
+        /** @brief Přidá nový řádek bydliště, bez ukládání před potvrzením osoby. */
+        fnValue('hc-ft-residence-add').onclick = () => {
+            hResidences.insertAdjacentHTML('beforeend', residenceRowMarkup());
+            hResidences.lastElementChild.querySelector('[data-residence-place]').focus();
+        };
+        /** @brief Odstraní jen neuložený návrh; uložené události se mažou v detailu. */
+        hResidences.onclick = oEvent => {
+            const hRemove = oEvent.target.closest('[data-residence-remove]');
+            if (hRemove)
+                hRemove.closest('[data-residence-id]').remove();
+        };
+        const hMarriageDetails = fnValue('hc-ft-marriage-rows');
+        /** @brief Přidá neuložený záznam sňatku. */
+        fnValue('hc-ft-marriage-add').onclick = () => {
+            hMarriageDetails.insertAdjacentHTML('beforeend', marriageDetailMarkup());
+            hMarriageDetails.lastElementChild.querySelector('[data-marriage-status]').focus();
+        };
+        /** @brief Odstraní jen neuložený návrh. */
+        hMarriageDetails.onclick = oEvent => {
+            const hRemove = oEvent.target.closest('[data-marriage-remove]');
+            if (hRemove)
+                hRemove.closest('[data-marriage-detail-id]').remove();
+        };
+        const oNotesEditor = oCore.editor.create(fnValue('hc-familytree-notes-editor'), { value: oImportedNotes.sNotes, label: fnTr("Notes"),
 
             //** -------------------------------------------------------------------
             /**
@@ -10078,10 +11629,14 @@
                 oE6.preventDefault();
                 const oD2 = fnFormData(oE6.target);
                 oD2.is_living = oE6.target.is_living.checked;
+                if (oImportedNotes.sArchive)
+                    oD2.notes = oImportedNotes.sArchive + (oD2.notes && !oImportedNotes.sArchive.endsWith('\n') ? '\n' : '') + (oD2.notes || '');
                 const hButton4 = oE6.target.querySelector('button.primary'), oOriginal3 = hButton4.textContent;
                 hButton4.disabled = true;
                 hButton4.textContent = fnTr("Saving…");
                 try {
+                    oD2.residences = collectResidenceChanges(hResidences);
+                    oD2.marriage_details = collectMarriageDetailChanges(hMarriageDetails);
                     await fnApi(oP25.id ? '/api/people/' + oP25.id : '/api/trees/' + nCurrent + '/people', { method: oP25.id ? 'PUT' : 'POST', body: JSON.stringify(oD2) });
                     closeModal();
                     await selectTree(nCurrent);
@@ -10165,7 +11720,7 @@
      * Vstup: bez parametrů.
      * @returns {void} Funkce nevrací hodnotu.
      */
-    function updateZoomLabel() { fnValue('hc-familytree-zoom-label').textContent = Math.round(nTreeZoom * 100) + ' %'; oToolbarController?.update(fnToolbarActions()); syncToolbarModeButtons(); }
+    function updateZoomLabel() { fnValue('hc-familytree-zoom-label').textContent = (nTreeZoom<.01 ? +(nTreeZoom*100).toPrecision(2) : Math.round(nTreeZoom*100)) + ' %'; oToolbarController?.update(fnToolbarActions()); syncToolbarModeButtons(); }
     //** -------------------------------------------------------------------
     /**
      * @brief Použije rodokmen scale v uživatelském rozhraní FamilyTree.
@@ -10217,7 +11772,8 @@
         if (!hRoot)
             return;
         const oPerson8 = byId(+hRoot.dataset.person);
-        const nX9 = (Number.parseFloat(hRoot.style.left) || 0) + (+oPerson8.layout_x || 0), nY3 = (Number.parseFloat(hRoot.style.top) || 0) + (+oPerson8.layout_y || 0);
+        const oOffset = fnClassicOffset(+oPerson8.layout_x || 0, +oPerson8.layout_y || 0);
+        const nX9 = (Number.parseFloat(hRoot.style.left) || 0) + oOffset.x, nY3 = (Number.parseFloat(hRoot.style.top) || 0) + oOffset.y;
         nTreePanX = Math.round(oTreeView.clientWidth / 2 - (nX9 + (hRoot.offsetWidth || 174) / 2) * nTreeZoom);
         nTreePanY = Math.round(oTreeView.clientHeight * .27 - nY3 * nTreeZoom);
         positionTree();
@@ -10255,8 +11811,8 @@
      * @returns {void} Funkce nevrací hodnotu.
      */
     function zoomTree(oNext2, nClientX, nClientY) {
-        const nTarget = Math.max(.02, Math.min(3.5, oNext2));
-        if (Math.abs(nTarget - nTreeZoom) < .005)
+        const nTarget = Math.max(nTreeZoom<.02 || fnLastRow(nCurrent) ? .00001 : .02, Math.min(3.5, oNext2));
+        if (Math.abs(nTarget - nTreeZoom) < .0000001)
             return;
         const hRect2 = oTreeView.getBoundingClientRect(), nX10 = nClientX - hRect2.left, nY4 = nClientY - hRect2.top, nRatio = nTarget / nTreeZoom;
         // CZ: Ukotvit bod pod kurzorem; šířka a výška viewportu jsou stále stejné.
@@ -10280,7 +11836,7 @@
         const nHeight2 = Number.parseFloat(hTreeCanvas.style.height) || hTreeCanvas.scrollHeight;
         if (nWidth2 <= 0 || nHeight2 <= 0)
             return;
-        const nTarget2 = Math.max(.02, Math.min(1, (oTreeView.clientWidth - 28) / nWidth2, (oTreeView.clientHeight - 28) / nHeight2));
+        const nTarget2 = Math.max(.00001, Math.min(1, (oTreeView.clientWidth - 28) / nWidth2, (oTreeView.clientHeight - 28) / nHeight2));
         nTreeZoom = nTarget2;
         nTreePanX = Math.round((oTreeView.clientWidth - nWidth2 * nTarget2) / 2);
         nTreePanY = Math.round((oTreeView.clientHeight - nHeight2 * nTarget2) / 2);
@@ -10491,15 +12047,16 @@
      * @brief Změří skutečné obdélníky karet v souřadnicích plochy bez vlivu zoomu.
      * @returns {Object[]} ID, souřadnice, rozměry a prvky aktuálně viditelných karet.
      */
-    function fnMeasureClassicCards() {
+    function fnMeasureClassicCards(bCanonical = false) {
         const hCanvas = fnValue('hc-familytree-canvas');
         const oCanvasRect = hCanvas.getBoundingClientRect();
         return [...hCanvas.querySelectorAll('.hc-familytree-person[data-person]')].map(hCard => {
             const oRect = hCard.getBoundingClientRect();
-            return { id: +hCard.dataset.person, el: hCard,
+            const oMeasured = { id: +hCard.dataset.person, el: hCard,
                 x: Math.round((oRect.left - oCanvasRect.left) / nTreeZoom),
                 y: Math.round((oRect.top - oCanvasRect.top) / nTreeZoom),
                 w: Math.ceil(oRect.width / nTreeZoom), h: Math.ceil(oRect.height / nTreeZoom) };
+            return bCanonical ? fnClassicRect(oMeasured, true) : oMeasured;
         });
     }
 
@@ -10570,8 +12127,9 @@
             }
             const nDx = Number.parseFloat(hCard.style.getPropertyValue('--hc-familytree-dx')) || 0;
             const nDy = Number.parseFloat(hCard.style.getPropertyValue('--hc-familytree-dy')) || 0;
-            hCard.style.left = (oPoint.x - nDx) + 'px';
-            hCard.style.top = (oPoint.y - nDy) + 'px';
+            const oRect = fnClassicRect({ ...oPoint, w: bClassicSide ? hCard.offsetHeight : hCard.offsetWidth, h: bClassicSide ? hCard.offsetWidth : hCard.offsetHeight });
+            hCard.style.left = (oRect.x - nDx) + 'px';
+            hCard.style.top = (oRect.y - nDy) + 'px';
         }
         fnExpandPersonalCanvas(fnMeasureClassicCards());
         fnRefreshClassicMarkers();
@@ -10642,7 +12200,7 @@
         const oPositions = new Map(oView.positions.map(oPoint => [oPoint.id, oPoint]));
         const oHidden = new Set(oView.hidden);
         const oSelected = new Set(aSelected);
-        const aCards = fnMeasureClassicCards();
+        const aCards = fnMeasureClassicCards(true);
         const aChanged = [];
         if (sAction === 'lock' || sAction === 'unlock') {
             for (const oCard of aCards) {
@@ -10726,6 +12284,7 @@
         const hBody = openModal(fnTr('Selected cards and branches'), `<div class="hc-ft-arrange-menu">
             <p>${fnEsc(fnTr('Personal classic view only. Genealogy data and circular navigation are unchanged.'))}</p>
             <section><h3>${fnEsc(fnTr('selected people'))}: ${aSelected.length}</h3>
+                ${typeof isTouchTree==='function' && isTouchTree() ? `<button type="button" data-personal-action="touch-select" aria-pressed="${bSelectionMode}">${fnEsc(fnTr('Select group'))}</button>` : ''}
                 <button type="button" data-personal-action="lock" ${aSelected.length > nLockedSelected ? '' : 'disabled'}>${fnEsc(fnTr('Lock selected card positions'))}</button>
                 <button type="button" data-personal-action="unlock" ${nLockedSelected ? '' : 'disabled'}>${fnEsc(fnTr('Unlock selected cards'))}</button>
                 <button type="button" data-personal-action="optimize" ${aSelected.length > nLockedSelected ? '' : 'disabled'}>${fnEsc(fnTr('Optimize selected cards only'))}</button>
@@ -10784,6 +12343,7 @@
                 return;
             }
             closeModal();
+            if (hButton.dataset.personalAction==='touch-select') { toggleSelectionMode(); return; }
             void fnRunClassicViewAction(hButton.dataset.personalAction, aSelected, [...oChecked]);
         };
     }
@@ -10806,6 +12366,11 @@
         const bTemporaryStraightening = oStraightenedTrees.has(String(nTreeId));
         const hBody = openModal(fnTr('Arrange tree'), `<div class="hc-ft-arrange-menu">
             <p>${fnEsc(fnTr('Choose the algorithm and whether to keep manual offsets. The last selected algorithm is remembered. Resetting offsets affects the shared tree and requires confirmation.'))}</p>
+            <section><h3>${fnEsc(fnTr('Generation spacing'))}</h3>
+                <p>${fnEsc(fnTr('The oldest generation sets the spacing. Empty branches keep their space. Deep trees can be very wide. Trees beyond 16 generations use compact spacing.'))}</p>
+                ${[[true,'By last generation'],[false,'Compact spacing']].map(([bMode,sLabel])=>
+                    `<button type="button" data-arrange-spacing="${+bMode}" aria-pressed="${fnLastRow(nTreeId)===bMode}">${fnLastRow(nTreeId)===bMode?'✓ ':''}${fnEsc(fnTr(sLabel))}</button>`).join('')}
+            </section>
             <section><h3>${fnEsc(fnTr(oLayoutModeLabels.classic))}</h3>
                 <button type="button" data-arrange-mode="classic" data-arrange-reset="0">${fnEsc(fnTr('Keep manual card offsets'))}</button>
                 ${oTreeState.canEdit ? `<button type="button" data-arrange-mode="classic" data-arrange-reset="1">${fnEsc(fnTr('Reset manual card offsets'))}</button>` : ''}
@@ -10832,7 +12397,7 @@
          * @returns {void} Zavře nabídku a zahájí zvolenou operaci.
          */
         hBody.onclick = oEvent => {
-            const hButton = oEvent.target.closest('button[data-arrange-mode],button[data-arrange-straighten],button[data-arrange-personal]');
+            const hButton = oEvent.target.closest('button[data-arrange-spacing],button[data-arrange-mode],button[data-arrange-straighten],button[data-arrange-personal]');
             if (!hButton || !hBody.contains(hButton)) {
                 return;
             }
@@ -10841,6 +12406,16 @@
                 return;
             }
             if (bRadialView || bLayoutBusy) {
+                return;
+            }
+            if (hButton.hasAttribute('data-arrange-spacing')) {
+                const bLast = hButton.dataset.arrangeSpacing==='1';
+                oLastRows.set(nTreeId,bLast);
+                const sKey = fnLayoutHistoryKey(nTreeId);
+                try { if (sKey) localStorage.setItem(sKey+':last-row',bLast?'1':'0'); } catch {}
+                Promise.resolve(render()).then(()=>{
+                    if (nCurrent===nTreeId && oState===oTreeState && !bRadialView) focusMobileTree(1);
+                });
                 return;
             }
             if (hButton.hasAttribute('data-arrange-personal')) {
@@ -10868,6 +12443,38 @@
             }
             void fnArrangeTree(hButton.dataset.arrangeMode, hButton.dataset.arrangeReset === '1');
         };
+    }
+
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Uloží osobní směr a přepočítá zobrazení bez změny uložených poloh.
+     * @param {string} sDirection Směr klasického stromu.
+     * @returns {Promise<boolean>} Zda byla preference uložena.
+     */
+    async function fnSetClassicDirection(sDirection) {
+        if (bLayoutBusy || oDrag || oLayoutJob || !['ancestors-top', 'ancestors-bottom','ancestors-left','ancestors-right'].includes(sDirection)) return false;
+        const sKey = ['ancestors-left','ancestors-right'].includes(sDirection) ? 'classicSideDirection' : 'classicDirection';
+        if (oTreePrefs[sKey] === sDirection) return true;
+        const oTree = oState;
+        bLayoutBusy = true;
+        updateHistoryButtons();
+        try {
+            const oUpdated = await fnApi('/api/preferences', { method: 'PUT', body: JSON.stringify({ [sKey]: sDirection }) });
+            if (oUpdated[sKey] !== sDirection) throw new Error(fnTr('Could not save view preference.'));
+            oTreePrefs[sKey] = sDirection;
+            if (typeof oCpCardW !== 'undefined') { oCpCardW.clear(); nCpRelayouts = 0; }
+            if (oState && !bRadialView && bSideView === (sKey === 'classicSideDirection')) {
+                await render();
+                if (oTree === oState && !bRadialView) fitTree();
+            }
+            return true;
+        } catch (oError) {
+            fnToast(fnTr('Could not save view preference.') + ' ' + oError.message, 'error');
+            return false;
+        } finally {
+            bLayoutBusy = false;
+            updateHistoryButtons();
+        }
     }
 
     //** -------------------------------------------------------------------
@@ -10949,7 +12556,6 @@
         }
     }
     fnValue('hc-familytree-reflow').onclick = reflowTree;
-    fnValue('hc-familytree-select').onclick = toggleSelectionMode;
     fnValue('hc-ft-selection-tools').onclick = fnOpenClassicViewTools;
     fnValue('hc-ft-personal-summary').onclick = fnOpenClassicViewTools;
     fnValue('hc-familytree-clear-selection').onclick =
@@ -11081,6 +12687,7 @@
         oE8 => {
         if (oE8.pointerType !== 'touch' || oE8.target.closest('input,select,textarea'))
             return;
+        if (oE8.target.closest?.('[data-quick-relative]')) return;
         oTouches.set(oE8.pointerId, { x: oE8.clientX, y: oE8.clientY });
         if (oTouches.size === 2) {
             const [oA24, oB24] = [...oTouches.values()];
@@ -11314,7 +12921,8 @@
             const oPoint = oCurrentDrag.placed?.get(oEntry.id);
             if (oCurrentDrag.active.has(oEntry.id) && oPoint &&
                 (oPoint.x !== oEntry.baseX + oEntry.x || oPoint.y !== oEntry.baseY + oEntry.y)) {
-                aChanged.push({ id: oEntry.id, x: oPoint.x, y: oPoint.y, locked: false });
+                const oRect = fnClassicRect({ ...oPoint, w: oEntry.card.offsetWidth, h: oEntry.card.offsetHeight }, true);
+                aChanged.push({ id: oEntry.id, x: oRect.x, y: oRect.y, locked: false });
             }
         }
         fnRestorePersonalDrag(oCurrentDrag);
@@ -11364,8 +12972,9 @@
              */
             oCard4 => {
             const nId21 = +oCard4.dataset.person, oPerson12 = byId(nId21), hBounds = oCard4.getBoundingClientRect();
+            const oOffset = fnClassicOffset(+oPerson12.layout_x || 0, +oPerson12.layout_y || 0);
             return { id: nId21, person: oPerson12, card: oCard4, baseX: Number.parseFloat(oCard4.style.left) || 0, baseY: Number.parseFloat(oCard4.style.top) || 0,
-                x: +oPerson12.layout_x || 0, y: +oPerson12.layout_y || 0, w: hBounds.width / nTreeZoom || oCard4.offsetWidth || 210, h: hBounds.height / nTreeZoom || oCard4.offsetHeight || 78 };
+                x: oOffset.x, canonicalX: +oPerson12.layout_x || 0, canonicalY: +oPerson12.layout_y || 0, y: oOffset.y, w: hBounds.width / nTreeZoom || oCard4.offsetWidth || 210, h: hBounds.height / nTreeZoom || oCard4.offsetHeight || 78 };
         });
         if (bPersonal && (bActive3.size > 200 || bActive3.size * aEntries3.length > 2000000)) {
             fnToast(fnTr('Local optimization limit reached. Select fewer cards or hide other branches first.'), 'warning');
@@ -11402,19 +13011,21 @@
             scheduleConnections();
             return;
         }
-        const oSnap = snapGroupToRow(oCurrentDrag.entries, oCurrentDrag.active, nDx8, nDy8);
+        const oLogicalSnap = bClassicSide ? snapGroupToRow(oCurrentDrag.entries.map(oEntry => ({ ...oEntry, baseX:oEntry.baseY, baseY:oEntry.baseX, x:oEntry.y, y:oEntry.x, w:oEntry.h, h:oEntry.w })), oCurrentDrag.active, nDy8, nDx8) : null;
+        const oSnap = oLogicalSnap ? { dx: oLogicalSnap.dy, dy: oLogicalSnap.dx, guideY: oLogicalSnap.guideY } : snapGroupToRow(oCurrentDrag.entries, oCurrentDrag.active, nDx8, nDy8);
         const hGuide = hTreeCanvas.querySelector('.hc-familytree-snap-guide');
         if (hGuide) {
             hGuide.hidden = oSnap.guideY === null;
             if (oSnap.guideY !== null)
-                hGuide.style.top = Math.round(oSnap.guideY) + 'px';
+                hGuide.style[bClassicSide ? 'left' : 'top'] = Math.round(oSnap.guideY) + 'px';
         }
         const oPlaced2 = makeRoomForGroup(oCurrentDrag.entries, oCurrentDrag.active, oSnap.dx, oSnap.dy);
         oCurrentDrag.placed = oPlaced2;
         for (const oEntry7 of oCurrentDrag.entries) {
             const oPoint9 = oPlaced2.get(oEntry7.id), nX12 = Math.round(oPoint9.x - oEntry7.baseX), nY6 = Math.round(oPoint9.y - oEntry7.baseY);
-            oEntry7.person.layout_x = nX12;
-            oEntry7.person.layout_y = nY6;
+            const oOffset = fnClassicOffset(nX12, nY6, true);
+            oEntry7.person.layout_x = oOffset.x;
+            oEntry7.person.layout_y = oOffset.y;
             oEntry7.card.style.setProperty('--hc-familytree-dx', nX12 + 'px');
             oEntry7.card.style.setProperty('--hc-familytree-dy', nY6 + 'px');
             oEntry7.card.classList.toggle('dragging', oCurrentDrag.active.has(oEntry7.id));
@@ -11435,11 +13046,11 @@
          * @returns {void} Bez návratové hodnoty.
          */
         oE12 => {
-        if (oE12.pointerType !== 'mouse' || ![0, 2].includes(oE12.button) || bLayoutBusy)
+        if (oE12.pointerType !== 'mouse' || ![0, 2].includes(oE12.button) || (bLayoutBusy && (oE12.button===2 || oE12.shiftKey)))
             return;
         if (oE12.button === 2)
             bRightSelectionDragged = false;
-        if (oE12.target.closest('[data-person], [data-radial-person]'))
+        if (bPersonScreen || oE12.target.closest('[data-person], [data-radial-person], button, a, input, select, textarea, [contenteditable=true]'))
             return;
         if (oE12.button === 0 && oE12.shiftKey && oSelectedIds.size && oState?.canEdit) {
             beginCardDrag(oE12, [...oSelectedIds], oTreeView);
@@ -11448,15 +13059,17 @@
         const hStage = fnValue('hc-familytree-stage').getBoundingClientRect();
         bCanvasGesture = { id: oE12.pointerId, button: oE12.button, mode: oE12.button === 2 || oE12.shiftKey ? 'select' : 'pan', x: oE12.clientX, y: oE12.clientY,
             left: nTreePanX, top: nTreePanY, stage: hStage, moved: false, add: oE12.ctrlKey || oE12.metaKey };
-        oTreeView.setPointerCapture?.(oE12.pointerId);
+        oE12.preventDefault();
+        window.getSelection()?.removeAllRanges();
+        try { oTreeView.setPointerCapture?.(oE12.pointerId); } catch { /* Pohyb sleduje i okno. */ }
         if (bCanvasGesture.mode === 'select') {
             oTreeView.classList.add('is-selecting');
             oE12.preventDefault();
         }
         else
             oTreeView.classList.add('is-panning');
-    });
-    oTreeView.addEventListener('pointermove',
+    }, { capture: true, passive: false });
+    window.addEventListener('pointermove',
 
         //** -------------------------------------------------------------------
         /**
@@ -11468,6 +13081,7 @@
         const oG = bCanvasGesture;
         if (!oG || oG.id !== oE13.pointerId)
             return;
+        if (oG.mode==='pan' && !(oE13.buttons & 1)) { fnCancelPan(); return; }
         if (Math.hypot(oE13.clientX - oG.x, oE13.clientY - oG.y) > 5)
             oG.moved = true;
         if (oG.mode === 'pan') {
@@ -11482,7 +13096,7 @@
         oBox.style.top = Math.min(oG.y, oE13.clientY) - oG.stage.top + 'px';
         oBox.style.width = Math.abs(oE13.clientX - oG.x) + 'px';
         oBox.style.height = Math.abs(oE13.clientY - oG.y) + 'px';
-    });
+    }, { capture: true });
     //** -------------------------------------------------------------------
     /**
      * @brief Ukončí canvas gesture v uživatelském rozhraní FamilyTree.
@@ -11519,8 +13133,17 @@
             updateSelectionUI();
         }
     }
-    window.addEventListener('pointerup', endCanvasGesture);
-    window.addEventListener('pointercancel', endCanvasGesture);
+    /** @brief Ukončí přerušené tažení bez zásahu do výběru a dat stromu. */
+    function fnCancelPan(oEvent) {
+        if (bCanvasGesture?.mode!=='pan' || (oEvent?.pointerId!=null && oEvent.pointerId!==bCanvasGesture.id)) return;
+        bCanvasGesture=null;
+        oTreeView.classList.remove('is-panning');
+    }
+    window.addEventListener('blur', fnCancelPan);
+    // Při ztrátě zachycení pokračuje posun na okně až do uvolnění tlačítka.
+    oTreeView.addEventListener('dragstart', oEvent=>oEvent.preventDefault());
+    window.addEventListener('pointerup', endCanvasGesture, true);
+    window.addEventListener('pointercancel', endCanvasGesture, true);
     oTreeView.addEventListener('contextmenu',
 
         //** -------------------------------------------------------------------
@@ -11554,6 +13177,7 @@
          * @returns {void} Bez návratové hodnoty.
          */
         oE16 => {
+        if (oE16.target.closest('[data-quick-relative]')) return;
         const hCard2 = oE16.target.closest('[data-person]');
         if (!hCard2 || !oState?.canEdit || bLayoutBusy || oE16.button !== 0 || !(oE16.pointerType === 'mouse' || (oE16.pointerType === 'touch' && (bAllowTouchCardDrag || bSelectionMode) && isTouchTree())))
             return;
@@ -11601,7 +13225,7 @@
             setTimeout(() => bSuppressCardClick = false, 0);
             return;
         }
-        const aPositions2 = bDone.entries.filter(oEntry8 => oEntry8.person.layout_x !== oEntry8.x || oEntry8.person.layout_y !== oEntry8.y)
+        const aPositions2 = bDone.entries.filter(oEntry8 => oEntry8.person.layout_x !== oEntry8.canonicalX || oEntry8.person.layout_y !== oEntry8.canonicalY)
             .map(oEntry9 => ({ id: oEntry9.id, x: oEntry9.person.layout_x, y: oEntry9.person.layout_y }));
         const aBefore2 = aPositions2.map(
 
@@ -11613,7 +13237,7 @@
              */
             oItem5 => {
             const oEntry10 = bDone.entries.find(sValue11 => sValue11.id === oItem5.id);
-            return { id: oItem5.id, x: oEntry10.x, y: oEntry10.y };
+            return { id: oItem5.id, x: oEntry10.canonicalX, y: oEntry10.canonicalY };
         });
         const nTreeAtStart3 = nCurrent, oTreeState6 = oState;
         bLayoutBusy = true;
@@ -11630,8 +13254,8 @@
         }
         catch (oError10) {
             for (const oEntry11 of bDone.entries) {
-                oEntry11.person.layout_x = oEntry11.x;
-                oEntry11.person.layout_y = oEntry11.y;
+                oEntry11.person.layout_x = oEntry11.canonicalX;
+                oEntry11.person.layout_y = oEntry11.canonicalY;
             }
             if (nCurrent === nTreeAtStart3) {
                 if (oState === oTreeState6)
@@ -11662,8 +13286,8 @@
             return;
         }
         for (const oEntry12 of oDrag.entries) {
-            oEntry12.person.layout_x = oEntry12.x;
-            oEntry12.person.layout_y = oEntry12.y;
+            oEntry12.person.layout_x = oEntry12.canonicalX;
+            oEntry12.person.layout_y = oEntry12.canonicalY;
         }
         oDrag = null;
         render();
@@ -11677,6 +13301,13 @@
          * @returns {void} Bez návratové hodnoty.
          */
         oE19 => {
+            const hQuick = oE19.target.closest('[data-quick-relative]');
+            if (hQuick) {
+                const oPerson = byId(Number(hQuick.closest('[data-person]')?.dataset.person));
+                if (oState?.canEdit && !bLayoutBusy && oPerson)
+                    quickRelativeMenu(oPerson);
+                return;
+            }
             if (bSuppressCardClick)
                 return;
             if (bRadialView) {
@@ -11790,7 +13421,7 @@
      * @returns {*} Hodnota použitá volající částí rozhraní.
      */
     function documentRow(nX13) {
-        return fnHtml `<div class="hc-familytree-document"><div class="hc-familytree-doc-icon">${nX13.mime_type?.includes('pdf') ? '📕' : nX13.mime_type?.startsWith('image/') ? '🖼️' : '📄'}</div><div><a href="${fnEsc(documentFileUrl(nX13))}" target="_blank" rel="noopener"><b>${fnEsc(nX13.title)}</b></a><small>${fnEsc(nX13.document_type || fnTr("Document"))}${nX13.document_date ? ' · ' + fnEsc(nX13.document_date) : ''}${nX13.place ? ' · ' + fnEsc(nX13.place) : ''}</small><small>${fnEsc(nX13.archive || '')}${nX13.signature ? ' · sign. ' + fnEsc(nX13.signature) : ''}</small></div>${oState.canEdit ? fnHtml `<div class="hc-familytree-doc-actions"><button data-edit-doc="${nX13.id}" title="Edit">✏️</button><button data-del-doc="${nX13.id}" title="Delete">×</button></div>` : ''}</div>`;
+        return fnHtml `<div class="hc-familytree-document"><div class="hc-familytree-doc-icon">${nX13.mime_type?.includes('pdf') ? '📕' : nX13.mime_type?.startsWith('image/') ? '🖼️' : '📄'}</div><div><a href="${fnEsc(documentFileUrl(nX13))}" target="_blank" rel="noopener"><b>${fnEsc(fnCuratedTitle('document',nX13))}</b></a><small>${fnEsc(nX13.document_type || fnTr("Document"))}${nX13.document_date ? ' · ' + fnEsc(nX13.document_date) : ''}${nX13.place ? ' · ' + fnEsc(nX13.place) : ''}</small><small>${fnEsc(nX13.archive || '')}${nX13.signature ? ' · sign. ' + fnEsc(nX13.signature) : ''}</small></div>${oState.canEdit ? fnHtml `<div class="hc-familytree-doc-actions"><button data-edit-doc="${nX13.id}" title="Edit">✏️</button><button data-del-doc="${nX13.id}" title="Delete">×</button></div>` : ''}</div>`;
     }
     //** -------------------------------------------------------------------
     /**
@@ -11816,7 +13447,7 @@
     function researchMediaPreview(oRecord) {
         if (!oRecord?.media_path)
             return '';
-        const sUrl2 = researchMediaUrl(oRecord.id), sName = oRecord.data?.title || oRecord.data?.file_name || oRecord.external_id;
+        const sUrl2 = researchMediaUrl(oRecord.id), sName = fnCuratedTitle('media',oRecord);
         return fnHtml `<a class="hc-familytree-media-thumbnail" href="${fnEsc(sUrl2)}" target="_blank" rel="noopener" title="${fnEsc(sName)}"><img src="${fnEsc(sUrl2)}" loading="lazy" alt="${fnEsc(sName)}"></a>`;
     }
     //** -------------------------------------------------------------------
@@ -11885,7 +13516,7 @@
                 const aRelated = aTasks.filter(oT3 => fnCodeKey(oT3) === sCode);
                 // Vybereme jednoznačně odpovídající historickou položku podle propojení P.
                 const aLinked = aRelated.filter(oT4 => (oT4.data.target_person_ids || []).some(oRef => oByPerson.get(+oPerson13.id)?.has(oT4.origin_key + '/' + oRef)));
-                const oExisting = aLinked.length === 1 ? aLinked[0] : (aRelated.length === 1 ? aRelated[0] : null);
+                const oExisting = aLinked.length === 1 ? aLinked[0] : (aRelated.length === 1 && !(aRelated[0].data.target_person_ids||[]).length ? aRelated[0] : null);
                 if (oExisting) {
                     if (!oExisting.native_person_ids.includes(+oPerson13.id))
                         oExisting.native_person_ids.push(+oPerson13.id);
@@ -11919,23 +13550,171 @@
      * @param {object} oRecord4 Vstupní hodnota record; význam odpovídá zpracovávanému prvku nebo stavu.
      * @returns {*} Hodnota použitá volající částí rozhraní.
      */
-    function legacyPersonNativeId(oRecord4) {
-        if (oRecord4.native_person_ids?.length)
-            return +oRecord4.native_person_ids[0];
-        if (oRecord4.entity_type === 'persons')
-            return +oRecord4.native_id || 0;
-        const oData2 = oRecord4.data || {}, sOrigin = oRecord4.origin_key;
-        const aImportedIds = [oData2.subject_id, oData2.owner_id, oData2.person_id, oData2.linked_entity_id, oData2.person1_id, oData2.person2_id].filter(oV => typeof oV === 'string' || typeof oV === 'number');
-        const aPeople3 = researchRows('persons');
-        for (const sValue13 of aImportedIds) {
-            for (const sRaw of String(sValue13).split('|')) {
-                const oPerson14 = aPeople3.find(oP27 => oP27.origin_key === sOrigin && oP27.external_id === sRaw);
-                if (oPerson14?.native_id)
-                    return +oPerson14.native_id;
-            }
-        }
-        return 0;
+
+    /** @brief Vrátí pouze existující ID osob aktuálního rodokmenu, bez duplicit. */
+    function fnJournalValidIds(aIds) {
+        const oValid=new Set((oState.people||[]).map(oP=>+oP.id));
+        return [...new Set(aIds.map(Number).filter(nId=>oValid.has(nId)))].sort((nA,nB)=>nA-nB);
     }
+
+    /** @brief Načte explicitní pracovní přiřazení podle stabilního ID záznamu. */
+    function fnJournalOverride(sKind,oRow) {
+        if(!oRow?.stable_id)return null;
+        const oLink=(oState.research||[]).find(oR=>oR.entity_type==='journal_person_links'&&oR.origin_key==='local_journal_person_links'&&oR.external_id===sKind+':'+oRow.stable_id);
+        return Array.isArray(oLink?.data?.person_uids)?fnJournalValidIds((oState.people||[]).filter(oP=>oLink.data.person_uids.includes(oP.stable_id)).map(oP=>oP.id)):null;
+    }
+
+    /** @brief Vyhodnotí typované archivní vazby pouze v rámci stejné importované sady. */
+    function fnJournalArchiveResolver(oUsage=null) {
+        const aRows=oState.research||[],oIndex=new Map(),oReverse=new Map(),oCache=new Map();
+        const oTypes={person:'persons',family:'families',relationship:'relationships',relation:'relationships',event:'events',fact:'facts',research_fact:'research_facts',citation:'citations',source:'sources',note:'notes',media:'media'};
+        const fnKey=(sOrigin,sType,sId)=>JSON.stringify([sOrigin,oTypes[sType]||sType,String(sId)]);
+        for(const oR of aRows){
+            oIndex.set(fnKey(oR.origin_key,oR.entity_type,oR.external_id),oR);
+            const sType=oR.entity_type==='note_links'?'notes':['citations','facts','research_facts','relationships','events','research','media'].includes(oR.entity_type)&&oR.data?.source_id?'sources':'';
+            const sId=sType==='sources'?oR.data?.source_id:oR.data?.note_id;
+            if(sType&&sId){const sKey=fnKey(oR.origin_key,sType,sId);if(!oReverse.has(sKey))oReverse.set(sKey,[]);oReverse.get(sKey).push(oR);}
+        }
+        /** @brief Sleduje výslovné odkazy a brání cyklům; zdroje dokládají citované osoby, nikoli libovolné stejnojmenné osoby. */
+        function fnResolve(oRow) {
+            if(oCache.has(oRow))return oCache.get(oRow);
+            const oSeen=new Set(),aIds=[];
+            function fnVisit(oR,bReverse=false) {
+                if(!oR||oSeen.has(oR))return;
+                oSeen.add(oR);
+                if(oR.entity_type==='persons'){aIds.push(oR.native_id);return;}
+                const aOverride=fnJournalOverride('archive',oR);
+                if(aOverride!==null){aIds.push(...aOverride);return;}
+                const oD=oR.data||{},sOrigin=oR.origin_key;
+                if(['journal_person_links','file_curation'].includes(oR.entity_type)&&Array.isArray(oD.person_uids)){aIds.push(...(oState.people||[]).filter(oP=>oD.person_uids.includes(oP.stable_id)).map(oP=>oP.id));return;}
+                if(oR.entity_type==='media'&&oUsage){aIds.push(...(oUsage.media.get(+oR.id)?.ids||[]));return;}
+                aIds.push(...(oR.native_person_ids||[]));
+                if(['parent_verification','partner_verification','relationships'].includes(oR.entity_type)){
+                    const oRel=[...(oState.relationships||[]),...(oState.hiddenRelationships||[])].find(oV=>+oV.id===+oR.native_id);
+                    if(oRel)aIds.push(oRel.person1_id,oRel.person2_id);
+                }
+                if(oR.entity_type==='events'){
+                    const oE=(oState.events||[]).find(oV=>+oV.id===+oR.native_id);
+                    if(oE)aIds.push(oE.person_id);
+                }
+                const fnRef=(sType,sId)=>{if(sType&&sId)for(const sPart of String(sId).split('|'))fnVisit(oIndex.get(fnKey(sOrigin,sType,sPart)));};
+                for(const sRef of [oD.person_id,oD.person1_id,oD.person2_id])fnRef('person',sRef);
+                for(const aRefs of [oD.target_person_ids,oD.parent_ids,oD.child_ids,oD.person_ids])if(Array.isArray(aRefs))for(const sRef of aRefs)fnRef('person',sRef);
+                for(const [sType,sId] of [[oD.subject_type,oD.subject_id],[oD.owner_type,oD.owner_id],[oD.linked_entity_type,oD.linked_entity_id],[oD.entity_type,oD.entity_id],['citation',oD.citation_id]])fnRef(sType,sId);
+                if(bReverse)for(const oLink of oReverse.get(fnKey(sOrigin,oR.entity_type,oR.external_id))||[])fnVisit(oLink);
+            }
+            fnVisit(oRow,true);
+            const aResult=fnJournalValidIds(aIds);oCache.set(oRow,aResult);return aResult;
+        }
+        return fnResolve;
+    }
+
+    /** @brief Zobrazí ID a jména jako odkaz na osobu; neurčená osoba není domýšlena. */
+    function fnJournalPeople(aIds) {
+        return aIds.length?'<div class="hc-ft-journal-persons">'+aIds.map(nId=>{
+            const oP=byId(nId);
+            return '<button type="button" data-journal-open-person="'+nId+'">ID '+nId+' · '+fnEsc([oP?.given_name,oP?.surname].filter(Boolean).join(' '))+'</button>';
+        }).join('')+'</div>':'<small>'+fnEsc(fnTr('Unassigned'))+'</small>';
+    }
+
+    /** @brief Vytvoří jedinou skupinu pro každou přesnou množinu osob, bez kopírování záznamů. */
+    function fnJournalGroups(aRows,fnIds,fnRow,bOpen=false) {
+        const oGroups=new Map();
+        for(const oRow of aRows){
+            const aIds=fnJournalValidIds([...fnIds(oRow)]),sKey=aIds.join(',');
+            if(!oGroups.has(sKey))oGroups.set(sKey,{aIds,aRows:[]});
+            oGroups.get(sKey).aRows.push(oRow);
+        }
+        return [...oGroups.values()].sort((oA,oB)=>(oA.aIds[0]??Infinity)-(oB.aIds[0]??Infinity)||oA.aIds.length-oB.aIds.length||oA.aIds.join(',').localeCompare(oB.aIds.join(','),'cs',{numeric:true})).map(oGroup=>{
+            const sTitle=oGroup.aIds.length?oGroup.aIds.map(nId=>{const oP=byId(nId);return 'ID '+nId+' · '+[oP?.given_name,oP?.surname].filter(Boolean).join(' ');}).join(' / '):fnTr('Unassigned');
+            return '<details class="hc-ft-journal-group" '+(bOpen?'open':'')+'><summary><strong>'+fnEsc(sTitle)+'</strong><span data-journal-group-count>'+oGroup.aRows.length+'</span></summary><div class="hc-ft-journal-group-rows">'+oGroup.aRows.map(fnRow).join('')+'</div></details>';
+        }).join('');
+    }
+
+    /** @brief Filtruje skupinu i sdílený záznam podle libovolného z jeho ID. */
+    function fnJournalPersonMatch(aIds,sFilter) {
+        return !sFilter||(sFilter==='unassigned'?!aIds.length:aIds.includes(+sFilter));
+    }
+
+    /** @brief Hledá podle jména či nativního ID stejně jako hlavní strom. */
+    function fnJournalSearch(aIds,sSearch,sText) {
+        if(!sSearch.trim())return true;
+        const oMatches=fnTreeMatches(oState.people||[],sSearch);
+        return aIds.some(nId=>oMatches?.has(nId))||fnFoldPerson(sText).includes(fnFoldPerson(sSearch.trim()));
+    }
+
+    /** @brief Vyrobí tlačítko ručního přiřazení pro uložený a editovatelný záznam. */
+    function fnJournalAssignButton(sKind,oRow) {
+        return oState.canEdit&&oRow?.stable_id&&!(sKind==='archive'&&['persons','media','relationship_display','parent_verification','partner_verification'].includes(oRow.entity_type))&&Number.isSafeInteger(+oRow.id)&&+oRow.id>0?'<button type="button" data-journal-assign="'+fnEsc(sKind)+':'+Number(oRow.id)+'">'+fnEsc(fnTr('Assign persons'))+'</button>':'';
+    }
+
+    /** @brief Otevře výběr více osob; původní archivní data a vztahy zůstanou beze změny. */
+    function fnJournalBindPeople(hRoot,sTab,fnFind) {
+        for(const hButton of hRoot.querySelectorAll('[data-journal-open-person]'))hButton.onclick=()=>personDetail(+hButton.dataset.journalOpenPerson);
+        for(const hButton of hRoot.querySelectorAll('[data-journal-assign]'))hButton.onclick=()=>{
+            const [sKind,sId]=hButton.dataset.journalAssign.split(':'),aIds=fnFind(sKind,+sId),nTreeId=nCurrent;
+            const oSelected=new Set(aIds);
+            const hBody=openModal(fnTr('Assign persons'),'<label>'+fnEsc(fnTr('Person'))+'<input type="search" data-journal-assign-search></label><div class="hc-ft-journal-assignment">'+(oState.people||[]).map(oP=>'<label data-journal-assign-person="'+Number(oP.id)+'"><input type="checkbox" value="'+Number(oP.id)+'" '+(oSelected.has(+oP.id)?'checked':'')+'> ID '+Number(oP.id)+' · '+fnEsc([oP.given_name,oP.surname].filter(Boolean).join(' '))+'</label>').join('')+'</div><div class="hc-familytree-form-actions"><button type="button" data-close>'+fnEsc(fnTr('Cancel'))+'</button><button type="button" data-journal-reset>'+fnEsc(fnTr('Use original links'))+'</button><button type="button" class="primary" data-journal-save>'+fnEsc(fnTr('Save'))+'</button></div>');
+            const hSearch=hBody.querySelector('[data-journal-assign-search]');
+            hSearch.oninput=()=>{const oMatches=fnTreeMatches(oState.people||[],hSearch.value);for(const hLabel of hBody.querySelectorAll('[data-journal-assign-person]'))hLabel.hidden=!!oMatches&&!oMatches.has(+hLabel.dataset.journalAssignPerson);};
+            async function fnSave(bReset) {
+                const hSave=hBody.querySelector('[data-journal-save]'),hReset=hBody.querySelector('[data-journal-reset]');
+                hSave.disabled=hReset.disabled=true;
+                try{
+                    const aPersonIds=bReset?null:[...hBody.querySelectorAll('[data-journal-assign-person] input:checked')].map(hInput=>+hInput.value);
+                    await fnApi('/api/trees/'+nTreeId+'/journal/persons',{method:'PUT',body:JSON.stringify({kind:sKind,id:+sId,person_ids:aPersonIds})});
+                    const oFresh=await fnApi('/api/trees/'+nTreeId);
+                    if(nCurrent===nTreeId){oState.research=oFresh.research;await openResearchJournal(sTab);}
+                }catch(oError){fnToast(oError.message,'error');hSave.disabled=hReset.disabled=false;}
+            }
+            hBody.querySelector('[data-journal-save]').onclick=()=>fnSave(false);
+            hBody.querySelector('[data-journal-reset]').onclick=()=>fnSave(true);
+        };
+    }
+
+    /** @brief Vyhodnotí osoby běžných záznamů z úkolu, cíle návrhu a skutečných vazeb dokumentu. */
+    function fnJournalNativeResolver(oJournal) {
+        const fnUid=sUid=>(oState.people||[]).find(oP=>sUid&&oP.stable_id===sUid)?.id;
+        const oArchive=fnJournalArchiveResolver();
+        const oTaskIds=new Map(journalTaskItems(oJournal).filter(oI=>oI.taskId).map(oI=>[+oI.taskId,oI.personIds]));
+        const fnTask=oT=>oT?[...(oTaskIds.get(+oT.id)||journalTaskPersonIds(oT))]:[];
+        /** @brief Určí osoby podle druhu záznamu, v historii používá stabilní ID. */
+        function fnResolve(sKind,oRow) {
+            if(!oRow)return [];
+            const aOverride=fnJournalOverride(sKind,oRow);
+            if(aOverride!==null)return aOverride;
+            if(sKind==='tasks')return fnTask(oRow);
+            if(sKind==='proposals')return fnJournalValidIds([fnUid(oRow.target_uid)]);
+            if(sKind==='searches'||sKind==='evidence'){
+                const aIds=fnTask((oJournal.tasks||[]).find(oT=>oT.stable_id===oRow.task_uid));
+                if(sKind==='evidence')for(const oP of oJournal.proposals||[])if(oP.evidence_uid&&oP.evidence_uid===oRow.stable_id)aIds.push(fnUid(oP.target_uid));
+                const aDocs=(oState.documentLinks||[]).filter(oL=>oL.link_type===(sKind==='searches'?'search':'evidence')&&+oL.target_id===+oRow.id).map(oL=>+oL.document_id);
+                for(const oD of oState.documents||[])if(aDocs.includes(+oD.id))aIds.push(oD.person_id);
+                for(const oL of oState.documentLinks||[])if(aDocs.includes(+oL.document_id)&&oL.link_type==='person')aIds.push(oL.target_id);
+                return fnJournalValidIds(aIds);
+            }
+            if(sKind==='history'){
+                const sType=oRow.entity_type,sUid=oRow.entity_uid;
+                if(!sUid)return [];
+                if(sType==='hc_familytree_people')return fnJournalValidIds([fnUid(sUid)]);
+                const sMapped=({research_task:'tasks',hc_familytree_research_tasks:'tasks',search_log:'searches',hc_familytree_search_log:'searches',evidence:'evidence',hc_familytree_evidence:'evidence',proposal:'proposals',hc_familytree_proposals:'proposals'})[sType];
+                if(sMapped)return fnResolve(sMapped,(oJournal[sMapped]||[]).find(oR=>oR.stable_id===sUid));
+                if(sType==='hc_familytree_research'){const oR=(oState.research||[]).find(oV=>oV.stable_id===sUid);return oR?oArchive(oR):[];}
+                if(sType==='hc_familytree_relations'){
+                    const oR=[...(oState.relationships||[]),...(oState.hiddenRelationships||[])].find(oV=>oV.stable_id===sUid);
+                    if(oR)return fnJournalValidIds([oR.person1_id,oR.person2_id]);
+                    try{const oBefore=JSON.parse(oRow.before_json||'{}');return fnJournalValidIds([fnUid(oBefore._restore?.person1_uid),fnUid(oBefore._restore?.person2_uid)]);}catch{return [];}
+                }
+                const aTable=sType==='hc_familytree_events'?oState.events:sType==='hc_familytree_documents'?oState.documents:[];
+                const oR=(aTable||[]).find(oV=>oV.stable_id===sUid);
+                return fnJournalValidIds([oR?.person_id]);
+            }
+            return [];
+        }
+        return fnResolve;
+    }
+
+
     //** -------------------------------------------------------------------
     /**
      * @brief Zpracuje archivní záznam text v uživatelském rozhraní FamilyTree.
@@ -11968,7 +13747,7 @@
              */
             oP28 => {
             const aIdentities = [...importedPersonIds(oP28.id)].map(nX14 => nX14.split('/').pop());
-            return fnHtml `<option value="${oP28.id}">${fnEsc((oP28.given_name + ' ' + oP28.surname).trim())}${aIdentities.length ? ' · ' + fnEsc(aIdentities.join(', ')) : ''}</option>`;
+            return fnHtml `<option value="${oP28.id}">${fnEsc((oP28.given_name + ' ' + oP28.surname).trim())} · ID ${Number(oP28.id)}${aIdentities.length ? ' · ' + fnEsc(aIdentities.join(', ')) : ''}</option>`;
         }).join('');
     }
     //** -------------------------------------------------------------------
@@ -11987,12 +13766,12 @@
      * @param {object} oRecord7 Vstupní hodnota record; význam odpovídá zpracovávanému prvku nebo stavu.
      * @returns {*} Hodnota použitá volající částí rozhraní.
      */
-    function legacyMediaItem(oRecord7) {
-        const sTitle2 = oRecord7.data?.title || oRecord7.data?.file_name || legacyIdentity(oRecord7);
+    function legacyMediaItem(oRecord7, oUsage) {
+        const sTitle2 = fnCuratedTitle('media',oRecord7);
         const sSource4 = legacySourceFor(oRecord7), oSourceUrl = safeSourceUrl(oRecord7.data?.url || sSource4?.data?.url || '');
         const oLocal = oRecord7.media_path ? researchMediaUrl(oRecord7.id) : '';
         const sType5 = oRecord7.data?.media_type || oRecord7.data?.form || fnTr("image");
-        return fnHtml `<article class="hc-familytree-media-card">${researchMediaPreview(oRecord7)}<div class="hc-familytree-media-description"><strong>${fnEsc(sTitle2)}</strong><small>${fnEsc(legacyIdentity(oRecord7))} · ${fnEsc(sType5)}</small>${sSource4 ? fnHtml `<small>${fnEsc([sSource4.data?.archive, sSource4.data?.signatura, sSource4.data?.title].filter(Boolean).join(' · '))}</small>` : ''}${oRecord7.data?.rights ? fnHtml `<small>${fnTr("Rights")}: ${fnEsc(oRecord7.data.rights)}</small>` : ''}<div class="hc-familytree-media-links">${oLocal ? fnHtml `<a href="${fnEsc(oLocal)}" target="_blank" rel="noopener">${fnTr("Open saved scan / photograph")}</a>` : ''}${oSourceUrl ? fnHtml `<a href="${fnEsc(oSourceUrl)}" target="_blank" rel="noopener noreferrer">${fnTr("Open archival source")}</a>` : ''}</div></div></article>`;
+        return fnHtml `<article class="hc-familytree-media-card">${researchMediaPreview(oRecord7)}<div class="hc-familytree-media-description"><strong>${fnEsc(sTitle2)}</strong><small>${fnEsc(legacyIdentity(oRecord7))} · ${fnEsc(sType5)}</small>${fnUsageText(oUsage?.media.get(+oRecord7.id))}${sSource4 ? fnHtml `<small>${fnEsc([sSource4.data?.archive, sSource4.data?.signatura, sSource4.data?.title].filter(Boolean).join(' · '))}</small>` : ''}${oRecord7.data?.rights ? fnHtml `<small>${fnTr("Rights")}: ${fnEsc(oRecord7.data.rights)}</small>` : ''}<div class="hc-familytree-media-links">${oLocal ? fnHtml `<a href="${fnEsc(oLocal)}" target="_blank" rel="noopener">${fnTr("Open saved scan / photograph")}</a>` : ''}${oSourceUrl ? fnHtml `<a href="${fnEsc(oSourceUrl)}" target="_blank" rel="noopener noreferrer">${fnTr("Open archival source")}</a>` : ''}</div></div></article>`;
     }
     //** -------------------------------------------------------------------
     /**
@@ -12012,14 +13791,14 @@
      * @param {string} sKind2 Vstupní hodnota kind; význam odpovídá zpracovávanému prvku nebo stavu.
      * @returns {*} Hodnota použitá volající částí rozhraní.
      */
-    function legacyJournalView(sKind2) {
-        const aAll2 = (oState?.research || []).filter(oR9 => sKind2 === 'media' ? oR9.entity_type === 'media' : !['import_report', 'package', 'research'].includes(oR9.entity_type)).concat(sKind2 === 'archive' ? legacyResearchTasks() : []);
+    function legacyJournalView(sKind2,oUsage) {
+        const aAll2 = (oState?.research || []).filter(oR9 => sKind2 === 'media' ? oR9.entity_type === 'media' : !['import_report', 'package', 'research', 'claim_review', 'file_curation', 'journal_person_links'].includes(oR9.entity_type)).concat(sKind2 === 'archive' ? legacyResearchTasks() : []);
         const aSources = researchRows('sources'), oMedia = researchRows('media');
         return fnHtml `<div class="hc-familytree-legacy-journal" data-legacy-view="${sKind2}">
  <p class="hc-familytree-hint">${sKind2 === 'media' ?
             fnTr("Original scans and photos from imported archives. Thumbnails use protected Nextcloud storage. Remote links are never fetched automatically.") :
             fnTr("Original P, F, Q, S and other IDs are read directly from saved research. Nothing is overwritten or duplicated.")}</p>
- <div class="hc-familytree-legacy-filters"><label>${fnTr("Search ID, person, archive signature, book or text")}<input type="search" data-legacy-search placeholder="${fnTr("For example P0027, F00274, Q0003, 12437…")}"></label><label>${fnTr("Person")}<select data-legacy-person><option value="">${fnTr("All persons")}</option>${legacyPersonOptions()}</select></label>${sKind2 !== 'media' ? fnHtml `<label>${fnTr("Record type")}<select data-legacy-kind><option value="">${fnTr("All types")}</option>${[...new Set(aAll2.map(oR10 => oR10.entity_type))].sort().map(sType6 => fnHtml `<option value="${fnEsc(sType6)}">${fnEsc(legacyKind({ entity_type: sType6 }))}</option>`).join('')}</select></label>` : ''}${sKind2 === 'archive' ? fnHtml `<label>${fnTr("Status / verification")}<select data-legacy-status>${journalStatusFilterOptions(aAll2.map(legacyRecordStatus))}</select></label>` : ''}</div>
+ <div class="hc-familytree-legacy-filters"><label>${fnTr("Search ID, person, archive signature, book or text")}<input type="search" data-legacy-search placeholder="${fnTr("For example P0027, F00274, Q0003, 12437…")}"></label><label>${fnTr("Person")}<select data-legacy-person><option value="">${fnTr("All persons")}</option><option value="unassigned">${fnTr("Unassigned")}</option>${legacyPersonOptions()}</select></label>${sKind2 !== 'media' ? fnHtml `<label>${fnTr("Record type")}<select data-legacy-kind><option value="">${fnTr("All types")}</option>${[...new Set(aAll2.map(oR10 => oR10.entity_type))].sort().map(sType6 => fnHtml `<option value="${fnEsc(sType6)}">${fnEsc(legacyKind({ entity_type: sType6 }))}</option>`).join('')}</select></label>` : ''}${sKind2 === 'archive' ? fnHtml `<label>${fnTr("Status / verification")}<select data-legacy-status>${journalStatusFilterOptions(aAll2.map(legacyRecordStatus))}</select></label>` : ''}</div>
  ${sKind2 === 'archive' ? fnHtml `<details class="hc-familytree-identity-legend"><summary>${fnTr("Meaning of identifiers and their history")}</summary><dl><div><dt>P</dt><dd>${fnTr("Person – original portable family-tree identifier")}</dd></div><div><dt>F</dt><dd>${fnTr("Individual claim about a person, relationship or event; variants remain separate")}</dd></div><div><dt>Q</dt><dd>${fnTr("Research task, status, attempts and next steps")}</dd></div><div><dt>S</dt><dd>${fnTr("Source or register with archive signature and metadata")}</dd></div><div><dt>C / M</dt><dd>${fnTr("Citation / media: scan, document, photograph")}</dd></div><div><dt>R / E</dt><dd>${fnTr("Relationship / event; original dataset identifier preserved")}</dd></div></dl><small>${fnTr("Record type from the original import determines meaning, not just the first letter. IDs are scoped to their origin_key. SQL IDs are not portable genealogy IDs.")}</small></details>` : ''}
  <p class="hc-familytree-hint" data-legacy-count role="status"></p><div data-legacy-results class="hc-familytree-legacy-results"></div>
  ${sKind2 === 'media' ? fnHtml `<p class="hc-familytree-hint">${aSources.length} ${fnTr("saved source descriptions")} · ${oMedia.filter(oR11 => oR11.media_path).length} ${fnTr("locally saved images")} · ${oMedia.length} ${fnTr("registered media")}</p><details><summary>${fnTr("Person photographs and attached documents")}</summary><div class="hc-familytree-media-grid">${(oState?.people || []).filter(oP29 => oP29.photo_url).map(
@@ -12033,7 +13812,7 @@
      oP30 => {
             const oU = personPhotoSource(oP30);
             return fnHtml `<article class="hc-familytree-media-card" data-media-native-person="${oP30.id}"><strong>${fnEsc((oP30.given_name + ' ' + oP30.surname).trim())}</strong>${oU ? fnHtml `${new URL(oU, window.location.origin).origin === window.location.origin ? fnHtml `<a class="hc-familytree-media-thumbnail" href="${fnEsc(oU)}" target="_blank" rel="noopener"><img src="${fnEsc(oU)}" loading="lazy" alt="${fnEsc((oP30.given_name + ' ' + oP30.surname).trim())}"></a>` : fnHtml `<button type="button" data-load-external-photo="${fnEsc(oU)}">${fnTr("Load external photo preview")}</button>`}<a href="${fnEsc(oU)}" target="_blank" rel="noopener noreferrer">${fnTr("Open person photograph")}</a>` : fnHtml `<small>${fnTr("Invalid or local photograph URL")}</small>`}</article>`;
-        }).join('')}${(oState?.documents || []).filter(oDoc => !isManagedPersonPhoto(oDoc)).map(oDoc => fnHtml `<article class="hc-familytree-media-card" data-media-native-document="${oDoc.id}"><strong>${fnEsc(oDoc.title)}</strong><small>${fnEsc([oDoc.archive, oDoc.signature, oDoc.document_type].filter(Boolean).join(' · '))}</small>${oDoc.file_path ? fnHtml `<a href="${fnEsc(documentFileUrl(oDoc))}" target="_blank" rel="noopener">${fnTr("Open document")}</a>` : ''}</article>`).join('')}</div></details>` : ''}
+        }).join('')}${(oState?.documents || []).filter(oDoc => !isManagedPersonPhoto(oDoc)).map(oDoc => fnHtml `<article class="hc-familytree-media-card" data-media-native-document="${oDoc.id}"><strong>${fnEsc(oDoc.title)}</strong>${fnUsageText(oUsage.docs.get(+oDoc.id))}<small>${fnEsc([oDoc.archive, oDoc.signature, oDoc.document_type].filter(Boolean).join(' · '))}</small>${oDoc.file_path ? fnHtml `<a href="${fnEsc(documentFileUrl(oDoc))}" target="_blank" rel="noopener">${fnTr("Open document")}</a>` : ''}</article>`).join('')}</div></details>` : ''}
  </div>`;
     }
     //** -------------------------------------------------------------------
@@ -12043,13 +13822,13 @@
      * @param {string} sKind3 Vstupní hodnota kind; význam odpovídá zpracovávanému prvku nebo stavu.
      * @returns {void} Funkce nevrací hodnotu.
      */
-    function activateLegacyJournal(oBody2, sKind3) {
+    function activateLegacyJournal(oBody2, sKind3, oUsage) {
         const hWidget = oBody2.querySelector('[data-legacy-view]');
         if (!hWidget)
             return;
-        const aAll3 = (oState?.research || []).filter(oR12 => sKind3 === 'media' ? oR12.entity_type === 'media' : !['import_report', 'package', 'research'].includes(oR12.entity_type)).concat(sKind3 === 'archive' ? legacyResearchTasks() : []);
+        const aAll3 = (oState?.research || []).filter(oR12 => sKind3 === 'media' ? oR12.entity_type === 'media' : !['import_report', 'package', 'research', 'claim_review', 'file_curation', 'journal_person_links'].includes(oR12.entity_type)).concat(sKind3 === 'archive' ? legacyResearchTasks() : []);
         const hSearch = hWidget.querySelector('[data-legacy-search]'), hPerson = hWidget.querySelector('[data-legacy-person]'), hType = hWidget.querySelector('[data-legacy-kind]'), hStatus = hWidget.querySelector('[data-legacy-status]'), hResults = hWidget.querySelector('[data-legacy-results]'), hCount = hWidget.querySelector('[data-legacy-count]');
-        const oSaved2 = journalSavedFilter(sKind3);
+        const oSaved2 = journalSavedFilter(sKind3),fnIds=fnJournalArchiveResolver(oUsage);
         if (oSaved2.search)
             hSearch.value = oSaved2.search;
         if (oSaved2.person)
@@ -12068,7 +13847,7 @@
         const fnRender = () => {
             const oNeedle = hSearch.value.trim().toLocaleLowerCase('cs'), nPersonId = Number(hPerson.value) || 0, oSelectedType = hType?.value || '', oSelectedStatus = hStatus?.value || '';
             Object.assign(oSaved2, { search: hSearch.value, person: hPerson.value, type: oSelectedType, status: oSelectedStatus });
-            const oPersonMedia = nPersonId && sKind3 === 'media' ? new Set(researchFor(nPersonId).media.map(oR13 => oR13.id)) : null;
+            const oPersonMedia = nPersonId && sKind3 === 'media' ? new Set([...oUsage.media].filter(([,oItem])=>oItem.ids.has(nPersonId)).map(([nId])=>nId)) : null;
             const aMatching = aAll3.filter(
 
                 //** -------------------------------------------------------------------
@@ -12082,30 +13861,18 @@
                     return false;
                 if (oSelectedStatus && legacyRecordStatus(oR14) !== oSelectedStatus)
                     return false;
-                if (oNeedle && !legacyRecordText(oR14).includes(oNeedle))
-                    return false;
-                if (nPersonId) {
-                    if (oPersonMedia)
-                        return oPersonMedia.has(oR14.id);
-                    if (oR14.entity_type === 'research') {
-                        const oRefs2 = importedPersonIds(nPersonId);
-                        if (!oR14.native_person_ids?.includes(nPersonId) && !(oR14.data?.target_person_ids || []).some(sId29 => oRefs2.has(oR14.origin_key + '/' + sId29)))
-                            return false;
-                    }
-                    else if (legacyPersonNativeId(oR14) !== nPersonId)
-                        return false;
-                }
+                if(!fnJournalPersonMatch(fnIds(oR14),hPerson.value)||!fnJournalSearch(fnIds(oR14),hSearch.value,legacyRecordText(oR14)))return false;
                 return true;
             });
-            const aShown = aMatching.slice(0, sKind3 === 'media' ? 60 : 120);
+            const aShown = aMatching;
             // CZ: Při filtraci podle osoby omezit také její fotografie a dokumenty.
             if (sKind3 === 'media') {
-                const oLinkedDocuments = nPersonId ? new Set(docsFor('person', nPersonId).map(oDoc2 => +oDoc2.id)) : null;
+                const oLinkedDocuments = nPersonId ? new Set([...oUsage.docs].filter(([,oItem])=>oItem.ids.has(nPersonId)).map(([nId])=>nId)) : null;
                 hWidget.querySelectorAll('[data-media-native-person]').forEach(oItem6 => { oItem6.hidden = !!nPersonId && +oItem6.dataset.mediaNativePerson !== nPersonId; });
                 hWidget.querySelectorAll('[data-media-native-document]').forEach(oItem7 => { oItem7.hidden = !!oLinkedDocuments && !oLinkedDocuments.has(+oItem7.dataset.mediaNativeDocument); });
             }
             hCount.textContent = `${fnTr("Found")}: ${aMatching.length} · ${fnTr("Shown")}: ${aShown.length} / ${aAll3.length}`;
-            hResults.innerHTML = aShown.length ? (sKind3 === 'media' ? fnHtml `<div class="hc-familytree-media-grid">${aShown.map(legacyMediaItem).join('')}</div>` : aShown.map(
+            hResults.innerHTML = aShown.length ? (sKind3 === 'media' ? fnHtml `<div class="hc-familytree-media-grid">${aShown.map(oRow=>legacyMediaItem(oRow,oUsage)).join('')}</div>` : fnJournalGroups(aShown,fnIds,
 
                 //** -------------------------------------------------------------------
                 /**
@@ -12115,9 +13882,10 @@
                  */
                 oR15 => {
                 const oD3 = oR15.data || {}, sName3 = oD3.preferred_name || oD3.title || oD3.raw_value || oD3.question || oD3.value || oD3.name || oD3.file_name || oD3.transcription || oD3.full_text || '';
-                const sId30 = legacyIdentity(oR15), oPersonId = legacyPersonNativeId(oR15), sSource5 = legacySourceFor(oR15), sUrl3 = safeSourceUrl(oD3.url || sSource5?.data?.url || '');
-                return fnHtml `<article class="hc-familytree-journal-item"><div class="hc-familytree-journal-item-head"><strong>${fnEsc(sId30)} · ${fnEsc(legacyKind(oR15))}</strong><small>${fnEsc(oR15.origin_key)}</small></div><p>${fnEsc(String(sName3).slice(0, 600))}</p>${oR15.entity_type === 'research' ? fnHtml `<small>${fnTr("Status")}: ${fnEsc(fnTr(oJournalStatusNames[oD3.status] || oD3.status || '—'))}${oD3.checkpoint ? ' · ' + fnEsc(oD3.checkpoint) : ''}</small>${oD3.attempts ? fnHtml `<p>${fnTr("Search attempts")}: ${fnEsc(oD3.attempts)}</p>` : ''}${oD3.result ? fnHtml `<p>${fnTr("Outcome")}: ${fnEsc(oD3.result)}</p>` : ''}${oD3.next_step ? fnHtml `<p>${fnTr("Next step")}: ${fnEsc(oD3.next_step)}</p>` : ''}` : ''}${oD3.verification_status ? fnHtml `<small>${fnEsc(oD3.verification_status)}${oD3.confidence_percent == null ? '' : ' · ' + fnEsc(oD3.confidence_percent) + ' %'}</small>` : ''}${oD3.locator ? fnHtml `<small>${fnEsc(oD3.locator)}</small>` : ''}${sSource5 ? fnHtml `<small>${fnEsc([sSource5.data?.archive, sSource5.data?.signatura, sSource5.data?.title].filter(Boolean).join(' · '))}</small>` : ''}${sUrl3 ? fnHtml `<a href="${fnEsc(sUrl3)}" target="_blank" rel="noopener noreferrer">${fnTr("Open source document")}</a>` : ''}${oPersonId ? fnHtml `<button type="button" data-legacy-open-person="${oPersonId}">${fnTr("Open person")}</button>` : ''}${oR15.entity_type === 'research_facts' ? fnHtml `<details><summary>${fnTr("Original claim")}</summary><p>${fnEsc(oD3.original_text || '')}</p></details>` : ''}</article>`;
-            }).join('')) : fnHtml `<p class="hc-familytree-hint">${fnTr("No matching records.")}</p>`;
+                const sId30 = legacyIdentity(oR15), sSource5 = legacySourceFor(oR15), sUrl3 = safeSourceUrl(oD3.url || sSource5?.data?.url || '');
+                return fnHtml `<article class="hc-familytree-journal-item"><div class="hc-familytree-journal-item-head"><strong>${fnEsc(sId30)} · ${fnEsc(legacyKind(oR15))}</strong><small>${fnEsc(oR15.origin_key)}</small></div><p>${fnEsc(String(sName3).slice(0, 600))}</p>${oR15.entity_type === 'research' ? fnHtml `<small>${fnTr("Status")}: ${fnEsc(fnTr(oJournalStatusNames[oD3.status] || oD3.status || '—'))}${oD3.checkpoint ? ' · ' + fnEsc(oD3.checkpoint) : ''}</small>${oD3.attempts ? fnHtml `<p>${fnTr("Search attempts")}: ${fnEsc(oD3.attempts)}</p>` : ''}${oD3.result ? fnHtml `<p>${fnTr("Outcome")}: ${fnEsc(oD3.result)}</p>` : ''}${oD3.next_step ? fnHtml `<p>${fnTr("Next step")}: ${fnEsc(oD3.next_step)}</p>` : ''}` : ''}${oD3.verification_status ? fnHtml `<small>${fnEsc(oD3.verification_status)}${oD3.confidence_percent == null ? '' : ' · ' + fnEsc(oD3.confidence_percent) + ' %'}</small>` : ''}${oD3.locator ? fnHtml `<small>${fnEsc(oD3.locator)}</small>` : ''}${sSource5 ? fnHtml `<small>${fnEsc([sSource5.data?.archive, sSource5.data?.signatura, sSource5.data?.title].filter(Boolean).join(' · '))}</small>` : ''}${sUrl3 ? fnHtml `<a href="${fnEsc(sUrl3)}" target="_blank" rel="noopener noreferrer">${fnTr("Open source document")}</a>` : ''}${fnJournalPeople(fnIds(oR15))}${oR15.entity_type!=='media'?fnJournalAssignButton('archive',oR15):''}${oR15.entity_type === 'research_facts' ? fnHtml `<details><summary>${fnTr("Original claim")}</summary><p>${fnEsc(oD3.original_text || '')}</p></details>` : ''}</article>`;
+            },!!hPerson.value||!!hSearch.value)) : fnHtml `<p class="hc-familytree-hint">${fnTr("No matching records.")}</p>`;
+            fnJournalBindPeople(hResults,sKind3,(sKind,nId)=>fnIds(aAll3.find(oR=>+oR.id===nId)));
             hResults.querySelectorAll('[data-legacy-open-person]').forEach(oBtn2 => oBtn2.onclick =
                 () => personDetail(+oBtn2.dataset.legacyOpenPerson));
         };
@@ -12203,11 +13971,22 @@
             facts: researchRows('facts').filter(oR31 => oR31.data.subject_type === 'relationship' ? oRels.has(oR31.origin_key + '/' + oR31.data.subject_id) : fnHasPerson(oR31, oR31.data.subject_id)),
             events: aEvents,
             citations: aCitations,
-            media: researchRows('media').filter(oR32 => fnLinked(oR32) || oCitationIds.has(oR32.origin_key + '/' + oR32.data.citation_id) || oSourceIds.has(oR32.origin_key + '/' + oR32.data.source_id)),
+            media: researchRows('media').filter(oR32 => {const oReview=fnFileCuration('media',oR32);return oReview?oReview.person_uids?.includes(byId(nId25)?.stable_id):fnLinked(oR32) || oCitationIds.has(oR32.origin_key + '/' + oR32.data.citation_id) || oSourceIds.has(oR32.origin_key + '/' + oR32.data.source_id);}),
             tasks: legacyResearchTasks().filter(oR33 => oR33.native_person_ids?.includes(+nId25) || oR33.data.target_person_ids?.some(nX17 => fnHasPerson(oR33, nX17)) || researchRows('notes').some(nN7 => nN7.origin_key === oR33.origin_key && nN7.data.xref === oR33.data.snote_xref && oNoteIds.has(nN7.origin_key + '/' + nN7.external_id))),
             notes: researchRows('notes').filter(oR34 => oNoteIds.has(oR34.origin_key + '/' + oR34.external_id))
         };
     }
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Rozpozná vyřízené tvrzení pouze při shodě celého původního obsahu.
+     * @param {object} oFact Archivované tvrzení.
+     * @returns {boolean} Zda bylo právě toto znění vyřízeno.
+     */
+    function researchClaimResolved(oFact) {
+        const oReview = researchRows('claim_review').find(oRow => oRow.origin_key === oFact.origin_key && oRow.external_id === oFact.external_id);
+        return oReview?.data?.status === 'resolved' && JSON.stringify(oReview.data.fact) === JSON.stringify(oFact.data);
+    }
+
     //** -------------------------------------------------------------------
     /**
      * @brief Zpracuje detail v uživatelském rozhraní FamilyTree.
@@ -12240,12 +14019,17 @@
          * @returns {*} Výsledek podle výše popsané operace.
          */
         const fnStatus = (oR36) => fnHtml `<small>${fnEsc(fnTr(oR36.data.verification_status || 'neověřeno'))}${oR36.data.confidence_percent == null ? '' : ' · ' + fnEsc(oR36.data.confidence_percent) + ' %'}</small>`;
+        const aPendingClaims = oOwn.researchFacts.filter(oFact => !researchClaimResolved(oFact));
+        const aResolvedClaims = oOwn.researchFacts.filter(researchClaimResolved);
+        /** @brief Vykreslí původní tvrzení a ovládání jeho pracovního stavu. @param {object} oR39 Tvrzení. @returns {string} HTML. */
+        const fnClaim = oR39 => fnHtml `<div class="hc-familytree-research-row"><b>${fnEsc(oR39.data.external_fact_id)} · ${fnEsc(oR39.data.fact_type)}:</b> ${fnEsc(oR39.data.raw_value)}${fnStatus(oR39)}${oR39.data.normalized_value ? fnHtml `<small>${fnTr("Normalized:")} ${fnEsc(oR39.data.normalized_value)}</small>` : ''}${fnSourceLabel(oR39.data.source_id, oR39.origin_key)}${oR39.data.locator ? fnHtml `<small>${fnEsc(oR39.data.locator)}</small>` : ''}<details><summary>Original text</summary><p>${fnEsc(oR39.data.original_text)}</p></details>${oState.canEdit ? `<button type="button" data-claim-review="${Number(oR39.id)}" data-claim-status="${researchClaimResolved(oR39) ? 'pending' : 'resolved'}">${fnEsc(fnTr(researchClaimResolved(oR39) ? 'Reopen claim' : 'Mark claim as resolved'))}</button>` : ''}</div>`;
         const hSection = document.createElement('section');
         hSection.className = 'hc-familytree-research';
         hSection.innerHTML = fnHtml `<h3>${fnTr("Archived person records")} · ${fnEsc(oOwn.people.map(oP31 => oP31.external_id).join(', '))}</h3><p class="hc-familytree-hint">${fnTr("Each claim is preserved separately, including conflicting variants. Search for P, F, Q and other IDs in the Research Journal.")}</p>
- <details><summary>${fnTr("Relationships and variants")} (${oOwn.relationships.length})</summary>${oOwn.relationships.map(oR37 => fnHtml `<div class="hc-familytree-research-row"><b>${fnEsc(oR37.data.relationship_type)} · ${fnEsc(oR37.external_id)}</b>${fnStatus(oR37)}${fnSourceLabel(oR37.data.source_id, oR37.origin_key)}<small>${oR37.native_id && oState.relationships.some(nX18 => +nX18.id === +oR37.native_id) ? fnTr("Shown in tree") : fnTr("Research variant without a graph link")}</small>${oR37.data.notes ? fnHtml `<p>${fnEsc(oR37.data.notes)}</p>` : ''}</div>`).join('')}</details>
+ <details><summary>${fnTr("Relationships and variants")} (${oOwn.relationships.length})</summary>${oOwn.relationships.map(oR37 => fnHtml `<div class="hc-familytree-research-row"><b>${fnEsc(oR37.data.relationship_type)} · ${fnEsc(oR37.external_id)}</b>${fnStatus(oR37)}${oR37.data.pedigree ? `<small>${fnEsc(fnTr('Pedigree (PEDI)'))}: ${fnEsc(fnTr(({birth:'Biological parentage',adopted:'Adoptive parentage',foster:'Foster parentage'})[String(oR37.data.pedigree).trim().toLowerCase()] || String(oR37.data.pedigree)))}</small>` : ''}${fnSourceLabel(oR37.data.source_id, oR37.origin_key)}<small>${oR37.native_id && oState.relationships.some(nX18 => +nX18.id === +oR37.native_id) ? fnTr("Shown in tree") : fnTr("Research variant without a graph link")}</small>${oR37.data.notes ? fnHtml `<p>${fnEsc(oR37.data.notes)}</p>` : ''}</div>`).join('')}</details>
  <details><summary>${fnTr("Assertions")} (${oOwn.facts.length})</summary>${oOwn.facts.map(oR38 => fnHtml `<div class="hc-familytree-research-row"><b>${fnEsc(oR38.data.predicate)}:</b> ${fnEsc(oR38.data.value)}${fnStatus(oR38)}${fnSourceLabel(oR38.data.source_id, oR38.origin_key)}${oR38.data.citation_detail ? fnHtml `<small>${fnEsc(oR38.data.citation_detail)}</small>` : ''}${oR38.data.notes ? fnHtml `<small>${fnEsc(oR38.data.notes)}</small>` : ''}</div>`).join('')}</details>
- <details open><summary>${fnTr("Research claims F")} (${oOwn.researchFacts.length})</summary>${oOwn.researchFacts.map(oR39 => fnHtml `<div class="hc-familytree-research-row"><b>${fnEsc(oR39.data.external_fact_id)} · ${fnEsc(oR39.data.fact_type)}:</b> ${fnEsc(oR39.data.raw_value)}${fnStatus(oR39)}${oR39.data.normalized_value ? fnHtml `<small>${fnTr("Normalized:")} ${fnEsc(oR39.data.normalized_value)}</small>` : ''}${fnSourceLabel(oR39.data.source_id, oR39.origin_key)}${oR39.data.locator ? fnHtml `<small>${fnEsc(oR39.data.locator)}</small>` : ''}<details><summary>Original text</summary><p>${fnEsc(oR39.data.original_text)}</p></details></div>`).join('')}</details>
+ <details open><summary>${fnTr("Research claims F")} · ${fnEsc(fnTr('To review'))} (${aPendingClaims.length})</summary>${aPendingClaims.map(fnClaim).join('')}</details>
+ <details><summary>${fnEsc(fnTr('Resolved claims'))} (${aResolvedClaims.length})</summary>${aResolvedClaims.map(fnClaim).join('')}</details>
  <details><summary>${fnTr("Events and provenance")} (${oOwn.events.length})</summary>${oOwn.events.map(oR40 => fnHtml `<div class="hc-familytree-research-row"><b>${fnEsc(oR40.data.event_type)}</b> · ${fnEsc(oR40.data.date_value)} · ${fnEsc(oR40.data.place)}${fnStatus(oR40)}${fnSourceLabel(oR40.data.source_id, oR40.origin_key)}${oR40.data.description ? fnHtml `<small>${fnEsc(oR40.data.description)}</small>` : ''}</div>`).join('')}</details>
  <details><summary>${fnTr("Citations")} (${oOwn.citations.length})</summary>${oOwn.citations.map(oR41 => fnHtml `<div class="hc-familytree-research-row">${fnSourceLabel(oR41.data.source_id, oR41.origin_key)}<small>${fnEsc(oR41.data.locator)}${oR41.data.quay !== '' && oR41.data.quay != null ? ' · QUAY ' + fnEsc(oR41.data.quay) : ''}</small><p>${fnEsc(oR41.data.transcription)}</p>${oR41.data.notes ? fnHtml `<small>${fnEsc(oR41.data.notes)}</small>` : ''}</div>`).join('')}</details>
  <details open><summary>${fnTr("Images and documents")} (${oOwn.media.length})</summary>${oOwn.media.map(
@@ -12263,6 +14047,22 @@
  ${oOwn.tasks.length ? fnHtml `<details><summary>${fnTr("Research tasks Q")} (${oOwn.tasks.length})</summary><button type="button" data-person-open-tasks="${nId26}">${fnTr("Open this person's tasks in journal")}</button>${oOwn.tasks.map(oR43 => fnHtml `<div class="hc-familytree-research-row"><b>${fnEsc(oR43.data.external_task_id || oR43.external_id)} · ${fnEsc(oR43.data.status)} · ${fnEsc(oR43.data.checkpoint)}</b><p>${fnEsc(oR43.data.title || oR43.data.question)}</p><small>${fnEsc(oR43.data.next_step)}</small><small>${fnEsc(oR43.data.target_text || '')}</small></div>`).join('')}</details>` : ''}
  <details><summary>${fnTr("Notes")} (${oOwn.notes.length})</summary>${oOwn.notes.map(oR44 => fnHtml `<div class="hc-familytree-research-row"><b>${fnEsc(oR44.data.xref || 'NOTE')} · ${fnEsc(oR44.data.kind || 'other')}</b><p>${fnEsc(oR44.data.full_text)}</p>${fnSourceLabel(oR44.data.source_links?.[0], oR44.origin_key)}</div>`).join('')}</details>`;
         fnValue('hc-familytree-modal-body').querySelector('.hc-familytree-tabs')?.append(hSection);
+        hSection.querySelectorAll('[data-claim-review]').forEach(hButton => {
+            /** @brief Uloží jen pracovní stav a znovu načte detail osoby. */
+            hButton.onclick = async () => {
+                hButton.disabled = true;
+                try {
+                    const oFact = oOwn.researchFacts.find(oRow => Number(oRow.id) === Number(hButton.dataset.claimReview));
+                    if (!oFact) throw new Error(fnTr('Research claim changed. Reload the person.'));
+                    await fnApi('/api/research/' + hButton.dataset.claimReview + '/review', { method: 'POST', body: JSON.stringify({status: hButton.dataset.claimStatus, fact: oFact.data}) });
+                    await selectTree(nCurrent);
+                    personDetail(nId26);
+                } catch (oError) {
+                    fnToast(oError.message, 'error');
+                    hButton.disabled = false;
+                }
+            };
+        });
     }
     //** -------------------------------------------------------------------
     /**
@@ -12309,7 +14109,7 @@
      * @returns {void} Funkce nevrací hodnotu.
      */
     function researchOverview() {
-        const aRecords2 = (oState.research || []).filter(oR45 => oR45.entity_type !== 'import_report'), aSources2 = researchRows('sources'), oPlaces = researchRows('places'), aTasks2 = researchRows('research'), oPackages = researchRows('package'), oReports = researchRows('import_report'), oNotes = researchRows('notes'), oFacts = researchRows('research_facts'), oMedia2 = researchRows('media');
+        const aRecords2 = (oState.research || []).filter(oR45 => !['import_report', 'claim_review'].includes(oR45.entity_type)), aSources2 = researchRows('sources'), oPlaces = researchRows('places'), aTasks2 = researchRows('research'), oPackages = researchRows('package'), oReports = researchRows('import_report'), oNotes = researchRows('notes'), oFacts = researchRows('research_facts'), oMedia2 = researchRows('media');
         openModal(fnTr("Research records"), fnHtml `<div class="hc-familytree-research"><p>${aRecords2.length} ${fnTr("source records")}; ${researchRows('facts').length} ${fnTr("of standard claims")}; ${oFacts.length} ${fnTr("of research claims")}. ${fnTr("Conflicting variants are kept separately.")}</p>
  ${oPackages.map(oR46 => fnHtml `<p><b>${fnEsc(oR46.origin_key)}</b> · ${fnEsc(oR46.data.format || 'výzkumný archiv')}</p>`).join('')}
  ${oReports.map(oR47 => fnHtml `<details open><summary>${fnTr("Last import of set")} ${fnEsc(oR47.origin_key)}</summary>${importReportMarkup(oR47.data)}</details>`).join('')}
@@ -12344,7 +14144,7 @@
  <details><summary>${fnTr("Research tasks")} (${aTasks2.length})</summary>${aTasks2.map(oR52 => fnHtml `<div class="hc-familytree-research-row"><b>${fnEsc(oR52.data.external_task_id || oR52.external_id)} · ${fnEsc(oR52.data.checkpoint)} · ${fnEsc(oR52.data.status)}</b><p>${fnEsc(oR52.data.title || oR52.data.question)}</p><small>${fnEsc(oR52.data.attempts || '')} · ${fnEsc(oR52.data.result || '')}</small><small>${fnEsc(oR52.data.next_step)}</small><small>${fnEsc(oR52.data.target_text || '')}</small></div>`).join('')}</details>
  <details><summary>${fnTr("Notes / other research data")} (${oNotes.length})</summary>${oNotes.map(oR53 => fnHtml `<div class="hc-familytree-research-row"><b>${fnEsc(oR53.data.xref || 'NOTE')} · ${fnEsc(oR53.data.kind || 'other')}</b><p>${fnEsc(oR53.data.full_text)}</p></div>`).join('')}</details></div>`);
     }
-    const oSystemEventTitles = new Set(['Narození', 'Svatba', 'Křest', 'Úmrtí', 'Povolání', 'Událost']);
+    const oSystemEventTitles = new Set(['Narození', 'Svatba', 'Křest', 'Úmrtí', 'Povolání', 'Událost', 'Residence']);
 
     //** -------------------------------------------------------------------
     /**
@@ -12359,6 +14159,27 @@
      * @param {number} nId27 Vstupní hodnota id; význam odpovídá zpracovávanému prvku nebo stavu.
      * @returns {void} Funkce nevrací hodnotu.
      */
+    /**
+     * @brief Zobrazí existující, ale importním filtrem skryté vazby mimo běžný seznam.
+     * @param {number} nPersonId ID osoby.
+     * @returns {string} Samostatná část karty osoby s vědomou volbou obnovení.
+     */
+    function fnHiddenRelationshipMarkup(nPersonId) {
+        const aHidden = (oState.hiddenRelationships || []).filter(oRow =>
+            +oRow.person1_id === nPersonId || +oRow.person2_id === nPersonId);
+        if (!aHidden.length) return '';
+        return '<section class="hc-ft-person-addresses"><h3>' + fnEsc(fnTr('Hidden relationships')) + '</h3><p>' +
+            fnEsc(fnTr('These relationships exist but were excluded from the tree by the imported research data.')) + '</p>' +
+            aHidden.map(oRow => {
+                const nOther = +oRow.person1_id === nPersonId ? +oRow.person2_id : +oRow.person1_id;
+                const sKind = fnRelationKind(oRow,nPersonId);
+                return '<div class="hc-familytree-row"><span>' + fnEsc(fnTr(sKind)) + ': <b>' +
+                    fnEsc(relationshipLabel(nOther)) + ' · ID '+nOther+'</b></span>' +
+                    (oState.canEdit ? '<button type="button" data-show-hidden-rel="' + Number(oRow.id) + '">' +
+                        fnEsc(fnTr('Show in tree')) + '</button>' : '') + '</div>';
+            }).join('') + '</section>';
+    }
+
     function personDetail(nId27) {
         if (!byId(nId27))
             return;
@@ -12366,13 +14187,24 @@
         bPersonExplicitlySelected = true;
         const oP32 = byId(nId27), aSiblings = siblingsOf(nId27), aEv = oState.events.filter(nX19 => +nX19.person_id === nId27), oDocs = docsFor('person', nId27).filter(oDocument => !isManagedPersonPhoto(oDocument)), aRels = oState.relationships.filter(nX20 => +nX20.person1_id === nId27 || +nX20.person2_id === nId27);
         bSelected = nId27;
+        const aResidences = aEv.filter(isResidenceEvent);
+        const sAddresses = aResidences.length ? `<section class="hc-ft-person-addresses"><h3>${fnEsc(fnTr('Addresses'))}</h3>${
+            aResidences.map(oEvent => `<div class="hc-familytree-row"><span><b>${fnEsc(oEvent.place || fnTr('Residence'))}</b><small>${fnEsc(oEvent.event_date || '')} · ${docsFor('event', oEvent.id).length} ${fnEsc(fnTr('documents'))}</small>${oEvent.description ? `<small class="hc-ft-event-note-text">${fnEsc(oEvent.description)}</small>` : ''}</span>${oState.canEdit ? `<button type="button" data-del-event="${Number(oEvent.id)}" aria-label="${fnEsc(fnTr('Remove'))}">×</button>` : ''}</div>`).join('')
+        }</section>` : '';
+        const aMarriageDetails = aEv.filter(isMarriageDetail);
+        const sMarriageDetails = aMarriageDetails.length ? `<section class="hc-ft-person-addresses"><h3>${fnEsc(fnTr('Marriage details'))}</h3>${
+            aMarriageDetails.map(oEvent => {
+                const [sStatus, ...aNotes] = String(oEvent.description || '').split(/\r?\n/);
+                return `<div class="hc-familytree-row"><span><b>${fnEsc(sStatus || fnTr('Marriage details'))}</b><small>${fnEsc(oEvent.event_date || '')} · ${docsFor('event', oEvent.id).length} ${fnEsc(fnTr('documents'))}</small>${aNotes.length ? `<small class="hc-ft-event-note-text">${fnEsc(aNotes.join('\n'))}</small>` : ''}</span>${oState.canEdit ? `<button type="button" data-del-event="${Number(oEvent.id)}" aria-label="${fnEsc(fnTr('Remove'))}">×</button>` : ''}</div>`;
+            }).join('')
+        }</section>` : '';
         const oImportedPhoto = researchFor(nId27).media.find(oR54 => oR54.data.media_type === 'person_photo' && (oR54.media_path || safeSourceUrl(oR54.data.url)));
         const oPortrait = personPhotoSource(oP32) || (oImportedPhoto?.media_path ? researchMediaUrl(oImportedPhoto.id) : safeSourceUrl(oImportedPhoto?.data.url || ''));
-        openModal((oP32.given_name + ' ' + oP32.surname).trim() + ' · ID ' + Number(oP32.id), fnHtml `<div class="hc-familytree-detail"><div class="hc-familytree-person-actions"><button type="button" id="hc-familytree-open-classic">🌳 ${fnTr("Classic tree")}</button><button type="button" id="hc-familytree-open-radial">◎ ${fnTr("Circular ancestors")}</button><button type="button" id="hc-familytree-open-person-journal">📖 ${fnTr("Research journal")}</button><button type="button" id="hc-familytree-open-person-home">⌂ ${fnTr("Return to starting person")}</button></div>${oState.canEdit ? fnLoc(("<div class=\"hc-familytree-person-actions\"><button type=\"button\" id=\"hc-familytree-edit-person\" " +
+        openModal((oP32.given_name + ' ' + oP32.surname).trim() + ' · ID ' + Number(oP32.id), fnHtml `<div class="hc-familytree-detail"><div class="hc-familytree-person-actions"><button type="button" id="hc-familytree-open-classic">🌳 ${fnTr("Classic tree")}</button><button type="button" id="hc-familytree-open-radial">◎ ${fnTr("Circular ancestors")}</button><button type="button" id="hc-familytree-open-side">↦ ${fnTr("Side tree")}</button><button type="button" id="hc-familytree-open-person-journal">📖 ${fnTr("Research journal")}</button><button type="button" id="hc-familytree-open-person-home">⌂ ${fnTr("Return to starting person")}</button></div>${oState.canEdit ? fnLoc(("<div class=\"hc-familytree-person-actions\"><button type=\"button\" id=\"hc-familytree-edit-person\" " +
             "class=\"primary\">✏️ Edit name and details</button><button type=\"button\" " +
             "id=\"hc-familytree-add-child\">＋ Add child</button><button type=\"button\" " +
             "id=\"hc-familytree-set-parents\">⇧ Nastavit rodiče</button><button type=\"button\" id=\"hc-familytree-add-sibling\">＋ Add sibling</button></div>")) :
-            ''}<div class="hc-familytree-profile">${oPortrait ? fnHtml `<img src="${fnEsc(oPortrait)}">` : fnLoc('<span>👤</span>')}<div><b>${fnEsc(years(oP32))}</b><p>${fnEsc(oP32.birth_place)}</p><p>${fnEsc(oP32.occupation)}</p></div></div>${personPhotoReadOnlyHtml(oP32)}<div id="hc-familytree-note-preview" class="hc-familytree-notes"></div><div class="hc-familytree-tabs"><h3>Relationships</h3>${aRels.map(oR55 => fnHtml `<div class="hc-familytree-row"><span>${oR55.type === 'parent' ? (+oR55.person2_id === nId27 ? fnTr("Parent") : fnTr("Child")) : fnTr("Partnership")}: <b>${fnEsc((
+            ''}<div class="hc-familytree-profile">${oPortrait ? fnHtml `<img src="${fnEsc(oPortrait)}">` : fnLoc('<span>👤</span>')}<div><b>${fnEsc(years(oP32))}</b><p>${fnEsc(oP32.birth_place)}</p><p>${fnEsc(oP32.occupation)}</p></div></div>${personPhotoReadOnlyHtml(oP32)}${sAddresses}${sMarriageDetails}<div id="hc-familytree-note-preview" class="hc-familytree-notes"></div><div class="hc-familytree-tabs"><h3>Relationships</h3>${aRels.map(oR55 => fnHtml `<div class="hc-familytree-row hc-ft-relation-row"><span>${fnTr(fnRelationKind(oR55,nId27))}: <b>${fnEsc((
 
                 //** -------------------------------------------------------------------
                 /**
@@ -12380,9 +14212,13 @@
                  * Vstup: bez parametrů.
                  * @returns {*} Výsledek podle výše popsané operace.
                  */
-                () => { const nX21 = byId(+oR55.person1_id === nId27 ? oR55.person2_id : oR55.person1_id); return nX21 ? (nX21.given_name + ' ' + nX21.surname) : ''; })())}</b><small>${docsFor('relation', oR55.id).length} ${fnTr("documents")}</small></span>${['parent', 'partner'].includes(oR55.type) ? `<button type="button" data-parent-review-id="${Number(oR55.id)}" title="${fnEsc(fnTr(oR55.type === 'partner' ? 'Partnership verification' : 'Parent link verification'))}">${parentLinkStatusMarkup(Number(oR55.id))}</button>` : ''}${oState.canEdit ? fnHtml `<button data-del-rel="${oR55.id}">×</button>` : ''}</div>`).join('') || fnLoc("<p>No relationships yet.</p>")}${(oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-rel\">＋ Add relationship</button>") : '')}${`<h4>${fnEsc(fnTr('Siblings'))}</h4>` +
-            (aSiblings.length ? aSiblings.map(oSibling => `<div class="hc-familytree-row"><button type="button" data-open-sibling="${Number(oSibling.id)}">${fnEsc((oSibling.given_name + ' ' + oSibling.surname).trim())}</button></div>`).join('') : `<p>${fnEsc(fnTr('No siblings recorded.'))}</p>`)}<h3>Events</h3>${aEv.map(nX22 => fnHtml `<div class="hc-familytree-row"><span><b>${fnEsc(fnEventTitle(nX22.title || nX22.type))}</b><small>${fnEsc(nX22.event_date)} · ${fnEsc(nX22.place)} · ${docsFor('event', nX22.id).length} ${fnTr("documents")}</small></span>${oState.canEdit ? fnHtml `<button data-del-event="${nX22.id}">×</button>` : ''}</div>`).join('')}${oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-event\">＋ Add event</button>") : ''}<h3>Documents</h3>${oDocs.map(documentRow).join('') || fnLoc("<p>No documents yet.</p>")}${oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-doc\">＋ Attach document</button>") : ''}</div></div>`);
-        fnValue('hc-familytree-note-preview').replaceChildren(oCore.editor.render(oP32.notes || fnTr("No notes")));
+                () => { const nX21 = byId(+oR55.person1_id === nId27 ? oR55.person2_id : oR55.person1_id); return nX21 ? (nX21.given_name + ' ' + nX21.surname + ' · ID ' + Number(nX21.id)) : ''; })())}</b>${oR55.type==='godparent'?[oR55.start_date,oR55.end_date,oR55.notes].filter(Boolean).map(sText=>`<small>${fnEsc(sText)}</small>`).join(''):''}${fnEvidenceFiles(oR55.id)}${oR55.manual_display ? `<small>${fnEsc(fnTr('Manually included in tree'))}</small>` : ''}</span>${['parent', 'partner'].includes(oR55.type) ? `<button type="button" data-parent-review-id="${Number(oR55.id)}" title="${fnEsc(fnTr(oR55.type === 'partner' ? 'Partnership verification' : 'Parent link verification'))}">${parentLinkStatusMarkup(Number(oR55.id))}</button>` : ''}${oState.canEdit ? fnHtml `<button data-del-rel="${oR55.id}">×</button>` : ''}</div>`).join('') || ((oState.hiddenRelationships || []).some(oRow => +oRow.person1_id === nId27 || +oRow.person2_id === nId27) ? fnLoc("<p>No displayed relationships.</p>") : fnLoc("<p>No relationships yet.</p>"))}${fnHiddenRelationshipMarkup(nId27)}${(oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-rel\">＋ Add relationship</button>") : '')}${`<h4>${fnEsc(fnTr('Siblings'))}</h4>` +
+            (aSiblings.length ? aSiblings.map(oSibling => `<div class="hc-familytree-row"><button type="button" data-open-sibling="${Number(oSibling.id)}">${fnEsc((oSibling.given_name + ' ' + oSibling.surname).trim())} · ID ${Number(oSibling.id)}</button></div>`).join('') : `<p>${fnEsc(fnTr('No siblings recorded.'))}</p>`)}<h3>Events</h3>${aEv.filter(oEvent => !isResidenceEvent(oEvent) && !isMarriageDetail(oEvent)).map(nX22 => fnHtml `<div class="hc-familytree-row"><span><b>${fnEsc(fnEventTitle(nX22.title || nX22.type))}</b><small>${fnEsc(nX22.event_date)} · ${fnEsc(nX22.place)} · ${docsFor('event', nX22.id).length} ${fnTr("documents")}</small></span>${oState.canEdit ? fnHtml `<button data-del-event="${nX22.id}">×</button>` : ''}</div>`).join('')}${oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-event\">＋ Add event</button>") : ''}<h3>Documents</h3>${oDocs.map(documentRow).join('') || fnLoc("<p>No documents yet.</p>")}${oState.canEdit ? fnLoc("<button id=\"hc-familytree-add-doc\">＋ Attach document</button>") : ''}</div></div>`);
+        const oImportedNotes = splitImportedPersonNotes(oP32.notes);
+        const hNotes = fnValue('hc-familytree-note-preview');
+        hNotes.replaceChildren(oCore.editor.render(oImportedNotes.sNotes || fnTr("No notes")));
+        if (oImportedNotes.sArchive)
+            hNotes.insertAdjacentHTML('beforeend', importedPersonNotesMarkup(oImportedNotes.sArchive));
         researchDetail(nId27);
         // CZ: Přechody z detailu zachovávají vybranou osobu; pouze domeček resetuje vývod.
         fnValue('hc-familytree-open-classic').onclick =
@@ -12403,6 +14239,7 @@
              * @returns {void} Zavře dialog a zobrazí kruhovou navigaci.
              */
             () => { closeModal(); void setRadialView(true, nId27); };
+        fnValue('hc-familytree-open-side').onclick = () => { closeModal(); void setNavigationView('side', nId27); };
         fnValue('hc-familytree-open-person-home').onclick =
 
             //** -------------------------------------------------------------------
@@ -12428,6 +14265,25 @@
              * @returns {Promise<*>} Výsledek podle výše popsané operace.
              */
             async (oE21) => {
+                const hHidden = oE21.target.closest('[data-show-hidden-rel]');
+                if (hHidden && oState.canEdit) {
+                    const oHidden = (oState.hiddenRelationships || []).find(oRow => +oRow.id === +hHidden.dataset.showHiddenRel);
+                    if (!oHidden) return;
+                    const nTree = nCurrent;
+                    hHidden.disabled = true;
+                    try {
+                        const oResult = await fnSubmitRelationship(nTree, {type:oHidden.type, person1_id:+oHidden.person1_id, person2_id:+oHidden.person2_id});
+                        if (oResult && nCurrent === nTree) {
+                            await selectTree(nTree);
+                            if (nCurrent === nTree) personDetail(nId27);
+                        }
+                    } catch (oError) {
+                        fnToast(fnTr('Could not add relationship: ') + oError.message, 'error');
+                    } finally {
+                        hHidden.disabled = false;
+                    }
+                    return;
+                }
                 const hReview = oE21.target.closest('[data-parent-review-id]');
                 if (hReview)
                     return parentLinkVerificationForm(Number(hReview.dataset.parentReviewId), nId27);
@@ -12442,8 +14298,14 @@
                 let sPath4;
                 if (oE21.target.dataset.delRel)
                     sPath4 = '/api/relationships/' + oE21.target.dataset.delRel;
-                if (oE21.target.dataset.delEvent)
+                if (oE21.target.dataset.delEvent) {
+                    const oEvent = aEv.find(oItem => +oItem.id === +oE21.target.dataset.delEvent);
+                    if (oEvent && isResidenceEvent(oEvent) && !await fnConfirmDialog({ title: fnTr('Remove address?'), message: fnTr('The residence event and its links will be removed.'), confirmLabel: fnTr('Remove'), cancelLabel: fnTr('Cancel'), danger: true }))
+                        return;
+                    if (oEvent && isMarriageDetail(oEvent) && !await fnConfirmDialog({ title: fnTr('Remove marriage detail?'), message: fnTr('The event and its links will be removed.'), confirmLabel: fnTr('Remove'), cancelLabel: fnTr('Cancel'), danger: true }))
+                        return;
                     sPath4 = '/api/events/' + oE21.target.dataset.delEvent;
+                }
                 if (oE21.target.dataset.delDoc && await fnConfirmDialog({ title: fnTr("Remove document from the family tree?"),
                     message: fnTr("The original Nextcloud file will be kept."), confirmLabel: fnTr("Remove"), cancelLabel: fnTr("Cancel"), danger: true }))
                     sPath4 = '/api/documents/' + oE21.target.dataset.delDoc;
@@ -12490,7 +14352,7 @@
          * @returns {*} Výsledek podle výše popsané operace.
          */
         const fnOptions = (bSelected2, hEmptyLabel) => fnHtml `<option value="0">${fnTr(hEmptyLabel)}</option>${aOthers.map(nX25 => fnHtml `<option value="${nX25.id}" ${+nX25.id === bSelected2 ? 'selected' : ''}>${fnEsc((nX25.given_name + ' ' + nX25.surname).trim())}</option>`).join('')}`;
-        openModal(fnTr("Set parents"), fnHtml `<form id="hc-familytree-parents-form" class="hc-familytree-form"><p>${fnTr("Child:")} <strong>${fnEsc((oP33.given_name + ' ' + oP33.surname).trim())}</strong></p>${aParents7.length > 2 ? fnHtml `<p class="hc-familytree-import-warning">${fnTr("This person has more than two parent records. Additional links stay in research history, but saving parents removes them from the graph.")}</p>` : ''}<label>First parent<select name="parent1_id" required>${fnOptions(aParents7[0] || 0, 'Vyberte rodiče')}</select></label><label>Second parent<select name="parent2_id">${fnOptions(aParents7[1] || 0, 'Bez druhého rodiče')}</select></label><p class="hc-familytree-hint">${fnTr("Saving replaces this person’s existing parent links; other relationships stay unchanged.")}</p><div class="hc-familytree-form-actions"><button type="button" data-close>Cancel</button><button type="submit" class="primary">Save parents</button></div></form>`);
+        openModal(fnPersonDialogTitle(fnTr("Set parents"), oP33), fnHtml `<form id="hc-familytree-parents-form" class="hc-familytree-form"><p>${fnTr("Child:")} <strong>${fnEsc((oP33.given_name + ' ' + oP33.surname).trim())}</strong></p>${aParents7.length > 2 ? fnHtml `<p class="hc-familytree-import-warning">${fnTr("This person has more than two parent records. Additional links stay in research history, but saving parents removes them from the graph.")}</p>` : ''}<label>First parent<select name="parent1_id" required>${fnOptions(aParents7[0] || 0, 'Vyberte rodiče')}</select></label><label>Second parent<select name="parent2_id">${fnOptions(aParents7[1] || 0, 'Bez druhého rodiče')}</select></label><p class="hc-familytree-hint">${fnTr("Saving replaces this person’s existing parent links; other relationships stay unchanged.")}</p><div class="hc-familytree-form-actions"><button type="button" data-close>Cancel</button><button type="submit" class="primary">Save parents</button></div></form>`);
         fnValue('hc-familytree-parents-form').onsubmit =
 
             //** -------------------------------------------------------------------
@@ -12529,7 +14391,7 @@
         const oPartnerIds = new Set(oState.relationships.filter(oR58 => oR58.type === 'partner' && (+oR58.person1_id === +oP34.id || +oR58.person2_id === +oP34.id)).map(oR59 => +oR59.person1_id === +oP34.id ? +oR59.person2_id : +oR59.person1_id));
         const aPartners3 = oState.people.filter(nX26 => +nX26.id !== +oP34.id).sort((oA27, oB27) => Number(oPartnerIds.has(+oB27.id)) - Number(oPartnerIds.has(+oA27.id)));
         const aPreferred = aPartners3.filter(nX27 => oPartnerIds.has(+nX27.id));
-        openModal(fnTr("Add child"), fnHtml `<form id="hc-familytree-child-form" class="hc-familytree-form"><p>${fnTr("Parent:")} <strong>${fnEsc((oP34.given_name + ' ' + oP34.surname).trim())}</strong></p><label>Second parent / partner<select name="parent2_id"><option value="0">No second parent</option>${aPartners3.map(nX28 => fnHtml `<option value="${nX28.id}" ${aPreferred.length === 1 && +nX28.id === +aPreferred[0].id ? 'selected' : ''}>${fnEsc((nX28.given_name + ' ' + nX28.surname).trim())}</option>`).join('')}</select></label><div class="hc-familytree-grid"><label>First name<input name="given_name" autocomplete="off"></label><label>Last name<input name="surname" value="${fnEsc(oP34.surname)}" autocomplete="off"></label><label>Gender<select name="gender"><option value="other">Unspecified</option><option value="female">Woman</option><option value="male">Man\
+        openModal(fnPersonDialogTitle(fnTr("Add child"), oP34), fnHtml `<form id="hc-familytree-child-form" class="hc-familytree-form"><p>${fnTr("Parent:")} <strong>${fnEsc((oP34.given_name + ' ' + oP34.surname).trim())}</strong></p><label>Second parent / partner<select name="parent2_id"><option value="0">No second parent</option>${aPartners3.map(nX28 => fnHtml `<option value="${nX28.id}" ${aPreferred.length === 1 && +nX28.id === +aPreferred[0].id ? 'selected' : ''}>${fnEsc((nX28.given_name + ' ' + nX28.surname).trim())}</option>`).join('')}</select></label><div class="hc-familytree-grid"><label>First name<input name="given_name" autocomplete="off"></label><label>Last name<input name="surname" value="${fnEsc(oP34.surname)}" autocomplete="off"></label><label>Gender<select name="gender"><option value="other">Unspecified</option><option value="female">Woman</option><option value="male">Man\
 </option></select></label><label>Date of birth<input name="birth_date" placeholder="e.g. 12 Mar 2020"></label></div> 
 <label class="hc-familytree-check"><input type="checkbox" name="is_living" ${oTreePrefs.defaultLiving === true ? 'checked' : ''}> ${fnEsc(fnTr('Living person'))}</label>
 <p class="hc-familytree-hint">${fnTr("You can edit the child later like any other person.")}</p><div class="hc-familytree-form-actions"><button type="button" data-close>Cancel</button><button type="submit" class="primary">Add child</button></div></form>`);
@@ -12698,10 +14560,145 @@
      */
     function personPickerMarkup(sField) {
         return `<label>${fnEsc(fnTr('Person'))}
-            <input type="search" data-ft-person-query autocomplete="off" placeholder="${fnEsc(fnTr('Search for a person'))}">
+            <input type="search" data-ft-person-query autocomplete="off" placeholder="${fnEsc(fnTr('Name or ID'))}">
         </label>
         <input type="hidden" name="${fnEsc(sField)}">
         <div class="hc-ft-person-results" aria-live="polite"></div>`;
+    }
+
+    /** @brief Porovnávací tvar jména bez diakritiky, originál zůstává beze změny. */
+    function fnFoldPerson(sText) {
+        return String(sText ?? '').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+    }
+
+    /** @brief Samotné číslo a označené ID vyžadují přesnou shodu. */
+    function fnPersonQuery(sText,bStable=false) {
+        const sQuery=fnFoldPerson(sText).trim().replace(/\s+/g,' ');
+        if (/^\d+$/.test(sQuery)) return '#'+sQuery;
+        return sQuery.replace(/(^| )(?:id[ _]*#? *|# *)(\d+)(?= |$)/g,'$1#$2')
+            .replace(/^id +(?=\S)/,bStable?'':'#');
+    }
+
+    /** @brief Vrátí ID odpovídajících osob ve stromu, slova lze psát v libovolném pořadí. */
+    function fnTreeMatches(aPeople,sText) {
+        const aWords=fnPersonQuery(sText).split(' ').filter(Boolean);
+        if (!aWords.length) return null;
+        const oIds=new Set();
+        for (const oP of aPeople) {
+            const sName=fnFoldPerson([oP.given_name,oP.surname,oP.birth_surname].filter(Boolean).join(' '));
+            if (aWords.every(sWord=>sWord.startsWith('#') ? sWord==='#'+oP.id : sName.includes(sWord)))
+                oIds.add(+oP.id);
+        }
+        return oIds;
+    }
+
+    /** @brief Změní zvýraznění již vykreslených karet bez nového výpočtu rozložení. */
+    function fnHighlightPeople(hCanvas,oIds) {
+        for (const hCard of hCanvas.querySelectorAll('[data-person],[data-radial-person]')) {
+            const nId=Number(hCard.dataset.person || hCard.dataset.radialPerson);
+            hCard.classList.toggle('dimmed',!!oIds && !oIds.has(nId));
+        }
+    }
+
+    /** @brief Našeptávač hlavního pole s výběrem myší a klávesnicí. */
+    function fnBindTreeSearch(hSearch,bMobile=false) {
+        const hList=document.createElement('div');
+        hList.className='hc-ft-tree-matches';
+        if (!bMobile && hList.showPopover) hList.popover='manual';
+        hList.id=bMobile?'hc-ft-mobile-matches':'hc-ft-desktop-matches';
+        hList.hidden=true;
+        hList.setAttribute('role','listbox');
+        hSearch.setAttribute('role','combobox');
+        hSearch.setAttribute('aria-controls',hList.id);
+        hSearch.setAttribute('aria-autocomplete','list');
+        hSearch.setAttribute('aria-expanded','false');
+        hSearch.after(hList);
+        let nActive=-1;
+        /** @brief Zavře výsledky bez vymazání filtru. */
+        const fnHide=()=>{
+            nActive=-1;
+            if (hList.popover && !hList.hidden) hList.hidePopover();
+            hList.hidden=true;
+            hSearch.setAttribute('aria-expanded','false');
+            hSearch.removeAttribute('aria-activedescendant');
+        };
+        /** @brief Aktualizuje nabídku pro aktuální rodokmen. */
+        const fnUpdate=()=>{
+            fnHide();
+            hList.replaceChildren();
+            if (!oState) return;
+            const hMain=fnValue('hc-familytree-search');
+            hMain.value=hSearch.value;
+            const oIds=fnTreeMatches(oState.people,hMain.value);
+            fnHighlightPeople(fnValue('hc-familytree-canvas'),oIds);
+            if (!oIds) return;
+            const nTree=nCurrent;
+            for (const nId of oIds) {
+                const oP=byId(nId);
+                if (!oP) continue;
+                const hOption=document.createElement('button');
+                hOption.type='button';
+                hOption.tabIndex=-1;
+                hOption.id=hList.id+'-'+nId;
+                hOption.setAttribute('role','option');
+                hOption.setAttribute('aria-selected','false');
+                const sBirth=oP.birth_surname && oP.birth_surname!==oP.surname ? '('+oP.birth_surname+')':'';
+                hOption.textContent=[[oP.given_name,oP.surname,sBirth].filter(Boolean).join(' '),'ID '+nId,oP.birth_date].filter(Boolean).join(' · ');
+                hOption.onpointerdown=oEvent=>oEvent.preventDefault();
+                hOption.onclick=()=>{
+                    fnHide();
+                    if (nCurrent!==nTree) return;
+                    hSearch.value=hMain.value='ID '+nId;
+                    fnHighlightPeople(fnValue('hc-familytree-canvas'),new Set([nId]));
+                    if (bMobile) closeMobileToolPanel();
+                    openPersonScreen(nId);
+                };
+                hList.append(hOption);
+                if (hList.childElementCount===25) break;
+            }
+            if (!oIds.size) hList.textContent=fnTr('No matching records.');
+            if (oIds.size>25) {
+                const hCount=document.createElement('small');
+                hCount.textContent='25 / '+oIds.size;
+                hList.append(hCount);
+            }
+            if (!bMobile) {
+                const oRect=hSearch.getBoundingClientRect();
+                hList.style.top=(oRect.bottom+4)+'px';
+                hList.style.left=Math.max(8,Math.min(oRect.left,window.innerWidth-380))+'px';
+            }
+            hList.hidden=false;
+            if (hList.popover && hList.isConnected) hList.showPopover();
+            hList.scrollTop=0;
+            hSearch.setAttribute('aria-expanded','true');
+        };
+        hSearch.oninput=fnUpdate;
+        hSearch.onfocus=fnUpdate;
+        hSearch.onclick=()=>{ if (hList.hidden) fnUpdate(); };
+        hSearch.onblur=()=>{ if (!hList.contains(document.activeElement)) fnHide(); };
+        hSearch.onkeydown=oEvent=>{
+            if (oEvent.isComposing) return;
+            if (oEvent.key==='Escape' && !hList.hidden) {
+                oEvent.preventDefault();
+                oEvent.stopPropagation();
+                fnHide();
+                return;
+            }
+            if (!['ArrowDown','ArrowUp','Enter'].includes(oEvent.key)) return;
+            if (hList.hidden) fnUpdate();
+            const aOptions=hList.querySelectorAll('button');
+            if (!aOptions.length) return;
+            oEvent.preventDefault();
+            if (oEvent.key==='Enter') {
+                if (nActive>=0 || aOptions.length===1) aOptions[Math.max(0,nActive)].click();
+                return;
+            }
+            if (nActive>=0) aOptions[nActive].setAttribute('aria-selected','false');
+            nActive=oEvent.key==='ArrowDown'?(nActive+1)%aOptions.length:(nActive<=0?aOptions.length-1:nActive-1);
+            aOptions[nActive].setAttribute('aria-selected','true');
+            hSearch.setAttribute('aria-activedescendant',aOptions[nActive].id);
+            aOptions[nActive].scrollIntoView({block:'nearest'});
+        };
     }
 
     //** -------------------------------------------------------------------
@@ -12709,50 +14706,60 @@
      * @brief Hledá i podle rodného příjmení, data a ID. Změna textu ruší výběr.
      * @param {HTMLInputElement} hId Skryté ID osoby.
      * @param {Array} aPeople Dostupné osoby bez výchozí osoby.
-     * @param {number} nPreferred Předvolený sourozenec.
+     * @param {number|string} nPreferred Předvolené ID nebo stabilní ID.
+     * @param {Object} oOptions Volitelný rozsah, režim stabilních ID a sdílený index.
      * @returns {void} Připojí obsluhu k formuláři.
      */
-    function bindPersonPicker(hId, aPeople, nPreferred = 0) {
-        const hSearch = hId.form.querySelector('[data-ft-person-query]');
-        const hResults = hId.form.querySelector('.hc-ft-person-results');
-        const aIndex = [];
+    function bindPersonPicker(hId, aPeople, nPreferred = 0, oOptions = {}) {
+        const hScope = oOptions.hScope || hId.form;
+        const hSearch = hScope.querySelector('[data-ft-person-query]');
+        const hResults = hScope.querySelector('.hc-ft-person-results');
+        const bStable = !!oOptions.bStable;
+        const aIndex = oOptions.aIndex || [];
 
-        /** @brief Sjednotí velikost písmen a odstraní diakritiku pro porovnání. */
-        const fnFold = sText => sText.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-
-        for (const oPerson of aPeople) {
-            const nId = Number(oPerson.id);
-            const sName = [oPerson.given_name, oPerson.surname].filter(Boolean).join(' ');
-            const sBirth = oPerson.birth_surname && oPerson.birth_surname !== oPerson.surname
-                ? '(' + oPerson.birth_surname + ')' : '';
-            const sDate = oPerson.birth_date ? '* ' + oPerson.birth_date : '';
-            const sLabel = [sName, sBirth, sDate, 'ID ' + nId].filter(Boolean).join(' · ');
-            const sKey = fnFold(sName + ' ' + sBirth);
-            const sNumbers = sDate + ' #' + nId;
-            aIndex.push({
-                nId, sLabel, sKey, sNumbers,
-                sSurname: oPerson.surname || oPerson.birth_surname || '',
-                sGiven: oPerson.given_name || ''
-            });
-            if (nId === Number(nPreferred)) {
-                hId.value = String(nId);
-                hSearch.value = sLabel;
+        if (!oOptions.aIndex) {
+            for (const oPerson of aPeople) {
+                const nId = Number(oPerson.id);
+                const sStableId = String(oPerson.stable_id || '');
+                if (bStable && !sStableId)
+                    continue;
+                const sValue = bStable ? sStableId : String(nId);
+                const sName = [oPerson.given_name, oPerson.surname].filter(Boolean).join(' ');
+                const sBirth = oPerson.birth_surname && oPerson.birth_surname !== oPerson.surname
+                    ? '(' + oPerson.birth_surname + ')' : '';
+                const sDate = oPerson.birth_date ? '* ' + oPerson.birth_date : '';
+                const sLabel = [sName, sBirth, sDate, 'ID ' + nId, bStable ? sStableId : ''].filter(Boolean).join(' · ');
+                const sKey = fnFoldPerson(sName + ' ' + sBirth);
+                const sNumbers = sDate + ' #' + nId;
+                aIndex.push({
+                    nId, sLabel, sKey, sNumbers, sValue, sStableId: fnFoldPerson(sStableId),
+                    sSurname: oPerson.surname || oPerson.birth_surname || '',
+                    sGiven: oPerson.given_name || ''
+                });
             }
+
+            const sLanguage = sAppLanguage.split(/[-_]/)[0];
+            const oCollator = new Intl.Collator(/^[a-z]{2,3}$/.test(sLanguage) ? sLanguage : undefined);
+
+            /** @brief Řadí podle příjmení a jména, jmenovce podle ID. */
+            aIndex.sort((oLeft, oRight) =>
+                oCollator.compare(oLeft.sSurname, oRight.sSurname) ||
+                oCollator.compare(oLeft.sGiven, oRight.sGiven) ||
+                oLeft.nId - oRight.nId
+            );
+
+            oOptions.aIndex = aIndex;
         }
 
-        const sLanguage = sAppLanguage.split(/[-_]/)[0];
-        const oCollator = new Intl.Collator(/^[a-z]{2,3}$/.test(sLanguage) ? sLanguage : undefined);
+        const oPreferred = aIndex.find(oItem => oItem.sValue === String(nPreferred));
+        if (oPreferred) {
+            hId.value = oPreferred.sValue;
+            hSearch.value = oPreferred.sLabel;
+        }
 
-        /** @brief Řadí podle příjmení a jména, jmenovce podle ID. */
-        aIndex.sort((oLeft, oRight) =>
-            oCollator.compare(oLeft.sSurname, oRight.sSurname) ||
-            oCollator.compare(oLeft.sGiven, oRight.sGiven) ||
-            oLeft.nId - oRight.nId
-        );
-
-        /** @brief Potvrdí volbu a aktualizuje nabídku společných rodičů. */
+        /** @brief Potvrdí volbu a aktualizuje nabídku společných rodičů nebo ruční přiřazení. */
         const fnChoose = oItem => {
-            hId.value = String(oItem.nId);
+            hId.value = oItem.sValue;
             hSearch.value = oItem.sLabel;
             hResults.replaceChildren();
             hId.dispatchEvent(new Event('change'));
@@ -12792,7 +14799,7 @@
             }
             hResults.replaceChildren();
             hResults.scrollTop = 0;
-            const sQuery = fnFold(hSearch.value.trim()).replace(/^id\s*(?=\d)/, '#');
+            const sQuery = fnPersonQuery(hSearch.value,bStable);
             const aWords = sQuery.split(/\s+/);
 
             /** @brief Text hledá ve jménech, čísla také v datu a ID. */
@@ -12800,8 +14807,13 @@
                 for (const sWord of aWords) {
                     if (oItem.sKey.includes(sWord))
                         continue;
-                    if (sWord.startsWith('#') && sWord !== '#' + oItem.nId)
-                        return false;
+                    if (sWord.startsWith('#')) {
+                        if (sWord !== '#' + oItem.nId && !(bStable && oItem.sStableId === sWord.slice(1)))
+                            return false;
+                        continue;
+                    }
+                    if (bStable && /^[0-9a-f-]{4,}$/i.test(sWord) && oItem.sStableId.includes(sWord))
+                        continue;
                     if (!/\d/.test(sWord) || !oItem.sNumbers.includes(sWord))
                         return false;
                 }
@@ -12815,11 +14827,39 @@
                 appendMatches(aMatches, 0);
         };
 
-        if (!hId.value)
+        if (!hId.value && !bStable)
             hSearch.oninput();
+
+        if (bStable) {
+            /** @brief Nabídne osoby až při otevření konkrétního řádku. */
+            hSearch.onfocus = () => {
+                if (!hId.value)
+                    hSearch.oninput();
+            };
+            const hAutomatic = hScope.querySelector('[data-findings-automatic]');
+            /** @brief Výslovně obnoví automatické přiřazení. */
+            hAutomatic.onclick = () => {
+                hId.value = '';
+                hSearch.value = '';
+                hResults.replaceChildren();
+                hId.dispatchEvent(new Event('change'));
+            };
+
+            /** @brief Zavře návrhy při přechodu na jiný řádek. */
+            hScope.onfocusout = oEvent => {
+                if (!hScope.contains(oEvent.relatedTarget))
+                    hResults.replaceChildren();
+            };
+        }
 
         /** @brief Enter na dotazu přesune fokus na první shodu bez odeslání. */
         hSearch.onkeydown = oEvent => {
+            if (bStable && oEvent.key === 'Escape' && !oEvent.isComposing && hResults.firstElementChild) {
+                oEvent.preventDefault();
+                oEvent.stopPropagation();
+                hResults.replaceChildren();
+                return;
+            }
             if (!oEvent.isComposing && (oEvent.key === 'ArrowDown' || (oEvent.key === 'Enter' && !hId.value))) {
                 oEvent.preventDefault();
                 hResults.firstElementChild?.focus();
@@ -12841,6 +14881,152 @@
         };
     }
 
+
+    /**
+     * @brief Zobrazí uložené příbuzné a akce pro doplnění aktuální osoby.
+     * @param {object} oReference Výchozí osoba.
+     * @returns {void} Otevře nabídku pouze s oprávněním zápisu.
+     */
+    function quickRelativeMenu(oReference) {
+        if (!oState?.canEdit || !oReference) return;
+        const nId = Number(oReference.id), nTreeId = nCurrent, oTreeState = oState;
+        const aActions = [
+            ['father', 'Add father', 'male', 'parent'], ['mother', 'Add mother', 'female', 'parent'],
+            ['brother', 'Add brother', 'male', 'sibling'], ['sister', 'Add sister', 'female', 'sibling'],
+            ['son', 'Add son', 'male', 'child'], ['daughter', 'Add daughter', 'female', 'child'],
+            ['partner', 'Add another partner', 'other', 'partner'],
+            ['godparent','Add godparent','other','godparent'], ['godchild','Add godchild','other','godchild']
+        ];
+        /** @brief Vybere jedinečné, existující osoby podle skutečných konců vazeb. */
+        const fnPeople = aIds => [...new Set(aIds.map(Number))].filter(nRelative => nRelative !== nId).map(byId).filter(Boolean);
+        const aParents = fnPeople(oState.relationships.filter(oRel => oRel.type === 'parent' && +oRel.person2_id === nId).map(oRel => oRel.person1_id));
+        const aChildren = fnPeople(oState.relationships.filter(oRel => oRel.type === 'parent' && +oRel.person1_id === nId).map(oRel => oRel.person2_id));
+        const aPartners = fnPeople(oState.relationships.filter(oRel => oRel.type === 'partner' && (+oRel.person1_id === nId || +oRel.person2_id === nId)).map(oRel => +oRel.person1_id === nId ? oRel.person2_id : oRel.person1_id));
+        const aSiblings = siblingsOf(nId);
+        const nHidden = (oState.hiddenRelationships || []).filter(oRel => +oRel.person1_id === nId || +oRel.person2_id === nId).length;
+        const aGroups = [['Parents', 'parent', aParents], ['Siblings', 'sibling', aSiblings], ['Partners', 'partner', aPartners], ['Children', 'child', aChildren], ['Godparents','godparent',fnGodparentPeople(nId)], ['Godchildren','godchild',fnGodparentPeople(nId,true)]];
+        /** @brief Vytvoří skupinu skutečných příbuzných s důkazy a dostupnými akcemi. */
+        const fnGroup = ([sTitle, sType, aPeople]) => {
+            const sPeople = aPeople.map(oPerson => {
+                const nRelative = Number(oPerson.id);
+                const sGender = ['male', 'female'].includes(oPerson.gender) ? oPerson.gender : 'other';
+                const sMarks = relativeEvidenceMarks(nId, nRelative, sType).map(relativeEvidenceMarkup).join('');
+                return `<button type="button" class="hc-ft-relative-saved hc-ft-gender-${sGender}" data-quick-person="${nRelative}"><span>${fnEsc(relationshipLabel(nRelative))} <small>ID ${nRelative}</small></span><span class="hc-ft-relative-marks">${sMarks}</span></button>`;
+            }).join('');
+            const sActions = aActions.filter(([, , sGender, sKind]) =>
+                sKind === sType && (sKind !== 'parent' || (aParents.length < 2 && !aParents.some(oPerson => oPerson.gender === sGender)))
+            ).map(([sKey, sLabel, sGender, sKind]) =>
+                `<button type="button" class="hc-ft-relative-action hc-ft-gender-${sGender}" data-relative="${sKey}"><span aria-hidden="true">${sKind === 'parent' ? '↑' : sKind === 'child' ? '↓' : sKind === 'partner' ? '♡' : '↔'}</span>${fnEsc(fnTr(sLabel))}</button>`
+            ).join('');
+            return `<section class="hc-ft-relative-group" data-relative-group="${sType}"><h3>${fnEsc(fnTr(sTitle))}</h3><div class="hc-ft-relative-saved-list">${sPeople || '–'}</div>${sActions ? '<div class="hc-ft-relative-grid">' + sActions + '</div>' : ''}</section>`;
+        };
+        const hBody = openModal(fnTr('Family overview'), `<div class="hc-ft-relative-menu"><div class="hc-ft-relative-heading"><strong class="hc-ft-relative-reference">${fnEsc(relationshipLabel(nId))}</strong><button type="button" data-quick-detail>${fnEsc(fnTr('Open person details'))}</button></div><div class="hc-ft-relative-groups">${aGroups.map(fnGroup).join('')}</div>${nHidden ? '<p>' + fnEsc(fnTr('Hidden relationships')) + ': ' + nHidden + '</p>' : ''}</div>`);
+        /** @brief Přechází mezi příbuznými či otevírá formulář; nemění data bez potvrzení. */
+        hBody.onclick = oEvent => {
+            if (nCurrent !== nTreeId || oState !== oTreeState || !oState.canEdit) return;
+            if (oEvent.target.closest('[data-quick-detail]')) {
+                personDetail(nId);
+                return;
+            }
+            const hRelative = oEvent.target.closest('[data-quick-person]');
+            if (hRelative) {
+                quickRelativeMenu(byId(Number(hRelative.dataset.quickPerson)));
+                return;
+            }
+            const hAction = oEvent.target.closest('[data-relative]');
+            const aAction = aActions.find(aItem => aItem[0] === hAction?.dataset.relative);
+            if (!aAction || hAction.disabled) return;
+            const [, sLabel, sGender, sKind] = aAction;
+            if (sKind === 'sibling') siblingForm(oReference, 0, sGender);
+            else quickRelativeForm(oReference, sKind, sGender, sLabel);
+        };
+    }
+
+    /**
+     * @brief Přidá existující či novou osobu bez domýšlení dalších rodičů.
+     * @param {object} oReference Výchozí osoba.
+     * @param {string} sKind Směr vztahu (parent, child, partner).
+     * @param {string} sGender Předvolená hodnota pohlaví.
+     * @param {string} sLabel Lokalizační klíč názvu.
+     * @returns {void} Otevře formulář s existujícím vyhledávačem.
+     */
+    /**
+     * @brief Rozliší běžnou duplicitu od existující skryté vazby; před obnovením vyžádá potvrzení.
+     * @param {number} nTreeId ID stromu.
+     * @param {object} oPayload Přesné konce a typ vztahu.
+     * @returns {Promise<object|null>} Odpověď serveru nebo zrušení.
+     */
+    async function fnSubmitRelationship(nTreeId, oPayload) {
+        const sPath = '/api/trees/' + nTreeId + '/relationships';
+        const oResult = await fnApi(sPath, {method:'POST', body:JSON.stringify(oPayload)});
+        if (!oResult.hiddenRelationship) return oResult;
+        const sPair = relationshipLabel(+oResult.person1_id) + (oResult.type === 'parent' ? ' → ' : ' ↔ ') + relationshipLabel(+oResult.person2_id);
+        const bConfirm = await fnConfirmDialog({title:fnTr('Show existing relationship?'),
+            message:sPair + '\n\n' + fnTr('This relationship is already stored, but is not displayed because of the imported research data. Only proceed if you have checked which parental or partner relationship is correct. The original evidence is retained; showing it does not verify it.'),
+            confirmLabel:fnTr('Show in tree'),cancelLabel:fnTr('Cancel')});
+        if (!bConfirm || nCurrent !== nTreeId || !oState?.canEdit) return null;
+        return fnApi(sPath, {method:'POST',body:JSON.stringify({...oPayload,show_hidden:true,hidden_id:Number(oResult.id),hidden_uid:oResult.stable_id})});
+    }
+
+    function quickRelativeForm(oReference, sKind, sGender, sLabel) {
+        const nTreeId = nCurrent;
+        const aPeople = oState.people.filter(oPerson => +oPerson.id !== +oReference.id && (sGender === 'other' || oPerson.gender === sGender || !['female', 'male'].includes(oPerson.gender)));
+        const hBody = openModal(fnPersonDialogTitle(fnTr(sLabel), oReference), `<form class="hc-familytree-form" data-ft-quick-form>
+            <p><strong>${fnEsc(relationshipLabel(oReference.id))}</strong></p>
+            <label>${fnEsc(fnTr('Person'))}<select name="mode"><option value="new">${fnEsc(fnTr('Create a new person'))}</option><option value="existing" ${aPeople.length ? '' : 'disabled'}>${fnEsc(fnTr('Choose an existing person'))}</option></select></label>
+            <div data-ft-quick-existing hidden>${personPickerMarkup('relative_id')}</div>
+            <div data-ft-quick-new><div class="hc-familytree-grid">
+            <label>${fnEsc(fnTr('First name'))}<input name="given_name" maxlength="255" autocomplete="off"></label>
+            <label>${fnEsc(fnTr('Last name'))}<input name="surname" maxlength="255" autocomplete="off"></label>
+            <label>${fnEsc(fnTr('Gender'))}<select name="gender"><option value="other">${fnEsc(fnTr('Unspecified'))}</option><option value="male">${fnEsc(fnTr('Man'))}</option><option value="female">${fnEsc(fnTr('Woman'))}</option></select></label>
+            <label>${fnEsc(fnTr('Date of birth'))}<input name="birth_date" maxlength="64"></label>
+            <label>${fnEsc(fnTr('Place of birth'))}<input name="birth_place" maxlength="255"></label></div>
+            <label><input type="checkbox" name="is_living" ${oTreePrefs.defaultLiving === true ? 'checked' : ''}> ${fnEsc(fnTr('Living person'))}</label></div>
+            <div class="hc-familytree-form-actions"><button type="button" data-quick-back>${fnEsc(fnTr('Back'))}</button><button type="submit" class="primary">${fnEsc(fnTr('Add'))}</button></div></form>`, { closeOnBackdrop: false });
+        const hForm = hBody.querySelector('form'), hMode = hForm.elements.mode, hPicker = hForm.elements.relative_id;
+        hForm.elements.gender.value = sGender;
+        bindPersonPicker(hPicker, aPeople);
+        /** @brief Přepne výběr existující osoby a vytvoření nové. */
+        hMode.onchange = () => {
+            hForm.querySelector('[data-ft-quick-existing]').hidden = hMode.value !== 'existing';
+            hForm.querySelector('[data-ft-quick-new]').hidden = hMode.value !== 'new';
+        };
+        /** @brief Vrátí nabídku bez zápisu. */
+        hBody.querySelector('[data-quick-back]').onclick = () => quickRelativeMenu(oReference);
+        /** @brief Uloží vztah jediným požadavkem, novou osobu transakčně. */
+        hForm.onsubmit = async oEvent => {
+            oEvent.preventDefault();
+            if (nCurrent !== nTreeId || !oState?.canEdit) return;
+            const hSave = hForm.querySelector('button.primary');
+            const nReference = Number(oReference.id);
+            let nRelative = Number(hPicker.value);
+            let oPayload, sPath;
+            if (hMode.value === 'existing') {
+                if (!nRelative) return fnToast(fnTr('Choose an existing person.'), 'warning');
+                sPath = '/relationships';
+                const bIncoming=['parent','godparent'].includes(sKind);
+                oPayload = { type: ['godparent','godchild'].includes(sKind)?'godparent':sKind === 'partner' ? 'partner' : 'parent', person1_id: bIncoming ? nRelative : nReference, person2_id: bIncoming ? nReference : nRelative };
+            } else {
+                const oPerson = { given_name: hForm.elements.given_name.value.trim(), surname: hForm.elements.surname.value.trim(), gender: hForm.elements.gender.value, birth_date: hForm.elements.birth_date.value.trim(), birth_place: hForm.elements.birth_place.value.trim(), is_living: hForm.elements.is_living.checked };
+                if (!oPerson.given_name && !oPerson.surname) return fnToast(fnTr('Enter a first or last name.'), 'warning');
+                sPath = '/relatives';
+                oPayload = { reference_person_id: nReference, kind: sKind, person: oPerson };
+            }
+            hSave.disabled = true;
+            try {
+                const oResult = sPath === '/relationships' ? await fnSubmitRelationship(nTreeId, oPayload) : await fnApi('/api/trees/' + nTreeId + sPath, { method: 'POST', body: JSON.stringify(oPayload) });
+                if (!oResult) { hSave.disabled = false; return; }
+                if (oResult.alreadyExisted && !oResult.visibilityRestored) fnToast(fnTr('This relationship already exists.'), 'warning');
+                closeModal();
+                await selectTree(nTreeId);
+                if (nCurrent === nTreeId && Number(oState?.tree?.id ?? nTreeId) === nTreeId) quickRelativeMenu(byId(nReference));
+            } catch (oError) {
+                fnToast(fnTr('Could not add relationship: ') + oError.message, 'error');
+                hSave.disabled = false;
+            }
+        };
+    }
+
     //** -------------------------------------------------------------------
     /**
      * @brief Přidá existující či novou osobu jako sourozence a nabídne společné rodiče.
@@ -12848,9 +15034,9 @@
      * @param {number} nPreferredSibling Předvybraný sourozenec, pokud je znám.
      * @returns {void} Otevře společný dialog.
      */
-    function siblingForm(oReference, nPreferredSibling = 0) {
+    function siblingForm(oReference, nPreferredSibling = 0, sQuickGender = '') {
         const aOtherPeople = oState.people.filter(oPerson => Number(oPerson.id) !== Number(oReference.id));
-        openModal(fnTr('Add sibling'), `<form id="hc-familytree-sibling-form" class="hc-familytree-form">
+        openModal(fnPersonDialogTitle(fnTr('Add sibling'), oReference), `<form id="hc-familytree-sibling-form" class="hc-familytree-form">
  <p>${fnEsc(fnTr('Reference person:'))} <strong>${fnEsc((oReference.given_name + ' ' + oReference.surname).trim())}</strong></p>
  <label>${fnEsc(fnTr('Sibling record'))}<select name="mode">
  <option value="existing">${fnEsc(fnTr('Choose an existing person'))}</option>
@@ -12867,8 +15053,9 @@
  <div class="hc-familytree-form-actions"><button type="button" data-close>${fnEsc(fnTr('Cancel'))}</button><button type="submit" class="primary">${fnEsc(fnTr('Add sibling'))}</button></div>
  </form>`, { closeOnBackdrop: false });
         const hForm = fnValue('hc-familytree-sibling-form'), hMode = hForm.querySelector('[name="mode"]'), hPerson = hForm.querySelector('[name="sibling_id"]');
-        if (!aOtherPeople.length)
+        if (!aOtherPeople.length || sQuickGender)
             hMode.value = 'new';
+        if (sQuickGender) hForm.elements.gender.value = sQuickGender;
 
         //** -------------------------------------------------------------------
         /**
@@ -12931,8 +15118,8 @@
         const aOthers = oState.people.filter(oPerson => Number(oPerson.id) !== Number(oReference.id));
         if (!aOthers.length)
             return fnToast(fnTr('Add another person first.'), 'warning');
-        openModal(fnTr('Add relationship'), `<form id="hc-familytree-rel-form" class="hc-familytree-form">
- <label>${fnEsc(fnTr('Type'))}<select name="type"><option value="parent">${fnEsc(fnTr('This person is the selected person’s parent'))}</option><option value="partner">${fnEsc(fnTr('Partner / spouse'))}</option><option value="sibling">${fnEsc(fnTr('Sibling of selected person'))}</option></select></label>
+        openModal(fnPersonDialogTitle(fnTr('Add relationship'), oReference), `<form id="hc-familytree-rel-form" class="hc-familytree-form">
+ <label>${fnEsc(fnTr('Type'))}<select name="type"><option value="parent">${fnEsc(fnTr('This person is the selected person’s parent'))}</option><option value="partner">${fnEsc(fnTr('Partner / spouse'))}</option><option value="sibling">${fnEsc(fnTr('Sibling of selected person'))}</option><option value="godparent">${fnEsc(fnTr('This person is the selected person’s godparent'))}</option><option value="godparent_incoming">${fnEsc(fnTr('Selected person is this person’s godparent'))}</option></select></label>
  ${personPickerMarkup('person2_id')}
  <div data-ft-sibling-fields hidden>${siblingParentFields()}</div>
  <div data-ft-other-relation><label>${fnEsc(fnTr('From'))}<input name="start_date"></label><label>${fnEsc(fnTr('To'))}<input name="end_date"></label><label>${fnEsc(fnTr('Note'))}<textarea name="notes"></textarea></label></div>
@@ -12979,13 +15166,21 @@
             delete oData.shared_parent_1;
             delete oData.shared_parent_2;
             oData.person1_id = oReference.id;
+            if (oData.type==='godparent_incoming') {
+                oData.type='godparent';
+                oData.person1_id=Number(hPerson.value);
+                oData.person2_id=Number(oReference.id);
+            }
             hButton.disabled = true;
             hButton.textContent = fnTr('Saving…');
             try {
-                const oResult = await fnApi('/api/trees/' + nCurrent + '/relationships', { method: 'POST', body: JSON.stringify(oData) });
-                await selectTree(nCurrent);
-                personDetail(Number(oReference.id));
-                if (oResult.alreadyExisted)
+                const nTreeId = nCurrent;
+                const oResult = await fnSubmitRelationship(nTreeId, oData);
+                if (!oResult) { hButton.disabled = false; hButton.textContent = sOriginal; return; }
+                if (nCurrent !== nTreeId) return;
+                await selectTree(nTreeId);
+                if (nCurrent === nTreeId) personDetail(Number(oReference.id));
+                if (oResult.alreadyExisted && !oResult.visibilityRestored)
                     fnToast(fnTr('This relationship already exists.'), 'warning');
             }
             catch (oError) {
@@ -13002,7 +15197,7 @@
      * @returns {void} Funkce nevrací hodnotu.
      */
     function eventForm(oP36) {
-        openModal(fnTr("New event"), fnHtml `<form id="hc-familytree-event-form" class="hc-familytree-form"><label>Type<select name="type"><option value="birth">Birth</option><option value="marriage">Marriage\
+        openModal(fnPersonDialogTitle(fnTr("New event"), oP36), fnHtml `<form id="hc-familytree-event-form" class="hc-familytree-form"><label>Type<select name="type"><option value="birth">Birth</option><option value="marriage">Marriage\
 </option><option value="residence">Residence</option><option value="education">Education</option><option value="work">Employment</option><option value="other">Other</option>\
 </select></label><label>Name<input name="title" required></label><label>Date<input name="event_date"></label><label>Place<input name="place"></label><label>Description\
 <textarea name="description"></textarea></label><div class="hc-familytree-form-actions"><button class="primary">Add</button></div></form>`);
@@ -13027,8 +15222,8 @@
         oDoc3 = oDoc3 || {};
         const oLinked = new Set(oDoc3.id ? docLinks(oDoc3.id).map(nX31 => nX31.link_type + ':' + nX31.target_id) : ['person:' + oP37.id]);
         const nDocumentTree = nCurrent;
-        openModal(oDoc3.id ? fnTr("Edit document") : fnTr("Attach document"), fnHtml `<form id="hc-familytree-doc-form" class="hc-familytree-form"><div class="hc-familytree-grid"><label>Name<input name="title" value="${fnEsc(oDoc3.title)}" required></label><label>Type<select name="document_type">${['Rodný list', 'Oddací list', 'Úmrtní list', 'Křestní list', 'Sčítání lidu', 'Matrika', 'Fotografie', 'Dopis',
-            'Jiný dokument'].map(sX2 => fnHtml `<option value="${fnEsc(sX2)}" ${oDoc3.document_type === sX2 ? 'selected' : ''}>${fnTr(sX2)}</option>`).join('')}</select></label><label>Document date<input name="document_date" value="${fnEsc(oDoc3.document_date)}"></label><label>Place<input name="place" value="${fnEsc(oDoc3.place)}"></label><label>Archive<input name="archive" value="${fnEsc(oDoc3.archive)}"></label><label>Archive reference<input name="signature" value="${fnEsc(oDoc3.signature)}"></label><label>Source / link<input name="source" value="${fnEsc(oDoc3.source)}"></label><label>MIME type<input name="mime_type" value="${fnEsc(oDoc3.mime_type)}" placeholder="application/pdf"></label></div>${oDoc3.id ? '' : `<label>${fnEsc(fnTr('File source'))}<select id="hc-familytree-doc-source"><option value="computer">${fnEsc(fnTr('Upload from computer'))}</option><option value="nextcloud">${fnEsc(fnTr('Choose from Files'))}</option></select></label><div id="hc-familytree-doc-local"><label>${fnEsc(fnTr('Upload from computer'))}<input type="file" id="hc-familytree-doc-upload"></label><p class="hc-familytree-hint">${fnEsc(fnTr('Maximum 48 MiB per file.'))}</p></div>`}<div id="hc-familytree-doc-remote"><label>File in Nextcloud<div class="hc-familytree-file-line"><input id="hc-familytree-file-path" name="file_path" value="${fnEsc(oDoc3.file_path)}" placeholder="/Rodokmen/Dokumenty/list.pdf" required><button type="button" id="hc-familytree-pick-file">Choose from Files</button></div></label></div><label>Description<textarea name="description">${fnEsc(oDoc3.description)}</textarea></label><fieldset class="hc-familytree-links"><legend>Link to people</legend>${oState.people.map(nX32 => fnHtml `<label><input type="checkbox" data-link="person" value="${nX32.id}" ${oLinked.has('person:' + nX32.id) ? 'checked' : ''}> ${fnEsc(nX32.given_name + ' ' + nX32.surname)}</label>`).join('')}</fieldset><fieldset class="hc-familytree-links"><legend>Link to events</legend>${oState.events.map(nX33 => fnHtml `<label><input type="checkbox" data-link="event" value="${nX33.id}" ${oLinked.has('event:' + nX33.id) ? 'checked' : ''}> ${fnEsc(fnEventTitle(nX33.title || nX33.type))} · ${fnEsc(nX33.event_date)}</label>`).join('') || fnLoc("<p>Create an event, such as a marriage, first.</p>")}</fieldset><fieldset class="hc-familytree-links"><legend>Link to relationships and unions</legend>${oState.relationships.map(nX34 => fnHtml `<label><input type="checkbox" data-link="relation" value="${nX34.id}" ${oLinked.has('relation:' + nX34.id) ? 'checked' : ''}> ${nX34.type === 'partner' ? fnTr("Union") : fnTr("Parent-child relationship")}: ${fnEsc(relationName(nX34))}</label>`).join('') || fnLoc("<p>Create a partnership first.</p>")}</fieldset><p id="hc-familytree-doc-remote-hint" class="hc-familytree-hint">${fnEsc(fnTr("The selected file is copied to this family tree. The original remains in Nextcloud Files."))}</p>\
+        openModal(fnPersonDialogTitle(oDoc3.id ? fnTr("Edit document") : fnTr("Attach document"), oP37), fnHtml `<form id="hc-familytree-doc-form" class="hc-familytree-form"><div class="hc-familytree-grid"><label>Name<input name="title" value="${fnEsc(oDoc3.title)}" required></label><label>Type<select name="document_type">${['Rodný list', 'Oddací list', 'Úmrtní list', 'Křestní list', 'Sčítání lidu', 'Matrika', 'Fotografie', 'Dopis',
+            'Jiný dokument'].map(sX2 => fnHtml `<option value="${fnEsc(sX2)}" ${oDoc3.document_type === sX2 ? 'selected' : ''}>${fnTr(sX2)}</option>`).join('')}</select></label><label>Document date<input name="document_date" value="${fnEsc(oDoc3.document_date)}"></label><label>Place<input name="place" value="${fnEsc(oDoc3.place)}"></label><label>Archive<input name="archive" value="${fnEsc(oDoc3.archive)}"></label><label>Archive reference<input name="signature" value="${fnEsc(oDoc3.signature)}"></label><label>Source / link<input name="source" value="${fnEsc(oDoc3.source)}"></label><label>MIME type<input name="mime_type" value="${fnEsc(oDoc3.mime_type)}" placeholder="application/pdf"></label></div>${oDoc3.id ? '' : `<label>${fnEsc(fnTr('File source'))}<select id="hc-familytree-doc-source"><option value="computer">${fnEsc(fnTr('Upload from computer'))}</option><option value="nextcloud">${fnEsc(fnTr('Choose from Files'))}</option></select></label><div id="hc-familytree-doc-local"><label>${fnEsc(fnTr('Upload from computer'))}<input type="file" id="hc-familytree-doc-upload"></label><p class="hc-familytree-hint">${fnEsc(fnTr('Maximum 48 MiB per file.'))}</p></div>`}<div id="hc-familytree-doc-remote"><label>File in Nextcloud<div class="hc-familytree-file-line"><input id="hc-familytree-file-path" name="file_path" value="${fnEsc(oDoc3.file_path)}" placeholder="/Rodokmen/Dokumenty/list.pdf" required><button type="button" id="hc-familytree-pick-file">Choose from Files</button></div></label></div><label>Description<textarea name="description">${fnEsc(oDoc3.description)}</textarea></label><fieldset class="hc-familytree-links"><legend>Link to people</legend>${oState.people.map(nX32 => fnHtml `<label><input type="checkbox" data-link="person" value="${nX32.id}" ${oLinked.has('person:' + nX32.id) ? 'checked' : ''}> ${fnEsc(nX32.given_name + ' ' + nX32.surname)}</label>`).join('')}</fieldset><fieldset class="hc-familytree-links"><legend>Link to events</legend>${oState.events.map(nX33 => fnHtml `<label><input type="checkbox" data-link="event" value="${nX33.id}" ${oLinked.has('event:' + nX33.id) ? 'checked' : ''}> ${fnEsc(fnEventTitle(nX33.title || nX33.type))} · ${fnEsc(nX33.event_date)}</label>`).join('') || fnLoc("<p>Create an event, such as a marriage, first.</p>")}</fieldset><fieldset class="hc-familytree-links"><legend>Link to relationships and unions</legend>${oState.relationships.map(nX34 => fnHtml `<label><input type="checkbox" data-link="relation" value="${nX34.id}" ${oLinked.has('relation:' + nX34.id) ? 'checked' : ''}> ${nX34.type === 'partner' ? fnTr("Union") : nX34.type==='godparent'?fnTr('Godparent relationship'):fnTr("Parent-child relationship")}: ${fnEsc(relationName(nX34))}</label>`).join('') || fnLoc("<p>Create a partnership first.</p>")}</fieldset><p id="hc-familytree-doc-remote-hint" class="hc-familytree-hint">${fnEsc(fnTr("The selected file is copied to this family tree. The original remains in Nextcloud Files."))}</p>\
 <div class="hc-familytree-form-actions"><button type="button" data-close>Cancel</button><button class="primary">Save document</button></div></form>`);
         const hForm = fnValue('hc-familytree-doc-form'), hSource = fnValue('hc-familytree-doc-source'), hUpload = fnValue('hc-familytree-doc-upload'), hPath = fnValue('hc-familytree-file-path'), hMime = hForm.elements.mime_type, hTitle = hForm.elements.title;
 
@@ -13190,6 +15385,7 @@
             message: fnTr("All people, relationships, events, and document links will be removed."), confirmLabel: fnTr("Delete family tree"), cancelLabel: fnTr("Cancel"), danger: true })) {
             await fnApi('/api/trees/' + nCurrent, { method: 'DELETE' });
             oLayoutHistory.delete(nCurrent);
+            fnStoreLayoutHistory(nCurrent, null);
             fnFinishLayoutJob();
             ++nLayoutRevision;
             ++nTreeLoadRevision;
@@ -13407,7 +15603,8 @@
  <p>Choose an export format. A full FamilyTree backup allows you to restore all your own data later; GEDCOM 7 exchanges data with other genealogy programs.</p>
  ${bTreeSelected ? fnHtml `<div class="hc-familytree-transfer-card"><strong>${fnTr("Currently open family tree:")}</strong><div>${fnEsc(oCurrentName)}</div></div>` : ''}
  <div class="hc-familytree-transfer-choice">
- <label><input type="radio" name="hc-transfer-export-format" value="native" checked><strong> Full FamilyTree backup (ZIP)</strong>\
+ <label><input type="radio" name="hc-transfer-export-format" value="research" checked><strong>${fnEsc(fnTr('Research copy (ZIP)'))}</strong><small>${fnEsc(fnTr('Private persons are masked. Only individually approved files of persons with a recorded death date are included. No diary, notes, history or unreviewed files.'))}</small></label>
+ <label><input type="radio" name="hc-transfer-export-format" value="native"><strong> Full FamilyTree backup (ZIP)</strong>\
 <small>All internal records of your family trees, research variants, sharing records, local files and their checksums.</small></label>
  <label><input type="radio" name="hc-transfer-export-format" value="gedcom" ${bTreeSelected ? '' : 'disabled'}><strong> GEDCOM 7 (.ged)</strong><small>Currently open tree: people, relationships, events and notes. This is not a complete backup.</small></label></div>
  <label id="hc-transfer-scope-wrap">Full backup scope<select id="hc-transfer-export-scope"><option value="all">All my family trees</option>${bOwnedTreeSelected ? `<option value="current">Pouze otevřený rodokmen: ${fnEsc(oCurrentName)}</option>` : ''}</select></label>
@@ -13426,7 +15623,7 @@
          * Vstup: bez parametrů.
          * @returns {*} Výsledek podle výše popsané operace.
          */
-        const fnChosen = () => aButtons.find(nX36 => nX36.checked)?.value || 'native';
+        const fnChosen = () => aButtons.find(nX36 => nX36.checked)?.value || 'research';
 
         //** -------------------------------------------------------------------
         /**
@@ -13434,7 +15631,7 @@
          * Vstup: bez parametrů.
          * @returns {void} Bez návratové hodnoty.
          */
-        const fnUpdate = () => { oScope.hidden = fnChosen() !== 'native'; nStart3.textContent = fnChosen() === 'gedcom' ? fnTr("Download .ged") : fnTr("Download file"); };
+        const fnUpdate = () => { oScope.hidden = fnChosen() === 'gedcom'; nStart3.textContent = fnChosen() === 'gedcom' ? fnTr("Download .ged") : fnTr("Download file"); };
         aButtons.forEach(oB28 => oB28.addEventListener('change', fnUpdate));
         fnUpdate();
         nStart3.onclick =
@@ -13460,7 +15657,8 @@
                     const oScopeValue = fnValue('hc-transfer-export-scope').value;
                     if (oScopeValue === 'current' && !bOwnedTreeSelected)
                         throw Error(fnTr("Only the owner can create a complete backup of a particular family tree."));
-                    const sPath6 = '/api/backups/native' + (oScopeValue === 'current' ? '?treeId=' + encodeURIComponent(nCurrent) : '');
+                    if(sFormat==='native' && !await fnConfirmDialog({title:fnTr('Full FamilyTree backup (ZIP)'),message:fnTr('This backup contains private records and files, including living persons. Keep it private.'),confirmLabel:fnTr('Download file'),cancelLabel:fnTr('Cancel')}))return;
+                    const sPath6 = '/api/backups/native?privacy=' + (sFormat==='research'?'research':'full') + (oScopeValue === 'current' ? '&treeId=' + encodeURIComponent(nCurrent) : '');
                     const oResponse = await fetch(OC.generateUrl('/apps/' + sAPP + sPath6), { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/zip' } });
                     if (!oResponse.ok) {
                         let oFailure = {};
@@ -13480,6 +15678,8 @@
                                  */
                                 onDone: () => {
                                     showExportChoice(oScopeValue);
+                                    const hFull=document.querySelector('input[name="hc-transfer-export-format"][value="native"]');
+                                    if(hFull){hFull.checked=true;hFull.dispatchEvent(new Event('change'));}
                                     fnValue('hc-transfer-export-start')?.click();
                                 } });
                             return;
@@ -13496,7 +15696,7 @@
                     const aOwnedTrees = aTrees.filter(oTree => oTree.isOwner);
                     const sExportTreeName = oScopeValue === 'current' ? oCurrentName :
                         aOwnedTrees.length === 1 ? aOwnedTrees[0].name : 'Vsechny_rodokmeny';
-                    downloadArchiveBlob(oBlob2, exportFileName(sExportTreeName, 'zip'));
+                    downloadArchiveBlob(oBlob2, exportFileName(sFormat==='research'?'Research_copy':sExportTreeName, 'zip'));
                     sStatus.textContent = fnTr("Backup is ready to download.");
                 }
                 catch (oError14) {
@@ -13658,7 +15858,7 @@
  </div>`);
         const hFile = fnValue('hc-findings-file'), hPreview = fnValue('hc-findings-preview'), hPlan = fnValue('hc-findings-plan'), hConfirm = fnValue('hc-findings-confirm'), hApply = fnValue('hc-findings-apply');
         let oApproved = null;
-        const oMatches = {};
+        const oMatches = Object.create(null);
 
         //** -------------------------------------------------------------------
         /**
@@ -13675,7 +15875,7 @@
              * Vstup: bez parametrů.
              * @returns {void} Bez návratové hodnoty.
              */
-            () => { fnReset(); hPlan.replaceChildren(); };
+            () => { fnReset(); for (const sSource of Object.keys(oMatches)) delete oMatches[sSource]; hPlan.replaceChildren(); };
 
         //** -------------------------------------------------------------------
         /**
@@ -13708,31 +15908,32 @@
                 return fnToast(fnTr('Select a ZIP archive.'), 'warning');
             fnReset();
             hPreview.disabled = true;
+            const oPreviewFile = hFile.files[0];
             hPlan.textContent = fnTr('Checking import…');
             try {
                 const oReport = await fnApi('/api/trees/' + nTargetTree + '/findings/preview', { method: 'POST', body: fnBody() });
+                if (oPreviewFile !== hFile.files[0] || nTargetTree !== nCurrent)
+                    return;
                 const oC = oReport.counts;
                 const sHeading = `<p><strong>${fnTr('Preview findings')}</strong> ·
       ${fnTr('new people')}: ${+oC.persons_new}, ${fnTr('existing people')}: ${+oC.persons_existing},
       ${fnTr('new relationships')}: ${+oC.relations_new}, ${fnTr('new events')}: ${+oC.events_new},
       ${fnTr('images')}: ${+oC.pictures}, ${fnTr('journal records')}: ${+oC.journal_new}
       (${+oC.journal_existing} ${fnTr('existing')}).</p>`;
-                const sOptions = (oState.people || []).map(oPerson => `<option value="${fnEsc(oPerson.stable_id || '')}">${fnEsc([oPerson.given_name, oPerson.surname].filter(Boolean).join(' ') + ' · ' + (oPerson.stable_id || ''))}</option>`).join('');
                 const sPeople = (oReport.people || []).map(
-
-                    //** -------------------------------------------------------------------
-                    /**
-                     * @brief Převede prvky kolekce: (oReport.people || []).
-                     * @param {*} oPerson Vstup Person (viz zpracování ve funkci).
-                     * @returns {string} Výsledek podle výše popsané operace.
-                     */
+                    /** @brief Vytvoří samostatný výběr osoby pro každý zdrojový záznam. */
                     oPerson => {
-                    const sValue = oMatches[oPerson.source_id] || '';
-                    return `<tr><td>${fnEsc(oPerson.name)}</td>
+                        const sSource = fnEsc(oPerson.source_id);
+                        const sLabel = fnEsc(fnTr('Search by name or ID') + ' – ' + oPerson.name);
+                        return `<tr><td>${fnEsc(oPerson.name)}</td>
       <td>${oPerson.action === 'existing' ? fnTr('Matches existing person') : fnTr('Create person')}</td>
-      <td><select data-findings-match="${fnEsc(oPerson.source_id)}">
-        <option value="">${fnTr('Use automatic mapping')}</option>${sOptions}</select></td></tr>`;
-                }).join('');
+      <td><div class="hc-ft-findings-picker" data-findings-match="${sSource}">
+        <input type="search" data-ft-person-query autocomplete="off" aria-label="${sLabel}" placeholder="${fnEsc(fnTr('Search by name or ID'))}">
+        <input type="hidden" data-findings-value>
+        <div class="hc-ft-person-results" aria-live="polite"></div>
+        <button type="button" data-findings-automatic>${fnEsc(fnTr('Use automatic mapping'))}</button>
+      </div></td></tr>`;
+                    }).join('');
                 const sConflicts = (oReport.conflicts || []).map(sText => `<li>${fnEsc(sText)}</li>`).join('');
                 const sWarnings = (oReport.warnings || []).map(sText => `<li>${fnEsc(sText)}</li>`).join('');
                 const sRelations = (oReport.relations || []).map(oRelation => `<li>${fnEsc(oRelation.names)} (${fnEsc(oRelation.action)})</li>`).join('');
@@ -13744,21 +15945,21 @@
                     (sConflicts ? `<p><strong>${fnTr('Conflicts – import blocked')}</strong></p><ul>${sConflicts}</ul>` : '') +
                     (sWarnings ? `<p><strong>${fnTr('Warnings')}</strong></p><ul>${sWarnings}</ul>` : '') +
                     `<p>${fnTr('Existing persons and events will not be overwritten. A repeat import skips existing journal records and files.')}</p>`;
-                for (const hSelect of hPlan.querySelectorAll('select[data-findings-match]')) {
-                    const sSource = hSelect.dataset.findingsMatch;
-                    hSelect.value = oMatches[sSource] || '';
-                    hSelect.onchange =
+                const oPickerOptions = { bStable: true };
+                for (const hPicker of hPlan.querySelectorAll('[data-findings-match]')) {
+                    const sSource = hPicker.dataset.findingsMatch;
+                    const hId = hPicker.querySelector('[data-findings-value]');
+                    oPickerOptions.hScope = hPicker;
+                    bindPersonPicker(hId, oState.people || [], oMatches[sSource] || '', oPickerOptions);
 
-                        //** -------------------------------------------------------------------
-                        /**
-                         * @brief Obslouží hSelect.onchange.
-                         * Vstup: bez parametrů.
-                         * @returns {void} Bez návratové hodnoty.
-                         */
-                        () => { if (hSelect.value)
-                        oMatches[sSource] = hSelect.value;
-                    else
-                        delete oMatches[sSource]; fnReset(); };
+                    /** @brief Uloží pouze výslovně zvolené stabilní ID a zruší schválení náhledu. */
+                    hId.onchange = () => {
+                        if (hId.value)
+                            oMatches[sSource] = hId.value;
+                        else
+                            delete oMatches[sSource];
+                        fnReset();
+                    };
                 }
                 if (!(oReport.conflicts || []).length) {
                     oApproved = { file: hFile.files[0], hash: oReport.plan_sha256 };
@@ -13766,8 +15967,10 @@
                 }
             }
             catch (oError) {
-                hPlan.textContent = oError.message;
-                fnToast(oError.message, 'error');
+                if (oPreviewFile === hFile.files[0]) {
+                    hPlan.textContent = oError.message;
+                    fnToast(oError.message, 'error');
+                }
             }
             finally {
                 hPreview.disabled = false;
@@ -14137,7 +16340,7 @@
      <ul>${Object.entries(oData5.review).map(([sTag, nCount]) =>
          `<li><code>${fnEsc(sTag)}</code> × ${Number(nCount)} ${fnEsc((oData5.examples?.[sTag] || []).join(', '))}</li>`).join('')}</ul>
    </details>` : ''}
-   ${oData5.warnings?.length ? fnHtml `<details ${Number(oData5.encodingRepairs) > 0 ? 'open' : ''}><summary>${fnTr("Warnings")} (${oData5.warnings.length})</summary><ul>${oData5.warnings.map(nX37 => fnHtml `<li>${fnEsc(fnTrServer(nX37))}</li>`).join('')}</ul></details>` : ''}`;
+   ${oData5.warnings?.length ? fnHtml `<details ${(Number(oData5.encodingRepairs) > 0 || Number(oData5.rawNoteRepairs) > 0 || Number(oData5.replacementChars) > 0 || oData5.warnings.some(sWarning => /PEDI|CHIL|Parent links|pedigree/i.test(sWarning))) ? 'open' : ''}><summary>${fnTr("Warnings")} (${oData5.warnings.length})</summary><ul>${oData5.warnings.map(nX37 => fnHtml `<li>${fnEsc(fnTrServer(nX37))}</li>`).join('')}</ul></details>` : ''}`;
                     hImportButton.disabled = false;
                 }
                 catch (oError19) {
@@ -14207,7 +16410,7 @@
     }
     // Výzkumný deník je oddělen od genealogických faktů. Kandidáti nikdy nemění rodokmen automaticky.
     let sLastJournalTab = 'archive';
-    const oJournalTabNames = { archive: 'Archiv P/F/Q', media: 'Matriky a fotografie', attachments: 'Attachments', tasks: 'Úkoly', searches: 'Deník hledání', evidence: 'Nálezy a důkazy', proposals: 'Návrhy a rozpory', history: 'Historie změn', statistics: 'Statistiky' };
+    const oJournalTabNames = { archive: 'Archiv P/F/Q', attachments: 'Documents, registers and photographs', tasks: 'Úkoly', searches: 'Deník hledání', evidence: 'Nálezy a důkazy', proposals: 'Návrhy a rozpory', history: 'Historie změn', statistics: 'Statistiky' };
     const oJournalStatusNames = { planned: 'Plánováno', in_progress: 'Probíhá', waiting_verify: 'Čeká na ověření', done: 'Hotovo', rejected: 'Zamítnuto', no_result: 'Nenalezeno', unverified: 'Neověřeno',
         candidate: 'Kandidát', found: 'Nalezeno', transcribed: 'Přepsáno', verified: 'Ověřeno', pending: 'Čeká na schválení', approved: 'Schváleno', postponed: 'Odloženo' };
 
@@ -14276,7 +16479,7 @@
      * @param {unknown[]} aTasks3 Kolekce aTasks3 se zpracovávanými záznamy.
      * @returns {*} Výsledek podle výše popsané operace.
      */
-    const fnTaskChooser = (aTasks3) => fnHtml `<option value="">${fnTr("No assigned task")}</option>` + aTasks3.map(oTask2 => fnHtml `<option value="${fnEsc(oTask2.stable_id)}">${fnEsc(oTask2.title)}</option>`).join('');
+    const fnTaskChooser = (aTasks3) => fnHtml `<option value="">${fnTr("No assigned task")}</option>` + aTasks3.map(oTask2 => fnHtml `<option value="${fnEsc(oTask2.stable_id)}">${fnEsc(oTask2.title)}${fnEsc(journalTaskPersonIds(oTask2).map(nId=>' · ID '+nId).join(''))}</option>`).join('');
     //** -------------------------------------------------------------------
     /**
      * @brief Zpracuje deník formulář for v uživatelském rozhraní FamilyTree.
@@ -14293,9 +16496,11 @@
             return fnHtml `<form id="hc-familytree-journal-form" class="hc-familytree-journal-form" data-kind="searches"><h3>${fnTr("Record search")}</h3><label>${fnTr("What and where I searched")}<textarea name="query_text" required rows="2"></textarea></label><div class="hc-familytree-grid"><label>${fnTr("Task")}<select name="task_uid">${fnTaskChooser(oJournal.tasks)}</select></label><label>${fnTr("Outcome")}<select name="outcome">${fnJournalOptions(['unverified', 'no_result', 'candidate', 'found', 'rejected'], 'unverified')}</select></label></div><label>${fnTr("Source URL")}<input name="source_url" type="url" placeholder="https://..."></label><label>${fnTr("Note")}<textarea name="notes" rows="2"></textarea></label><button class="primary" type="submit">${fnTr("Save search log")}</button></form>`;
         if (oTab2 === 'evidence')
             return fnHtml `<form id="hc-familytree-journal-form" class="hc-familytree-journal-form" data-kind="evidence"><h3>${fnTr("Add finding or evidence")}</h3><div class="hc-familytree-grid"><label>${fnTr("Task")}<select name="task_uid">${fnTaskChooser(oJournal.tasks)}</select></label><label>${fnTr("Verification status")}<select name="status">${fnJournalOptions(['candidate', 'transcribed', 'verified', 'rejected'], 'candidate')}</select></label><label>${fnTr("Archive")}<input name="archive" maxlength="255"></label><label>${fnTr("Archive reference")}<input name="signature" maxlength="128"></label><label>${fnTr("Image number")}<input name="image_number" maxlength="64"></label><label>${fnTr("Confidence (text assessment)")}<input name="confidence_label" maxlength="32" placeholder="e.g. verified original"></label></div><label>${fnTr("Direct link")}<input name="source_url" type="url"></label><label>${fnTr("Record transcription")}<textarea name="transcription" rows="3"></textarea></label><label>${fnTr("Notes and conflicts")}<textarea name="notes" rows="2"></textarea></label><button class="primary" type="submit">${fnTr("Add evidence")}</button></form>`;
-        if (oTab2 === 'proposals')
-            return fnHtml `<form id="hc-familytree-journal-form" class="hc-familytree-journal-form" data-kind="proposals"><h3>${fnTr("Propose a person change")}</h3><label>${fnTr("Person")}<select name="target_uid" required><option value="">${fnTr("Select person")}</option>${(oState?.people || []).map(oP39 => fnHtml `<option value="${fnEsc(oP39.stable_id || '')}">${fnEsc((oP39.given_name + ' ' + oP39.surname).trim())}</option>`).join('')}</select></label><input type="hidden" name="target_type" value="person"><label>${fnTr("Field")}<select name="field">${['given_name', 'surname', 'birth_surname', 'birth_date', 'death_date', 'birth_place', 'death_place', 'occupation', 'notes'].map(sX3 => fnHtml `<option value="${sX3}">${fnEsc(fnTr(({ given_name: 'Jméno', surname: 'Příjmení', birth_surname: 'Rodné příjmení', birth_date: 'Datum narození', death_date: 'Datum úmrtí', birth_place: 'Místo narození', death_place: 'Místo úmrtí',
-                occupation: 'Povolání', notes: 'Poznámky' })[sX3] || sX3))}</option>`).join('')}</select></label><label>${fnTr("Proposed value")}<textarea name="value" rows="2"></textarea></label><label>${fnTr("Linked evidence")}<select name="evidence_uid"><option value="">${fnTr("No evidence – draft only")}</option>${oJournal.evidence.map(oE29 => fnHtml `<option value="${fnEsc(oE29.stable_id)}">${fnEsc(oE29.signature || oE29.archive || oE29.stable_id)} (${fnEsc(fnTr(oJournalStatusNames[oE29.status] || oE29.status))})</option>`).join('')}</select></label><label>${fnTr("Rationale")}<textarea name="reason" rows="2"></textarea></label><button class="primary" type="submit">${fnTr("Save proposal (do not change the tree)")}</button></form>`;
+        if (oTab2 === 'proposals'){
+            const fnResolveEvidence=fnJournalNativeResolver(oJournal);
+            return fnHtml `<form id="hc-familytree-journal-form" class="hc-familytree-journal-form" data-kind="proposals"><h3>${fnTr("Propose a person change")}</h3><label>${fnTr("Person")}<select name="target_uid" required><option value="">${fnTr("Select person")}</option>${(oState?.people || []).map(oP39 => fnHtml `<option value="${fnEsc(oP39.stable_id || '')}">${fnEsc((oP39.given_name + ' ' + oP39.surname).trim())} · ID ${Number(oP39.id)}</option>`).join('')}</select></label><input type="hidden" name="target_type" value="person"><label>${fnTr("Field")}<select name="field">${['given_name', 'surname', 'birth_surname', 'birth_date', 'death_date', 'birth_place', 'death_place', 'occupation', 'notes'].map(sX3 => fnHtml `<option value="${sX3}">${fnEsc(fnTr(({ given_name: 'Jméno', surname: 'Příjmení', birth_surname: 'Rodné příjmení', birth_date: 'Datum narození', death_date: 'Datum úmrtí', birth_place: 'Místo narození', death_place: 'Místo úmrtí',
+                occupation: 'Povolání', notes: 'Poznámky' })[sX3] || sX3))}</option>`).join('')}</select></label><label>${fnTr("Proposed value")}<textarea name="value" rows="2"></textarea></label><label>${fnTr("Linked evidence")}<select name="evidence_uid"><option value="">${fnTr("No evidence – draft only")}</option>${oJournal.evidence.map(oE29 => fnHtml `<option value="${fnEsc(oE29.stable_id)}">${fnEsc(oE29.signature || oE29.archive || oE29.stable_id)}${fnEsc(fnResolveEvidence('evidence',oE29).map(nId=>' · ID '+nId).join(''))} (${fnEsc(fnTr(oJournalStatusNames[oE29.status] || oE29.status))})</option>`).join('')}</select></label><label>${fnTr("Rationale")}<textarea name="reason" rows="2"></textarea></label><button class="primary" type="submit">${fnTr("Save proposal (do not change the tree)")}</button></form>`;
+        }
         return '';
     }
     const oStatisticsLabels = { trees: 'Rodokmeny', people: 'Osoby', relations: 'Vztahy', events: 'Události', documents: 'Dokumenty', document_links: 'Vazby dokumentů', shares: 'Sdílení',
@@ -14310,7 +16515,7 @@
     const fnStatNumber = sValue20 => new Intl.NumberFormat(sAppLanguage.startsWith('cs') ? 'cs-CZ' : sAppLanguage).format(Number(sValue20) || 0);
     // CZ: Technické kódy v databázi neměnit; pouze je srozumitelně pojmenovat v přehledu.
     const oStatisticsTypeLabels = {
-        relations: { parent: 'Rodič a dítě', partner: 'Partnerství' },
+        relations: { parent: 'Rodič a dítě', partner: 'Partnerství', godparent: 'Godparent relationship' },
         events: { birt: 'Narození', birth: 'Narození', bapm: 'Křest', baptism: 'Křest', chr: 'Křest', chri: 'Křest', marr: 'Svatba', marriage: 'Svatba', deat: 'Úmrtí', death: 'Úmrtí', buri: 'Pohřeb', burial: 'Pohřeb',
             even: 'Jiná událost', other: 'Jiná událost', resi: 'Bydliště', residence: 'Bydliště', occu: 'Povolání', occupation: 'Povolání', div: 'Rozvod', divorce: 'Rozvod' },
         research_records: { persons: 'Osoby', person: 'Osoby', families: 'Rodiny', relationships: 'Vztahy', events: 'Události', media: 'Média', sources: 'Prameny', citations: 'Citace',
@@ -14460,13 +16665,15 @@
         catch (oValue15) { }
         if (!Array.isArray(aRefs))
             return [];
-        const aIds9 = [];
-        for (const oPerson15 of oState?.people || []) {
-            const aNames = importedPersonIds(oPerson15.id);
-            if (aRefs.some(oRef3 => [...aNames].some(sKey18 => sKey18.endsWith('/' + oRef3))))
-                aIds9.push(+oPerson15.id);
+        const aOverride=fnJournalOverride('tasks',oTask4);
+        if(aOverride!==null)return aOverride;
+        const aIds=[];
+        for(const sRef of aRefs){
+            const aCandidates=(oState.people||[]).filter(oP=>oP.stable_id===sRef||[...importedPersonIds(oP.id)].some(sKey=>sKey===sRef||sKey===oTask4.import_source+'/'+sRef));
+            const aFallback=aCandidates.length?aCandidates:(oState.people||[]).filter(oP=>[...importedPersonIds(oP.id)].some(sKey=>sKey.endsWith('/'+sRef)));
+            if(aFallback.length===1)aIds.push(aFallback[0].id);
         }
-        return aIds9;
+        return fnJournalValidIds(aIds);
     }
     //** -------------------------------------------------------------------
     /**
@@ -14475,26 +16682,26 @@
      * @returns {*} Hodnota použitá volající částí rozhraní.
      */
     function journalTaskItems(oJournal2) {
-        const oLegacy = legacyResearchTasks(), oUsed = new Set(), aItems = [];
+        const oLegacy = legacyResearchTasks(), oUsed = new Set(), aItems = [],fnArchiveIds=fnJournalArchiveResolver();
         for (const oTask5 of oJournal2.tasks || []) {
             const oCode = journalTaskSourceId(oTask5), aPeople4 = journalTaskPersonIds(oTask5);
-            const aCandidates = oLegacy.filter(oRow9 => String(legacyIdentity(oRow9)).trim().toUpperCase() === oCode);
+            const aCandidates = oLegacy.filter(oRow9 => !oUsed.has(oRow9) && String(legacyIdentity(oRow9)).trim().toUpperCase() === oCode);
             // CZ: stejné Q z různých sad je potenciální kolize. Slučujeme pouze
             // při jednoznačném kandidátu; pokud existuje více, požadujeme vazbu na osobu.
             const aOverlapping = aCandidates.filter(oRow10 => oRow10.native_person_ids.some(sId32 => aPeople4.includes(sId32)));
-            const oMatch4 = aOverlapping.length === 1 ? aOverlapping[0] : (aCandidates.length === 1 ? aCandidates[0] : null);
+            const oMatch4 = aOverlapping.length === 1 ? aOverlapping[0] : (aCandidates.length === 1 && (!oTask5.import_source || oTask5.import_source===aCandidates[0].origin_key) ? aCandidates[0] : null);
             if (oMatch4)
                 oUsed.add(oMatch4);
-            const aPersonIds = [...new Set([...aPeople4, ...(oMatch4?.native_person_ids || [])])];
+            const aPersonIds = fnJournalOverride('tasks',oTask5) ?? fnJournalValidIds([...aPeople4, ...(oMatch4?fnArchiveIds(oMatch4):[])]);
             aItems.push({ code: oCode || oTask5.stable_id?.slice(0, 12) || '', title: oTask5.title, status: oTask5.status, details: oTask5.hypothesis || '', attempts: oMatch4?.data?.attempts || '', result: oMatch4?.data?.result || '',
-                next: oTask5.next_action || oMatch4?.data?.next_step || '', checkpoint: oMatch4?.data?.checkpoint || '', origin: 'journal', personIds: aPersonIds, taskId: oTask5.id, priority: oTask5.priority, source: oMatch4?.origin_key || '' });
+                next: oTask5.next_action || oMatch4?.data?.next_step || '', checkpoint: oMatch4?.data?.checkpoint || '', origin: 'journal', personIds: aPersonIds, taskId: oTask5.id, row:oTask5, priority: oTask5.priority, source: oMatch4?.origin_key || '' });
         }
         for (const oTask6 of oLegacy) {
             if (oUsed.has(oTask6))
                 continue;
             const oD8 = oTask6.data || {};
             aItems.push({ code: legacyIdentity(oTask6), title: oD8.title || oD8.question || '', status: oD8.status || 'unknown', details: oD8.target_text || '', attempts: oD8.attempts || '', result: oD8.result || '', next: oD8.next_step || '',
-                checkpoint: oD8.checkpoint || '', origin: 'legacy', personIds: oTask6.native_person_ids || [], taskId: null, priority: '', source: oTask6.origin_key });
+                checkpoint: oD8.checkpoint || '', origin: 'legacy', personIds: fnArchiveIds(oTask6), taskId: null, row:oTask6, priority: '', source: oTask6.origin_key });
         }
         aItems.sort((aA3, aB3) => String(aA3.code).localeCompare(String(aB3.code), 'cs', { numeric: true }) || String(aA3.source).localeCompare(String(aB3.source), 'cs'));
         return aItems;
@@ -14507,20 +16714,9 @@
      */
     function journalTaskBrowser(oJournal3) {
         const aItems2 = journalTaskItems(oJournal3);
-        const sRows = aItems2.map(oItem8 => fnHtml `<article class="hc-familytree-journal-item hc-familytree-task-card" data-task-person-ids="${fnEsc('|' + oItem8.personIds.join('|') + '|')}" data-task-status="${fnEsc(fnJournalNormalizeStatus(oItem8.status))}"><div class="hc-familytree-journal-item-head"><strong>${fnEsc(oItem8.code)} · ${fnEsc(oItem8.title)}</strong><span>${fnEsc(fnTr(oJournalStatusNames[oItem8.status] || oItem8.status))}</span></div><small>${oItem8.origin === 'legacy' ? fnTr("Legacy archive – read-only") : fnTr("Current journal")}${oItem8.source ? ' · ' + fnEsc(oItem8.source) : ''}${oItem8.checkpoint ? ' · ' + fnEsc(oItem8.checkpoint) : ''}</small>${oItem8.details ? fnHtml `<p>${fnEsc(oItem8.details)}</p>` : ''}${oItem8.attempts ? fnHtml `<p><strong>${fnTr("Search attempts")}:</strong> ${fnEsc(oItem8.attempts)}</p>` : ''}${oItem8.result ? fnHtml `<p><strong>${fnTr("Outcome")}:</strong> ${fnEsc(oItem8.result)}</p>` : ''}${oItem8.next ? fnHtml `<p><strong>${fnTr("Next step")}:</strong> ${fnEsc(oItem8.next)}</p>` : ''}${oItem8.personIds.length ? fnHtml `<div class="hc-familytree-task-persons">${oItem8.personIds.map(
-
-            //** -------------------------------------------------------------------
-            /**
-             * @brief Převede prvky kolekce: oItem8.personIds.
-             * @param {string} sId33 Vstup Id (viz zpracování ve funkci).
-             * @returns {*} Výsledek podle výše popsané operace.
-             */
-            sId33 => {
-            const oP40 = byId(sId33);
-            return oP40 ? fnHtml `<button type="button" data-task-open-person="${sId33}">${fnEsc((oP40.given_name + ' ' + oP40.surname).trim())}</button>` : '';
-        }).join('')}</div>` : ''}${oItem8.taskId && oState.canEdit ? fnHtml `<div class="hc-familytree-journal-actions"><button type="button" data-journal-edit-task="${oItem8.taskId}">${fnTr("Edit status / next step")}\
-</button></div>` : ''}</article>`).join('');
-        return fnHtml `<div data-journal-task-browser class="hc-familytree-journal-task-browser"><p class="hc-familytree-hint">${fnTr("Historical Q and current journal tasks are shown together. Original texts remain unchanged; matching tasks are linked for display only.")}</p><div class="hc-familytree-journal-task-filters"><label>${fnTr("Search task or Q ID")}<input type="search" data-journal-task-search placeholder="Q0002, marriage, register…"></label><label>${fnTr("Person")}<select data-journal-task-person><option value="">${fnTr("All persons")}</option>${legacyPersonOptions()}</select></label><label>${fnTr("Status")}<select data-journal-task-status>${journalStatusFilterOptions(aItems2.map(oItem9 => oItem9.status), { includeAll: true })}</select></label></div><p data-journal-task-count class="hc-familytree-hint">${aItems2.length} ${fnTr("of tasks")}</p><div class="hc-familytree-journal-task-results">${sRows || fnHtml `<p>${fnTr("There are no tasks yet.")}</p>`}</div></div>`;
+        const sRows = fnJournalGroups(aItems2,oItem=>oItem.personIds,oItem8 => fnHtml `<article class="hc-familytree-journal-item hc-familytree-task-card" data-task-person-ids="${fnEsc('|' + oItem8.personIds.join('|') + '|')}" data-task-status="${fnEsc(fnJournalNormalizeStatus(oItem8.status))}"><div class="hc-familytree-journal-item-head"><strong>${fnEsc(oItem8.code)} · ${fnEsc(oItem8.title)}</strong><span>${fnEsc(fnTr(oJournalStatusNames[oItem8.status] || oItem8.status))}</span></div><small>${oItem8.origin === 'legacy' ? fnTr("Legacy archive – read-only") : fnTr("Current journal")}${oItem8.source ? ' · ' + fnEsc(oItem8.source) : ''}${oItem8.checkpoint ? ' · ' + fnEsc(oItem8.checkpoint) : ''}</small>${oItem8.details ? fnHtml `<p>${fnEsc(oItem8.details)}</p>` : ''}${oItem8.attempts ? fnHtml `<p><strong>${fnTr("Search attempts")}:</strong> ${fnEsc(oItem8.attempts)}</p>` : ''}${oItem8.result ? fnHtml `<p><strong>${fnTr("Outcome")}:</strong> ${fnEsc(oItem8.result)}</p>` : ''}${oItem8.next ? fnHtml `<p><strong>${fnTr("Next step")}:</strong> ${fnEsc(oItem8.next)}</p>` : ''}${fnJournalPeople(oItem8.personIds)}${fnJournalAssignButton(oItem8.origin==='legacy'?'archive':'tasks',oItem8.row)}${oItem8.taskId && oState.canEdit ? fnHtml `<div class="hc-familytree-journal-actions"><button type="button" data-journal-edit-task="${oItem8.taskId}">${fnTr("Edit status / next step")}\
+</button></div>` : ''}</article>`);
+        return fnHtml `<div data-journal-task-browser class="hc-familytree-journal-task-browser"><p class="hc-familytree-hint">${fnTr("Historical Q and current journal tasks are shown together. Original texts remain unchanged; matching tasks are linked for display only.")}</p><div class="hc-familytree-journal-task-filters"><label>${fnTr("Search task or Q ID")}<input type="search" data-journal-task-search placeholder="Q0002, marriage, register…"></label><label>${fnTr("Person")}<select data-journal-task-person><option value="">${fnTr("All persons")}</option><option value="unassigned">${fnTr("Unassigned")}</option>${legacyPersonOptions()}</select></label><label>${fnTr("Status")}<select data-journal-task-status>${journalStatusFilterOptions(aItems2.map(oItem9 => oItem9.status), { includeAll: true })}</select></label></div><p data-journal-task-count class="hc-familytree-hint">${aItems2.length} ${fnTr("of tasks")}</p><div class="hc-familytree-journal-task-results">${sRows || fnHtml `<p>${fnTr("There are no tasks yet.")}</p>`}</div></div>`;
     }
     //** -------------------------------------------------------------------
     /**
@@ -14529,7 +16725,7 @@
      * @param {number} nPersonId2 Vstupní hodnota personId; význam odpovídá zpracovávanému prvku nebo stavu.
      * @returns {void} Funkce nevrací hodnotu.
      */
-    function activateJournalTaskBrowser(oBody3, nPersonId2 = 0) {
+    function activateJournalTaskBrowser(oBody3, nPersonId2 = 0,oJournal=null) {
         const hWidget2 = oBody3.querySelector('[data-journal-task-browser]');
         if (!hWidget2)
             return;
@@ -14561,12 +16757,18 @@
                  * @returns {void} Bez návratové hodnoty.
                  */
                 oCard5 => {
-                const oMatchPerson = !nId28 || oCard5.dataset.taskPersonIds.includes('|' + nId28 + '|');
-                const oMatchSearch = !oQ2 || oCard5.textContent.toLocaleLowerCase('cs').includes(oQ2);
+                const aIds=oCard5.dataset.taskPersonIds.split('|').filter(Boolean).map(Number);
+                const oMatchPerson = fnJournalPersonMatch(aIds,hPerson2.value);
+                const oMatchSearch = fnJournalSearch(aIds,hSearch2.value,oCard5.textContent);
                 oCard5.hidden = !(oMatchPerson && oMatchSearch && (!oSelectedStatus2 || oCard5.dataset.taskStatus === oSelectedStatus2));
                 if (!oCard5.hidden)
                     nVisible++;
             });
+            for(const hGroup of hWidget2.querySelectorAll('.hc-ft-journal-group')){
+                const nCount=hGroup.querySelectorAll('.hc-familytree-task-card:not([hidden])').length;
+                hGroup.hidden=!nCount;hGroup.querySelector('[data-journal-group-count]').textContent=nCount;
+                if(hPerson2.value||hSearch2.value)hGroup.open=!!nCount;
+            }
             hCount2.textContent = nVisible + ' ' + fnTr("visible tasks");
         };
         hSearch2.oninput = fnUpdate2;
@@ -14575,9 +16777,32 @@
         if (nPersonId2)
             hPerson2.value = String(nPersonId2);
         fnUpdate2();
+        fnJournalBindPeople(hWidget2,'tasks',(sKind,nId)=>journalTaskItems(oJournal).find(oI=>+oI.row?.id===nId&&(sKind==='archive')===(oI.origin==='legacy'))?.personIds||[]);
         hWidget2.querySelectorAll('[data-task-open-person]').forEach(hButton10 => hButton10.onclick =
             () => personDetail(+hButton10.dataset.taskOpenPerson));
     }
+    //** -------------------------------------------------------------------
+    /**
+     * @brief Popíše odstraněnou vazbu z historické kopie, pokud ID patří aktuálnímu stromu.
+     * @param {object} oRow Auditní řádek.
+     * @returns {string} Popis vztahu.
+     */
+    function deletedRelationHistoryLabel(oRow) {
+        if (oRow.entity_type !== 'hc_familytree_relations' || oRow.action !== 'delete')
+            return '';
+        try {
+            const oBefore = JSON.parse(oRow.before_json || '{}');
+            if (Number(oBefore.tree_id) !== Number(oRow.tree_id))
+                return '';
+            const fnName = (nId, sUid) => {
+                const oPerson = byId(Number(nId));
+                return oPerson && (!sUid || oPerson.stable_id === sUid) ? relationshipLabel(Number(nId)) + ' (ID ' + Number(nId) + ')' : 'ID ' + Number(nId);
+            };
+            return fnTr(oBefore.type === 'partner' ? 'Partnership' : oBefore.type==='godparent'?'Godparent relationship':'Parent') + ': ' + fnName(oBefore.person1_id, oBefore._restore?.person1_uid) +
+                (oBefore.type === 'partner' ? ' ↔ ' : ' → ') + fnName(oBefore.person2_id, oBefore._restore?.person2_uid);
+        } catch { return ''; }
+    }
+
     //** -------------------------------------------------------------------
     /**
      * @brief Zpracuje deník row markup v uživatelském rozhraní FamilyTree.
@@ -14622,8 +16847,10 @@
                 oAfter2 = JSON.parse(oRow11.after_json || '{}');
             }
             catch (oValue17) { }
+            const sDeletedRelation = deletedRelationHistoryLabel(oRow11);
+            const bRestoreRelation = !!sDeletedRelation && oState.canEdit && !(oState.relationships || []).some(oRel => oRel.stable_id === oRow11.entity_uid);
             const aModified = Object.keys(oAfter2 || {}).filter(sKey19 => ['given_name', 'surname', 'birth_surname', 'birth_date', 'death_date', 'birth_place', 'death_place', 'occupation', 'notes'].includes(sKey19) && oBefore2?.[sKey19] !== oAfter2?.[sKey19]);
-            return fnHtml `<article class="hc-familytree-journal-item"><div class="hc-familytree-journal-item-head"><strong>${fnEsc(fnTr(oRow11.action))} · ${fnEsc(fnTr(oRow11.entity_type))}</strong><small>${fnEsc(oRow11.actor_uid)} · ${new Date(Number(oRow11.created_at) * 1000).toLocaleString()}</small></div>${aModified.map(sK => fnHtml `<p><b>${fnEsc(sK)}</b>: ${fnEsc(String(oBefore2[sK] ?? '—').slice(0, 130))} → ${fnEsc(String(oAfter2[sK] ?? '—').slice(0, 130))}</p>`).join('')}<small>${fnEsc(oRow11.reason || '')} · ${fnEsc(oRow11.entity_uid)}</small>${oRow11.action === 'update' && oRow11.entity_type === 'hc_familytree_people' && oState.canEdit ? fnHtml `<div class="hc-familytree-journal-actions"><button data-journal-revert="${oRow11.id}">${fnTr("Revert this change")}</button></div>` : ''}</article>`;
+            return fnHtml `<article class="hc-familytree-journal-item"><div class="hc-familytree-journal-item-head"><strong>${fnEsc(fnTr(oRow11.action))} · ${fnEsc(fnTr(oRow11.entity_type))}</strong><small>${fnEsc(oRow11.actor_uid)} · ${new Date(Number(oRow11.created_at) * 1000).toLocaleString()}</small></div>${sDeletedRelation ? `<p><b>${fnEsc(sDeletedRelation)}</b></p>${bRestoreRelation ? `<div class="hc-familytree-journal-actions"><button type="button" data-journal-revert="${Number(oRow11.id)}" data-restore-relation="1">${fnEsc(fnTr('Restore relationship'))}</button></div>` : ''}` : ''}${aModified.map(sK => fnHtml `<p><b>${fnEsc(sK)}</b>: ${fnEsc(String(oBefore2[sK] ?? '—').slice(0, 130))} → ${fnEsc(String(oAfter2[sK] ?? '—').slice(0, 130))}</p>`).join('')}<small>${fnEsc(oRow11.reason || '')} · ${fnEsc(oRow11.entity_uid)}</small>${oRow11.action === 'update' && oRow11.entity_type === 'hc_familytree_people' && oState.canEdit ? fnHtml `<div class="hc-familytree-journal-actions"><button data-journal-revert="${oRow11.id}">${fnTr("Revert this change")}</button></div>` : ''}</article>`;
         }).join('');
     }
     // CZ: Ostatní karty deníku jsou filtrovány PŘED limitem zobrazení;
@@ -14658,7 +16885,7 @@
             return journalTaskBrowser(oJournal5);
         const aRows5 = fnJournalRegularRows(oTab6, oJournal5), aStates = aRows5.map(oRow13 => fnJournalRegularStatus(oTab6, oRow13));
         const sLabel9 = oTab6 === 'history' ? fnTr("Action type") : oTab6 === 'searches' ? fnTr("Search outcome") : fnTr("Status");
-        return fnHtml `<div class="hc-familytree-journal-record-browser" data-journal-record-browser="${oTab6}"><div class="hc-familytree-journal-record-filters"><label>${fnTr("Search entries")}<input type="search" data-journal-record-search placeholder="${fnTr("Title, signature, text, person…")}"></label><label>${sLabel9}<select data-journal-record-status>${journalStatusFilterOptions(aStates)}</select></label></div><p class="hc-familytree-hint" data-journal-record-count role="status"></p>\
+        return fnHtml `<div class="hc-familytree-journal-record-browser" data-journal-record-browser="${oTab6}"><div class="hc-familytree-journal-record-filters"><label>${fnTr("Search entries")}<input type="search" data-journal-record-search placeholder="${fnTr("Title, signature, text, person…")}"></label><label>${fnTr("Person")}<select data-journal-record-person><option value="">${fnTr("All persons")}</option><option value="unassigned">${fnTr("Unassigned")}</option>${legacyPersonOptions()}</select></label><label>${sLabel9}<select data-journal-record-status>${journalStatusFilterOptions(aStates)}</select></label></div><p class="hc-familytree-hint" data-journal-record-count role="status"></p>\
 <div class="hc-familytree-journal-record-results" data-journal-record-results></div></div>`;
     }
     //** -------------------------------------------------------------------
@@ -14669,12 +16896,13 @@
      * @param {unknown} oJournal6 Vstupní hodnota journal; význam odpovídá zpracovávanému prvku nebo stavu.
      * @returns {void} Funkce nevrací hodnotu.
      */
-    function activateJournalRecords(oBody4, oTab7, oJournal6) {
+    function activateJournalRecords(oBody4, oTab7, oJournal6,nSelected=0) {
         const hWidget3 = oBody4.querySelector('[data-journal-record-browser]');
         if (!hWidget3)
             return;
         const hSearch3 = hWidget3.querySelector('[data-journal-record-search]'), hStatus3 = hWidget3.querySelector('[data-journal-record-status]'), hResults2 = hWidget3.querySelector('[data-journal-record-results]'), hCount3 = hWidget3.querySelector('[data-journal-record-count]');
-        const aRows6 = fnJournalRegularRows(oTab7, oJournal6), oSaved4 = journalSavedFilter(oTab7);
+        const aRows6 = fnJournalRegularRows(oTab7, oJournal6), oSaved4 = journalSavedFilter(oTab7),fnResolve=fnJournalNativeResolver(oJournal6),hPerson=hWidget3.querySelector('[data-journal-record-person]');
+        hPerson.value=nSelected?String(nSelected):oSaved4.person||'';
         if (oSaved4.search)
             hSearch3.value = oSaved4.search;
         if (oSaved4.status)
@@ -14688,14 +16916,16 @@
          */
         const fnRender2 = () => {
             const oNeedle2 = hSearch3.value.trim().toLocaleLowerCase('cs'), bSelected4 = hStatus3.value;
-            Object.assign(oSaved4, { search: hSearch3.value, status: bSelected4 });
-            const aMatching2 = aRows6.filter(oRow14 => (!bSelected4 || fnJournalRegularStatus(oTab7, oRow14) === bSelected4) && (!oNeedle2 || JSON.stringify(oRow14).toLocaleLowerCase('cs').includes(oNeedle2)));
-            const aShown2 = aMatching2.slice(0, 150);
-            hCount3.textContent = fnTr("Found") + ': ' + aMatching2.length + ' · ' + fnTr("Shown") + ': ' + aShown2.length + ' / ' + aRows6.length;
-            hResults2.innerHTML = journalRowMarkup(oTab7, aShown2);
+            Object.assign(oSaved4, { search: hSearch3.value, status: bSelected4,person:hPerson.value });
+            const fnIds=oRow=>fnResolve(oTab7,oRow);
+            const aMatching2=aRows6.filter(oRow=>(!bSelected4||fnJournalRegularStatus(oTab7,oRow)===bSelected4)&&fnJournalPersonMatch(fnIds(oRow),hPerson.value)&&fnJournalSearch(fnIds(oRow),hSearch3.value,JSON.stringify(oRow)+' '+deletedRelationHistoryLabel(oRow)));
+            hCount3.textContent=fnTr("Found")+': '+aMatching2.length+' / '+aRows6.length;
+            hResults2.innerHTML=fnJournalGroups(aMatching2,fnIds,oRow=>journalRowMarkup(oTab7,[oRow]).replace('</article>',()=>fnJournalPeople(fnIds(oRow))+(['searches','evidence'].includes(oTab7)?fnJournalAssignButton(oTab7,oRow):'')+'</article>'),!!hPerson.value||!!hSearch3.value)||'<p>'+fnEsc(fnTr('No matching records.'))+'</p>';
+            fnJournalBindPeople(hResults2,oTab7,(sKind,nId)=>fnIds(aRows6.find(oR=>+oR.id===nId)));
             // CZ: Akční tlačítka návrhů a historie se po překreslení znovu naváží.
             attachJournalRowActions(oBody4, oTab7, oJournal6);
         };
+        hPerson.onchange=fnRender2;
         hSearch3.oninput = fnRender2;
         hStatus3.onchange = fnRender2;
         fnRender2();
@@ -15019,14 +17249,20 @@
              * @returns {Promise<void>} Dokončení asynchronní operace.
              */
             async () => {
-                if (!(await fnConfirmDialog({ title: fnTr("Revert person change?"), message: fnTr("Reverting creates a new audit entry without deleting the original history."), confirmLabel: fnTr("Revert"), cancelLabel: fnTr("Cancel") })))
+                if (!(await fnConfirmDialog({ title: fnTr(hButton12.dataset.restoreRelation ? "Restore relationship" : "Revert person change?"), message: fnTr("Reverting creates a new audit entry without deleting the original history."), confirmLabel: fnTr("Revert"), cancelLabel: fnTr("Cancel") })))
                     return;
                 try {
-                    await fnApi('/api/journal/history/' + hButton12.dataset.journalRevert + '/revert', { method: 'POST', body: '{}' });
+                    hButton12.disabled = true;
+                    const oRestored = await fnApi('/api/journal/history/' + hButton12.dataset.journalRevert + '/revert', { method: 'POST', body: '{}' });
                     await selectTree(nTreeId12);
                     await openResearchJournal('history');
+                    if (hButton12.dataset.restoreRelation) {
+                        const sMessage = fnTr('Relationship restored.') + ' ' + fnTr('Restored research records') + ': ' + oRestored.research_restored + ' · ' + fnTr('documents') + ': ' + oRestored.documents_restored;
+                        fnToast(sMessage + (oRestored.legacy_documents_unknown || oRestored.skipped ? ' · ' + fnTr('Some original attachments or evidence may need manual review.') : ''), oRestored.legacy_documents_unknown || oRestored.skipped ? 'warning' : 'success');
+                    }
                 }
                 catch (oError27) {
+                    hButton12.disabled = false;
                     hErrorStatus.textContent = oError27.message;
                     fnToast(oError27.message, 'error');
                 }
@@ -15039,13 +17275,14 @@
      * @returns {Array} Volby cíle.
      */
     function journalAttachmentTargets(oJournal) {
-        const aTargets = [{ value: '', label: fnTr('Unassigned') }];
+        const aTargets = [{ value: '', label: fnTr('Unassigned') }],fnResolve=fnJournalNativeResolver(oJournal);
+        const fnIds=(sKind,oRow)=>fnResolve(sKind,oRow).map(nId=>' · ID '+nId).join('');
         for (const oTask of oJournal.tasks)
-            aTargets.push({ value: 'task:' + oTask.id, label: fnTr('Research tasks') + ' · ' + oTask.title });
+            aTargets.push({ value: 'task:' + oTask.id, label: fnTr('Research tasks') + ' · ' + oTask.title + fnIds('tasks',oTask) });
         for (const oSearch of oJournal.searches)
-            aTargets.push({ value: 'search:' + oSearch.id, label: fnTr('Search log') + ' · ' + String(oSearch.query_text || '').slice(0, 100) });
+            aTargets.push({ value: 'search:' + oSearch.id, label: fnTr('Search log') + ' · ' + String(oSearch.query_text || '').slice(0, 100) + fnIds('searches',oSearch) });
         for (const oEvidence of oJournal.evidence)
-            aTargets.push({ value: 'evidence:' + oEvidence.id, label: fnTr('Archive finding') + ' · ' + [oEvidence.archive, oEvidence.signature, oEvidence.image_number].filter(Boolean).join(' · ') + ' #' + oEvidence.id });
+            aTargets.push({ value: 'evidence:' + oEvidence.id, label: fnTr('Archive finding') + ' · ' + [oEvidence.archive, oEvidence.signature, oEvidence.image_number].filter(Boolean).join(' · ') + ' #' + oEvidence.id + fnIds('evidence',oEvidence) });
         return aTargets;
     }
 
@@ -15056,23 +17293,114 @@
      * @returns {string} HTML bez změny stavu.
      */
     function journalAttachmentsView(oJournal) {
-        const aTargets = journalAttachmentTargets(oJournal), aDocs = (oState.documents || []).filter(oDoc => oDoc.document_type === 'journal_attachment');
-        const sOptions = aTargets.map(oTarget => `<option value="${fnEsc(oTarget.value)}">${fnEsc(oTarget.label)}</option>`).join('');
-        const aRows = [];
-        for (const oDoc of aDocs) {
-            const oLink = (oState.documentLinks || []).find(oLink => +oLink.document_id === +oDoc.id && ['task', 'search', 'evidence'].includes(oLink.link_type));
-            const sTarget = oLink ? oLink.link_type + ':' + oLink.target_id : '', sLabel = aTargets.find(oTarget => oTarget.value === sTarget)?.label || fnTr('Unassigned');
-            const sUrl = fnEsc(OC.generateUrl('/apps/' + sAPP + '/api/documents/' + Number(oDoc.id) + '/file')), bPreview = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'].includes(oDoc.mime_type);
-            aRows.push(fnHtml `<article class="hc-familytree-journal-item"><div class="hc-familytree-journal-item-head"><strong>${fnEsc(oDoc.title)}</strong><small>${fnEsc(oDoc.mime_type || '')}</small></div><p>${fnEsc(oDoc.description || '')}</p><small>${fnEsc(sLabel)}</small>
-   <div class="hc-familytree-journal-actions">${bPreview ? `<a href="${sUrl}" target="_blank" rel="noopener noreferrer">${fnEsc(fnTr('Open'))}</a>` : ''}<a href="${sUrl}?download=1">${fnEsc(fnTr('Download file'))}</a>
-   ${oState.canEdit ? `<button type="button" data-journal-attachment-edit="${Number(oDoc.id)}">${fnEsc(fnTr('Edit'))}</button><button type="button" data-journal-attachment-remove="${Number(oDoc.id)}">${fnEsc(fnTr('Remove'))}</button>` : ''}</div></article>`);
-        }
-        return fnHtml `<div class="hc-familytree-journal-content"><div class="hc-familytree-journal-list">${aRows.join('') || `<p>${fnEsc(fnTr('No attachments yet.'))}</p>`}</div>
+        const aTargets=journalAttachmentTargets(oJournal);
+        const sOptions=aTargets.map(oTarget=>'<option value="'+fnEsc(oTarget.value)+'">'+fnEsc(oTarget.label)+'</option>').join('');
+        return fnHtml `<div class="hc-familytree-journal-content"><div class="hc-familytree-journal-list hc-ft-file-library">
+ <div class="hc-familytree-legacy-filters"><label>${fnEsc(fnTr('Name or ID'))}<input type="search" data-file-search></label>
+ <label>${fnEsc(fnTr('Person'))}<select data-file-person><option value="">${fnEsc(fnTr('All persons'))}</option><option value="unassigned">${fnEsc(fnTr('Unassigned'))}</option>${(oState.people||[]).slice().sort((oA,oB)=>+oA.id-+oB.id).map(oP=>'<option value="'+Number(oP.id)+'">ID '+Number(oP.id)+' · '+fnEsc([oP.given_name,oP.surname].filter(Boolean).join(' '))+'</option>').join('')}</select></label>
+ <label>${fnEsc(fnTr('Record type'))}<select data-file-kind><option value="">${fnEsc(fnTr('All types'))}</option><option value="media">${fnEsc(fnTr('Imported scans'))}</option><option value="document">${fnEsc(fnTr('Documents'))}</option></select></label>
+ <label>${fnEsc(fnTr('Research export'))}<select data-file-approved><option value="">${fnEsc(fnTr('All types'))}</option><option value="yes">${fnEsc(fnTr('Reviewed for export'))}</option><option value="no">${fnEsc(fnTr('Private or unreviewed'))}</option></select></label></div>
+ <details data-file-index><summary>${fnEsc(fnTr('All person IDs and attachments'))}</summary><div data-file-index-rows></div></details>
+ <p data-file-count role="status"></p><div data-file-results class="hc-familytree-media-grid"></div></div>
  ${oState.canEdit ? fnHtml `<form data-journal-attachment-form class="hc-familytree-journal-form"><h3>${fnEsc(fnTr('Add files'))}</h3>
  <label>${fnEsc(fnTr('Add files'))}<input type="file" name="attachment" multiple required></label><p class="hc-familytree-hint">${fnEsc(fnTr('Maximum 48 MiB per file.'))}</p>
  <label>${fnEsc(fnTr('Link to journal entry'))}<select name="target">${sOptions}</select></label>
  <label>${fnEsc(fnTr('Description'))}<textarea name="description" maxlength="12000"></textarea></label>
  <button class="primary" type="submit">${fnEsc(fnTr('Add files'))}</button></form>` : ''}</div>`;
+    }
+
+    /** @brief Jednotný index dokumentů a importovaných médií; přiřazení dle skutečných ID. */
+    function fnLibraryEntries(oJournal) {
+        const oUsage=fnFileUsage(oJournal);
+        return [['document',oState.documents||[],oUsage.docs],['media',(oState.research||[]).filter(oR=>oR.entity_type==='media'),oUsage.media]]
+            .flatMap(([sType,aRows,oMap])=>aRows.map(oFile=>({sType,oFile,oUsage:oMap.get(+oFile.id),
+                sTitle:fnCuratedTitle(sType,oFile),oReview:fnFileCuration(sType,oFile)})));
+    }
+
+    /** @brief Vlastníkovi nabídne ručně vybraný seznam osob, název a schválení konkrétních bajtů. */
+    function fnCurateFileDialog(oEntry,nTreeId) {
+        if(!oState.isOwner||nCurrent!==nTreeId)return;
+        const {sType,oFile,oUsage,sTitle}=oEntry;
+        const aPeople=(oState.people||[]).slice().sort((oA,oB)=>+oA.id-+oB.id);
+        const hEdit=openModal(fnTr('Edit')+' · '+sTitle,`<form data-file-edit class="hc-familytree-form">
+            <label>${fnEsc(fnTr('Name'))}<input name="title" maxlength="255" required value="${fnEsc(sTitle)}"></label>
+            <p>${fnEsc(fnTr('Select the exact persons this file documents. Original archival references remain preserved.'))}</p>
+            <label>${fnEsc(fnTr('Name or ID'))}<input type="search" data-file-person-query></label>
+            <div class="hc-ft-file-person-picks">${aPeople.map(oP=>`<label data-file-person-row="${Number(oP.id)}"><input type="checkbox" name="person" value="${Number(oP.id)}" ${oUsage?.ids.has(+oP.id)?'checked':''}> ID ${Number(oP.id)} · ${fnEsc([oP.given_name,oP.surname].filter(Boolean).join(' '))}</label>`).join('')}</div>
+            <label><input type="checkbox" name="share"> ${fnEsc(fnTr('Reviewed: allow this file in research export'))}</label>
+            <p class="hc-familytree-hint">${oEntry.oReview?.share_hash?fnEsc(fnTr('Reviewed for export'))+' · ':''}${fnEsc(fnTr('Only approve if the file, filename and title contain no private information about living persons. All selected persons must have a recorded death date.'))}</p>
+            <p data-file-error role="status"></p><div class="hc-familytree-form-actions"><button type="button" data-file-back>${fnEsc(fnTr('Cancel'))}</button><button type="submit" class="primary">${fnEsc(fnTr('Save'))}</button></div></form>`);
+        const hForm=hEdit.querySelector('[data-file-edit]'),hQuery=hForm.querySelector('[data-file-person-query]');
+        hQuery.oninput=()=>{const oMatches=fnTreeMatches(aPeople,hQuery.value);for(const hRow of hForm.querySelectorAll('[data-file-person-row]'))hRow.hidden=!!oMatches&&!oMatches.has(+hRow.dataset.filePersonRow);};
+        hEdit.querySelector('[data-file-back]').onclick=()=>openResearchJournal('attachments');
+        hForm.onsubmit=async oEvent=>{
+            oEvent.preventDefault();if(nCurrent!==nTreeId||!oState.isOwner)return;
+            const hSave=hForm.querySelector('[type=submit]');hSave.disabled=true;
+            try{
+                await fnApi('/api/trees/'+nTreeId+'/attachments/curation',{method:'PUT',body:JSON.stringify({type:sType,id:+oFile.id,
+                    title:hForm.elements.title.value,person_ids:[...hForm.querySelectorAll('input[name=person]:checked')].map(hBox=>+hBox.value),share:hForm.elements.share.checked})});
+                const oFresh=await fnApi('/api/trees/'+nTreeId);
+                if(nCurrent!==nTreeId)return;
+                oState.research=oFresh.research;oState.documents=oFresh.documents;oState.documentLinks=oFresh.documentLinks;
+                if(!bRadialView||bPersonScreen)await render();
+                await openResearchJournal('attachments');
+            }catch(oError){hForm.querySelector('[data-file-error]').textContent=oError.message;hSave.disabled=false;}
+        };
+    }
+
+    /** @brief Filtruje společný katalog a nabízí úplný soupis osob včetně těch bez příloh. */
+    function fnActivateFileLibrary(hBody,oJournal,nTreeId,nSelected=0) {
+        const aEntries=fnLibraryEntries(oJournal),hSearch=hBody.querySelector('[data-file-search]'),hPerson=hBody.querySelector('[data-file-person]'),
+            hKind=hBody.querySelector('[data-file-kind]'),hApproved=hBody.querySelector('[data-file-approved]'),hResults=hBody.querySelector('[data-file-results]');
+        const oSaved=journalSavedFilter('attachments');
+        hSearch.value=oSaved.search||'';hPerson.value=nSelected?String(nSelected):oSaved.person||'';hKind.value=oSaved.type||'';hApproved.value=oSaved.status||'';
+        const fnRender=()=>{
+            Object.assign(oSaved,{search:hSearch.value,person:hPerson.value,type:hKind.value,status:hApproved.value});
+            const sNeedle=fnFoldPerson(hSearch.value.trim()),oMatches=fnTreeMatches(oState.people||[],hSearch.value);
+            const aFound=aEntries.filter(oEntry=>{
+                const {sType,oFile,oUsage,sTitle,oReview}=oEntry;
+                if(hKind.value&&hKind.value!==sType)return false;
+                if(hApproved.value&&(hApproved.value==='yes')!==!!oReview?.share_hash)return false;
+                if(hPerson.value==='unassigned'&&oUsage?.ids.size)return false;
+                if(hPerson.value&&hPerson.value!=='unassigned'&&!oUsage?.ids.has(+hPerson.value))return false;
+                return !sNeedle||fnFoldPerson([sTitle,oFile.title,oFile.data?.title,oFile.data?.file_name,oFile.external_id,...(oUsage?.labels||[])].filter(Boolean).join(' ')).includes(sNeedle)||
+                    (!!oMatches&&[...(oUsage?.ids||[])].some(nId=>oMatches.has(nId)));
+            });
+            hBody.querySelector('[data-file-count]').textContent=fnTr('Found')+': '+aFound.length+' / '+aEntries.length;
+            hResults.innerHTML=fnJournalGroups(aFound,oEntry=>[...(oEntry.oUsage?.ids||[])],oEntry=>{
+                const {sType,oFile,oUsage,sTitle,oReview}=oEntry,nIndex=aEntries.indexOf(oEntry);
+                const sUrl=sType==='media'?(oFile.media_path?researchMediaUrl(oFile.id):safeSourceUrl(oFile.data?.url||legacySourceFor(oFile)?.data?.url)):
+                    (oFile.file_path?documentFileUrl(oFile):'');
+                const bImage=sType==='media'&&oFile.media_path||sType==='document'&&/^image\//.test(oFile.mime_type||'')&&oFile.file_path&&!safeSourceUrl(oFile.file_path);
+                const sPreview=bImage?`<a class="hc-familytree-media-thumbnail" href="${fnEsc(sUrl)}" target="_blank" rel="noopener"><img src="${fnEsc(sUrl)}" loading="lazy" alt="${fnEsc(sTitle)}"></a>`:'';
+                const sCitation=sType==='media'?legacySourceFor(oFile)?.data:oFile;
+                const sSourceLink=sType==='media'?safeSourceUrl(oFile.data?.url||sCitation?.url):'';
+                const sOriginal=sType==='media'?(oFile.data?.title||oFile.data?.file_name||oFile.external_id):oFile.title;
+                return `<article class="hc-familytree-media-card">${sPreview}<strong>${fnEsc(sTitle)}</strong><small>${fnEsc(fnTr(sType==='media'?'Imported scans':'Documents'))} · ${fnEsc(sType==='media'?oFile.external_id:'ID '+oFile.id)}</small>
+                    ${sOriginal&&sOriginal!==sTitle?'<small>'+fnEsc(fnTr('Original name')+': '+sOriginal)+'</small>':''}
+                    ${sCitation?'<small>'+fnEsc([sCitation.archive,sCitation.signatura||sCitation.signature,sCitation.title].filter(Boolean).join(' · '))+'</small>':''}
+                    ${fnUsageText(oUsage)}<small>${fnEsc(fnTr(oReview?.share_hash?'Reviewed for export':'Private or unreviewed'))}</small>
+                    <div class="hc-familytree-journal-actions">${sUrl?fnFileLink(sUrl,fnTr('Open')):''}${sSourceLink?fnFileLink(sSourceLink,fnTr('Open archival source')):''}
+                    ${sType==='document'&&oState.isOwner&&oFile.file_path&&!safeSourceUrl(oFile.file_path)?fnFileLink(documentFileUrl(oFile)+'?download=1',fnTr('Download file')):''}
+                    ${sType==='document'&&oFile.document_type==='journal_attachment'&&oState.canEdit?'<button type="button" data-journal-attachment-edit="'+Number(oFile.id)+'">'+fnEsc(fnTr('Journal assignment'))+'</button>':''}${oState.isOwner&&!isManagedPersonPhoto(oFile)?'<button type="button" data-file-curate="'+nIndex+'">'+fnEsc(fnTr('Edit'))+'</button>':''}
+                    ${sType==='document'&&oFile.document_type==='journal_attachment'&&oState.canEdit?'<button type="button" data-journal-attachment-remove="'+Number(oFile.id)+'">'+fnEsc(fnTr('Remove'))+'</button>':''}</div></article>`;
+            },!!hPerson.value||!!hSearch.value)||'<p>'+fnEsc(fnTr('No attachments yet.'))+'</p>';
+            for(const hButton of hResults.querySelectorAll('[data-file-curate]'))hButton.onclick=()=>fnCurateFileDialog(aEntries[+hButton.dataset.fileCurate],nTreeId);
+            for(const hButton of hResults.querySelectorAll('[data-journal-attachment-remove]'))hButton.onclick=async()=>{
+                if(!await fnConfirmDialog({title:fnTr('Remove document from the family tree?'),message:fnTr('Remove attachment from the journal?'),confirmLabel:fnTr('Remove'),cancelLabel:fnTr('Cancel'),danger:true}))return;
+                try{await fnApi('/api/documents/'+Number(hButton.dataset.journalAttachmentRemove),{method:'DELETE'});const oFresh=await fnApi('/api/trees/'+nTreeId);if(nCurrent===nTreeId){oState.documents=oFresh.documents;oState.documentLinks=oFresh.documentLinks;await openResearchJournal('attachments');}}
+                catch(oError){fnToast(oError.message,'error');}
+            };
+        };
+        hBody.querySelector('[data-file-index-rows]').innerHTML=(oState.people||[]).slice().sort((oA,oB)=>+oA.id-+oB.id).map(oP=>{
+            const aFiles=aEntries.filter(oE=>oE.oUsage?.ids.has(+oP.id));
+            return '<details class="hc-ft-file-index-row"><summary>ID '+Number(oP.id)+' · '+fnEsc([oP.given_name,oP.surname].filter(Boolean).join(' '))+' ('+aFiles.length+')</summary>'+
+                (aFiles.length?'<ul>'+aFiles.map(oE=>'<li>'+fnEsc(oE.sTitle)+'</li>').join('')+'</ul>':'<p>'+fnEsc(fnTr('No attachments yet.'))+'</p>')+
+                '<button type="button" data-file-filter-person="'+Number(oP.id)+'">'+fnEsc(fnTr('Attachments'))+'</button></details>';
+        }).join('');
+        for(const hButton of hBody.querySelectorAll('[data-file-filter-person]'))hButton.onclick=()=>{hSearch.value='';hPerson.value=hButton.dataset.fileFilterPerson;hKind.value='';hApproved.value='';fnRender();};
+        for(const hInput of [hSearch,hPerson,hKind,hApproved])hInput.addEventListener(hInput===hSearch?'input':'change',fnRender);
+        fnRender();
     }
 
     //** -------------------------------------------------------------------
@@ -15173,8 +17501,7 @@
                     hButton.disabled = false;
                 }
             };
-        for (const hButton of hBody.querySelectorAll('[data-journal-attachment-edit]'))
-            hButton.onclick =
+        hBody.addEventListener('click',
 
                 //** -------------------------------------------------------------------
                 /**
@@ -15182,7 +17509,9 @@
                  * Vstup: bez parametrů.
                  * @returns {void} Bez návratové hodnoty.
                  */
-                function () {
+                function (oEvent) {
+                const hButton=oEvent.target.closest('[data-journal-attachment-edit]');
+                if(!hButton)return;
                 const oDoc = (oState.documents || []).find(oItem => +oItem.id === +hButton.dataset.journalAttachmentEdit);
                 if (!oDoc)
                     return;
@@ -15215,7 +17544,7 @@
                         hSave.disabled = false;
                     }
                 };
-            };
+            });
     }
 
     //** -------------------------------------------------------------------
@@ -15229,13 +17558,13 @@
         if (!nCurrent || !oState)
             return;
         const nTreeId13 = nCurrent;
-        sLastJournalTab = Object.hasOwn(oJournalTabNames, oTab9) ? oTab9 : 'archive';
+        sLastJournalTab = oTab9==='media'?'attachments':Object.hasOwn(oJournalTabNames, oTab9) ? oTab9 : 'archive';
         const bIsLegacy = sLastJournalTab === 'archive' || sLastJournalTab === 'media';
         let oJournal8 = null, oStat2 = null;
         try {
             if (sLastJournalTab === 'statistics')
                 oStat2 = await fnApi('/api/trees/' + nTreeId13 + '/statistics');
-            else if (!bIsLegacy)
+            else
                 oJournal8 = await fnApi('/api/trees/' + nTreeId13 + '/journal');
         }
         catch (oError28) {
@@ -15244,11 +17573,12 @@
         }
         if (nCurrent !== nTreeId13)
             return;
-        const oDisplay = sLastJournalTab === 'attachments' ? journalAttachmentsView(oJournal8) : bIsLegacy ? legacyJournalView(sLastJournalTab) : (sLastJournalTab === 'statistics' ? statisticsContent(oStat2) :
+        const oUsage=bIsLegacy?fnFileUsage(oJournal8):null;
+        const oDisplay = sLastJournalTab === 'attachments' ? journalAttachmentsView(oJournal8) : bIsLegacy ? legacyJournalView(sLastJournalTab,oUsage) : (sLastJournalTab === 'statistics' ? statisticsContent(oStat2) :
             fnHtml `<div class="hc-familytree-journal-content"><div class="hc-familytree-journal-list">${journalRows(sLastJournalTab, oJournal8)}</div>${journalFormFor(sLastJournalTab, oJournal8)}</div>`);
         const oBody6 = openModal(fnTr("Research journal") + ' · ' + currentTreeName(), fnHtml `<div class="hc-familytree-journal"><div class="hc-familytree-journal-tabs" role="tablist">${Object.entries(oJournalTabNames).map(([sKey20, sLabel10]) => fnHtml `<button type="button" role="tab" data-journal-tab="${sKey20}" aria-selected="${sKey20 === sLastJournalTab ? 'true' : 'false'}" class="${sKey20 === sLastJournalTab ? 'active' : ''}">${fnTr(sLabel10)}</button>`).join('')}</div><div class="hc-familytree-journal-import-control">${oState.canEdit ? fnHtml `<button type="button" id="hc-familytree-journal-import-open">⬆ ${fnTr("Import research journal")}</button>` : ''}<button type="button" id="hc-familytree-journal-export-open">⬇ ${fnTr("Export research journal (JSON)")}</button></div>${oDisplay}<div id="hc-familytree-journal-status" class="hc-familytree-transfer-status" role="status" aria-live="polite"></div></div>`, { closeOnBackdrop: false, closeOnEscape: false });
         if (bIsLegacy) {
-            activateLegacyJournal(oBody6, sLastJournalTab);
+            activateLegacyJournal(oBody6, sLastJournalTab,oUsage);
             if (nPersonId3) {
                 const hPicker = oBody6.querySelector('[data-legacy-person]');
                 hPicker.value = String(nPersonId3);
@@ -15256,14 +17586,16 @@
             }
         }
         if (sLastJournalTab === 'tasks')
-            activateJournalTaskBrowser(oBody6, nPersonId3);
-        if (sLastJournalTab === 'attachments')
+            activateJournalTaskBrowser(oBody6, nPersonId3,oJournal8);
+        if (sLastJournalTab === 'attachments') {
             activateJournalAttachments(oBody6, oJournal8, nTreeId13);
+            fnActivateFileLibrary(oBody6,oJournal8,nTreeId13,nPersonId3);
+        }
         if (!bIsLegacy && sLastJournalTab !== 'attachments' && sLastJournalTab !== 'tasks' && sLastJournalTab !== 'statistics')
-            activateJournalRecords(oBody6, sLastJournalTab, oJournal8);
+            activateJournalRecords(oBody6, sLastJournalTab, oJournal8,nPersonId3);
         const hErrorStatus2 = oBody6.querySelector('#hc-familytree-journal-status');
         oBody6.querySelectorAll('[data-journal-tab]').forEach(hButton13 => hButton13.onclick =
-            () => openResearchJournal(hButton13.dataset.journalTab));
+            () => {const hPerson=oBody6.querySelector('[data-legacy-person],[data-journal-task-person],[data-journal-record-person],[data-file-person]');return openResearchJournal(hButton13.dataset.journalTab,Number(hPerson?.value)||0);});
         oBody6.querySelector('#hc-familytree-journal-import-open')?.addEventListener('click', importResearchJournalFile);
         oBody6.querySelector('#hc-familytree-journal-export-open')?.addEventListener('click', exportResearchJournalFile);
         const hForm = oBody6.querySelector('#hc-familytree-journal-form');
@@ -15454,11 +17786,28 @@
  <p class="hc-familytree-hint">${fnEsc(fnTr('This personal setting is saved for the selected tree and applies after reloading and when printing. Turn it off to restore original routing.'))}</p>
  <p class="hc-familytree-hint">${fnEsc(fnTr('Straighten only branches that can be changed without moving cards or creating new collisions. Other branches remain unchanged.'))}</p>
  </div>${relationshipColorsPanel(oTreePrefs.relationshipColors)}${verificationColorsPanel()}<div class="hc-familytree-settings-card"><h3>${fnTr('Family navigation and person view')}</h3>
+ <label class="hc-familytree-touch-option"><input id="hc-ft-show-person-ids" type="checkbox" ${oTreePrefs.showTreePersonIds===true ? 'checked' : ''}> ${fnEsc(fnTr('Show person IDs on tree cards'))}</label>
+ <label class="hc-familytree-touch-option"><input id="hc-ft-show-deceased" type="checkbox" ${oTreePrefs.showDeceasedRibbon===true ? 'checked' : ''}> ${fnEsc(fnTr('Show mourning ribbon on deceased persons'))}</label>
+ <label>${fnTr('Classic tree direction')}<select id="hc-ft-classic-direction">
+ <option value="ancestors-top" ${oTreePrefs.classicDirection === 'ancestors-top' ? 'selected' : ''}>${fnTr('Ancestors above – descendants below')}</option>
+ <option value="ancestors-bottom" ${oTreePrefs.classicDirection !== 'ancestors-top' ? 'selected' : ''}>${fnTr('Ancestors below – descendants above')}</option></select></label>
+ <label>${fnTr('Side tree direction')}<select id="hc-ft-side-direction">
+ <option value="ancestors-right" ${oTreePrefs.classicSideDirection !== 'ancestors-left' ? 'selected' : ''}>${fnTr('Ancestors on the right – descendants on the left')}</option>
+ <option value="ancestors-left" ${oTreePrefs.classicSideDirection === 'ancestors-left' ? 'selected' : ''}>${fnTr('Ancestors on the left – descendants on the right')}</option></select></label>
+ <label>${fnTr('Partner order in top/bottom tree')}<select id="hc-ft-pair-order">
+ <option value="male-first" ${!['female-first','auto'].includes(oTreePrefs.classicPairOrder) ? 'selected' : ''}>${fnTr('Man on the left, woman on the right')}</option>
+ <option value="female-first" ${oTreePrefs.classicPairOrder === 'female-first' ? 'selected' : ''}>${fnTr('Woman on the left, man on the right')}</option>
+ <option value="auto" ${oTreePrefs.classicPairOrder === 'auto' ? 'selected' : ''}>${fnTr('Automatic partner order')}</option></select></label>
+ <label>${fnTr('Partner order in side tree')}<select id="hc-ft-side-pair-order">
+ <option value="male-first" ${!['female-first','auto'].includes(oTreePrefs.classicSidePairOrder) ? 'selected' : ''}>${fnTr('Man above, woman below')}</option>
+ <option value="female-first" ${oTreePrefs.classicSidePairOrder === 'female-first' ? 'selected' : ''}>${fnTr('Woman above, man below')}</option>
+ <option value="auto" ${oTreePrefs.classicSidePairOrder === 'auto' ? 'selected' : ''}>${fnTr('Automatic partner order')}</option></select></label>
  <label>${fnTr('Default navigation')}<select id="hc-ft-default-navigation">
- <option value="classic" ${oTreePrefs.viewMode === 'radial' ? '' : 'selected'}>${fnTr('Classic tree')}</option>
- <option value="radial" ${oTreePrefs.viewMode === 'radial' ? 'selected' : ''}>${fnTr('Circular ancestors')}</option></select></label>
+ <option value="classic" ${!['radial','side'].includes(oTreePrefs.viewMode) ? 'selected' : ''}>${fnTr('Classic tree')}</option>
+ <option value="radial" ${oTreePrefs.viewMode === 'radial' ? 'selected' : ''}>${fnTr('Circular ancestors')}</option>
+ <option value="side" ${oTreePrefs.viewMode === 'side' ? 'selected' : ''}>${fnTr('Side tree')}</option></select></label>
  <label>${fnTr('Open application with')}<select id="hc-ft-startup-screen">
- <option value="navigator" ${sStartupScreen === 'person' ? '' : 'selected'}>${fnTr('Tree or circle navigation')}</option>
+ <option value="navigator" ${sStartupScreen === 'person' ? '' : 'selected'}>${fnTr('Selected navigation')}</option>
  <option value="person" ${sStartupScreen === 'person' ? 'selected' : ''}>${fnTr('Person view')}</option></select></label>
  <label>${fnTr('Navigation ear side')}<select id="hc-ft-detail-side">
  <option value="left" ${sRadialDetailSide === 'left' ? 'selected' : ''}>${fnTr('Left')}</option>
@@ -15542,8 +17891,70 @@
                 }
             };
         }
+        const hShowIds = fnValue('hc-ft-show-person-ids');
+        /** @brief Uloží zobrazení ID bez změny pozic karet nebo vztahů. */
+        hShowIds.onchange = async () => {
+            const bShow = hShowIds.checked;
+            hShowIds.disabled = true;
+            try {
+                const oSaved = await fnApi('/api/preferences', {
+                    method:'PUT', body:JSON.stringify({showTreePersonIds:bShow})
+                });
+                if (oSaved.showTreePersonIds!==bShow) throw new Error(fnTr('Could not save view preference.'));
+                oTreePrefs.showTreePersonIds = bShow;
+                if (oState && !bRadialView) await render();
+            } catch (oError) {
+                fnToast(oError.message,'error');
+            } finally {
+                hShowIds.checked = oTreePrefs.showTreePersonIds===true;
+                hShowIds.disabled = false;
+            }
+        };
+        const hDeceased=fnValue('hc-ft-show-deceased');
+        /** @brief Uloží osobní volbu smuteční pásky, bez přepočtu grafu. */
+        if(hDeceased)hDeceased.onchange=async()=>{
+            const bShow=hDeceased.checked;
+            hDeceased.disabled=true;
+            try {
+                const oSaved=await fnApi('/api/preferences',{method:'PUT',body:JSON.stringify({showDeceasedRibbon:bShow})});
+                if(oSaved.showDeceasedRibbon!==bShow)throw Error(fnTr('Could not save view preference.'));
+                oTreePrefs.showDeceasedRibbon=bShow;
+                if(oState&&!bRadialView)await render();
+            } catch(oError){fnToast(oError.message,'error');}
+            finally{hDeceased.checked=oTreePrefs.showDeceasedRibbon===true;hDeceased.disabled=false;}
+        };
         bindFtViewSetting('hc-ft-startup-screen', setStartupScreen);
         bindFtViewSetting('hc-ft-default-navigation', setRadialDefaultMode);
+        for (const [sId,sKey,sDefault] of [['hc-ft-classic-direction','classicDirection','ancestors-bottom'],['hc-ft-side-direction','classicSideDirection','ancestors-right']]) {
+            const hDirection = fnValue(sId);
+            /** @brief Uloží směr a obnoví skutečnou hodnotu i po neúspěšném zápisu. */
+            hDirection.onchange = async () => {
+                hDirection.disabled = true;
+                try {
+                    if (await fnSetClassicDirection(hDirection.value)) fnToast(fnTr('View preference saved.'), 'success');
+                } finally {
+                    hDirection.value = oTreePrefs[sKey] || sDefault;
+                    hDirection.disabled = false;
+                }
+            };
+        }
+        for (const [sId, sKey] of [['hc-ft-pair-order','classicPairOrder'],['hc-ft-side-pair-order','classicSidePairOrder']]) {
+            const hSelect = fnValue(sId);
+            /** @brief Uloží pořadí párů pro konkrétní orientaci a přepočítá zobrazení. */
+            hSelect.onchange = async () => {
+                if (bLayoutBusy || oDrag || oLayoutJob) { hSelect.value = oTreePrefs[sKey] || 'male-first'; return; }
+                hSelect.disabled = true; bLayoutBusy = true;
+                try {
+                    const sValue = hSelect.value;
+                    const oUpdated = await fnApi('/api/preferences', { method:'PUT', body:JSON.stringify({ [sKey]:sValue }) });
+                    if (oUpdated[sKey] !== sValue) throw new Error(fnTr('Could not save view preference.'));
+                    oTreePrefs[sKey] = sValue;
+                    if (oState && !bRadialView) await render();
+                    fnToast(fnTr('View preference saved.'), 'success');
+                } catch (oError) { fnToast(fnTr('Could not save view preference.') + ' ' + oError.message, 'error'); }
+                finally { hSelect.value = oTreePrefs[sKey] || 'male-first'; hSelect.disabled = false; bLayoutBusy = false; updateHistoryButtons(); }
+            };
+        }
         bindFtViewSetting('hc-ft-detail-side', setRadialDetailSide);
         bindFtViewSetting('hc-ft-generation-count', sCount => setRadialGenerations(Number(sCount)));
         bindFtViewSetting('hc-ft-starting-person', sId => setRadialStartingPerson(Number(sId)));
@@ -15803,6 +18214,7 @@
                 try {
                     await fnApi('/api/trees', { method: 'DELETE' });
                     closeModal();
+                    for (const oTree of aTrees) fnStoreLayoutHistory(+oTree.id, null);
                     oLayoutHistory.clear();
                     fnFinishLayoutJob();
                     ++nLayoutRevision;
@@ -16023,23 +18435,10 @@
         hMobileToolContents.replaceChildren();
         const hSearch = document.createElement('input');
         hSearch.type = 'search';
-        hSearch.placeholder = fnTr('Search for a person');
-        hSearch.setAttribute('aria-label', fnTr('Search for a person'));
+        fnPrepareTreeSearch(hSearch);
         hSearch.value = fnValue('hc-familytree-search').value;
-        hSearch.addEventListener('input',
-
-            //** -------------------------------------------------------------------
-            /**
-             * @brief Synchronizuje mobilní vyhledávání s původním filtrem osob.
-             * Vstup: bez parametrů.
-             * @returns {void} Událost nemá návratovou hodnotu.
-             */
-            () => {
-            const hOriginal = fnValue('hc-familytree-search');
-            hOriginal.value = hSearch.value;
-            hOriginal.dispatchEvent(new Event('input', { bubbles: true }));
-        });
         hMobileToolContents.append(hSearch);
+        fnBindTreeSearch(hSearch,true);
         const aActions = fnToolbarActions().filter(oAction => !oAction.hidden);
 
         //** -------------------------------------------------------------------
@@ -16219,6 +18618,7 @@
                 oMobileCardTap.multi = true;
             return;
         }
+        if (oEvent.target.closest?.('[data-quick-relative]')) { oMobileCardTap = null; return; }
         const hCard = oEvent.target.closest?.('[data-person]');
         oMobileCardTap = hCard ? { id: oEvent.pointerId, person: Number(hCard.dataset.person), x: oEvent.clientX, y: oEvent.clientY } : null;
         // Zachytit následující pohyby bez ohledu na to, zda gesto začalo nad kartou.

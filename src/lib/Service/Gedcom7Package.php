@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-29 / 1.7.8 – rozpoznání osobního údaje o stavu a věku při sňatku; s text. */
+/* 2026-12-29 / 1.7.7 – čtení RESI/ADDR; a pole, n číslo, s text, o objekt. */
 /**
+ * 2026-12-29 / 1.7.4 – diagnostika poškozených poznámek a chybějících CHIL u adopce/pěstounství.
  * 2026-12-28 / 1.6.22 – import GEDCOM 5.5.1 a upozornění v náhledu.
  * 2026-12-29 / 1.7.1 – diagnostika opravy rozdělených UTF-8 znaků (#9).
  * 2026-12-28 / 1.7.0 – verze, kódování a diagnostika importu.
@@ -21,6 +24,9 @@ final class Gedcom7Package {
     private string $sProgram = '';
     private string $sEncoding = '';
     private int $nEncodingRepairs = 0;
+    private int $nRawNoteRepairs = 0;
+    private int $nReplacementChars = 0;
+    private array $aRecoveredChildren = [];
     private array $aExamples = [];
     private bool $bLegacy = false;
     private array $aReview = [];
@@ -58,7 +64,7 @@ public function __construct() {}
         $oParser->convert();
         return ['version' => $oParser->bLegacy ? $oParser->sVersion : '7',
             'inputVersion' => $oParser->sVersion, 'program' => $oParser->sProgram,
-            'encoding' => $oParser->sEncoding, 'encodingRepairs' => $oParser->nEncodingRepairs, 'examples' => $oParser->aExamples,
+            'encoding' => $oParser->sEncoding, 'encodingRepairs' => $oParser->nEncodingRepairs, 'rawNoteRepairs' => $oParser->nRawNoteRepairs, 'replacementChars' => $oParser->nReplacementChars, 'examples' => $oParser->aExamples,
             'review' => $oParser->aReview, 'localFiles' => $oParser->nLocalFiles,
             'data' => $oParser->aData, 'media' => $oParser->aMedia, 'warnings' => array_values(array_unique($oParser->aWarnings))];
     }
@@ -79,13 +85,20 @@ public function __construct() {}
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
     private function read(string $sText, string $sChoice = 'AUTO'): void {
-        [$sText, $this->sEncoding, $this->nEncodingRepairs] =
+        [$sText, $this->sEncoding, $this->nEncodingRepairs, $this->nRawNoteRepairs, $this->nReplacementChars] =
             GedcomEncoding::decode($sText, $sChoice, !$this->bGedzip);
         if ($this->nEncodingRepairs > 0) {
             $this->aWarnings[] = strtr(
                 'Repaired UTF-8 characters split across CONC lines: {count}. The original file will be archived unchanged.',
                 ['{count}' => (string)$this->nEncodingRepairs]
             );
+        }
+
+        foreach ([
+            'Converted untagged note lines to CONT: {count}.' => $this->nRawNoteRepairs,
+            'Original replacement characters (U+FFFD) retained: {count}. Lost characters cannot be recovered.' => $this->nReplacementChars,
+        ] as $sWarning => $nCount) {
+            if ($nCount) $this->aWarnings[] = strtr($sWarning, ['{count}' => (string)$nCount]);
         }
 
         if (substr_count($sText, "\n") + substr_count($sText, "\r") - substr_count($sText, "\r\n") > 180000) {
@@ -504,9 +517,30 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
     private function event(int $nIndex, string $sKey, string $sPersons, string $sKind): void {
         $sId = self::id('E', $this->field($nIndex, 'UID') ?: $sKey);
         $oPlace = $this->one($nIndex, 'PLAC');
-        $this->aData['events'][] = ['event_id' => $sId, 'person_id' => $sPersons, 'event_type' => strtolower($sKind),
-            'date_value' => $this->field($nIndex, 'DATE'), 'place' => $this->value($oPlace),
-            'description' => $this->field($nIndex, 'TYPE') ?: $this->value($nIndex),
+        $sPlace = $this->value($oPlace);
+        $sEventKind = strtolower($sKind);
+        $bMarriageDetails = $sEventKind === 'even' && $this->field($nIndex,'TYPE') === 'HcFamilyTree marriage details';
+        if ($bMarriageDetails) $sEventKind = 'marriage_details';
+        $nAddress = $sEventKind === 'resi' ? $this->one($nIndex, 'ADDR') : null;
+        if ($nAddress !== null) {
+            $sAddress = trim(preg_replace('/\R+/u', ', ', $this->text($nAddress)) ?? '');
+            if ($sAddress !== '') {
+                $sCombined = $sPlace !== '' && !str_contains($sAddress, $sPlace) ? $sAddress . ', ' . $sPlace : $sAddress;
+                if (mb_strlen($sCombined, 'UTF-8') <= 255) {
+                    $sPlace = $sCombined;
+                    $sEventKind = 'residence';
+                } elseif (mb_strlen($sAddress, 'UTF-8') <= 255) {
+                    $sPlace = $sAddress;
+                    $sEventKind = 'residence';
+                    $this->aWarnings[] = 'Some residence address details remain in the archived original.';
+                } else {
+                    $this->aWarnings[] = 'Some residence address details remain in the archived original.';
+                }
+            }
+        }
+        $this->aData['events'][] = ['event_id' => $sId, 'person_id' => $sPersons, 'event_type' => $sEventKind,
+            'date_value' => $this->field($nIndex, 'DATE'), 'place' => $sPlace,
+            'description' => $bMarriageDetails ? '' : ($this->field($nIndex, 'TYPE') ?: $this->value($nIndex)),
             'notes' => $this->notes($nIndex), 'source_id' => $this->sourceFor($nIndex),
             'verification_status' => $this->sourceFor($nIndex) === '' ? 'unverified' : 'cited',
             'uid' => $this->field($nIndex, 'UID'), 'raw_subtree' => $this->rawSubtree($nIndex)];
@@ -589,6 +623,9 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
             }
         }
         if (!$this->aData['persons']) throw new \InvalidArgumentException('GEDCOM contains no people.');
+        if ($this->bLegacy && in_array($this->sVersion, ['5.5','5.5.1','5.5.5'], true)) {
+            $this->recoverNonBirthChildren();
+        }
         foreach ($this->aRecords as $nIndex) if ($this->aNodes[$nIndex]['tag'] === 'FAM') $this->family($nIndex);
         $oReferencedObjects = [];
         foreach ($this->aNodes as $oNode) if ($oNode['tag'] === 'OBJE' && $oNode['parent'] !== null && $oNode['value'] !== '') {
@@ -602,7 +639,7 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
                 foreach ($this->children($nIndex, $sTag) as $oLink) {
                     $oFamily = $this->pointer($this->value($oLink), 'FAM');
                     $oMembers = $oRole === 'CHIL' ? $this->children($oFamily, 'CHIL') : array_merge($this->children($oFamily, 'HUSB'), $this->children($oFamily, 'WIFE'));
-                    if (!in_array($nIndex, array_map(/**
+                    if (!($oRole === 'CHIL' && isset($this->aRecoveredChildren[$oFamily][$nIndex])) && !in_array($nIndex, array_map(/**
  * @brief Zpracuje anonymní callback při importu, kontrole nebo převodu dat FamilyTree; vstupní data nepřepisuje bez volající operace.
  * @param int $oMember Vstupní hodnota $oMember použitá v callbacku.
  * @return int Výsledek callbacku pro volající operaci.
@@ -611,6 +648,13 @@ fn(int $oMember): int => $this->pointer($this->value($oMember), 'INDI'), $oMembe
                         throw new \InvalidArgumentException('Reciprocal INDI/FAM links do not match for ' . $this->aNodes[$nIndex]['id'] . '.');
                     }
                 }
+            }
+        }
+        foreach ($this->aData['relationships'] as $aRelationship) {
+            $sPedigree = strtolower(trim((string)($aRelationship['pedigree'] ?? '')));
+            if ($sPedigree !== '' && $sPedigree !== 'birth') {
+                $this->aWarnings[] = 'Non-birth pedigree variants remain in research records; the ancestor tree uses only an unambiguous birth family.';
+                break;
             }
         }
         $this->captureRemainingNotes();
@@ -651,6 +695,41 @@ fn(int $oMember): int => $this->pointer($this->value($oMember), 'INDI'), $oMembe
     }
 
     /**
+     * @brief Doplňuje pouze doložený odkaz FAMC s PEDI adopted/foster, pokud chybí CHIL.
+     * Původní uzly FAM ani jejich raw_subtree nemění.
+     * @return void
+     */
+    private function recoverNonBirthChildren(): void {
+        $aKnown = [];
+        foreach ($this->aRecords as $nIndex) {
+            if ($this->aNodes[$nIndex]['tag'] !== 'FAM') continue;
+            foreach ($this->children($nIndex, 'CHIL') as $nChild) {
+                $aKnown[$nIndex][$this->pointer($this->value($nChild), 'INDI')] = true;
+            }
+        }
+        $nRecovered = 0;
+        foreach ($this->aRecords as $nIndex) {
+            if ($this->aNodes[$nIndex]['tag'] !== 'INDI') continue;
+            $aLinks = [];
+            foreach ($this->children($nIndex, 'FAMC') as $nLink) {
+                $nFamily = $this->pointer($this->value($nLink), 'FAM');
+                if (isset($aKnown[$nFamily][$nIndex])) continue;
+                $aLinks[$nFamily][] = strtolower(trim($this->field($nLink, 'PEDI')));
+            }
+            foreach ($aLinks as $nFamily => $aPedigrees) {
+                if (count($aPedigrees) !== 1 || !in_array($aPedigrees[0], ['adopted','foster'], true)) continue;
+                $this->aRecoveredChildren[$nFamily][$nIndex] = true;
+                $aKnown[$nFamily][$nIndex] = true;
+                $nRecovered++;
+            }
+        }
+        if ($nRecovered) $this->aWarnings[] = strtr(
+            'Recovered missing reciprocal CHIL links for adopted or foster children: {count}.',
+            ['{count}' => (string)$nRecovered]
+        );
+    }
+
+    /**
  * @brief Převede rodinné vazby GEDCOM na identifikátory osob a vztahy.
  * @param int $nIndex Index uzlu v interním stromu GEDCOM.
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
@@ -676,9 +755,14 @@ fn(int $oLink): int => $this->pointer($this->value($oLink), 'FAM'), $this->child
                 'person1_id' => $aParents[0], 'person2_id' => $aParents[1], 'relationship_type' => 'spouse',
                 'source_id' => $this->sourceFor($nIndex), 'verification_status' => 'unverified', 'notes' => $this->notes($nIndex)];
         }
+        $aChildNodes = [];
+        foreach ($this->children($nIndex, 'CHIL') as $nChildNode) {
+            $aChildNodes[] = $this->pointer($this->value($nChildNode), 'INDI');
+        }
+        $aChildNodes = array_merge($aChildNodes, array_keys($this->aRecoveredChildren[$nIndex] ?? []));
         $aChildren = [];
-        foreach ($this->children($nIndex, 'CHIL') as $oChildNode) {
-            $aChildren[] = $this->personId($this->pointer($this->value($oChildNode), 'INDI'));
+        foreach ($aChildNodes as $nChild) {
+            $aChildren[] = $this->personId($nChild);
         }
         $this->aData['families'][] = ['family_id' => $sFamilyId, 'uid' => $this->field($nIndex, 'UID'),
             'xref' => $this->aNodes[$nIndex]['id'], 'parent_ids' => $aParents, 'child_ids' => $aChildren,
@@ -686,8 +770,7 @@ fn(int $oLink): int => $this->pointer($this->value($oLink), 'FAM'), $this->child
         $this->captureNotes($nIndex, 'family', $sFamilyId, $sKey);
         $this->citations($nIndex, 'family', $sFamilyId, $sKey . ':family');
         $this->attachments($nIndex, 'family', $sFamilyId, $sKey . ':family');
-        foreach ($this->children($nIndex, 'CHIL') as $oChildNode) {
-            $oChild = $this->pointer($this->value($oChildNode), 'INDI');
+        foreach ($aChildNodes as $oChild) {
             $sChildId = $this->personId($oChild); $sStatus = 'unverified'; $oLinked = false; $oPedigree = '';
             foreach ($this->children($oChild, 'FAMC') as $oLink) if ($this->pointer($this->value($oLink), 'FAM') === $nIndex) {
                 $oLinked = true; $sStatus = strtolower($this->field($oLink, 'STAT') ?: 'unverified');
@@ -703,7 +786,7 @@ fn(int $oLink): int => $this->pointer($this->value($oLink), 'FAM'), $this->child
                 'relationship_id' => self::id('R', $sKey . ':parent:' . $oParent . ':' . $sChildId),
                 'person1_id' => $oParent, 'person2_id' => $sChildId, 'relationship_type' => 'parent_child',
                 'source_id' => $this->sourceFor($nIndex), 'verification_status' => strtolower($sStatus),
-                'pedigree' => $oPedigree, 'notes' => $this->notes($nIndex)];
+                'pedigree' => $oPedigree, 'family_id' => $sFamilyId, 'notes' => $this->notes($nIndex)];
         }
         $oMembers = implode('|', array_unique($aParents));
         foreach ($this->aNodes[$nIndex]['children'] as $nOrdinal => $oPart) {

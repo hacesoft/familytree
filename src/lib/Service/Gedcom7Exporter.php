@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+/* 2026-12-29 / 1.7.8 – údaje o sňatku osoby a rodiny; a pole, s text, n číslo, o objekt. */
+/* 2026-12-29 / 1.7.7 – export bydliště RESI/ADDR; a pole, b bool, s text, o objekt. */
 /**
  * @file Kód aplikace FamilyTree pro Nextcloud.
  * Maďarská notace proměnných: s = string, n = int/float,
@@ -56,6 +58,11 @@ final class Gedcom7Exporter {
             && checkdate((int)$oM[2], (int)$oM[3], (int)$oM[1])) {
             return (int)$oM[3] . ' ' . ['','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][(int)$oM[2]] . ' ' . $oM[1];
         }
+        // Český zápis z matrik, např. 26. 11. 1900.
+        if (preg_match('/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/D', $sValue, $oM)
+            && checkdate((int)$oM[2], (int)$oM[1], (int)$oM[3])) {
+            return (int)$oM[1] . ' ' . ['','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][(int)$oM[2]] . ' ' . $oM[3];
+        }
         return $sValue;
     }
 
@@ -67,14 +74,15 @@ final class Gedcom7Exporter {
  * @param string $sPlace Místo související s genealogickou událostí.
  * @param string $sNote Poznámka, která se má vložit do záznamu.
  * @param string $sType Vstupní parametr „type“ pro operaci event.
+ * @param bool $bAddress Zda místo představuje adresu RESI/ADDR.
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
-    private static function event(array &$aLines, string $sTag, string $sDate, string $sPlace, string $sNote = '', string $sType = ''): void {
+    private static function event(array &$aLines, string $sTag, string $sDate, string $sPlace, string $sNote = '', string $sType = '', bool $bAddress = false): void {
         if ($sDate === '' && $sPlace === '' && $sNote === '' && $sType === '') return;
         $aLines[] = '1 ' . $sTag;
         self::field($aLines, 2, 'TYPE', $sType);
         self::field($aLines, 2, 'DATE', self::date($sDate));
-        self::field($aLines, 2, 'PLAC', $sPlace);
+        self::field($aLines, 2, $bAddress ? 'ADDR' : 'PLAC', $sPlace);
         self::field($aLines, 2, 'NOTE', $sNote);
     }
 
@@ -83,9 +91,10 @@ final class Gedcom7Exporter {
  * @param array<int,array<string,mixed>> $aPeople Seznam genealogických osob určených ke zpracování.
  * @param array<int,array<string,mixed>> $aRelationships Visible, non-disproven graph edges
  * @param array<int,array<string,mixed>> $aEvents Seznam genealogických událostí, které mají být zpracovány.
+ * @param array $aWeddings Ruční údaje o svatbě podle ID partnerství.
  * @return string Výsledný text nebo přenosová reprezentace dat.
  */
-    public static function render(array $aPeople, array $aRelationships, array $aEvents): string {
+    public static function render(array $aPeople, array $aRelationships, array $aEvents, array $aWeddings = []): string {
         $sPeopleById = [];
         foreach ($aPeople as $oPerson) {
             $nId = (int)($oPerson['id'] ?? 0);
@@ -97,6 +106,7 @@ final class Gedcom7Exporter {
 
         $oParentIds = [];
         $oCouples = [];
+        $oFamilyWeddings = [];
         foreach ($aRelationships as $oEdge) {
             $nA = (int)($oEdge['person1_id'] ?? 0);
             $nB = (int)($oEdge['person2_id'] ?? 0);
@@ -105,7 +115,10 @@ final class Gedcom7Exporter {
                 $oParentIds[$nB][$nA] = $nA;
             } elseif (($oEdge['type'] ?? '') === 'partner') {
                 $oPair = [$nA,$nB]; sort($oPair, SORT_NUMERIC);
-                $oCouples[implode(':', $oPair)] = $oPair;
+                $sPair=implode(':', $oPair);
+                $oCouples[$sPair] = $oPair;
+                if (isset($aWeddings[(int)($oEdge['id'] ?? 0)]))
+                    $oFamilyWeddings[$sPair] = $aWeddings[(int)$oEdge['id']];
             }
         }
         // A GEDCOM family can have at most two parents. Do not silently drop a third.
@@ -149,8 +162,11 @@ final class Gedcom7Exporter {
             foreach ($aEvents as $oEvent) {
                 if ((int)($oEvent['person_id'] ?? 0) !== $nId) continue;
                 $sTag = strtoupper((string)($oEvent['type'] ?? ''));
+                $bMarriageDetail = $sTag === 'MARRIAGE_DETAILS';
+                $bAddress = $sTag === 'RESIDENCE';
+                if ($bAddress) $sTag = 'RESI';
                 if (!preg_match('/^(BAPM|BURI|CHR|CENS|CONF|CREM|GRAD|IMMI|EMIG|NATU|PROB|RETI|RESI)$/D', $sTag)) $sTag = 'EVEN';
-                self::event($aLines, $sTag, (string)($oEvent['event_date'] ?? ''), (string)($oEvent['place'] ?? ''), (string)($oEvent['description'] ?? ''), $sTag === 'EVEN' ? (string)($oEvent['title'] ?? $oEvent['type'] ?? '') : '');
+                self::event($aLines, $sTag, (string)($oEvent['event_date'] ?? ''), (string)($oEvent['place'] ?? ''), (string)($oEvent['description'] ?? ''), $bMarriageDetail ? 'HcFamilyTree marriage details' : ($sTag === 'EVEN' ? (string)($oEvent['title'] ?? $oEvent['type'] ?? '') : ''), $bAddress);
             }
         }
         foreach ($aFamilies as $sKey => $oFamily) {
@@ -166,6 +182,12 @@ final class Gedcom7Exporter {
             }
             ksort($oFamily['children'], SORT_NUMERIC);
             foreach ($oFamily['children'] as $sChildId) $aLines[] = '1 CHIL @I' . $sChildId . '@';
+            $aWedding=$oFamilyWeddings[$sKey]??[];
+            $aWeddingNotes=[];
+            foreach(['wedding_house'=>'House number','wedding_parish'=>'Parish','wedding_religion'=>'Religion'] as $sField=>$sLabel){
+                if(trim((string)($aWedding[$sField]??''))!=='')$aWeddingNotes[]=$sLabel.': '.$aWedding[$sField];
+            }
+            self::event($aLines,'MARR',(string)($aWedding['wedding_date']??''),(string)($aWedding['wedding_place']??''),implode("\n",$aWeddingNotes));
         }
         $aLines[] = '0 TRLR';
         $oResult = implode("\r\n", $aLines) . "\r\n";

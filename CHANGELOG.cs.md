@@ -1,3 +1,116 @@
+## 1.7.29 (2026-12-31)
+
+- Archiv, úkoly, deník hledání, důkazy, návrhy, historie a katalog souborů seskupují záznamy podle skutečných ID osob. Společný záznam je jednou ve skupině všech příslušných ID; filtrování kteréhokoliv ID jej dohledá.
+- U úkolů, hledání, nálezů a vybraných archivních záznamů lze upravit přiřazení více osob nebo obnovit původní přiřazení. Původní tvrzení, citace, vazby a stav ověření se nepřepisují. Neurčené záznamy jsou samostatně.
+- Ruční přiřazení se přenáší úplnou ZIP zálohou s přemapováním stabilních identifikátorů; výměnný JSON deníku nadále nepřenáší tato pracovní metadata.
+
+## 1.7.28 (2026-12-31)
+
+- Osobní volba smuteční pásky na ikonách nežijících osob v klasickém i bočním rodokmenu.
+- Jednotný katalog **Dokumenty, matriky a fotografie**, filtry podle ID, osoby, typu a schválení; soupis všech osob včetně nezařazených souborů. Vlastník může uložit pracovní název a přesný seznam osob, bez změny originálu, původních citací či důkazů.
+- Výzkumná kopie ZIP skrývá údaje žijících a osob bez roku úmrtí, zachovává identifikátory a zobrazené vazby. Vynechává poznámky, deník, historii, události a neschválené přílohy; umožňuje pouze ručně zkontrolované místní dokumenty přiřazené zemřelým s uvedeným rokem úmrtí. Kontrola SHA-256 na serveru. Úplná záloha zůstává samostatnou volbou.
+
+## 1.7.27 (2026-12-30)
+
+- V přehledu osoby se trvale zobrazují ID rodičů, sourozenců, partnerů, dětí, kmotrů a kmotřenců. ID se zobrazují také v detailu vztahů.
+- Kmotrovství je samostatná směrová vazba. Lze připojit existující osobu nebo založit novou. Opačný přehled kmotřenců je automatický; vazba nemění rodičovství, generace ani spojnice rodokmenu. Kmotrovství je součástí nativní zálohy; stávající GEDCOM export tuto vazbu nepřenáší.
+
+## 1.7.26 (2026-12-30)
+
+- Opraveno odmítnutí platné přílohy při chybějící či pozměněné hlavičce Content-Disposition. ZIP se ověřuje podle obsahu, název lze odvodit z ID osoby; u jednotlivých souborů se používá název z metadat. Chybová odpověď HTML/JSON se neukládá jako soubor. Kontrola vlastnictví beze změny.
+
+## 1.7.25 (2026-12-30)
+
+- V rozbalovacím seznamu **Přílohy** na kartě osoby může vlastník rodokmenu stáhnout jednotlivé lokální dokumenty i importované skeny, nebo všechny v jednom ZIP. Server ověřuje vlastnictví a příslušnost souborů ke stromu. Náhledy pro sdílené uživatele zůstávají dostupné; externí odkazy nejsou součástí ZIP.
+
+## 1.7.24 (2026-12-30)
+
+- V nabídce **Nastavení → Navigace rodokmenu a zobrazení osoby** zapněte **Zobrazovat ID osob na kartách stromu**. Číslo odpovídá ID v detailu a ve vyhledávání. Osobní volba je ve výchozím stavu vypnutá a platí pro klasický i boční strom ve všech směrech.
+
+## 1.7.23 (2026-12-30)
+
+- Pole **Jméno nebo ID** rozpozná jméno i rodné příjmení bez ohledu na velikost písmen, diakritiku a pořadí slov. Zápisy 140, #140, ID 140, ID140 a id_140 vyhledají přesné ID. Hlavní nabídka zobrazí prvních 25 shod. Výběr otevřete kliknutím nebo šipkami a klávesou Enter. Při jediné shodě stačí Enter.
+
+## 1.7.22 (2026-12-30)
+
+- V nabídce **Uspořádat strom → Rozestupy generací → Podle poslední generace** se rozteč pro každou mladší generaci vývodu zdvojnásobí. Neznámí předci mají rezervovaná místa bez vytváření osob. Volba platí pro klasické i boční zobrazení a ukládá se pro účet a strom v tomto prohlížeči.
+
+## 1.7.21 (2026-12-30)
+
+- Strom přenáší rozestupy mezi generacemi včetně volných míst pro chybějící rodiče. Na každé straně nejširší řady zbývá prostor zhruba na dvě karty. Levým tlačítkem táhněte volnou plochu, pravým vyberte skupinu. Se Shiftem přesunete vybranou skupinu. Tlačítko výběru již není na horní liště.
+
+## 1.7.20 (2026-12-30)
+
+- V detailu osoby mají vztahy jednotné sloupce pro jméno, ověření a odebrání. V úzkém dialogu se stav zobrazí pod jménem.
+
+## 1.7.19 (2026-12-30)
+
+- Klasický i boční strom vychází z nejširší generace každé souvislé větve. Při shodě rozhodne starší generace. Chybějící protějšek samostatného rodiče má rezervované místo pouze ve výpočtu. Karty se řadí od středu na obě strany podle zvoleného pořadí partnerů.
+
+## 1.7.18 (2026-12-30)
+
+- Boční strom rozmisťuje větve podle jejich rozsahu. Spolehlivější posun myší, horní lišta profilu, rozbalovací přílohy a zobrazení použití dokladů v deníku.
+
+## 1.7.17 (2026-12-30)
+
+- Závěrečné řazení rodinných bloků po aplikaci pořadí partnerů zohledňuje jednotlivé rodičovské a dětské kotvy, křížení a souběhy tras. Oba algoritmy používají omezenou lokální optimalizaci pro souvislé větve do 400 osob; vodorovné kmeny mají nezávislé koleje. Zachovává generační úrovně i ruční posuny.
+
+## 1.7.16 (2026-12-30)
+
+- Samostatné klasické, kruhové a boční zobrazení v horní liště a ve výchozí navigaci. Nezávislé směry obou stromů, převod dosavadní boční předvolby bez změny dat.
+
+## 1.7.15 (2026-12-30)
+
+- Čtyři směry klasického stromu výhradně v nastavení vzhledu. Oba algoritmy používají orientaci při průchodu generacemi a v bočním režimu rozměry karet v prohozených osách. Samostatná volba pořadí muž/žena pro jednoznačné páry a dvojice spolu-rodičů v obou orientacích. Přepočet spojnic, značek, tisku a přesunů v příslušných osách; ruční posuny se při změně směru nepřepisují.
+
+## 1.7.14 (2026-12-30)
+
+- Záhlaví formulářů pro přidání vztahu, rodičů, dítěte, sourozence, rychlé přidávání příbuzného, úpravu osoby, události a dokumenty obsahuje jméno a ID výchozí osoby. Výběr druhé osoby titulek nemění.
+
+## 1.7.13 (2026-12-30)
+
+- Rychlý přehled příbuzných načítá uložené rodiče, sourozence, partnery a děti se značkami ověření vztahů, umožňuje přejít na další osobu a doplnit chybějící vazby. Skryté vazby se počítají zvlášť. Směr klasického stromu je přímo v liště i v nastavení vzhledu; osobní volba nemění data rodokmenu.
+
+## 1.7.12 (2026-12-30)
+
+- Rozlišení existujících, ale importním filtrem nezobrazených vazeb od běžných duplicit. Karta osoby ukazuje jejich seznam; po výslovném potvrzení lze existující vazbu zařadit do stromu se zachováním identity, dokladů, původních tvrzení a ověření. Zabrání třetímu zobrazenému rodiči a cyklům; při pozdější kolizi se skrytá vazba automaticky neprosadí. Samostatná volba se uloží do auditované databáze a úplné ZIP zálohy.
+
+## 1.7.11 (2026-12-30)
+
+- Osobní směr klasického stromu (předci nahoře nebo dole) v nabídce Uspořádat strom. Směr se ukládá do nastavení účtu, nemění vztahy ani uložené souřadnice. Oprava popisku vyhledávání a ukládání až 50 kroků sdílených ručních posunů v prohlížeči podle účtu a stromu. Starší neuložené kroky nelze obnovit; při neodpovídající struktuře nebo změně poloh se historie nezneužije.
+
+## 1.7.10 (2026-12-30)
+
+- Obnova smazaných rodičovských a partnerských vazeb z auditní historie se zachováním trvalého UID, kontrolou totožnosti osob, duplicit, cyklů a existujících rodičů. Obnoví bezpečně dohledatelné důkazy; starší přímo připojené dokumenty nemusí být dohledatelné. Oddělení rozpoznaného textu importu od vlastních poznámek; vyřízená tvrzení F zůstávají v archivu a lze je vrátit k prověření. Původní stav jistoty se nemění.
+
+## 1.7.9 (2026-12-30)
+
+- Značky jednotlivých rodičovských a partnerských vazeb v klasickém stromu a tisku: ★ ověřeno, ◇ doloženo pramenem, ! zpochybněno. Přehled osoby zobrazuje stav u konkrétního příbuzného; sourozenecký stav je odvozen jen z doložených vazeb ke společnému rodiči. Stav důkazů se nemění.
+
+## 1.7.8 (2026-12-29)
+
+- Adresy mají vlastní poznámku. Karta osoby eviduje opakovatelné údaje o stavu a věku při sňatku, datu a poznámce. V ověření partnerství je samostatný oddíl Sňatek (datum, obec, číslo domu, farnost a náboženství); vyplnění neznamená ověření vazby. Úplná ZIP záloha zachová všechna pole; GEDCOM export předává údaje osoby a rodinný MARR s doplňující poznámkou.
+
+## 1.7.7 (2026-12-29)
+
+- Osoba má novou sekci Adresy s více bydlišti a volitelným datem či obdobím. Zápis osoby a adres je transakční; stávající události a vazby zůstávají zachovány. Adresy jsou součástí úplné ZIP zálohy i GEDCOM exportu RESI/ADDR; import rozpozná RESI/PLAC a RESI/ADDR.
+
+## 1.7.6 (2026-12-29)
+
+- Karty v klasickém stromu zobrazují celé jméno na více řádcích bez výpustky; stav ověření, letopočty a rychlé přidání příbuzného jsou oddělené od jména. Šířka karet a funkce spojnic jsou zachovány.
+
+## 1.7.5 (2026-12-29)
+
+- Ruční přiřazení osob při importu badatelských nálezů: našeptávač podle jména, rodného příjmení, data narození, databázového nebo stabilního ID. Výběr je výslovný; změna vyžaduje novou kontrolu importu. Při výběru jiného ZIPu se předchozí ruční přiřazení zruší.
+
+## 1.7.4 (2026-12-29)
+
+- #9 — GEDCOM 5.5.x: oprava neoznačených pokračování poznámek před validací UTF-8, ponechání původních U+FFFD s upozorněním, doplnění jednostranných FAMC s PEDI adopted/foster. Původní soubor zůstává archivován beze změny. Biologické rodiče vybíráme jen z jednoznačné rodiny; nezobrazené varianty zůstávají v badatelských záznamech s typem PEDI. Ostatní nekonzistentní odkazy i neplatné kódování zůstávají odmítány.
+
+## 1.7.3 (2026-12-29)
+
+- Klasický strom barevně rozlišuje evidované pohlaví osob. Tlačítko + otevírá rychlé přidání rodičů, sourozenců, dětí a dalších partnerů. Lze vybrat existující osobu; nová osoba a vztah se ukládají transakčně. Stávající rodiče ani důkazy se nepřepisují.
+
 ## 1.7.2 (2026-12-29)
 
 - #9 — Import běžných archivů ZIP obsahujících právě jeden soubor .ged nebo .gedcom (i v podsložce); archivy s více soubory GEDCOM se odmítnou bez automatického výběru. Původní ZIP se archivuje beze změny. GEDZIP (.gdz) nadále vyžaduje gedcom.ged v kořeni a GEDCOM 7. Pro běžný ZIP lze ručně zvolit kódování.

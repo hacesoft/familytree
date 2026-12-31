@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace OCA\HcFamilyTree\Service;
 
 /**
+ * 2026-12-29 / 1.7.4 – oprava volných řádků poznámek a zachování existujících U+FFFD.
  * 2026-12-29 / 1.7.1 – oprava UTF-8 znaků rozdělených exportem MyHeritage (#9).
  * 2026-12-28 / 1.7.0 – bezpečný převod textu starších rodokmenů.
  * s text, n číslo, a pole, b logická hodnota, o objekt.
@@ -60,6 +61,11 @@ final class GedcomEncoding {
         }
 
         $nRepaired = 0;
+        $nRawNotes = 0;
+        // Před opravou UTF-8 musí mít i neoznačený řádek poznámky správnou úroveň CONT.
+        if ($bLegacyRepair && $sEncoding === 'UTF-8' && self::hasLegacyHeader($sInput, true)) {
+            [$sInput, $nRawNotes] = self::repairRawNoteLines($sInput);
+        }
         if ($bLegacyRepair && $sEncoding === 'UTF-8' && !mb_check_encoding($sInput, 'UTF-8')
             && self::hasLegacyHeader($sInput)) {
             [$sInput, $nRepaired] = self::repairSplitUtf8($sInput);
@@ -80,10 +86,18 @@ final class GedcomEncoding {
         } else {
             throw new \InvalidArgumentException(self::ERROR);
         }
-        if (str_contains($sText, "\0") || str_contains($sText, "\u{FFFD}") || !preg_match('//u', $sText)) {
+        $nReplacement = substr_count($sText, "\u{FFFD}");
+        // Přijmeme výhradně skutečný U+FFFD z validního zdroje, nikoli náhradu
+        // vzniklou převodem nepřiřazeného bajtu v historické kódové stránce.
+        $bLiteralReplacement = $bLegacyRepair && self::hasLegacyHeader($sText, true)
+            && in_array($sEncoding, ['UTF-8', 'UTF-16LE', 'UTF-16BE'], true);
+        if (str_contains($sText, "\0") || ($nReplacement && !$bLiteralReplacement) || !preg_match('//u', $sText)) {
             throw new \InvalidArgumentException(self::ERROR);
         }
-        return [$sText, $sEncoding, $nRepaired];
+        if ($bLegacyRepair && $sEncoding !== 'UTF-8' && self::hasLegacyHeader($sText, true)) {
+            [$sText, $nRawNotes] = self::repairRawNoteLines($sText);
+        }
+        return [$sText, $sEncoding, $nRepaired, $nRawNotes, $nReplacement];
     }
 
     /**
@@ -91,7 +105,7 @@ final class GedcomEncoding {
      * @param string $sInput Bajty ještě před dekódováním.
      * @return bool Zda jde o podporovanou starší verzi GEDCOM.
      */
-    private static function hasLegacyHeader(string $sInput): bool {
+    private static function hasLegacyHeader(string $sInput, bool $b55Only = false): bool {
         $aLines = preg_split('/\r\n|\n|\r/', substr($sInput, 0, 65536));
         if (($aLines[0] ?? '') !== '0 HEAD') {
             return false;
@@ -105,7 +119,7 @@ final class GedcomEncoding {
             if (str_starts_with($sLine, '1 ')) {
                 $bGedc = $sLine === '1 GEDC' || str_starts_with($sLine, '1 GEDC ');
             }
-            if ($bGedc && preg_match('/^2 VERS (5\.(?:[0-4]|5(?:\.[15])?))$/D', $sLine)) {
+            if ($bGedc && preg_match($b55Only ? '/^2 VERS 5\.5(?:\.[15])?$/D' : '/^2 VERS (5\.(?:[0-4]|5(?:\.[15])?))$/D', $sLine)) {
                 return true;
             }
         }
@@ -113,6 +127,40 @@ final class GedcomEncoding {
         return false;
     }
 
+
+    /**
+     * @brief Převádí neoznačené neprázdné řádky uvnitř textu NOTE na CONT.
+     * Nepřijímá poškozené úrovně, značky ani volný text mimo poznámku.
+     * @param string $sInput Pracovní kopie 5.5.x (může mít rozdělený UTF-8 znak).
+     * @return array Pracovní kopie a počet vložených CONT.
+     */
+    private static function repairRawNoteLines(string $sInput): array {
+        if (substr_count($sInput, "\n") + substr_count($sInput, "\r") - substr_count($sInput, "\r\n") > 180000) {
+            throw new \InvalidArgumentException('GEDCOM > 180 000 lines');
+        }
+        $aLines = preg_split('/(\r\n|\n|\r)/', $sInput, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $nNoteLevel = -1;
+        $nCount = 0;
+        for ($nIndex = 0; $nIndex < count($aLines); $nIndex += 2) {
+            $sLine = $aLines[$nIndex];
+            if (preg_match('/^(\d+) (?:@[^@\s]+@ )?([A-Za-z0-9_]+)(?: (.*))?$/D', $sLine, $aMatch)) {
+                $nLevel = (int)$aMatch[1];
+                $sTag = $aMatch[2];
+                $sValue = $aMatch[3] ?? '';
+                if ($sTag === 'NOTE' && $nLevel < 100 && !preg_match('/^@[^@\s]+@$/D', $sValue)) {
+                    $nNoteLevel = $nLevel;
+                } elseif ($nNoteLevel < 0 || $nLevel !== $nNoteLevel + 1 || !in_array($sTag, ['CONT','CONC'], true)) {
+                    $nNoteLevel = -1;
+                }
+            } elseif ($sLine !== '' && $nNoteLevel >= 0 && !preg_match('/^\s*\d+(?:\s|$)/D', $sLine)) {
+                $aLines[$nIndex] = ($nNoteLevel + 1) . ' CONT ' . $sLine;
+                $nCount++;
+            } elseif ($sLine !== '') {
+                $nNoteLevel = -1;
+            }
+        }
+        return [implode('', $aLines), $nCount];
+    }
 
     /**
      * @brief Přesune pouze chybějící bajty jednoho UTF-8 znaku z navazujícího CONC.

@@ -1,5 +1,11 @@
 # Uživatelská příručka – FamilyTree 1.7.2
 
+- #9 — GEDCOM 5.5.x: oprava neoznačených pokračování poznámek před validací UTF-8, ponechání původních U+FFFD s upozorněním, doplnění jednostranných FAMC s PEDI adopted/foster. Původní soubor zůstává archivován beze změny. Biologické rodiče vybíráme jen z jednoznačné rodiny; nezobrazené varianty zůstávají v badatelských záznamech s typem PEDI. Ostatní nekonzistentní odkazy i neplatné kódování zůstávají odmítány.
+
+
+- Klasický strom barevně rozlišuje evidované pohlaví osob. Tlačítko + otevírá přehled uložených rodičů, sourozenců, partnerů a dětí včetně značek ověření konkrétních vazeb. Kliknutím na jméno otevřete přehled příbuzného; chybějící vazby lze doplnit. Skryté vazby jsou evidovány zvlášť v detailu osoby. Lze vybrat existující osobu; nová osoba a vztah se ukládají transakčně. Stávající rodiče ani důkazy se nepřepisují.
+
+
 ## GEDCOM 5.x
 
 Import souborů GEDCOM 5.5 a 5.5.1 s volbou kódování a náhledem jmen. Pro verze 5.0 až 5.4 a 5.5.5 je k dispozici částečná podpora. Náhled ukazuje zdrojový program, možné duplicity a příklady identifikátorů u značek ke kontrole. Export zůstává beze změny.
@@ -12,6 +18,8 @@ U GEDCOM 7 v podsložce se relativní cesty místních médií vyhodnocují vů�
 
 ## Karta osoby
 
+- U bydliště lze zapsat poznámku. V oddílu Údaje při sňatku zapište např. „Svobodný, 28 let“, volitelně datum a poznámku; lze přidat více záznamů. Ověření partnerství má samostatná pole Datum svatby, Obec, Číslo domu, Farnost, Náboženství. Tyto údaje samy neověřují vazbu.
+- V části Adresy přidávejte jednotlivá bydliště, například Moravské Málkovice č. 9. Ke každému lze uvést datum nebo období (např. `FROM 1870 TO 1880` pro GEDCOM), nebo je ponechat prázdné. Adresy lze upravit při uložení osoby; odstranění uložené adresy potvrďte v detailu osoby. Jde o události bydliště, které se ukládají do ZIP zálohy i GEDCOM exportu.
 - U jména v údajích osoby, v detailu a při výběru vztahu se zobrazuje databázové ID. Zadejte například `ID 35` nebo `#35`.
 - Na kartě osoby patří tlačítko Přidat vztah do oddílu Vztahy. Pro sourozence zůstává samostatná akce.
 - Při přidání vztahu nebo výběru existujícího sourozence se hned zobrazí seznam seřazený podle příjmení a jména. Klikněte na osobu nebo seznam zúžte zadáním jména, příjmení či rodného příjmení i bez diakritiky. Jmenovce rozlišíte podle roku narození nebo ID. Vymazáním dotazu obnovíte celý seznam.
@@ -27,7 +35,7 @@ Začněte sebou nebo jinou dobře známou osobou. V seznamu rodokmenů zvolte No
 
 ## Vytváření a kontrola vztahů
 
-V detailu osoby použijte Přidat dítě, Nastavit rodiče, Přidat sourozence nebo Přidat vztah. Pokud už osoba existuje, vyberte ji místo vytvoření duplikátu. U sourozenců zvolte skutečně společné rodiče; stačí jeden, ale tím není prokázáno, že jsou společní oba. Partnerství přidávejte samostatně: samotný sňatek neprokazuje rodičovství. Po uložení zkontrolujte obě osoby. Odstranění vztahu není totéž jako smazání osoby; před potvrzením zkontrolujte vybranou akci. Graf odvozuje větve z evidovaných vztahů, nikoli z podobnosti příjmení nebo blízkosti karet.
+V detailu osoby použijte Přidat dítě, Nastavit rodiče, Přidat sourozence nebo Přidat vztah. V záhlaví formuláře je stále jméno a ID výchozí osoby, i při výběru jiného příbuzného. Pokud už osoba existuje, vyberte ji místo vytvoření duplikátu. U sourozenců zvolte skutečně společné rodiče; stačí jeden, ale tím není prokázáno, že jsou společní oba. Partnerství přidávejte samostatně: samotný sňatek neprokazuje rodičovství. Po uložení zkontrolujte obě osoby. Odstranění vztahu není totéž jako smazání osoby; před potvrzením zkontrolujte vybranou akci. Graf odvozuje větve z evidovaných vztahů, nikoli z podobnosti příjmení nebo blízkosti karet.
 
 ## Nástroje rodokmenu
 
@@ -47,7 +55,7 @@ V detailu osoby v části Vztahy klikněte na stav příslušného rodiče, dít
 
 Pro osobní svědectví zvolte Ověřeno a důvod Osobní svědectví osoby z rodokmenu, poté vyberte svědka. Dcera může například potvrdit své rodiče, bratr společné rodiče. Dokument ani citace nejsou nutné; potvrďte a uložte. Další možností je osobní znalost rodiny. Svědectví není úřední doklad.
 
-Značka u jména hodnotí pouze evidované vazby této osoby k jejím rodičům. Partnerství má vlastní ověření. Jsou-li oba rodiče ověřeni, u jména je hvězdička; různé druhy důkazů dávají neutrální hvězdičku. Dvě hvězdičky u rodičovské větve značí dvě ověřené vazby. Je-li evidován pouze jeden rodič, stačí ověření jeho vazby. Tečka u jména znamená, že nejsou zadáni rodiče, nikoli chybu.
+Značka u jména hodnotí pouze evidované vazby této osoby k jejím rodičům. Partnerství má vlastní ověření. Jsou-li oba rodiče ověřeni, u jména je hvězdička; různé druhy důkazů dávají neutrální hvězdičku. Značky na spojnicích hodnotí jednotlivé vazby: ★ ověřeno, ◇ doloženo pramenem, ! zpochybněno. U sdílené větve více dětí najdete značky u konkrétního dítěte; najetím nebo zaměřením značky zjistíte obě jména. V přehledu osoby značka u jména příbuzného hodnotí vztah k právě zobrazené osobě, nikoli všechny její údaje. U sourozenců značka vychází z doložení obou vazeb ke stejnému rodiči. Je-li evidován pouze jeden rodič, stačí ověření jeho vazby. Tečka u jména znamená, že nejsou zadáni rodiče, nikoli chybu.
 
 Příklad: rodný list uvádí rodiče dítěte. Připojte jej jednou k dítěti, potom otevřete každou rodičovskou vazbu zvlášť a zvolte tento doklad. Pokud jste zdroj pouze zapsali, ale neprověřili, ponechte Doloženo pramenem. Pokud jste jej zkontrolovali, vyberte Ověřeno, správný důvod, zaškrtněte potvrzení a uložte. Oddacím listem ověřte samostatně partnerství. U svědectví vyberte skutečnou osobu, která tvrzení poskytla. Pokud si důkazy odporují, nastavte zpochybněný stav a zaznamenejte důvod; neověřujte vazbu jen kvůli hvězdičce. Aplikace zaznamenává vaše posouzení; sama nedokáže prokázat pravost dokladu ani svědectví.
 
@@ -69,6 +77,14 @@ V detailu osoby připojte dokumenty, například úřední doklady a fotografie.
 
 Ve výzkumném deníku nejdříve zaznamenejte otázku, poté kde jste hledali a jaký byl výsledek, připojte nález a naplánujte další úkoly. Nejisté nálezy držte odděleně od doložených rodinných údajů. Využívejte návrhy a importované nálezy před použitím u existujících osob zkontrolujte. Historie zaznamenává změny pro pozdější kontrolu. Statistiky počítají uložené záznamy podle typu a stavu, nikoli jistotu všech údajů; součet položek není počet osob. Globální statistiky zahrnují vlastní rodokmeny.
 
+### Obnova odstraněných vazeb a vyřízení tvrzení
+
+Ve Výzkumném deníku → Historie změn vyhledejte odstraněnou vazbu podle osoby nebo ID a zvolte **Obnovit vazbu**. Obnova zkontroluje identitu obou původních osob, duplicitní vazbu a případný cyklus či dva jiné rodiče. Původní stabilní UID se zachová, číselné ID bude nové. Ověření a importované vazby důkazů se připojí jen z jednoznačného auditu, pokud od té doby nebyly změněny. Přímo připojené doklady smazané před verzí 1.7.10 nemusí být dohledatelné. Obnova starých auditů z kopie jiného stromu není podporována, pokud nelze ověřit identitu. Po obnově ověřte stav důkazů.
+
+Pokud karta osoby obsahuje oddíl **Vztahy nezobrazené ve stromu**, vazba v databázi stále existuje, ale importní pravidla ji nezobrazila. Pomocí **Zařadit do stromu** (nebo opětovného přidání stejného vztahu) potvrďte její zobrazení, pouze pokud máte prověřený správný typ rodičovství či partnerství. Nevytvoří se nová vazba ani se nezmění původní ověření. Pokud by vznikl třetí zobrazený rodič nebo cyklus, aplikace změnu odmítne. Volba je součástí úplné ZIP zálohy.
+
+V detailu osoby otevřete archivovaná tvrzení F a zvolte **Označit jako vyřízené** nebo **Vrátit k prověření**. Jde o pracovní stav, nikoli nové ověření tvrzení. Změní-li se původní znění, tvrzení se opět zobrazí mezi nevyřízenými. Rozpoznaná textová kopie importu je sbalená odděleně od běžných poznámek a zachována při uložení; neznámý formát zůstává v editoru.
+
 ## Křížení a spojování čar
 
 Vyberte jeden režim v Nastavení aplikace → Zobrazení → Barvy a styly vazeb a uložte. Mezery a obloučky rozlišují vnitřní kolmá křížení, pokud je na značku dostatek místa. Neřeší souběžné překrytí čar. Vybraný styl se používá na obrazovce i při tisku klasického stromu. Tečka u jména osoby má jiný význam: nejsou evidováni rodiče.
@@ -84,7 +100,7 @@ V Nastavení aplikace → Zobrazení můžete zobrazit či skrýt značky ověř
 
 Příručka zůstává vždy dostupná v globální nabídce. Zavřením příručky se vrátíte do původního okna bez ztráty rozepsaných změn.
 
-Na hlavní liště klasického stromu klikněte na **Uspořádat strom**. Nabídka obsahuje čtyři možnosti:
+Horní lišta nabízí tři samostatné režimy: 🌳 klasický, ◎ kruhový a ↦ boční rodokmen. V **Nastavení aplikace → Vzhled → Navigace rodokmenu a zobrazení osoby** nastavte výchozí režim i nezávislé směry klasického (předci nahoře/dole) a bočního (předci vpravo/vlevo) stromu. Rychlé přepnutí nemění výchozí předvolbu. Pořadí partnerů lze nastavit nezávisle pro svislé generace (muž vlevo/žena vlevo) a boční generace (muž nahoře/žena nahoře), případně automaticky. Pravidlo platí pro jednoznačné dvojice partnerů či spolu-rodičů v jedné generaci; při složitějších vazbách a ručních pozicích mají přednost skutečné vztahy a zámky. Směr ani pořadí nepřepisují uložené posuny. Oba algoritmy po předepsaném pořadí partnerů u menších souvislých větví (do 400 osob) dodatečně omezují křížení a překrývání jednotlivých rodinných spojnic. Složité vazby, zámky či ruční posuny mohou některá křížení ponechat. V nabídce **Uspořádat strom** zůstávají čtyři možnosti algoritmu:
 
 | Algoritmus | Ruční posuny |
 |---|---|
@@ -93,7 +109,7 @@ Na hlavní liště klasického stromu klikněte na **Uspořádat strom**. Nabíd
 | Pokročilé rozložení (optimalizované) | Zachovat |
 | Pokročilé rozložení (optimalizované) | Zrušit po potvrzení |
 
-Na liště klasického stromu otevřete Uspořádat strom. U každého algoritmu lze zachovat ruční posuny nebo je po potvrzení zrušit. Posuny jsou relativní k automatickým polohám; jejich zachování nezaručuje stejnou polohu na obrazovce. Zrušení ovlivní sdílený rodokmen a lze je vrátit pomocí Ctrl+Z. Poslední zvolený algoritmus se uloží. Pokročilé rozložení běží v samostatném vlákně prohlížeče; panel ukazuje skutečné fáze a uplynulý čas. Zrušením výpočtu zobrazíte klasické rozložení. Zrušení výpočtu nevrátí potvrzené odstranění posunů ani nezmění uložený algoritmus. Pokročilý algoritmus seskupuje partnery a optimalizuje vazby; u velkých stromů může trvat velmi dlouho. Výpočet běží lokálně bez pevného časového limitu. Ukazatel představuje kroky, nikoli odhad zbývající doby. Při nepodporovaném workeru, neplatném výsledku nebo překročení strukturálních limitů zůstane klasické rozložení. V režimu pouze pro čtení jsou dostupné jen obě volby se zachováním ručních posunů; jejich zrušení vyžaduje oprávnění k úpravám. Výchozí režim je klasický; samostatná volba algoritmu v nastavení již není. Původní příspěvek: `pagingred`.
+Na liště klasického stromu otevřete Uspořádat strom. U každého algoritmu lze zachovat ruční posuny nebo je po potvrzení zrušit. Posuny jsou relativní k automatickým polohám; jejich zachování nezaručuje stejnou polohu na obrazovce. Zrušení ovlivní sdílený rodokmen a lze je vrátit pomocí Ctrl+Z. Od 1.7.11 se až 50 kroků ukládá také do místního úložiště prohlížeče podle účtu a stromu. Ctrl+Y nebo Ctrl+Shift+Z vrací krok vpřed. Historie nepřechází mezi zařízeními a starší neuložené kroky nelze zpětně získat. Změna struktury stromu nebo neodpovídající uložené polohy historii z bezpečnostních důvodů zneplatní. Poslední zvolený algoritmus se uloží. Pokročilé rozložení běží v samostatném vlákně prohlížeče; panel ukazuje skutečné fáze a uplynulý čas. Zrušením výpočtu zobrazíte klasické rozložení. Zrušení výpočtu nevrátí potvrzené odstranění posunů ani nezmění uložený algoritmus. Pokročilý algoritmus seskupuje partnery a optimalizuje vazby; u velkých stromů může trvat velmi dlouho. Výpočet běží lokálně bez pevného časového limitu. Ukazatel představuje kroky, nikoli odhad zbývající doby. Při nepodporovaném workeru, neplatném výsledku nebo překročení strukturálních limitů zůstane klasické rozložení. V režimu pouze pro čtení jsou dostupné jen obě volby se zachováním ručních posunů; jejich zrušení vyžaduje oprávnění k úpravám. Výchozí režim je klasický; samostatná volba algoritmu v nastavení již není. Původní příspěvek: `pagingred`.
 
 **Narovnání spojnic:** V **Nastavení aplikace → Vzhled → Vedení spojnic** zapněte volbu **Automaticky narovnávat bezpečné spojnice tohoto rodokmenu**. Je výchozí vypnutá a ukládá se pro přihlášeného uživatele a aktuální rodokmen na serveru. Po zapnutí se bezpečné spojnice automaticky narovnávají i po obnovení stránky, opětovném přihlášení či na jiném zařízení. Vypnutím se obnoví původní vedení spojnic.
 
@@ -115,7 +131,7 @@ Před velkým importem vytvořte nativní ZIP zálohu. GEDCOM slouží k výměn
 
 ### Osobní pohled: zámky, místní optimalizace a skryté větve
 
-V klasickém stromu vyberte jednu kartu nebo skupinu pravým tlačítkem myši či nástrojem **Vybrat skupinu** (funguje i dotykem). Poté otevřete **Vybrané karty a větve** v liště výběru nebo v nabídce **Uspořádat strom**.
+V klasickém stromu vyberte jednu kartu nebo skupinu pravým tlačítkem myši (na dotykovém zařízení v nabídce **Vybrané karty a větve**). Poté otevřete **Vybrané karty a větve** v liště výběru nebo v nabídce **Uspořádat strom**.
 
 - **Zamknout polohy vybraných karet** – zobrazí zámek a zachová absolutní polohu na ploše při přepočtu obou algoritmů, změně ručních posunů i obnovení stránky. Zamčené karty se nepřetahují. Odemknutí zachová osobní polohu, dokud ji nezrušíte.
 - **Optimalizovat pouze vybrané karty** – omezený místní algoritmus zkracuje vodorovné vzdálenosti k příbuzným; generace, zamčené a nevybrané karty při operaci zůstávají na místě. Přesun se provede jen při zlepšení a bez kolize s jinou kartou. Změny vedení spojnic nejsou globálně zaručeny. Limit: 200 vybraných nezamčených osob, 10 000 viditelných osob a 100 000 vazeb.
@@ -124,4 +140,59 @@ V klasickém stromu vyberte jednu kartu nebo skupinu pravým tlačítkem myši �
 - **Odemknout všechny karty** a **Zrušit odemčené osobní polohy** umožní postupně obnovit automatické rozložení. Pokud se po změně šířky karet dvě zamčené karty překryjí, jejich absolutní polohy mají přednost; nabídka zobrazí upozornění.
 
 Osobní pohled se ukládá do konfigurace Nextcloudu pro aktuální účet a rodokmen, nikoli do sdílených genealogických dat. Uložené změny platí po obnovení i přihlášení z jiného zařízení. Při aktivním osobním pohledu přetahování nezamčených karet (s oprávněním k úpravám) mění pouze osobní polohy a neposouvá ostatní karty. Původní sdílené ruční posuny a jejich historie zůstávají samostatné. Zrušení ručních posunů v nabídce Uspořádat strom zruší i odemčené osobní polohy, ale nezruší zámky ani skrytí; Ctrl+Z vrací jen sdílené ruční posuny. Osobní polohy mají jednotnou velikost karet a nijak nemění kruhovou navigaci, profily, export GEDCOM ani zálohy genealogických dat. Tisk klasického stromu používá momentálně viditelnou část. Osobní konfigurace není součástí přenosného genealogického ZIPu. Limit uloženého pohledu je 10 000 skrytých osob, 1 000 osobních poloh a 60 000 bajtů.
+
+
+## Boční strom a doklady (1.7.18)
+
+Volba **Uspořádat strom** přepočítá polohy. Boční strom používá stejnou velikost karet a rozestupy podle rozsahu větví. Tažením levým tlačítkem na volné ploše posunete strom. Karty mají vlastní ovládání.
+
+Pod jménem je lišta s hlavní akcí **Otevřít detail osoby**. Rozbalte **Přílohy** pod údaji osoby. Prohlížeč si volbu pamatuje pro účet a rodokmen. V detailu vztahu je k dispozici i doklad zvolený při ověření, pokud je dostupný.
+
+**Matriky a fotografie** zahrnují importovaná média. **Přílohy** evidují soubory nahrané do deníku. U souborů se vypisuje použití podle dostupných vazeb. Společný pramen představuje pouze nepřímou souvislost a sám nepotvrzuje osobu na konkrétním snímku.
+
+## Rozmístění generací (1.7.19)
+
+Klasický i boční strom vychází z nejširší generace každé souvislé větve. Při shodě rozhodne starší generace. Chybějící protějšek samostatného rodiče má rezervované místo pouze ve výpočtu. Karty se řadí od středu na obě strany podle zvoleného pořadí partnerů. Ručně uložené polohy mohou výsledek změnit.
+
+## Rozestupy a posun (1.7.21)
+
+Strom přenáší rozestupy mezi generacemi včetně volných míst pro chybějící rodiče. Na každé straně nejširší řady zbývá prostor zhruba na dvě karty. Levým tlačítkem táhněte volnou plochu, pravým vyberte skupinu. Se Shiftem přesunete vybranou skupinu. Tlačítko výběru již není na horní liště.
+
+## Vývod podle poslední generace (1.7.22)
+
+V nabídce **Uspořádat strom → Rozestupy generací → Podle poslední generace** se rozteč pro každou mladší generaci vývodu zdvojnásobí. Neznámí předci mají rezervovaná místa bez vytváření osob. Volba platí pro klasické i boční zobrazení a ukládá se pro účet a strom v tomto prohlížeči.
+
+Výchozí volbou jsou **Kompaktní rozestupy**. Každá souvislá část má vlastní vývod. Z nejmladší řady se vybere osoba s nejrozsáhlejším vývodem, při shodě má přednost výchozí osoba. Vedlejší příbuzní se doplní zvlášť. Společný předek se zobrazí jednou. Ruční polohy mohou výsledek změnit. U 12 generací má poslední řada 2 048 míst. Nad 16 generací se automaticky použijí kompaktní rozestupy.
+
+## Hledání osoby (1.7.23)
+
+Pole **Jméno nebo ID** rozpozná jméno i rodné příjmení bez ohledu na velikost písmen, diakritiku a pořadí slov. Zápisy 140, #140, ID 140, ID140 a id_140 vyhledají přesné ID. Hlavní nabídka zobrazí prvních 25 shod. Výběr otevřete kliknutím nebo šipkami a klávesou Enter. Při jediné shodě stačí Enter.
+
+## Čísla osob ve stromu (1.7.24)
+
+V nabídce **Nastavení → Navigace rodokmenu a zobrazení osoby** zapněte **Zobrazovat ID osob na kartách stromu**. Číslo odpovídá ID v detailu a ve vyhledávání. Osobní volba je ve výchozím stavu vypnutá a platí pro klasický i boční strom ve všech směrech.
+
+## Stažení příloh osoby (1.7.25)
+
+Vlastník rodokmenu otevře kartu **Údaje osoby → Přílohy**. U každého místního souboru je tlačítko **Stáhnout soubor** a nad seznamem **Stáhnout všechny přílohy (ZIP)** s počtem souborů. Skeny a dokumenty se stahují v původní podobě bez změny záznamů, shodné názvy se rozliší číselnou příponou. Externí webové odkazy se nestahují. Limit je 48 MiB na dokument, 16 MiB na importovaný obrázek a 256 MiB v součtu; při chybě čtení nevznikne neúplný ZIP. Oprávnění vychází z vlastnictví rodokmenu, nikoli z role globálního správce Nextcloudu. Sdílené osoby mohou nadále zobrazovat povolené náhledy, které lze běžnými prostředky prohlížeče uložit.
+
+Od verze 1.7.26 je stažení odolné vůči změně nebo odstranění HTTP hlavičky názvu souboru. ZIP může mít náhradní název Prilohy_ID_47.zip (podle ID osoby). Při neplatné odpovědi aplikace zobrazí HTTP stav a typ obsahu.
+
+
+### ID příbuzných a kmotři (1.7.27)
+
+V přehledu osoby mají všichni uvedení příbuzní za jménem své ID. Zobrazení nezávisí na volbě ID na kartách stromu. Kliknutím na jméno otevřete příslušnou osobu.
+
+V řádku **Kmotři** vyberte **Přidat kmotra / kmotru**. Můžete vyhledat existující osobu nebo založit novou. V přehledu druhé osoby se automaticky objeví příslušný kmotřenec či kmotřenka. Další možností je rychlá nabídka příbuzných nebo **Přidat vztah** v detailu osoby; tam lze zapsat i datum a poznámku. Dokument lze připojit ke vztahu z formuláře dokumentu. Kmotrovské vazby nemění biologické rodičovství ani rozložení generací. Pro přenos kmotrovství používejte nativní zálohu rodokmenu; aktuální GEDCOM export tento typ vztahu nepřenáší.
+
+
+### Smuteční páska a správa příloh (1.7.28)
+
+V **Nastavení → Navigace rodokmenu a zobrazení osoby** je osobní volba smuteční pásky. Páska odpovídá evidovanému příznaku žijící osoby; neslouží jako nezávislé potvrzení úmrtí.
+
+Ve výzkumném deníku jsou importované skeny a ručně přidané dokumenty v jediném katalogu. Filtr „Nezařazení“ odhaluje soubory bez osoby. Soupis ID zobrazuje počet souborů a kliknutí na osobu vyfiltruje její přílohy. Vlastník může uložit pracovní název a vybrat přesný seznam osob, včetně prázdného seznamu. Citace a původní soubor zůstávají nezměněny; ruční přiřazení nahrazuje odvozenou prezentaci, nikoli původní vazby dokladů k událostem nebo důkazům. Při obnově úplné zálohy jsou pracovní přiřazení přemapována; schválení sdílení se z bezpečnostních důvodů obnoví až novou kontrolou.
+
+### Soukromý a výzkumný export
+
+Úplná záloha zahrnuje i soukromé soubory; nikdy ji neposílejte k externímu zpracování bez kontroly. Výchozí volba **Výzkumná kopie (ZIP)** je samostatná projekce vytvořená na serveru. Žijící osoby a osoby bez zadaného roku úmrtí mají náhradní jméno a prázdné údaje. Zachována jsou ID a zobrazené vztahy, takže stále mohou být odvoditelné rodinné souvislosti. U zemřelých se zachovávají základní údaje, nikoli volné poznámky, události, historie, deník nebo profily fotografií. Přílohy lze zahrnout pouze po výslovném zaškrtnutí schválení jednotlivé přílohy v katalogu. Nekontrolované, nezařazené, externí a přílohy osob bez roku úmrtí jsou vynechány. Při změně bajtů schváleného souboru export skončí chybou. Systém neumí nezávisle posoudit obsah dokumentů ani zaručit faktickou anonymitu; před odesláním zkontrolujte obsah a názvy schválených souborů a zachované údaje zemřelých. GEDCOM a export výzkumného deníku nejsou tímto režimem filtrovány. Výzkumná kopie není úplná záloha.
 

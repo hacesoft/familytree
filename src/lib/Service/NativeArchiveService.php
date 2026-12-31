@@ -1,4 +1,7 @@
 <?php
+/* 2026-12-31 / 1.7.29 – přemapování pracovních skupin deníku; a pole, n číslo, s text. */
+/* 2026-12-31 / 1.7.28 – oddělený výzkumný export a obnova pracovních metadat; a pole, b bool, n číslo, s text. */
+/* 2026-12-30 / 1.7.12 – přemapování volby zobrazení vazby při obnově zálohy; a pole, b bool, n číslo, o objekt, s text. */
 declare(strict_types=1);
 /* 2026-12-12 / 1.6.8 – obnovení dokladů a svědků partnerství; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /* 2026-12-12 / 1.6.7 – obnova odkazu na svědka; a pole, o hodnota. */
@@ -95,12 +98,90 @@ public function __construct(private IDBConnection $oDb, private IRootFolder $oRo
     }
 
     /**
+     * @brief Konzervativní klasifikace: samotné nezaškrtnuté „žije“ není doklad úmrtí.
+     * @param array $aPerson Osoba.
+     * @return bool Výslovný stav a uvedený rok úmrtí.
+     */
+    public static function confirmedDeceased(array $aPerson): bool {
+        return in_array($aPerson['is_living']??null,[false,0,'0'],true)
+            && preg_match('/(?:^|[^0-9])(?:1[0-9]{3}|20[0-9]{2})(?:[^0-9]|$)/u',(string)($aPerson['death_date']??''))===1;
+    }
+
+    /**
+     * @brief Sestaví výzkumnou kopii výhradně z povolených polí a ručně schválených souborů.
+     * Žádné původní poznámky, deník, historie, privátní fotografie ani neznámé soubory.
+     * @param array $aInput Původní tabulky.
+     * @param array $aVisible ID skutečně zobrazených vztahů.
+     * @return array Tabulky a očekávané hashe povolených souborů po rodokmenech.
+     */
+    public static function researchTables(array $aInput,array $aVisible): array {
+        $aTables=array_fill_keys(NativeArchiveFormat::TABLES,[]);
+        $aDead=[];$aByUid=[];$aFiles=[];$aAllowed=[];$aHashes=[];
+        foreach($aInput['hc_familytree_trees'] as $aTree){
+            $aRow=array_intersect_key($aTree,array_flip(['id','stable_id','root_person_id']));
+            $aRow+=['owner_uid'=>'research','name'=>'Research tree '.$aTree['id'],'description'=>'','created_at'=>0,'updated_at'=>0];
+            $aTables['hc_familytree_trees'][]=$aRow;
+        }
+        foreach($aInput['hc_familytree_people'] as $aPerson){
+            $nId=(int)$aPerson['id'];$nTree=(int)$aPerson['tree_id'];
+            $bDead=self::confirmedDeceased($aPerson);
+            $aDead[$nId]=$bDead;$aByUid[$nTree][$aPerson['stable_id']]=$nId;
+            $aRow=array_intersect_key($aPerson,array_flip(['id','tree_id','stable_id']));
+            foreach(['given_name','surname','birth_surname','gender','birth_date','death_date','birth_place','death_place','occupation'] as $sField)
+                $aRow[$sField]=$bDead?(string)($aPerson[$sField]??''):'';
+            if(!$bDead){$aRow['given_name']='Private person';$aRow['gender']='other';}
+            $aRow+=['is_living'=>!$bDead,'notes'=>'','photo_url'=>'','layout_x'=>null,'layout_y'=>null,'created_at'=>0,'updated_at'=>0];
+            $aTables['hc_familytree_people'][]=$aRow;
+        }
+        foreach($aInput['hc_familytree_relations'] as $aRel){
+            if(!isset($aVisible[(int)$aRel['id']]))continue;
+            $aRow=array_intersect_key($aRel,array_flip(['id','tree_id','stable_id','person1_id','person2_id','type']));
+            $aRow+=['start_date'=>'','end_date'=>'','notes'=>''];
+            $aTables['hc_familytree_relations'][]=$aRow;
+        }
+        // Události a původní archivní metadata mohou obsahovat živé osoby v libovolném textu.
+        // Zachováme jen základní strukturovaná pole osoby, ručně přezkoumané soubory a rodinné vazby.
+        foreach($aInput['hc_familytree_documents'] as $aFile)$aFiles[(int)$aFile['tree_id']]['document:'.$aFile['stable_id']]=$aFile;
+        foreach($aInput['hc_familytree_research'] as $aFile)
+            if($aFile['entity_type']==='media')$aFiles[(int)$aFile['tree_id']]['media:'.$aFile['stable_id']]=$aFile;
+        $nDoc=0;$nLink=0;
+        foreach($aInput['hc_familytree_research'] as $aReview){
+            if($aReview['origin_key']!=='local_file_curation'||$aReview['entity_type']!=='file_curation')continue;
+            $nTree=(int)$aReview['tree_id'];$sKey=(string)$aReview['external_id'];
+            $aData=json_decode((string)$aReview['payload_json'],true);
+            $sHash=$aData['share_hash']??'';$aUids=$aData['person_uids']??[];
+            if(!is_string($sHash)||!preg_match('/^[a-f0-9]{64}$/D',$sHash)||!is_array($aUids)||!$aUids||!isset($aFiles[$nTree][$sKey]))continue;
+            $aIds=[];$bSafe=true;
+            foreach($aUids as $sUid){
+                $nId=is_string($sUid)?($aByUid[$nTree][$sUid]??0):0;
+                if(!$nId||empty($aDead[$nId])){$bSafe=false;break;}
+                $aIds[$nId]=$nId;
+            }
+            if(!$bSafe)continue;
+            $aFile=$aFiles[$nTree][$sKey];$sPath=(string)($aFile['file_path']??$aFile['media_path']??'');
+            if(!$sPath||!NativeArchiveFormat::safePath(ltrim($sPath,'/'))||PhotoBinaryStorage::parts(ltrim($sPath,'/'))!==null)continue;
+            $sPath=ltrim($sPath,'/');
+            if(isset($aHashes[$nTree][$sPath])&&$aHashes[$nTree][$sPath]!==$sHash)self::fail('Attachment approval has changed. Review it again.');
+            $aHashes[$nTree][$sPath]=$sHash;
+            $aDoc=['id'=>++$nDoc,'tree_id'=>$nTree,'stable_id'=>$aFile['stable_id'],'person_id'=>null,
+                'title'=>(string)($aData['title']??'Reviewed attachment'),'document_type'=>'journal_attachment',
+                'document_date'=>'','place'=>'','archive'=>'','signature'=>'','source'=>'','mime_type'=>'',
+                'file_path'=>$sPath,'description'=>'','created_at'=>0,'updated_at'=>0];
+            $aTables['hc_familytree_documents'][]=$aDoc;
+            foreach($aIds as $nId)$aTables['hc_familytree_doc_links'][]=[
+                'id'=>++$nLink,'tree_id'=>$nTree,'stable_id'=>ResearchJournalService::uid(),
+                'document_id'=>$nDoc,'link_type'=>'person','target_id'=>$nId];
+        }
+        return [$aTables,$aHashes];
+    }
+
+    /**
  * @brief Exportuje native archive service používané v NativeArchiveService.
  * @param string $sUid Vstupní parametr „uid“ pro operaci export.
  * @param ?int $nSelectedTreeId Vstupní parametr „selectedTreeId“ pro operaci export.
  * @return array filename:string, trees:int, files:int}
  */
-    public function export(string $sUid, ?int $nSelectedTreeId): array {
+    public function export(string $sUid, ?int $nSelectedTreeId, bool $bResearch=false, array $aVisible=[]): array {
         $aTrees = $this->rows('hc_familytree_trees', ['owner_uid' => $sUid]);
         if ($nSelectedTreeId !== null) $aTrees = array_values(array_filter($aTrees, static /**
  * @brief Zpracuje anonymní callback při importu, kontrole nebo převodu dat FamilyTree; vstupní data nepřepisuje bez volající operace.
@@ -118,6 +199,11 @@ fn($oTree) => (int)$oTree['id'] === $nSelectedTreeId));
             foreach (array_slice(NativeArchiveFormat::TABLES, 1) as $sTable) {
                 foreach ($this->rows($sTable, ['tree_id' => $nTreeId]) as $oRow) $aTables[$sTable][] = $oRow;
             }
+        }
+        $aApprovedHashes=[];
+        if($bResearch){
+            [$aTables,$aApprovedHashes]=self::researchTables($aTables,$aVisible);
+            $aTrees=$aTables['hc_familytree_trees'];
         }
         $oStagedPaths = [];
         $sAddPath = /**
@@ -172,7 +258,7 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                 $sAddPath((int)$oPerson['tree_id'], $oPhoto);
             }
         }
-        foreach ($aTrees as $oTree) {
+        if(!$bResearch)foreach ($aTrees as $oTree) {
             $nTreeId = (int)$oTree['id'];
             // CZ: uchovat i importní soubory z AppData předchozích vlastníků.
             foreach ($this->oTreeMedia->cachedPaths($nTreeId) as $sStoredPath) {
@@ -201,6 +287,14 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                         $oContents = $this->oTreeMedia->read((int)$nTreeId, $sUid, $sPath);
                     }
                 } catch (\Throwable) { self::fail('Cannot read file for complete backup: ' . $sPath); }
+                if($bResearch&&(!isset($aApprovedHashes[$nTreeId][$sPath])||!hash_equals($aApprovedHashes[$nTreeId][$sPath],hash('sha256',$oContents))))
+                    self::fail('Attachment approval has changed. Review it again.');
+                if($bResearch){
+                    $sMime=(new \finfo(FILEINFO_MIME_TYPE))->buffer($oContents)?:'application/octet-stream';
+                    foreach($aTables['hc_familytree_documents'] as &$aDoc)
+                        if((int)$aDoc['tree_id']===(int)$nTreeId&&$aDoc['file_path']===$sPath)$aDoc['mime_type']=$sMime;
+                    unset($aDoc);
+                }
                 $nSize = strlen($oContents); $oTotalBytes += $nSize;
                 if ($nSize > NativeArchiveFormat::MAX_FILE_BYTES) self::fail('File exceeds the 48 MiB limit: ' . $sPath);
                 if ($oTotalBytes > NativeArchiveFormat::MAX_TOTAL_BYTES) self::fail('Total attachments exceed the complete backup limit.');
@@ -215,7 +309,7 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
             $oManifest = ['format' => NativeArchiveFormat::ID, 'formatVersion' => NativeArchiveFormat::VERSION,
                 'appId' => 'hc_familytree', 'createdAt' => gmdate('c'), 'sourceVersion' => $this->oAppManager->getAppVersion('hc_familytree'),
                 'treeCount' => count($aTrees), 'dataSha256' => hash('sha256', $sJson), 'files' => $aFiles,
-                'info' => 'Complete FamilyTree records, private app photo storage and local attachments; external URLs remain references.'];
+                'privacy' => $bResearch?'research':'full', 'info' => $bResearch?'Research copy with private persons masked, no diary/history, and individually approved files only.':'Complete FamilyTree records, private app photo storage and local attachments; external URLs remain references.'];
             NativeArchiveFormat::validate($aData, $oManifest);
             $oZip->addFromString('data.json', $sJson);
             $oZip->addFromString('manifest.json', json_encode($oManifest, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
@@ -226,7 +320,7 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
             $sExportTitle = count($aTrees) === 1
                 ? (string)($aTrees[0]['name'] ?? '')
                 : 'Vsechny_rodokmeny';
-            return ['archive' => $oBytes, 'filename' => ExportFilename::build($sExportTitle, 'zip'),
+            return ['archive' => $oBytes, 'filename' => ExportFilename::build($sExportTitle.($bResearch?'_research':''), 'zip'),
                 'trees' => count($aTrees), 'files' => count($aFiles)];
         } finally {
             if ($oZipOpen) @$oZip->close();
@@ -441,8 +535,11 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                                 $oRow['source'] = $oPathMaps[$oOldTree][ltrim($sPortrait,'/')];
                         }
                     } elseif ($sTable==='hc_familytree_research') {
-                        $oKind=['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','parent_verification'=>'hc_familytree_relations','partner_verification'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oRow['entity_type']]??null;
+                        $oKind=['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','parent_verification'=>'hc_familytree_relations','partner_verification'=>'hc_familytree_relations','relationship_display'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oRow['entity_type']]??null;
                         if ($oKind && !empty($oRow['native_id'])) $oRow['native_id']=$oMaps[$oKind][$oRow['native_id']];
+                        if($oRow['entity_type']==='relationship_display'){
+                            $oRow['external_id']=$oStableMaps[$oOldTree][$oRow['external_id']]??$oRow['stable_id'];
+                        }
                         if(in_array($oRow['entity_type'],['parent_verification','partner_verification'],true)){
                             $aVerification=json_decode((string)$oRow['payload_json'],true,512,JSON_THROW_ON_ERROR);
                             $aVerification=ParentLinkVerification::restoreDocument($aVerification,$oMaps['hc_familytree_documents']??[]);
@@ -454,6 +551,23 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                     }
                     $oMaps[$sTable][$oOld]=$this->insert($sTable,$oRow);
                 }
+            }
+            // CZ: pracovní přiřazení používá stabilní ID, nová kopie rodokmenu je přemapuje.
+            foreach($aTables['hc_familytree_research'] as $aOriginal){
+                if($aOriginal['entity_type']!=='file_curation'||$aOriginal['origin_key']!=='local_file_curation')continue;
+                $nOldTree=(int)$aOriginal['tree_id'];
+                $aParts=explode(':',(string)$aOriginal['external_id'],2);
+                $aData=json_decode((string)$aOriginal['payload_json'],true,512,JSON_THROW_ON_ERROR);
+                $aUids=[];
+                foreach($aData['person_uids']??[] as $sOldUid)
+                    if(isset($oStableMaps[$nOldTree][$sOldUid]))$aUids[]=$oStableMaps[$nOldTree][$sOldUid];
+                $aData['person_uids']=$aUids;
+                // Nový vlastník musí schválení přílohy pro sdílení provést znovu.
+                $aData['share_hash']='';
+                if(count($aParts)===2&&isset($oStableMaps[$nOldTree][$aParts[1]]))
+                    $this->update($oMaps['hc_familytree_research'][(int)$aOriginal['id']],'hc_familytree_research',[
+                        'external_id'=>$aParts[0].':'.$oStableMaps[$nOldTree][$aParts[1]],
+                        'payload_json'=>ResearchJournalService::json($aData)]);
             }
             // Keep the research diary and historical snapshots in the same archive.
             // Rebind portable references when restoring as NEW trees on this server.
@@ -468,6 +582,21 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                     // References to tasks/evidence/proposals are fixed in the second pass.
                     $oMaps[$sTable][(int)$oOriginal['id']]=$this->insert($sTable,$oRow);
                 }
+            }
+
+            // CZ: Stabilní reference pracovních skupin po vytvoření všech položek deníku.
+            foreach($aTables['hc_familytree_research'] as $aOriginal){
+                if($aOriginal['entity_type']!=='journal_person_links'||$aOriginal['origin_key']!=='local_journal_person_links')continue;
+                $nOldTree=(int)$aOriginal['tree_id'];
+                $aParts=explode(':',(string)$aOriginal['external_id'],2);
+                if(count($aParts)!==2||!isset($oStableMaps[$nOldTree][$aParts[1]]))continue;
+                $aData=json_decode((string)$aOriginal['payload_json'],true,512,JSON_THROW_ON_ERROR);
+                $aUids=[];
+                foreach($aData['person_uids']??[] as $sOldUid)
+                    if(isset($oStableMaps[$nOldTree][$sOldUid]))$aUids[]=$oStableMaps[$nOldTree][$sOldUid];
+                $this->update($oMaps['hc_familytree_research'][(int)$aOriginal['id']],'hc_familytree_research',[
+                    'external_id'=>$aParts[0].':'.$oStableMaps[$nOldTree][$aParts[1]],
+                    'payload_json'=>ResearchJournalService::json(['person_uids'=>$aUids])]);
             }
             // CZ: Vazby dokumentů až po vytvoření osob i všech záznamů deníku.
             foreach ($aTables['hc_familytree_doc_links'] as $aLink) {

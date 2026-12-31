@@ -1,4 +1,5 @@
 <?php
+/* 2026-12-30 / 1.7.10 – obnova a stav tvrzení; a pole, b bool, n číslo, o objekt, s text. */
 declare(strict_types=1);
 /**
  * @file Kód aplikace FamilyTree pro Nextcloud.
@@ -81,7 +82,17 @@ public function __construct(private IDBConnection $oDb) {}
  * @param int $nTreeId Identifikátor rodokmenu.
  * @return array Strukturované výsledky operace; u volitelného návratu může být null.
  */
-    public function history(int $nTreeId): array {return array_slice($this->rows('hc_familytree_history',$nTreeId),0,500);}
+    public function history(int $nTreeId): array {
+        $aRows=$this->rows('hc_familytree_history',$nTreeId);
+        $aResult=[];$aSeen=[];
+        foreach($aRows as $nIndex=>$aRow){
+            $bRelation=$aRow['entity_type']==='hc_familytree_relations';
+            $sUid=(string)$aRow['entity_uid'];
+            if($nIndex<500||($bRelation&&$aRow['action']==='delete'&&!isset($aSeen[$sUid])))$aResult[]=$aRow;
+            if($bRelation)$aSeen[$sUid]=true;
+        }
+        return $aResult;
+    }
     /**
  * @brief Uloží append-only historii změny včetně původních a nových hodnot a důvodu.
  * @param int $nTreeId Jednoznačný identifikátor rodokmenu, k němuž se vztahuje operace.

@@ -1,3 +1,21 @@
+/* 2026-12-31 / 1.7.29 – skupiny deníku; CSS bez lokálních typových proměnných. */
+/* 2026-12-30 / 1.7.27 – ID u příbuzných v přehledu osoby. CSS bez lokálních proměnných. */
+/* 2026-12-30 / 1.7.25 – nástroje pro stažení příloh. CSS bez lokálních proměnných. */
+/* 2026-12-30 / 1.7.24 – ID osoby v řádku údajů. CSS bez lokálních proměnných. */
+/* 2026-12-30 / 1.7.23 – nabídka hledání osob, bez proměnných JS. */
+/* 2026-12-30 / 1.7.21 – volná plocha pro posun myší. CSS bez lokálních proměnných. */
+/* 2026-12-30 / 1.7.20 – stejné sloupce ověření vztahů, bez proměnných JS. */
+/* 2026-12-30 / 1.7.18 – posun plátna, navigace, přílohy; bez proměnných JS. */
+/* 2026-12-30 / 1.7.15 – generační sloupce a vodítko; CSS bez lokálních typových proměnných. */
+/* 2026-12-30 / 1.7.14 – zalomení dlouhých titulků osobních dialogů; CSS bez lokálních typových proměnných. */
+/* 2026-12-30 / 1.7.13 – responzivní přehled uložených příbuzných; CSS bez lokálních typových proměnných. */
+/* 2026-12-30 / 1.7.10 – kompaktní archiv původních poznámek; CSS bez lokálních typových proměnných. */
+/* 2026-12-30 / 1.7.9 – značky jednotlivých vazeb u příbuzných a spojnic; CSS bez lokálních typových proměnných. */
+/* 2026-12-29 / 1.7.8 – poznámky, sňatky a ověření partnerství; CSS bez lokálních typových proměnných. */
+/* 2026-12-29 / 1.7.7 – adresy v kartě a detailu osoby; CSS bez lokálních typových proměnných. */
+/* 2026-12-29 / 1.7.6 – celé jméno bez výpustky a samostatná řádka nástrojů; CSS bez lokálních typových proměnných. */
+/* 2026-12-29 / 1.7.5 – vyhledávací pole ručního přiřazení nálezů; bez lokálních typových proměnných. */
+/* 2026-12-29 / 1.7.3 – barevné akcenty a rychlé vztahy; CSS bez lokálních typových proměnných. */
 /* 2026-12-28 / 1.6.22 – ID vedle jména, bez proměnných. */
 /* 2026-12-27 / 1.6.20 – výsledky výběru osoby, CSS bez proměnných. */
 /* 2026-12-15 / 1.6.14 – stavový panel výpočtu partnerského rozložení. */
@@ -545,6 +563,12 @@
 
 /* FamilyTree-only dialog styling: Shared App Core mounts dialog overlays in document.body. */
 .hc-shared-app-core-dialog:has(#hc-familytree-modal-body) .hc-shared-app-core-dialog__header {padding: 13px 18px;}
+.hc-shared-app-core-dialog:has(#hc-familytree-modal-body) .hc-shared-app-core-dialog__header :is(h2,h3,.hc-shared-app-core-dialog__title) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+}
 .hc-shared-app-core-dialog:has(#hc-familytree-modal-body) .hc-shared-app-core-dialog__body {padding: 15px 18px;}
 .hc-shared-app-core-dialog:has(#hc-familytree-modal-body) button,
 .hc-shared-app-core-dialog:has(#hc-familytree-modal-body) input[type=checkbox],
@@ -1059,7 +1083,6 @@
 }
 #hc_familytree.hc-familytree-radial-mode .hc-familytree-legend,
 #hc_familytree.hc-familytree-radial-mode .hc-familytree-selection-status,
-#hc_familytree.hc-familytree-radial-mode #hc-familytree-select,
 #hc_familytree.hc-familytree-radial-mode #hc-familytree-reflow { display: none !important; }
 #hc_familytree .hc-familytree-radial-detail {
   position: absolute; z-index: 5; top: 0; bottom: 0; right: 0;
@@ -1216,19 +1239,19 @@
 /* 1.4.4: Přepínač strom / kruh patří pouze do společné horní lišty.
  * Aktivní navigace je vizuálně i pomocí aria-pressed jednoznačná. */
 #hc_familytree #hc-familytree-core-toolbar [data-toolbar-action="view-classic"][aria-pressed="true"],
-#hc_familytree #hc-familytree-core-toolbar [data-toolbar-action="view-radial"][aria-pressed="true"] {
+#hc_familytree #hc-familytree-core-toolbar :is([data-toolbar-action="view-radial"],[data-toolbar-action="view-side"])[aria-pressed="true"] {
  outline:2px solid var(--color-primary-element, #20804b);
  outline-offset:-2px;
  background:var(--color-primary-element-light, #dcece4);
  border-radius:8px;
 }
 #hc_familytree #hc-familytree-core-toolbar [data-toolbar-action="view-classic"],
-#hc_familytree #hc-familytree-core-toolbar [data-toolbar-action="view-radial"] { min-width:40px; min-height:40px; }
+#hc_familytree #hc-familytree-core-toolbar :is([data-toolbar-action="view-radial"],[data-toolbar-action="view-side"]) { min-width:40px; min-height:40px; }
 
 /* Kompaktní přepínač se dvěma srozumitelnými ikonami; celé názvy zůstávají
  * v aria-label a title, na dotyku také v nabídce nástrojů. */
 #hc_familytree #hc-familytree-core-toolbar [data-toolbar-action="view-classic"] .hc-shared-app-core-toolbar__label,
-#hc_familytree #hc-familytree-core-toolbar [data-toolbar-action="view-radial"] .hc-shared-app-core-toolbar__label {display:none!important;}
+#hc_familytree #hc-familytree-core-toolbar :is([data-toolbar-action="view-radial"],[data-toolbar-action="view-side"]) .hc-shared-app-core-toolbar__label {display:none!important;}
 
 /* Natočení kruhového vývodu: ovládací prvky neovlivní klasický strom. */
 #hc_familytree .hc-ft-rotation-controls {display:flex; align-items:center; gap:5px; min-width:0; flex-wrap:nowrap;}
@@ -1599,7 +1622,8 @@
     flex: none;
 }
 
-.hc-familytree-form .hc-ft-person-results {
+.hc-familytree-form .hc-ft-person-results,
+.hc-ft-findings-picker .hc-ft-person-results {
   max-height: min(32vh, 240px);
   overflow-y: auto;
   min-width: 0;
@@ -1608,11 +1632,13 @@
   gap: 3px;
 }
 
-.hc-familytree-form .hc-ft-person-results:empty {
+.hc-familytree-form .hc-ft-person-results:empty,
+.hc-ft-findings-picker .hc-ft-person-results:empty {
   display: none;
 }
 
-.hc-familytree-form .hc-ft-person-results button {
+.hc-familytree-form .hc-ft-person-results button,
+.hc-ft-findings-picker .hc-ft-person-results button {
   justify-content: flex-start;
   white-space: normal;
   height: auto;
@@ -1626,4 +1652,333 @@
   font-weight: 500;
   white-space: nowrap;
   vertical-align: middle;
+}
+
+/* Akcent osoby nerozlišuje stav ověření; ten zůstává na hvězdičkách a spojnicích. */
+.hc-ft-gender-male { --hc-ft-person-accent: #237a96; }
+.hc-ft-gender-female { --hc-ft-person-accent: #a64c79; }
+.hc-ft-gender-other { --hc-ft-person-accent: #858785; }
+#hc_familytree .hc-familytree-person.hc-ft-gender-male,
+#hc_familytree .hc-familytree-person.hc-ft-gender-female {
+    border-inline-start: 5px solid var(--hc-ft-person-accent) !important;
+}
+#hc_familytree .hc-ft-card-open {
+    position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
+    border: 0 !important; background: transparent !important; box-shadow: none !important;
+    padding: 0; cursor: inherit; border-radius: inherit;
+}
+#hc_familytree .hc-ft-card-add {
+    position: absolute; z-index: 2; inset-inline-end: 5px; inset-block-end: 5px;
+    min-width: 32px; min-height: 32px; width: 32px; height: 32px;
+    display: grid; place-items: center; padding: 0; font-size: 21px; line-height: 1;
+    color: #242424 !important; background: #edf2ef !important; border: 1px solid #aebcb4 !important;
+    border-radius: 8px; cursor: pointer; touch-action: manipulation;
+}
+#hc_familytree .hc-ft-card-open:focus-visible,
+#hc_familytree .hc-ft-card-add:focus-visible { outline: 3px solid #1269ad; outline-offset: 2px; }
+.hc-ft-relative-menu { display: grid; gap: 16px; }
+.hc-ft-relative-reference { font-size: 1.15rem; overflow-wrap: anywhere; }
+.hc-ft-relative-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.hc-ft-relative-groups { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 12px; }
+.hc-ft-relative-group { min-width: 0; display: grid; align-content: start; gap: 8px; border: 1px solid var(--color-border); border-radius: 10px; padding: 12px; }
+.hc-ft-relative-group h3 { margin: 0; }
+.hc-ft-relative-saved-list { display: grid; gap: 6px; min-width: 0; }
+.hc-ft-relative-saved-list .hc-ft-relative-saved { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; min-height: 42px; height: auto; padding: 8px 10px; text-align: start; white-space: normal; overflow-wrap: anywhere; border-inline-start: 4px solid var(--hc-ft-person-accent); }
+.hc-ft-relative-saved small { display: inline-block; font-weight: normal; color: var(--color-text-maxcontrast); }
+.hc-ft-relative-marks { flex: 0 0 auto; display: flex; gap: 3px; flex-wrap: wrap; max-width: 35%; }
+.hc-ft-relative-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 10px; }
+.hc-ft-relative-grid .hc-ft-relative-action {
+    display: flex; gap: 10px; align-items: center; text-align: start; white-space: normal;
+    min-height: 48px; padding: 10px 12px; border-inline-start: 4px solid var(--hc-ft-person-accent);
+}
+.hc-ft-relative-action span { font-size: 20px; font-weight: 700; }
+
+#hc_familytree .hc-familytree-person { box-sizing: border-box; }
+#hc_familytree .hc-familytree-person-info { min-width: 0; flex: 1 1 auto; }
+#hc_familytree .hc-familytree-person .hc-familytree-evidence-badge { position: relative; z-index: 2; }
+
+.hc-ft-findings-picker {
+    display: grid;
+    gap: 5px;
+    min-width: min(230px, 60vw);
+    width: 100%;
+}
+
+.hc-ft-findings-picker input[type="search"] {
+    width: 100%;
+    min-width: 0;
+}
+
+.hc-ft-findings-picker [data-findings-automatic] {
+    justify-self: start;
+    height: auto;
+    white-space: normal;
+    text-align: start;
+}
+
+#hc-findings-plan table td {
+    vertical-align: top;
+}
+
+/* Klasická karta zachovává šířku, ale může růst podle délky jména. */
+#hc_familytree .hc-ft-readable-card {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 3px 7px;
+    padding: 6px 8px;
+}
+
+#hc_familytree .hc-ft-readable-card > img,
+#hc_familytree .hc-ft-readable-card > .hc-familytree-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 23px;
+    align-self: center;
+}
+
+#hc_familytree .hc-ft-readable-card .hc-familytree-person-title strong {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    line-height: 1.2;
+}
+
+#hc_familytree .hc-ft-readable-card .hc-ft-card-meta {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 5px;
+}
+
+#hc_familytree .hc-ft-readable-card .hc-ft-card-meta small {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+
+#hc_familytree .hc-ft-readable-card .hc-ft-card-add {
+    position: relative;
+    inset: auto;
+    flex: 0 0 32px;
+}
+
+.hc-ft-residences {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+.hc-ft-residences h3 { margin: 0; }
+#hc-ft-residence-rows { display: grid; gap: 8px; }
+.hc-ft-residence-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px;
+}
+.hc-ft-residence-row label, .hc-ft-residence-row input { min-width: 0; width: 100%; }
+#hc-ft-residence-add { justify-self: start; }
+.hc-ft-person-addresses .hc-familytree-row span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+    .hc-ft-residence-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .hc-ft-residence-row label:first-child { grid-column: 1 / -1; }
+}
+
+#hc-ft-marriage-rows { display: grid; gap: 8px; }
+#hc-ft-marriage-add { justify-self: start; }
+.hc-ft-residence-row .hc-ft-event-notes { grid-column: 1 / -1; }
+.hc-ft-event-notes textarea { width: 100%; min-width: 0; resize: vertical; }
+.hc-ft-event-note-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hc-ft-partner-marriage { border-bottom: 1px solid var(--color-border); padding-bottom: 10px; }
+.hc-ft-partner-marriage h3 { margin: 0 0 8px; }
+
+/* Značka příbuzného hodnotí jeho vazbu k právě zobrazené osobě. */
+#hc_familytree .hc-ft-relative-entry {display:inline; max-width:100%; overflow-wrap:anywhere;}
+#hc_familytree .hc-ft-relative-id {white-space:nowrap;color:var(--color-text-maxcontrast);font-weight:600;font-size:.85em;}
+#hc_familytree .hc-ft-relative-evidence {display:inline-grid; vertical-align:middle; margin-inline:3px; cursor:help; text-decoration:none;}
+.hc-ft-link-verification.cited {fill:#3c619f;}
+.hc-ft-link-verification.challenged {fill:#9f5d00;}
+.hc-ft-link-verification text {stroke:#fff;stroke-width:3px;}
+.hc-ft-link-verification:focus-visible text {stroke:#ffdf75;stroke-width:4px;}
+
+.hc-ft-imported-note {margin:8px 0;padding:10px;border:1px solid var(--color-border,#8884);border-radius:8px;}
+.hc-ft-imported-note>div {white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;}
+.hc-familytree-research-row [data-claim-review] {display:block;margin-top:8px;}
+
+#hc-familytree-canvas[data-side-tree="1"] :is(.hc-familytree-generation-line,.hc-familytree-snap-guide) { width: 0; height: 100%; top: 0; border-top: 0; border-left: 1px dashed #777b7066; }
+#hc-familytree-canvas[data-side-tree="1"] .hc-familytree-snap-guide { border-left-color: #537bc9; }
+
+#hc_familytree .hc-familytree-canvas-wrap,
+#hc_familytree .hc-familytree-canvas-wrap * { user-select:none; -webkit-user-select:none; }
+#hc_familytree .hc-ft-person-profile .hc-ft-person-actions {margin:14px 0;clear:none;}
+#hc_familytree #hc-familytree-radial-open-person.primary {
+ background:var(--color-primary-element,#0082c9);color:var(--color-primary-element-text,#fff);font-weight:700;
+}
+#hc_familytree .hc-ft-person-files {grid-column:1/-1;clear:both;margin-top:12px;min-width:0;}
+#hc_familytree .hc-ft-person-files summary {cursor:pointer;font-weight:650;padding:10px 0;}
+.hc-ft-file-row {padding:10px 0;border-top:1px solid var(--color-border,#8885);}
+.hc-ft-file-head {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.hc-ft-file-head .hc-ft-file-link {flex:1 1 180px;min-width:0;}
+.hc-ft-file-download {flex:0 0 auto;}
+.hc-ft-file-toolbar {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0 12px;}
+.hc-ft-file-toolbar small {flex:1 1 200px;overflow-wrap:anywhere;}
+.hc-ft-file-link,.hc-ft-file-use {display:block;overflow-wrap:anywhere;white-space:normal;margin:4px 0;}
+a.hc-ft-file-link {color:var(--color-primary-element-light-text,#0082c9);text-decoration:underline;}
+
+/* Šířku řádku určuje dialog. Délka jména ani dokladu neposouvá stav. */
+.hc-familytree-tabs {
+    container: ft-person-tabs / inline-size;
+}
+.hc-familytree-row.hc-ft-relation-row {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 40px;
+    align-items: center;
+    gap: 8px 12px;
+}
+.hc-ft-relation-row > span {
+    grid-area: 1 / 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.hc-familytree-row.hc-ft-relation-row > [data-parent-review-id] {
+    grid-area: 1 / 2;
+    justify-self: start;
+    justify-content: flex-start;
+    text-align: left;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.hc-ft-relation-row > [data-del-rel] {
+    grid-area: 1 / 3;
+    justify-self: end;
+}
+@container ft-person-tabs (max-width: 540px) {
+    .hc-familytree-row.hc-ft-relation-row {
+        grid-template-columns: minmax(0, 1fr) 40px;
+    }
+    .hc-familytree-row.hc-ft-relation-row > [data-parent-review-id] {
+        grid-area: 2 / 1;
+    }
+    .hc-ft-relation-row > [data-del-rel] {
+        grid-area: 1 / 2;
+    }
+}
+
+/* Plátno posouvá pouze vlastní transformace, i při přetažení přes hranu. */
+#hc_familytree .hc-familytree-canvas-wrap {
+    overflow: clip !important;
+    touch-action: none;
+    overscroll-behavior: none;
+}
+#hc_familytree .hc-familytree-canvas-wrap.is-panning,
+#hc_familytree .hc-familytree-canvas-wrap.is-panning * {
+    cursor: grabbing !important;
+    user-select: none !important;
+}
+
+#hc_familytree .hc-ft-tree-matches {
+    position: fixed;
+    z-index: 1100;
+    width: min(372px, calc(100vw - 16px));
+    max-height: min(42vh, 360px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+    box-sizing: border-box;
+    background: var(--color-main-background);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: 0 6px 24px #0003;
+}
+#hc_familytree .hc-ft-tree-matches[hidden] { display: none !important; }
+#hc_familytree #hc-ft-mobile-matches { position: static; width: 100%; }
+#hc_familytree .hc-ft-tree-matches button {
+    display: block;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    height: auto;
+    width: 100%;
+    margin: 2px 0;
+    padding: 8px;
+}
+#hc_familytree .hc-ft-tree-matches button:is(:hover,[aria-selected="true"]) {
+    color: var(--color-primary-element-text);
+    background: var(--color-primary-element);
+}
+#hc_familytree [data-radial-person].dimmed { opacity: .32; }
+
+#hc_familytree #hc-ft-desktop-matches { margin: 0; right: auto; bottom: auto; color: var(--color-main-text); }
+
+#hc_familytree .hc-ft-readable-card .hc-ft-card-id {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: #e4eff6;
+    color: #17455d;
+    white-space: nowrap;
+}
+#hc_familytree .hc-ft-readable-card .hc-ft-card-id + small {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+
+/* 2026-12-31 / 1.7.28 – smuteční páska bez změny rozměrů karty. */
+#hc_familytree .hc-ft-deceased-ribbon {
+    position: absolute;
+    top: 21px;
+    left: 7px;
+    width: 39px;
+    height: 7px;
+    background: #101013;
+    border: 1px solid #fff;
+    border-radius: 2px;
+    transform: rotate(-43deg);
+    pointer-events: none;
+    z-index: 1;
+}
+#hc_familytree .hc-ft-file-person-picks {
+    display: grid;
+    gap: 5px;
+    max-height: 270px;
+    overflow: auto;
+}
+#hc_familytree .hc-ft-file-person-picks label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+#hc_familytree .hc-ft-file-person-picks label[hidden] { display: none; }
+#hc_familytree .hc-ft-file-index-row {
+    text-align: left;
+    width: 100%;
+    margin: 2px 0;
+}
+#hc_familytree [data-file-index-rows] { max-height: 230px; overflow: auto; }
+#hc_familytree .hc-ft-file-library { min-width: 0; }
+#hc_familytree .hc-ft-file-library .hc-familytree-media-grid {
+    grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr));
+}
+
+.hc-familytree-core-dialog-body .hc-ft-journal-group {grid-column:1/-1;min-width:0;border:1px solid var(--color-border);border-radius:8px;padding:8px 12px;margin:0 0 8px;}
+.hc-familytree-core-dialog-body .hc-ft-journal-group > summary {cursor:pointer;overflow-wrap:anywhere;line-height:1.55;padding:5px 0;}
+.hc-familytree-core-dialog-body .hc-ft-journal-group > summary > span {margin-inline-start:10px;border-radius:12px;padding:2px 8px;background:var(--color-background-hover);}
+.hc-familytree-core-dialog-body .hc-ft-journal-group-rows {display:grid;gap:8px;margin-top:8px;min-width:0;}
+.hc-familytree-core-dialog-body .hc-ft-file-library .hc-ft-journal-group-rows {grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));}
+.hc-familytree-core-dialog-body .hc-ft-journal-persons {display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;}
+.hc-familytree-core-dialog-body .hc-ft-journal-assignment {max-height:48vh;overflow:auto;display:grid;gap:4px;margin:10px 0;}
+.hc-familytree-core-dialog-body .hc-ft-journal-assignment label {display:flex;align-items:center;gap:8px;padding:5px;}
+.hc-familytree-core-dialog-body .hc-ft-journal-group[hidden],.hc-familytree-core-dialog-body .hc-ft-journal-assignment [hidden] {display:none!important;}
+@media (min-width:720px) {
+ .hc-familytree-core-dialog-body .hc-familytree-journal-record-filters {grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr);}
 }

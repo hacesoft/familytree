@@ -6,7 +6,8 @@
 
 ## Co aplikace umí
 
-- **Rodokmeny a osoby:** klasický i kruhový rodokmen, rodiče, děti, sourozence a partnery, životní události a detaily osob.
+- Klasický strom barevně rozlišuje evidované pohlaví osob. Tlačítko + otevírá rychlé přidání rodičů, sourozenců, dětí a dalších partnerů. Lze vybrat existující osobu; nová osoba a vztah se ukládají transakčně. Stávající rodiče ani důkazy se nepřepisují.
+- **Rodokmeny a osoby:** klasický, boční i kruhový rodokmen, rodiče, děti, sourozence a partnery, životní události a detaily osob.
 - **Fotografie a dokumenty:** galerie fotografií osob, ořez a otočení portrétů, pramenné dokumenty a archivní materiály.
 - **Genealogické bádání:** výzkumný deník, důkazy, citace, úkoly, vyhledávání a statistiky rodokmenů.
 - **Import a zálohování:** import GEDCOM 5.0–5.5, 5.5.1, 5.5.5, GEDCOM 7 / GEDZIP, doplňování badatelských nálezů do existujících rodokmenů a úplná záloha s obnovou. Import GEDCOM 5.x automaticky opraví platné UTF-8 znaky rozdělené exportem MyHeritage mezi navazující řádky CONC před konečnou kontrolou kódování. V náhledu se zobrazí počet oprav. Originál se archivuje beze změny; jiné neplatné UTF-8 zůstává odmítnuté. Import běžných archivů ZIP obsahujících právě jeden soubor .ged nebo .gedcom (i v podsložce); archivy s více soubory GEDCOM se odmítnou bez automatického výběru. Původní ZIP se archivuje beze změny. GEDZIP (.gdz) nadále vyžaduje gedcom.ged v kořeni a GEDCOM 7. Pro běžný ZIP lze ručně zvolit kódování.

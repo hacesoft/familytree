@@ -60,7 +60,7 @@ Každá rodinná větev se posuzuje samostatně při překreslení. Karty a ruč
 
 ### Osobní pohled: zámky, místní optimalizace a skryté větve
 
-V klasickém stromu vyberte jednu kartu nebo skupinu pravým tlačítkem myši či nástrojem **Vybrat skupinu** (funguje i dotykem). Poté otevřete **Vybrané karty a větve** v liště výběru nebo v nabídce **Uspořádat strom**.
+V klasickém stromu vyberte jednu kartu nebo skupinu pravým tlačítkem myši (na dotykovém zařízení v nabídce **Vybrané karty a větve**). Poté otevřete **Vybrané karty a větve** v liště výběru nebo v nabídce **Uspořádat strom**.
 
 - **Zamknout polohy vybraných karet** – zobrazí zámek a zachová absolutní polohu na ploše při přepočtu obou algoritmů, změně ručních posunů i obnovení stránky. Zamčené karty se nepřetahují. Odemknutí zachová osobní polohu, dokud ji nezrušíte.
 - **Optimalizovat pouze vybrané karty** – omezený místní algoritmus zkracuje vodorovné vzdálenosti k příbuzným; generace, zamčené a nevybrané karty při operaci zůstávají na místě. Přesun se provede jen při zlepšení a bez kolize s jinou kartou. Změny vedení spojnic nejsou globálně zaručeny. Limit: 200 vybraných nezamčených osob, 10 000 viditelných osob a 100 000 vazeb.

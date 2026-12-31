@@ -1,5 +1,7 @@
 <?php
+/* 2026-12-30 / 1.7.12 – validace lokální volby zobrazení vazby; a pole, b bool, n číslo, o objekt, s text. */
 declare(strict_types=1);
+/* 2026-12-29 / 1.7.8 – validace volitelných údajů o sňatku; a pole, n číslo, s text. */
 /* 2026-12-12 / 1.6.8 – validace dokladů partnerství v záloze; s text, n číslo, a pole, o objekt, b bool, h DOM, fn funkce. */
 /* 2026-12-12 / 1.6.7 – validace svědectví v záloze; a pole, s text, n číslo. */
 /* 2026-12-12 / 1.6.6 – ověření dokladů osoby při obnově; a pole, s text, n číslo, b bool, o objekt. */
@@ -114,14 +116,25 @@ function (string $sTable, mixed $sTargetId, mixed $nTreeId) use ($oOwnerTree): b
         $aRelationRows=array_column($aTables['hc_familytree_relations'],null,'id');
         $aDocumentRows=array_column($aTables['hc_familytree_documents'],null,'id');
         $aPersonRows=array_column($aTables['hc_familytree_people'],null,'id');
-        $aReviewKeys=[];
+        $aReviewKeys=[]; $aDisplayKeys=[];
         foreach ($aTables['hc_familytree_research'] as $oRow) {
             if (!isset($oRow['payload_json']) || !is_string($oRow['payload_json']) || !is_array(json_decode($oRow['payload_json'], true))) {
                 throw new \InvalidArgumentException('Corrupted research JSON in backup.');
             }
             $oKind = (string)($oRow['entity_type'] ?? '');
-            $oTarget = match ($oKind) { 'persons' => $aPeople, 'relationships', 'parent_verification', 'partner_verification' => $aRelations, 'events' => $aEvents, default => [] };
-            if (in_array($oKind,['persons','relationships','events','parent_verification','partner_verification'],true) && (!self::nullableRef($oRow['native_id'] ?? null, $oTarget) || (!empty($oRow['native_id']) && !$oSameTree(['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','parent_verification'=>'hc_familytree_relations','partner_verification'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oKind], $oRow['native_id'], $oRow['tree_id'])))) throw new \InvalidArgumentException('Research record has invalid projection.');
+            $oTarget = match ($oKind) { 'persons' => $aPeople, 'relationships', 'parent_verification', 'partner_verification', 'relationship_display' => $aRelations, 'events' => $aEvents, default => [] };
+            if (in_array($oKind,['persons','relationships','events','parent_verification','partner_verification','relationship_display'],true) && (!self::nullableRef($oRow['native_id'] ?? null, $oTarget) || (!empty($oRow['native_id']) && !$oSameTree(['persons'=>'hc_familytree_people','relationships'=>'hc_familytree_relations','parent_verification'=>'hc_familytree_relations','partner_verification'=>'hc_familytree_relations','relationship_display'=>'hc_familytree_relations','events'=>'hc_familytree_events'][$oKind], $oRow['native_id'], $oRow['tree_id'])))) throw new \InvalidArgumentException('Research record has invalid projection.');
+            if($oKind==='relationship_display'){
+                $aDisplay=json_decode($oRow['payload_json'],true);
+                $sUid=(string)($oRow['external_id']??'');
+                $sKey=(string)$oRow['tree_id'].'/'.$sUid;
+                $aRelation=$aRelationRows[$oRow['native_id']??0]??null;
+                if(($oRow['origin_key']??'')!=='local_relationship_display'||!preg_match('/^[a-f0-9]{32}$/D',$sUid)||
+                    isset($aDisplayKeys[$sKey])||($aDisplay['show']??null)!==true||
+                    ($aRelation!==null&&($aRelation['stable_id']??null)!==$sUid))
+                    throw new \InvalidArgumentException('Invalid relationship display data.');
+                $aDisplayKeys[$sKey]=true;
+            }
             if(in_array($oKind,['parent_verification','partner_verification'],true)){
                 $aVerification=json_decode($oRow['payload_json'],true);
                 $nRelation=$oRow['native_id']??null;
@@ -144,6 +157,16 @@ function (string $sTable, mixed $sTargetId, mixed $nTreeId) use ($oOwnerTree): b
                     if(($nWitness!==null&&!self::validId($nWitness))||!is_string($sWitness)||!preg_match('/^[a-f0-9]{32}$/D',$sWitness)||!is_string($aVerification['witness_name']??null))throw new \InvalidArgumentException('Invalid verification data.');
                     $aWitness=$nWitness===null?null:($aPersonRows[$nWitness]??null);
                     if($aWitness!==null&&(!$oSameTree('hc_familytree_people',$nWitness,$oRow['tree_id'])||$aWitness['stable_id']!==$sWitness))throw new \InvalidArgumentException('Invalid verification data.');
+                }
+                if(array_key_exists('marriage',$aVerification)){
+                    $aMarriage=$aVerification['marriage'];
+                    if($oKind!=='partner_verification'||!is_array($aMarriage))
+                        throw new \InvalidArgumentException('Invalid verification data.');
+                    foreach(['wedding_date'=>32,'wedding_place'=>255,'wedding_house'=>255,'wedding_parish'=>255,'wedding_religion'=>255] as $sField=>$nLimit){
+                        $sValue=$aMarriage[$sField]??null;
+                        if(!is_string($sValue)||strlen($sValue)>4*$nLimit||($nLength=preg_match_all('/./us',$sValue))===false||$nLength>$nLimit)
+                            throw new \InvalidArgumentException('Invalid verification data.');
+                    }
                 }
                 $aReviewKeys[$sKey]=true;
                 // Smazaný doklad je přípustný: historie zůstane, aktivní odkaz se při obnově zruší.
