@@ -1,6 +1,8 @@
 {
   "pluralForm": "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);",
   "translations": {
+    "Keep toolbars visible while scrolling": "Залишати панелі інструментів видимими під час прокручування",
+    "Applies to all trees and application windows. Turn off to scroll toolbars with the content.": "Застосовується до всіх родовідних дерев і вікон застосунку. Вимкніть, щоб панелі інструментів прокручувалися разом із вмістом.",
     "Marriage details": "Відомості про шлюб",
     "Status and age at marriage": "Сімейний стан і вік при шлюбі",
     "e.g. Single, 28 years old": "напр., неодружений, 28 років",

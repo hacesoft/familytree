@@ -1,6 +1,8 @@
 {
   "pluralForm": "nplurals=2; plural=(n != 1);",
   "translations": {
+    "Keep toolbars visible while scrolling": "Werkbalken zichtbaar houden tijdens het scrollen",
+    "Applies to all trees and application windows. Turn off to scroll toolbars with the content.": "Geldt voor alle stambomen en toepassingsvensters. Schakel dit uit om de werkbalken met de inhoud mee te laten scrollen.",
     "Marriage details": "Huwelijksgegevens",
     "Status and age at marriage": "Burgerlijke staat en leeftijd bij huwelijk",
     "e.g. Single, 28 years old": "bijv. Ongehuwd, 28 jaar",

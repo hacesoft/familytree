@@ -1,0 +1,1 @@
+Mozilla PDF.js v5.6.205 (pdfjs-dist), Apache-2.0. Unmodified upstream distribution, including component licenses in resource directories. Used locally to render the first page of authorized PDF attachments. https://github.com/mozilla/pdf.js

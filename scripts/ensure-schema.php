@@ -1,8 +1,10 @@
 <?php
+/* 2027-01-01 / 1.7.38 – oprava typu sloupce emails bez ztráty dat. */
+/* 2027-01-01 / 1.7.31 – nedestruktivní rozšíření databáze; a pole, b bool, n číslo, o objekt, s text. */
 declare(strict_types=1);
 
 // Re-run on EVERY install, including an interrupted install at the same version.
-// Only append absent application tables, columns and indexes. Never drop data.
+// Append absent application tables, columns and indexes; correct legacy email type. Never drop data.
 require '/var/www/html/lib/base.php';
 $db = \OC::$server->get(\OCP\IDBConnection::class);
 $prefix = (string)\OC::$server->get(\OCP\IConfig::class)->getSystemValue('dbtableprefix', 'oc_');
@@ -52,8 +54,17 @@ if (!$schema->hasTable($prefix . 'hc_familytree_people')) $changed = true;
 $table = $schema->hasTable($prefix . 'hc_familytree_people') ? $schema->getTable($prefix . 'hc_familytree_people') : $schema->createTable($prefix . 'hc_familytree_people');
             $addColumn($table, 'id', 'bigint', ['autoincrement' => true, 'notnull' => true, 'unsigned' => true]);
             $addColumn($table, 'tree_id', 'bigint', ['unsigned' => true]);
-            foreach (['given_name', 'surname', 'birth_surname', 'gender', 'birth_date', 'death_date', 'birth_place', 'death_place', 'occupation'] as $name) {
+            foreach (['given_name', 'surname', 'birth_surname', 'gender', 'birth_date', 'death_date', 'birth_place', 'death_place', 'occupation', 'title_prefix','title_suffix','baptism_date','baptism_place','religion'] as $name) {
                 $addColumn($table, $name, 'string', ['length' => 255, 'default' => '']);
+            }
+            $addColumn($table, 'emails', 'text', ['notnull' => false]);
+            $oEmails = $table->getColumn('emails');
+            if (!($oEmails->getType() instanceof \Doctrine\DBAL\Types\TextType)) {
+                $oEmails->setType(\Doctrine\DBAL\Types\Type::getType('text'));
+                $oEmails->setLength(null);
+                $oEmails->setDefault(null);
+                $oEmails->setNotnull(false);
+                $changed = true;
             }
             $addColumn($table, 'photo_url', 'string', ['length' => 1024, 'default' => '']);
             $addColumn($table, 'is_living', 'boolean', ['default' => true]);
@@ -93,7 +104,8 @@ $table = $schema->hasTable($prefix . 'hc_familytree_events') ? $schema->getTable
             $addColumn($table, 'person_id', 'bigint', ['unsigned' => true]);
             $addColumn($table, 'type', 'string', ['length' => 64]);
             $addColumn($table, 'title', 'string', ['length' => 255]);
-            $addColumn($table, 'event_date', 'string', ['length' => 32, 'default' => '']);
+            $addColumn($table, 'event_date', 'string', ['length' => 255, 'default' => '']);
+            if ($table->getColumn('event_date')->getLength() < 255) { $table->getColumn('event_date')->setLength(255); $changed = true; }
             $addColumn($table, 'place', 'string', ['length' => 255, 'default' => '']);
             $addColumn($table, 'description', 'text', ['notnull' => false]);
             $setPrimaryKey($table, ['id']);
@@ -289,5 +301,8 @@ foreach ($required as $logical => $parts) {
     foreach ($parts['indexes'] as $index) {
         if (!$table->hasIndex($index)) throw new \RuntimeException('Missing index: ' . $physical . '.' . $index);
     }
+}
+if (!($verified->getTable($prefix . 'hc_familytree_people')->getColumn('emails')->getType() instanceof \Doctrine\DBAL\Types\TextType)) {
+    throw new \RuntimeException('Incompatible emails column type');
 }
 echo "Database schema: OK (" . count($required) . " tables)\n";

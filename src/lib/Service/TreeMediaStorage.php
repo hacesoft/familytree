@@ -1,4 +1,5 @@
 <?php
+/* 2027-01-01 / 1.7.34 – privátní přílohy a čitelné názvy exportu; a pole, b bool, n číslo, o objekt, s text. */
 declare(strict_types=1);
 /**
  * @file Soukromé AppData pro přílohy předaných rodokmenů, nezávislé na vlastníkovi.
@@ -18,7 +19,7 @@ use OCP\Files\NotFoundException;
 final class TreeMediaStorage {
     private const MAX_FILE = 48 * 1024 * 1024;
     private const MAX_TOTAL = 256 * 1024 * 1024;
-    private const MAX_FILES = 1000;
+    private const MAX_FILES = 3000;
 
     /** @brief Inicializuje uložiště souborů nezávislé na osobním Files vlastníka.
      * @param IAppData $oAppData Soukromé AppData FamilyTree.
@@ -187,8 +188,8 @@ final class TreeMediaStorage {
      * @param string $sBytes Obsah dodaný oprávněným uživatelem nebo ověřeným archivem.
      * @return void
      */
-    public function storeCopy(int $nTreeId, string $sPath, string $sBytes): void {
-        if (strlen($sBytes) > self::MAX_FILE) throw new \InvalidArgumentException('Attachment is too large.');
+    public function storeCopy(int $nTreeId, string $sPath, string $sBytes, bool $bImportSource=false): void {
+        if (strlen($sBytes) > ($bImportSource?64*1024*1024:self::MAX_FILE)) throw new \InvalidArgumentException('Attachment is too large.');
         $sKey = self::key($nTreeId, $sPath);
         try { $oFolder = $this->oAppData->getFolder($sKey); }
         catch (NotFoundException) { $oFolder = $this->oAppData->newFolder($sKey); }
@@ -248,6 +249,21 @@ final class TreeMediaStorage {
      * @param array $aPaths Soubory, které lze načíst z AppData.
      * @return void
      */
+    /** @brief Uchová odkaz na privátní soubor i pro úplnou zálohu. */
+    public function rememberPath(int $nTreeId, string $sPath): void {
+        $this->saveManifest($nTreeId,[self::safe($sPath)]);
+    }
+
+    /** @brief Hromadně zapíše cesty ověřených příloh obnoveného stromu. */
+    public function rememberPaths(int $nTreeId,array $aPaths):void {
+        $this->saveManifest($nTreeId,array_map(static fn($sPath)=>self::safe((string)$sPath),$aPaths));
+    }
+
+    /** @brief Odstraní jen pomocný manifest neúspěšně obnoveného nového stromu. */
+    public function forgetRestoredPaths(int $nTreeId):void {
+        try{$this->oAppData->getFolder('tree-transfer-manifest-'.$nTreeId)->delete();}catch(NotFoundException){}
+    }
+
     private function saveManifest(int $nTreeId, array $aPaths): void {
         $aAll = array_values(array_unique(array_merge($this->cachedPaths($nTreeId), $aPaths)));
         if (count($aAll) > self::MAX_FILES) throw new \RuntimeException('Too many transfer attachments.');

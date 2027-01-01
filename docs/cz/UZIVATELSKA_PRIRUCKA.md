@@ -196,3 +196,24 @@ Ve výzkumném deníku jsou importované skeny a ručně přidané dokumenty v j
 
 Úplná záloha zahrnuje i soukromé soubory; nikdy ji neposílejte k externímu zpracování bez kontroly. Výchozí volba **Výzkumná kopie (ZIP)** je samostatná projekce vytvořená na serveru. Žijící osoby a osoby bez zadaného roku úmrtí mají náhradní jméno a prázdné údaje. Zachována jsou ID a zobrazené vztahy, takže stále mohou být odvoditelné rodinné souvislosti. U zemřelých se zachovávají základní údaje, nikoli volné poznámky, události, historie, deník nebo profily fotografií. Přílohy lze zahrnout pouze po výslovném zaškrtnutí schválení jednotlivé přílohy v katalogu. Nekontrolované, nezařazené, externí a přílohy osob bez roku úmrtí jsou vynechány. Při změně bajtů schváleného souboru export skončí chybou. Systém neumí nezávisle posoudit obsah dokumentů ani zaručit faktickou anonymitu; před odesláním zkontrolujte obsah a názvy schválených souborů a zachované údaje zemřelých. GEDCOM a export výzkumného deníku nejsou tímto režimem filtrovány. Výzkumná kopie není úplná záloha.
 
+
+
+### Přehled osoby (1.7.33)
+
+Ikony nahoře mění typ rodokmenu nebo otevřou příručku. Prázdné základní údaje jsou skryté. Sekce Další rodinné vztahy (kmotři, kmotřenci, pěstouni, děti v pěstounské péči) a Přílohy se ve výchozím stavu otevřou jen při existenci údajů. V Nastavení → Navigace rodokmenu a zobrazení osoby lze vypnout paměť rozbalení. Paměť je oddělená pro každého uživatele, strom a osobu v konkrétním prohlížeči. Pěstounské vazby jsou součástí úplné nativní ZIP zálohy; nepřevádějí se na biologické vztahy. GEDCOM převod těchto nových vazeb zatím není podporován.
+
+### Přílohy ve výzkumném deníku (1.7.34)
+
+V archivu P/F/Q jsou náhledy souvisejících místních příloh vpravo. Sdílený pramen je označen. Vlastník může stáhnout všechny místní neodebrané přílohy v ZIPu i bez výběru osoby – včetně soukromých dokumentů. ZIP obsahuje původní čitelné názvy, pokud jsou dostupné; při shodě přidá číslo. Nové úplné zálohy obnovujte verzí 1.7.34 nebo novější. Nové přílohy importu a obnovy jsou v neveřejném AppData; dřívější soubory ve Files nejsou automaticky odstraněny. Limity zůstávají 48 MiB na přílohu a 256 MiB na ZIP.
+
+### Náhledy PDF a historické přílohy (1.7.35)
+
+PDF se zobrazuje v prohlížeči přímo v katalogu, archivu a editoru. Import rozlišuje obrázky a PDF podle obsahu a chybějící příponu řeší jen jednoznačnou shodou. Starší soubory lze zobrazit z původního importu nebo jiné kopie téhož stromu, pokud souhlasí původní SHA-256. Pokud soubor není dostupný, aplikace jej neodhadne podle podobného názvu. Příručka, maximalizace a zavření okna jsou vpravo, import a export vlevo.
+
+### ZIP příloh a náhled PDF (1.7.36)
+
+ZIP je pojmenován podle rodokmenu, skupiny a místního data a času stažení. Uvnitř je jeden adresář se stejným názvem bez přípony ZIP. PDF se vykreslí jako první stránka v prohlížeči pomocí lokální knihovny PDF.js; bez externí služby a bez změny oprávnění. Chráněné nebo poškozené PDF může vyžadovat otevření originálu.
+
+### Pevné panely a hlavičky (1.7.37)
+
+V Nastavení aplikace – Vzhled lze vypnout volbu Ponechat nástrojové panely viditelné při posouvání. Výchozí zapnutí platí pro uživatele ve všech rodokmenech. Záhlaví dialogu s ovladači okna zůstává dostupné. Karta osoby ukazuje náhledy místních příloh.

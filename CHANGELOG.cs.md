@@ -1,3 +1,60 @@
+## 1.7.39 (2027-01-01)
+
+- Opravena shoda překladových katalogů JSON/JS; doplněny překlady pevných panelů ve všech 12 jazycích a povinná kontrola katalogů a názvů README.
+
+## 1.7.38 (2027-01-01)
+
+- Opravena čistá instalace: sloupec e-mailů používá TEXT; nedestruktivní migrace a regresní kontrola, limit importu 4096 znaků zachován.
+
+## 1.7.37 (2027-01-01)
+
+- Globální osobní volba pevných nástrojových panelů, výchozí zapnuto; sjednocené hlavičky oken a náhledy příloh na kartě osoby.
+
+## 1.7.36 (2027-01-01)
+
+- Lokální náhled první stránky PDF přes PDF.js bez iframe nebo externí služby.
+- ZIP příloh obsahuje jméno rodokmenu, rozsah a místní čas stažení; uvnitř je stejně pojmenovaný adresář.
+
+## 1.7.35 (2027-01-01)
+
+- Náhled PDF v katalogu, archivu P/F/Q a editoru příloh; záložní rozpoznání podle skutečného MIME.
+- Import GEDZIP rozezná obrázky a PDF podle bajtů, jednoznačnou chybějící příponu doplní a nesprávné FORM nepoužívá k odmítnutí platné přílohy.
+- Starší obnovené soubory jsou dostupné v rámci vlastního stromu; chybějící médium lze najít v původním ZIPu nebo jiné kopii stejného stromu pouze při shodě SHA-256.
+- Při stažení jsou přípony obrázků a PDF opraveny podle obsahu. Interní cesty a archivní vazby se nemění.
+- Ovládání okna deníku vpravo (příručka, maximalizace/obnovení, zavření), import/export vlevo.
+
+## 1.7.34 (2027-01-01)
+
+- Archiv P/F/Q: místní obrázky, textové výřezy a PDF v pravém sloupci; vazby podle konkrétního záznamu nebo sdíleného pramene.
+- Vlastník může stáhnout všechny místní neodebrané přílohy bez ohledu na filtr; upozornění na citlivé údaje.
+- Čitelné názvy ZIP příloh a úplných záloh z původních metadat; kolize rozlišeny pořadovým číslem. Staré zálohy jsou podporované, nové čitelné ZIPy vyžadují 1.7.34 nebo novější.
+- Nové importy a obnovené soubory v privátním AppData; původní importní archiv dostupný pouze vlastníkovi. Historické soubory ve Files zůstávají beze změny.
+
+## 1.7.33 (2027-01-01)
+
+- Pěstouni a děti v pěstounské péči jako oddělené směrové vazby v rychlé nabídce a detailu osoby; nepřidávají biologické rodiče.
+- Přehled osoby: horní ikonová navigace a příručka, jedna řada hlavních akcí, nevyplněné základní údaje skryté.
+- Další rodinné vztahy a přílohy se automaticky rozbalí, pokud obsahují údaje. Ruční stav je volitelně uložený pro účet, strom, osobu a sekci v prohlížeči.
+- Nové regresní testy vztahů, přehledu a paměti sekcí.
+
+## 1.7.32 (2027-01-01)
+
+- Smuteční páska je v levém horním rohu fotografie nebo siluety, místo přes tvář. Volba zobrazení zůstává zachována.
+
+## 1.7.31 (2027-01-01)
+
+- GEDCOM 5.5.x: oprava neoznačeného pokračování ADR1–ADR3, samostatné upozornění a zobrazení úplné strukturované adresy; originál zůstává archivován.
+- Data událostí až 255 znaků včetně slovního data; nedestruktivní rozšíření databáze.
+- Tituly před/za jménem, e-maily, datum a místo křtu, náboženské vyznání v osobní kartě. Volba žijící osoby u fotografie. Siluety podle pohlaví a známého věku, i pro historické děti.
+- Regresní testy issue #9 (dvě syntetické reprodukce, anonymizovaný export, převod a validace, dřívější rozsáhlý syntetický vzorek); kontrola před vývojovým sestavením.
+
+## 1.7.30 (2026-12-31)
+
+- Rozšíření výzkumného deníku a detailu přílohy na dostupnou velikost okna s místní pamětí volby; katalog bez vodorovného ořezu a rozbalovací formulář nahrávání.
+- Vlastník může stáhnout skupinu zobrazených lokálních souborů (včetně nezařazených) jako ZIP. Při překročení stávajícího limitu 256 MiB nebo při chybě nedojde k vydání neúplného archivu.
+- Detail souboru s náhledem obrázku, přiblížením, PDF, pracovním názvem, popisem, doplňujícími poznámkami a přidáváním či odebíráním osob podle jména nebo ID.
+- Vratné odebrání z katalogu a seznamů osob, s filtrem Odebrané přílohy a obnovením; původní soubory a citace zůstávají zachovány, schválení výzkumného exportu se ruší.
+
 ## 1.7.29 (2026-12-31)
 
 - Archiv, úkoly, deník hledání, důkazy, návrhy, historie a katalog souborů seskupují záznamy podle skutečných ID osob. Společný záznam je jednou ve skupině všech příslušných ID; filtrování kteréhokoliv ID jej dohledá.

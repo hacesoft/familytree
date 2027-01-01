@@ -192,3 +192,23 @@ Enable the personal mourning ribbon preference in Settings → Family navigation
 
 The default Research copy ZIP is assembled on the server. Living persons and persons without a recorded death year are masked; identifiers and visible relationships remain, so family connections can still be inferred. Structured details of deceased persons remain, but notes, events, diary, history and unapproved files are omitted. Only manually approved local files assigned exclusively to deceased persons with a recorded death year can be included. Changed file bytes cause export failure. Review the content, filenames, titles and surviving person fields before external sharing; the system cannot independently guarantee anonymity. Full backup remains available and includes private records. GEDCOM and diary export are not filtered by this mode. A research copy is not a full backup.
 
+
+### Person overview (1.7.33)
+
+Use the icons at the top to switch tree views or open the guide. Unfilled basic fields are hidden. Additional family relationships (godparents, godchildren, foster parents and foster children) and attachments expand automatically when populated. Under Family navigation and person view, disable section memory to always use the automatic state. Manual choices are stored in the browser per account, tree, person and section. Foster links are distinct from biological parent links and are preserved in native full ZIP backups; GEDCOM conversion of these new links is not supported yet.
+
+### Research journal attachments (1.7.34)
+
+Archive P/F/Q displays related local attachment previews on the right, with shared sources labeled. Owners can download every local, non-removed attachment regardless of filters, including private records. ZIP entries use original readable names when available; duplicate names get a number. Restore new complete backups with version 1.7.34 or later. New imported and restored files use private AppData; historical Files copies are not automatically deleted. Limits remain 48 MiB per attachment and 256 MiB per ZIP.
+
+### PDF previews and historical attachments (1.7.35)
+
+PDF previews use the browser viewer in the catalog, archive and editor. Import detects actual file content and resolves missing extensions only when unambiguous. Legacy files can be recovered from the original archive or another copy in the same tree only when the stored SHA-256 matches. Missing bytes are not substituted by similar names. Window controls are at the right and import/export actions at the left.
+
+### Attachment ZIP and PDF preview (1.7.36)
+
+The ZIP uses the tree name, scope and local download time. All files are in a single identically named root folder (without the ZIP extension). The first PDF page is rendered locally with bundled PDF.js, without an external service or permissions changes. Encrypted or damaged PDFs may need to be opened separately.
+
+### Sticky toolbars and window headers (1.7.37)
+
+In Application settings – Appearance, disable Keep toolbars visible while scrolling to scroll the toolbars with the content. The default is enabled for your account across trees. Window header controls remain accessible. Person cards show previews of local attachments.

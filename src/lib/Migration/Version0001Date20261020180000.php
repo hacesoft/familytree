@@ -1,4 +1,6 @@
 <?php
+/* 2027-01-01 / 1.7.38 – emails jako TEXT, oprava limitu Nextcloudu. */
+/* 2027-01-01 / 1.7.31 – nová pole a kapacita dat; a pole, b bool, n číslo, o objekt, s text. */
 
 declare(strict_types=1);
 /**
@@ -86,10 +88,18 @@ function ($sTable, array $aColumns): void {
         $sTable = $oSchema->hasTable('hc_familytree_people') ? $oSchema->getTable('hc_familytree_people') : $oSchema->createTable('hc_familytree_people');
                     $oAddColumn($sTable, 'id', Types::BIGINT, ['autoincrement' => true, 'notnull' => true, 'unsigned' => true]);
                     $oAddColumn($sTable, 'tree_id', Types::BIGINT, ['unsigned' => true]);
-                    foreach (['given_name', 'surname', 'birth_surname', 'gender', 'birth_date', 'death_date', 'birth_place', 'death_place', 'occupation'] as $sName) {
+                    foreach (['given_name', 'surname', 'birth_surname', 'gender', 'birth_date', 'death_date', 'birth_place', 'death_place', 'occupation', 'title_prefix','title_suffix','baptism_date','baptism_place','religion'] as $sName) {
                         $oAddColumn($sTable, $sName, Types::STRING, ['length' => 255, 'default' => '']);
                     }
-                    $oAddColumn($sTable, 'photo_url', Types::STRING, ['length' => 1024, 'default' => '']);
+                    $oAddColumn($sTable, 'emails', Types::TEXT, ['notnull' => false]);
+                    $oEmails = $sTable->getColumn('emails');
+                    if (!($oEmails->getType() instanceof \Doctrine\DBAL\Types\TextType)) {
+                        $oEmails->setType(\Doctrine\DBAL\Types\Type::getType(Types::TEXT));
+                        $oEmails->setLength(null);
+                        $oEmails->setDefault(null);
+                        $oEmails->setNotnull(false);
+                    }
+            $oAddColumn($sTable, 'photo_url', Types::STRING, ['length' => 1024, 'default' => '']);
                     $oAddColumn($sTable, 'is_living', Types::BOOLEAN, ['default' => true]);
                     $oAddColumn($sTable, 'notes', Types::TEXT, ['notnull' => false]);
                     $oAddColumn($sTable, 'layout_x', Types::INTEGER, ['notnull' => false]);
@@ -125,7 +135,7 @@ function ($sTable, array $aColumns): void {
                     $oAddColumn($sTable, 'person_id', Types::BIGINT, ['unsigned' => true]);
                     $oAddColumn($sTable, 'type', Types::STRING, ['length' => 64]);
                     $oAddColumn($sTable, 'title', Types::STRING, ['length' => 255]);
-                    $oAddColumn($sTable, 'event_date', Types::STRING, ['length' => 32, 'default' => '']);
+                    $oAddColumn($sTable, 'event_date', Types::STRING, ['length' => 255, 'default' => '']);
                     $oAddColumn($sTable, 'place', Types::STRING, ['length' => 255, 'default' => '']);
                     $oAddColumn($sTable, 'description', Types::TEXT, ['notnull' => false]);
                     $sSetPrimaryKey($sTable, ['id']);

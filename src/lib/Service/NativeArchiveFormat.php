@@ -1,4 +1,5 @@
 <?php
+/* 2027-01-01 / 1.7.34 – privátní přílohy a čitelné názvy exportu; a pole, b bool, n číslo, o objekt, s text. */
 /* 2026-12-30 / 1.7.12 – validace lokální volby zobrazení vazby; a pole, b bool, n číslo, o objekt, s text. */
 declare(strict_types=1);
 /* 2026-12-29 / 1.7.8 – validace volitelných údajů o sňatku; a pole, n číslo, s text. */
@@ -22,7 +23,7 @@ namespace OCA\HcFamilyTree\Service;
 /** Portable, explicit, versioned representation of all FamilyTree database rows. */
 final class NativeArchiveFormat {
     public const ID = 'hc-familytree-native-backup';
-    public const VERSION = 2;
+    public const VERSION = 3;
     public const TABLES = [
         'hc_familytree_trees', 'hc_familytree_people', 'hc_familytree_relations',
         'hc_familytree_events', 'hc_familytree_documents', 'hc_familytree_doc_links',
@@ -45,7 +46,7 @@ final class NativeArchiveFormat {
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
     public static function validate(array $aData, array $aManifest): void {
-        if (($aManifest['format'] ?? null) !== self::ID || ($aManifest['formatVersion'] ?? null) !== self::VERSION
+        if (($aManifest['format'] ?? null) !== self::ID || !in_array($aManifest['formatVersion'] ?? null,[2,self::VERSION],true)
             || ($aManifest['appId'] ?? null) !== 'hc_familytree' || !isset($aManifest['files']) || !is_array($aManifest['files']) || !array_is_list($aManifest['files'])) {
             throw new \InvalidArgumentException('Unknown or unsupported FamilyTree backup format.');
         }
@@ -223,7 +224,8 @@ function (string $sTable, mixed $sTargetId, mixed $nTreeId) use ($oOwnerTree): b
         $oSeen = []; $oPaths = []; $oBytes = 0;
         foreach ($aManifest['files'] as $oFile) {
             if (!is_array($oFile) || !isset($oFile['zipPath'],$oFile['sourcePath'],$oFile['treeId'],$oFile['size'],$oFile['sha256'])
-                || !is_string($oFile['zipPath']) || !preg_match('~^files/[a-f0-9]{64}$~D', $oFile['zipPath'])
+                || !is_string($oFile['zipPath']) || !self::safeZipFile($oFile['zipPath'])
+                || ($aManifest['formatVersion']===2&&!preg_match('~^files/[a-f0-9]{64}$~D',$oFile['zipPath']))
                 || !is_string($oFile['sourcePath']) || !self::safePath($oFile['sourcePath'])
                 || !self::validId($oFile['treeId']) || !isset($oTreeIds[(string)$oFile['treeId']])
                 || !is_int($oFile['size']) || $oFile['size'] < 0 || $oFile['size'] > self::MAX_FILE_BYTES
@@ -287,6 +289,13 @@ function (string $sTable, mixed $sTargetId, mixed $nTreeId) use ($oOwnerTree): b
  * @param string $sPath Vstupní parametr „path“ pro operaci safePath.
  * @return bool True při splnění podmínky, jinak false.
  */
+    /** @brief Povolené ploché jméno přílohy v záloze; přijímá i původní hash. */
+    public static function safeZipFile(string $sPath): bool {
+        if(!str_starts_with($sPath,'files/')||!self::safePath($sPath))return false;
+        $sName=substr($sPath,6);
+        return strlen($sName)<=240&&$sName===trim($sName," .")&&!preg_match('~[/:<>"|?*]~',$sName);
+    }
+
     public static function safePath(string $sPath): bool {
         if ($sPath === '' || strlen($sPath) > 1024 || str_starts_with($sPath, '/') || str_contains($sPath, chr(92)) || preg_match('/[\x00-\x1f\x7f]/', $sPath)) return false;
         foreach (explode('/', $sPath) as $oPart) if ($oPart === '' || $oPart === '.' || $oPart === '..') return false;

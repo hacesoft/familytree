@@ -1,3 +1,7 @@
+/* 2027-01-01 / 1.7.37 – jednotné hlavičky, pevné nástrojové panely a galerie příloh osoby. */
+/* 2027-01-01 / 1.7.36 – plátno náhledu PDF bez iframe. */
+/* 2027-01-01 / 1.7.35 – náhledy PDF, ověření souborů a záhlaví deníku; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
+/* 2027-01-01 / 1.7.34 – náhledy příloh a čitelný export; a pole, b bool, h DOM, n číslo, o objekt, s text, fn funkce. */
 /* 2026-12-31 / 1.7.29 – skupiny deníku; CSS bez lokálních typových proměnných. */
 /* 2026-12-30 / 1.7.27 – ID u příbuzných v přehledu osoby. CSS bez lokálních proměnných. */
 /* 2026-12-30 / 1.7.25 – nástroje pro stažení příloh. CSS bez lokálních proměnných. */
@@ -1730,6 +1734,7 @@
 
 #hc_familytree .hc-ft-readable-card > img,
 #hc_familytree .hc-ft-readable-card > .hc-familytree-avatar {
+    grid-area: 1 / 1;
     width: 36px;
     height: 36px;
     font-size: 23px;
@@ -1933,17 +1938,16 @@ a.hc-ft-file-link {color:var(--color-primary-element-light-text,#0082c9);text-de
 }
 
 
-/* 2026-12-31 / 1.7.28 – smuteční páska bez změny rozměrů karty. */
+/* 2027-01-01 / 1.7.32 – rohová smuteční páska sdílí buňku portrétu, nezakrývá tvář. */
 #hc_familytree .hc-ft-deceased-ribbon {
-    position: absolute;
-    top: 21px;
-    left: 7px;
-    width: 39px;
-    height: 7px;
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: center;
+    position: relative;
+    width: 36px;
+    height: 36px;
     background: #101013;
-    border: 1px solid #fff;
-    border-radius: 2px;
-    transform: rotate(-43deg);
+    clip-path: polygon(0 27%, 27% 0, 40% 0, 0 40%);
     pointer-events: none;
     z-index: 1;
 }
@@ -1981,4 +1985,221 @@ a.hc-ft-file-link {color:var(--color-primary-element-light-text,#0082c9);text-de
 .hc-familytree-core-dialog-body .hc-ft-journal-group[hidden],.hc-familytree-core-dialog-body .hc-ft-journal-assignment [hidden] {display:none!important;}
 @media (min-width:720px) {
  .hc-familytree-core-dialog-body .hc-familytree-journal-record-filters {grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr);}
+}
+
+/* 2026-12-31 / 1.7.30 – portál deníku a detail dokumentu; bez lokálních typových proměnných. */
+.hc-shared-app-core-dialog:has(.hc-familytree-core-dialog-body.hc-ft-dialog-wide) {
+    width:calc(100vw - 24px) !important;
+    max-width:calc(100vw - 24px) !important;
+    height:calc(100dvh - 24px);
+    max-height:calc(100dvh - 24px);
+}
+.hc-shared-app-core-dialog:has(.hc-familytree-core-dialog-body.hc-ft-dialog-wide) .hc-shared-app-core-dialog__body {
+    flex:1 1 auto;min-height:0;overflow:auto;overflow-x:hidden;
+}
+.hc-ft-dialog-expand {white-space:nowrap;flex:0 0 auto;min-width:0;}
+.hc-familytree-core-dialog-body .hc-ft-file-catalog {grid-template-columns:minmax(0,1fr);}
+.hc-familytree-core-dialog-body .hc-ft-upload-panel {grid-row:1;border:1px solid var(--color-border);border-radius:8px;padding:8px 12px;min-width:0;}
+.hc-familytree-core-dialog-body .hc-ft-upload-panel summary {cursor:pointer;font-weight:600;}
+.hc-familytree-core-dialog-body .hc-ft-upload-panel .hc-familytree-journal-form {border:0;padding:10px 0 0;}
+.hc-familytree-core-dialog-body .hc-ft-file-library {display:grid;grid-template-columns:minmax(0,1fr);max-height:none;overflow:visible;min-width:0;width:100%;}
+.hc-familytree-core-dialog-body .hc-ft-file-library [data-file-results] {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;}
+.hc-familytree-core-dialog-body .hc-ft-file-library .hc-ft-journal-group {width:auto;max-width:100%;box-sizing:border-box;}
+.hc-familytree-core-dialog-body .hc-ft-file-library .hc-ft-journal-group-rows {
+    grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));min-width:0;
+}
+.hc-familytree-core-dialog-body .hc-ft-file-library .hc-familytree-media-card {min-width:0;max-width:100%;box-sizing:border-box;}
+.hc-familytree-core-dialog-body .hc-ft-file-library .hc-familytree-media-card > * {min-width:0;overflow-wrap:anywhere;}
+.hc-familytree-core-dialog-body .hc-ft-file-library .hc-familytree-journal-actions {align-items:center;}
+.hc-familytree-core-dialog-body .hc-ft-file-library [data-file-index-rows] {max-height:230px;overflow:auto;}
+.hc-familytree-core-dialog-body .hc-ft-group-download {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;}
+.hc-familytree-core-dialog-body .hc-ft-document-editor {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;}
+.hc-familytree-core-dialog-body .hc-ft-document-columns {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start;min-width:0;}
+.hc-familytree-core-dialog-body .hc-ft-document-preview-panel,
+.hc-familytree-core-dialog-body .hc-ft-document-fields {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;overflow-wrap:anywhere;}
+.hc-familytree-core-dialog-body .hc-ft-document-preview-panel h3,
+.hc-familytree-core-dialog-body .hc-ft-document-fields h3 {margin:0;}
+.hc-familytree-core-dialog-body .hc-ft-file-preview {background:var(--color-background-dark);border:1px solid var(--color-border);border-radius:8px;overflow:auto;max-height:60vh;min-width:0;}
+.hc-familytree-core-dialog-body .hc-ft-file-preview img {display:block;width:100%;max-width:none;height:auto;}
+
+.hc-familytree-core-dialog-body .hc-ft-preview-controls {display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.hc-familytree-core-dialog-body .hc-ft-document-fields label:not(.hc-ft-file-share) {display:grid;gap:4px;}
+.hc-familytree-core-dialog-body .hc-ft-document-fields :is(input:not([type=checkbox]),textarea) {width:100%;box-sizing:border-box;min-width:0;max-width:100%;}
+.hc-familytree-core-dialog-body .hc-ft-file-share {display:flex;align-items:flex-start;gap:8px;}
+.hc-familytree-core-dialog-body .hc-ft-file-share input {width:auto;flex:none;}
+.hc-familytree-core-dialog-body .hc-ft-assigned-persons {display:flex;flex-wrap:wrap;gap:5px;max-height:170px;overflow:auto;}
+.hc-familytree-core-dialog-body .hc-ft-assigned-persons button {white-space:normal;text-align:start;overflow-wrap:anywhere;}
+.hc-familytree-core-dialog-body .hc-ft-file-person-picks {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;max-height:210px;overflow:auto;}
+.hc-familytree-core-dialog-body .hc-ft-file-person-picks button {text-align:start;white-space:normal;overflow-wrap:anywhere;}
+.hc-familytree-core-dialog-body .hc-ft-original-description {white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;}
+.hc-familytree-core-dialog-body .hc-ft-file-edit-actions {position:sticky;bottom:0;background:var(--color-main-background);padding:8px 0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;}
+.hc-familytree-core-dialog-body .hc-ft-file-edit-actions [data-file-remove] {margin-inline-end:auto;color:var(--color-error);}
+.hc-familytree-core-dialog-body.hc-ft-dialog-wide .hc-familytree-journal-list,
+.hc-familytree-core-dialog-body.hc-ft-dialog-wide .hc-familytree-legacy-results {max-height:none;overflow:visible;}
+@media(max-width:720px) {
+    .hc-familytree-core-dialog-body .hc-ft-document-columns {grid-template-columns:minmax(0,1fr);}
+    .hc-familytree-core-dialog-body .hc-ft-file-preview {max-height:48vh;}
+    .hc-ft-dialog-expand {font-size:.8rem;padding:4px;}
+}
+
+.hc-familytree-core-dialog-body .hc-ft-file-card-text {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;}
+
+
+/* 2027-01-01 / 1.7.31 – jednotné siluety bez externích obrázků. */
+#hc_familytree .hc-ft-silhouette { position:relative; display:inline-grid; place-items:center; vertical-align:middle; width:86px; height:86px; border-radius:50%; overflow:hidden; background:#ecebea; color:#61418a; }
+#hc_familytree .hc-ft-silhouette > i { position:absolute; width:42%; height:43%; top:13%; background:currentColor; border-radius:48% 48% 44% 44%; }
+#hc_familytree .hc-ft-silhouette::after { content:""; position:absolute; bottom:8%; width:73%; height:35%; background:currentColor; border-radius:55% 55% 5% 5%; }
+#hc_familytree .hc-ft-silhouette-female-adult > i { width:48%; height:57%; border-radius:47% 47% 23% 23%; }
+#hc_familytree .hc-ft-silhouette-female-child > i { width:43%; height:44%; border-radius:48%; box-shadow:-0.17em 0.3em 0 -0.07em currentColor,0.17em 0.3em 0 -0.07em currentColor; }
+#hc_familytree .hc-ft-silhouette-male-adult > i { border-radius:38% 38% 45% 45%; }
+#hc_familytree .hc-ft-silhouette-male-child > i, #hc_familytree .hc-ft-silhouette-other-child > i { width:45%; height:45%; top:20%; }
+#hc_familytree .hc-ft-silhouette[class*="-child"]::after { width:54%; height:28%; bottom:10%; }
+#hc_familytree .hc-ft-silhouette.hc-familytree-avatar { width:52px; height:52px; flex-basis:52px; }
+#hc_familytree .hc-ft-readable-card > .hc-ft-silhouette { width:var(--hc-ft-avatar-size, 36px); height:var(--hc-ft-avatar-size, 36px); flex:none; }
+#hc_familytree .hc-ft-radial-silhouette { width:74px; height:74px; margin:4px 0; }
+#hc_familytree .hc-ft-living-near-photo { align-self:center; justify-content:center; margin:4px 0 12px; }
+
+
+/* 2027-01-01 / 1.7.33 – kompaktní profil, ikonová navigace a rozbalovací skupiny. */
+#hc_familytree .hc-ft-person-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+#hc_familytree .hc-ft-person-heading > div:first-child {min-width:0;flex:1 1 200px;}
+#hc_familytree .hc-ft-profile-modes {display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+#hc_familytree .hc-ft-profile-modes button {min-width:40px;min-height:40px;padding:4px 8px;}
+#hc_familytree .hc-ft-profile-modes button[aria-pressed="true"] {outline:2px solid var(--color-primary-element);outline-offset:-2px;}
+#hc_familytree .hc-ft-profile-section {grid-column:1/-1;clear:both;margin:12px 0;min-width:0;}
+#hc_familytree .hc-ft-profile-section summary {cursor:pointer;font-weight:650;padding:10px 0;}
+#hc_familytree .hc-ft-profile-section dl {margin:8px 0;gap:8px 12px;}
+#hc_familytree .hc-ft-person-profile .hc-ft-person-actions {clear:both;display:flex;gap:8px;flex-wrap:wrap;}
+#hc_familytree .hc-ft-person-profile .hc-ft-person-actions button {width:auto;min-width:0;flex:0 1 auto;}
+@media(max-width:960px) {
+  #hc_familytree.hc-ft-person-screen .hc-ft-person-profile .hc-ft-person-heading {display:flex;gap:6px;}
+  #hc_familytree .hc-ft-profile-modes button {min-width:36px;min-height:36px;}
+  #hc_familytree .hc-ft-person-profile .hc-ft-person-actions {grid-column:1/-1;}
+  #hc_familytree .hc-ft-profile-section dl {grid-template-columns:minmax(68px,29%) minmax(0,1fr);}
+}
+
+/* 2027-01-01 / 1.7.34 – archivní karta s náhledy vpravo. */
+.hc-ft-archive-card:has(.hc-ft-archive-previews) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 30%);
+    gap: 16px;
+    align-items: start;
+}
+.hc-ft-archive-record { min-width: 0; overflow-wrap: anywhere; }
+.hc-ft-archive-previews { min-width: 0; display: grid; gap: 8px; border-inline-start: 1px solid var(--color-border); padding-inline-start: 12px; }
+.hc-ft-archive-preview { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.hc-ft-archive-preview img { width: 100%; max-height: 180px; object-fit: contain; border-radius: 6px; }
+.hc-ft-archive-preview iframe { width: 100%; height: 200px; border: 0; }
+.hc-ft-archive-preview pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 160px; overflow: auto; margin: 0; }
+@media (max-width: 700px) {
+    .hc-ft-archive-card:has(.hc-ft-archive-previews) { grid-template-columns: minmax(0, 1fr); }
+    .hc-ft-archive-previews { border-inline-start: 0; padding-inline-start: 0; }
+}
+
+/* 2027-01-01 / 1.7.35 – okno výzkumného deníku a náhledy PDF. */
+.hc-shared-app-core-dialog .hc-ft-window-header {
+    display:flex !important;
+    align-items:center;
+    justify-content:space-between !important;
+    gap:12px;
+}
+.hc-ft-window-header :is(h2,h3,.hc-shared-app-core-dialog__title) {
+    flex:1 1 auto;
+    min-width:0;
+    margin-inline-end:auto;
+}
+.hc-ft-window-controls {
+    display:flex;
+    flex:0 0 auto;
+    align-items:center;
+    gap:4px;
+    margin-inline-start:auto;
+}
+.hc-ft-window-controls :is(.hc-ft-guide-shortcut,.hc-ft-dialog-expand,.hc-shared-app-core-dialog__close,.hc-ft-dialog-modes button) {
+    position:static !important;
+    inset:auto !important;
+    flex:0 0 38px;
+    width:38px;
+    min-width:38px;
+    height:38px;
+    min-height:38px;
+    padding:0 !important;
+    margin:0 !important;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+}
+.hc-ft-window-controls [hidden] {display:none!important;}
+.hc-ft-window-glyph {position:relative;display:block;width:16px;height:16px;}
+.hc-ft-window-glyph::before {
+    content:"";position:absolute;inset:2px;border:1.5px solid currentColor;border-radius:1px;
+}
+.hc-ft-dialog-expand.is-restored .hc-ft-window-glyph::before {inset:5px 4px 1px 0;background:var(--color-background-hover);}
+.hc-ft-dialog-expand.is-restored .hc-ft-window-glyph::after {
+    content:"";position:absolute;top:1px;right:0;width:10px;height:10px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:1px;
+}
+:where(.hc-familytree-app,.hc-familytree-core-dialog-body) .hc-familytree-journal-import-control {
+    justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px;
+}
+.hc-ft-attachment-preview {min-width:0;max-width:100%;display:grid;gap:6px;}
+.hc-ft-pdf-placeholder {min-height:110px;display:grid;place-items:center;color:var(--color-text-maxcontrast);}
+.hc-ft-pdf-canvas {display:block;max-width:100%;max-height:240px;width:auto;height:auto;margin:0 auto;border-radius:4px;background:white;}
+.hc-ft-pdf-canvas.hc-ft-pdf-canvas-editor {max-height:58vh;}
+.hc-ft-attachment-preview .hc-ft-fallback-image {display:block;width:100%;max-height:240px;object-fit:contain;}
+.hc-ft-attachment-preview pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;margin:0;}
+.hc-ft-preview-error {padding:10px;color:var(--color-text-maxcontrast);overflow-wrap:anywhere;}
+
+/* CZ: hlavička patří oknu, nikoli skrolovanému obsahu; v úzkém okně se ikony zalomí pod titulek. */
+.hc-ft-window-header {flex-wrap:wrap;}
+.hc-ft-window-controls {max-width:100%;flex-wrap:wrap;justify-content:flex-end;}
+.hc-ft-dialog-modes {display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.hc-ft-dialog-modes button[aria-pressed="true"] {outline:2px solid var(--color-primary-element);outline-offset:-2px;}
+.hc-ft-window-header :is(h2,h3,.hc-shared-app-core-dialog__title) {white-space:normal;overflow-wrap:anywhere;line-height:1.35;}
+@media(max-width:640px) {
+    .hc-ft-window-header:has(.hc-ft-dialog-modes) :is(h2,h3,.hc-shared-app-core-dialog__title) {flex-basis:100%;}
+    .hc-ft-window-controls :is(.hc-ft-guide-shortcut,.hc-ft-dialog-expand,.hc-shared-app-core-dialog__close,.hc-ft-dialog-modes button) {
+        width:36px;min-width:36px;height:36px;min-height:36px;flex-basis:36px;
+    }
+}
+/* CZ: Pevná lišta je uvnitř správného scrollportu, nevytváří další samostatný posuvník. */
+.hc-ft-journal-tools {display:grid;gap:8px;min-width:0;}
+.hc-ft-detail-tools {display:grid;gap:6px;min-width:0;}
+.hc-ft-detail-tools .hc-familytree-person-actions {margin:0;}
+.hc-ft-detail-tools {margin-bottom:14px;}
+:is(#hc_familytree,.hc-familytree-core-dialog-body)[data-ft-fixed-toolbars="true"] .hc-ft-sticky-tools {
+    position:sticky;top:0;z-index:5;align-self:start;
+    background:var(--color-main-background);
+    border-bottom:1px solid var(--color-border);
+    padding-block:8px;max-width:100%;box-sizing:border-box;
+}
+.hc-familytree-core-dialog-body[data-ft-fixed-toolbars="false"] .hc-familytree-form-actions {
+    position:static;bottom:auto;
+}
+.hc-familytree-core-dialog-body[data-ft-fixed-toolbars="true"] .hc-familytree-transfer-dialog > .hc-familytree-form-actions {
+    position:sticky!important;bottom:0!important;background:var(--color-main-background);
+}
+#hc_familytree .hc-ft-profile-toolbar {grid-column:1/-1;min-width:0;margin-bottom:12px;}
+#hc_familytree .hc-ft-profile-toolbar .hc-ft-person-heading {margin:0 0 8px;}
+#hc_familytree .hc-ft-profile-toolbar .hc-ft-person-actions {margin:0;gap:8px;}
+#hc_familytree .hc-ft-person-profile > .hc-ft-radial-portrait {float:none;display:block;margin:0 0 12px;}
+.hc-ft-person-file-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px;min-width:0;}
+.hc-ft-person-file-grid .hc-ft-file-row {
+    border:1px solid var(--color-border);border-radius:10px;min-width:0;padding:10px;
+    display:grid;align-content:start;gap:6px;background:var(--color-background-hover);overflow-wrap:anywhere;
+}
+.hc-ft-person-file-grid .hc-ft-file-head {align-items:center;}
+.hc-ft-person-file-grid .hc-ft-file-head .hc-ft-file-link {flex-basis:100%;}
+.hc-ft-person-file-grid .hc-ft-attachment-preview img,
+.hc-ft-person-file-grid .hc-ft-pdf-canvas {max-height:200px;object-fit:contain;}
+.hc-ft-person-file-grid .hc-ft-file-use {margin:0;}
+@media(max-width:960px) {
+    #hc_familytree.hc-ft-person-screen .hc-ft-person-profile:has(> .hc-ft-radial-portrait) {grid-template-columns:minmax(0,1fr);}
+    #hc_familytree.hc-ft-person-screen .hc-ft-person-profile > .hc-ft-radial-portrait {grid-column:1/-1;grid-row:auto;width:112px;max-width:100%;}
+    #hc_familytree.hc-ft-person-screen .hc-ft-profile-toolbar .hc-ft-person-actions {display:flex;}
+    #hc_familytree.hc-ft-person-screen .hc-ft-profile-toolbar .hc-ft-person-actions button {width:auto;flex:0 1 auto;min-height:38px;}
+}
+@media(max-height:500px) {
+    :is(#hc_familytree,.hc-familytree-core-dialog-body)[data-ft-fixed-toolbars="true"] .hc-ft-sticky-tools {
+        max-height:40dvh;overflow-y:auto;overscroll-behavior:contain;
+    }
 }

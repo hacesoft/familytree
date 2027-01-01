@@ -1,4 +1,6 @@
 <?php
+/* 2027-01-01 / 1.7.35 – skutečný MIME, bezpečné přípony a historické soubory; a pole, b bool, n číslo, o objekt, s text. */
+/* 2027-01-01 / 1.7.31 – úplné adresy a osobní údaje; a pole, b bool, n číslo, o objekt, s text. */
 declare(strict_types=1);
 /* 2026-12-29 / 1.7.8 – rozpoznání osobního údaje o stavu a věku při sňatku; s text. */
 /* 2026-12-29 / 1.7.7 – čtení RESI/ADDR; a pole, n číslo, s text, o objekt. */
@@ -25,6 +27,7 @@ final class Gedcom7Package {
     private string $sEncoding = '';
     private int $nEncodingRepairs = 0;
     private int $nRawNoteRepairs = 0;
+    private int $nRawAddressRepairs = 0;
     private int $nReplacementChars = 0;
     private array $aRecoveredChildren = [];
     private array $aExamples = [];
@@ -64,7 +67,7 @@ public function __construct() {}
         $oParser->convert();
         return ['version' => $oParser->bLegacy ? $oParser->sVersion : '7',
             'inputVersion' => $oParser->sVersion, 'program' => $oParser->sProgram,
-            'encoding' => $oParser->sEncoding, 'encodingRepairs' => $oParser->nEncodingRepairs, 'rawNoteRepairs' => $oParser->nRawNoteRepairs, 'replacementChars' => $oParser->nReplacementChars, 'examples' => $oParser->aExamples,
+            'encoding' => $oParser->sEncoding, 'encodingRepairs' => $oParser->nEncodingRepairs, 'rawNoteRepairs' => $oParser->nRawNoteRepairs, 'rawAddressRepairs' => $oParser->nRawAddressRepairs, 'replacementChars' => $oParser->nReplacementChars, 'examples' => $oParser->aExamples,
             'review' => $oParser->aReview, 'localFiles' => $oParser->nLocalFiles,
             'data' => $oParser->aData, 'media' => $oParser->aMedia, 'warnings' => array_values(array_unique($oParser->aWarnings))];
     }
@@ -85,7 +88,7 @@ public function __construct() {}
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
     private function read(string $sText, string $sChoice = 'AUTO'): void {
-        [$sText, $this->sEncoding, $this->nEncodingRepairs, $this->nRawNoteRepairs, $this->nReplacementChars] =
+        [$sText, $this->sEncoding, $this->nEncodingRepairs, $this->nRawNoteRepairs, $this->nReplacementChars, $this->nRawAddressRepairs] =
             GedcomEncoding::decode($sText, $sChoice, !$this->bGedzip);
         if ($this->nEncodingRepairs > 0) {
             $this->aWarnings[] = strtr(
@@ -95,6 +98,7 @@ public function __construct() {}
         }
 
         foreach ([
+            'Converted untagged address lines to CONT: {count}.' => $this->nRawAddressRepairs,
             'Converted untagged note lines to CONT: {count}.' => $this->nRawNoteRepairs,
             'Original replacement characters (U+FFFD) retained: {count}. Lost characters cannot be recovered.' => $this->nReplacementChars,
         ] as $sWarning => $nCount) {
@@ -439,6 +443,24 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
     }
 
     /**
+     * @brief Vyhledá soubor v balíčku. Chybějící příponu doplní jen při jednoznačné shodě.
+     * @param array $aFiles Soubory relativní k GEDCOM.
+     * @param string $sPath Bezpečná relativní cesta z FILE.
+     * @return ?string Skutečný klíč souboru, jinak null.
+     */
+    public static function resolveMediaPath(array $aFiles,string $sPath):?string {
+        if(array_key_exists($sPath,$aFiles))return $sPath;
+        $aMatches=[];
+        foreach(array_keys($aFiles) as $sCandidate){
+            if(strcasecmp((string)$sCandidate,$sPath)===0||
+                (pathinfo($sPath,PATHINFO_EXTENSION)===''&&preg_match('/\.(jpe?g|png|gif|webp|pdf)$/i',(string)$sCandidate)&&
+                 strcasecmp(substr((string)$sCandidate,0,(int)strrpos((string)$sCandidate,'.')),$sPath)===0))
+                $aMatches[]=(string)$sCandidate;
+        }
+        return count($aMatches)===1?$aMatches[0]:null;
+    }
+
+    /**
  * @brief Projde odkazy OBJE a připojí související média k genealogickému záznamu.
  * @param int $nIndex Index uzlu v interním stromu GEDCOM.
  * @param string $sEntityType Vstupní parametr „entityType“ pro operaci attachments.
@@ -480,15 +502,26 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
                 $oForm = match (strtolower($oForm)) {
                     'jpg', 'jpeg' => 'image/jpeg',
                     'png', 'gif', 'webp' => 'image/' . strtolower($oForm),
+                    'pdf' => 'application/pdf',
                     default => $oForm,
                 };
             }
             $sMediaType = $this->one($oFile, 'FORM');
             $sKind = $sMediaType === null ? '' : $this->field($sMediaType, 'MEDI');
-            $oSupported = $oForm === '' || in_array(strtolower($oForm), ['image/jpeg','image/png','image/gif','image/webp'], true);
-            if (!$oSupported) $this->aWarnings[] = strtr('Media {name} ({type}) is recorded; previews are available only for images.', ['{name}' => $sRaw, '{type}' => $oForm]);
             $sId = self::id('M', $sKey . ':media:' . $nOrdinal . ':' . $oFileOrdinal);
-            $oContent = $sPath === null ? null : ($this->aFiles[$sPath] ?? null);
+            $sResolved=$sPath===null?null:self::resolveMediaPath($this->aFiles,$sPath);
+            $oContent=$sResolved===null?null:$this->aFiles[$sResolved];
+            $sDeclared=$oForm;
+            $aSupported=['image/jpeg','image/png','image/gif','image/webp','application/pdf'];
+            // CZ: název a FORM jsou metadata, skutečný typ určuje obsah souboru.
+            $sDetected=is_string($oContent)?(new \finfo(FILEINFO_MIME_TYPE))->buffer($oContent):null;
+            $oSupported=$sDetected!==null?in_array($sDetected,$aSupported,true):($oForm===''||in_array(strtolower($oForm),$aSupported,true));
+            if($sResolved!==null&&$sResolved!==$sPath){
+                $this->aWarnings[]='Media filename repaired: '.$sRaw.' → '.$sResolved;
+                $sPath=$sResolved;
+            }
+            if($oSupported&&$sDetected!==null)$oForm=$sDetected;
+            if(!$oSupported)$this->aWarnings[]='Media format is not supported for preview: '.$sRaw;
             if ($oSupported && $sPath !== null && $oContent !== null && !isset($this->aMediaPaths[$sPath])) {
                 $this->aMediaPaths[$sPath] = true;
                 $this->aMedia[$sPath] = $oContent;
@@ -498,7 +531,7 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
                 'title' => $this->field($oFile, 'TITL') ?: $this->field($nObject, 'TITL') ?: $this->notes($nObject) ?: basename($sRaw),
                 'linked_entity_type' => $sEntityType, 'linked_entity_id' => $sEntityId,
                 'source_id' => $sSourceId, 'citation_id' => $sCitationId,
-                'form' => $oForm, 'sha256' => $oContent !== null ? hash('sha256', $oContent) : '',
+                'form' => $oForm, 'original_form' => $sDeclared, 'sha256' => $oContent !== null ? hash('sha256', $oContent) : '',
                 'url' => $sPath === null ? $sRaw : '', 'supported' => $oSupported,
                 'original_file' => $sRaw, 'rights' => $this->field($nObject, 'RESN'),
                 'origin' => $this->notes($nObject), 'uid' => $this->field($nObject, 'UID'),
@@ -523,7 +556,16 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
         if ($bMarriageDetails) $sEventKind = 'marriage_details';
         $nAddress = $sEventKind === 'resi' ? $this->one($nIndex, 'ADDR') : null;
         if ($nAddress !== null) {
-            $sAddress = trim(preg_replace('/\R+/u', ', ', $this->text($nAddress)) ?? '');
+            $aAddress = [];
+            foreach ([$this->text($nAddress), ...array_map(fn(int $nPart): string => $this->text($nPart),
+                array_filter($this->aNodes[$nAddress]['children'], fn(int $nPart): bool =>
+                    in_array($this->aNodes[$nPart]['tag'], ['ADR1','ADR2','ADR3','CITY','STAE','POST','CTRY'], true)))] as $sPart) {
+                foreach (preg_split('/\R/u', $sPart) as $sLine) {
+                    $sLine = trim($sLine);
+                    if ($sLine !== '' && !in_array($sLine, $aAddress, true)) $aAddress[] = $sLine;
+                }
+            }
+            $sAddress = implode(', ', $aAddress);
             if ($sAddress !== '') {
                 $sCombined = $sPlace !== '' && !str_contains($sAddress, $sPlace) ? $sAddress . ', ' . $sPlace : $sAddress;
                 if (mb_strlen($sCombined, 'UTF-8') <= 255) {
@@ -586,7 +628,14 @@ fn(int $nI): string => $this->text($nI), $this->children($aData, 'TEXT')));
                 $oGiven = trim($this->value($sName));
             }
             $oBirth = $this->one($nIndex, 'BIRT'); $oDeath = $this->one($nIndex, 'DEAT');
+            $nBaptism = $this->one($nIndex, 'CHR') ?? $this->one($nIndex, 'BAPM');
             $this->aData['persons'][] = ['person_id' => $sId, 'given_names' => $oGiven, 'surname_best' => $oSurname,
+                'title_prefix' => $sName === null ? '' : $this->field($sName, 'NPFX'),
+                'title_suffix' => $sName === null ? '' : $this->field($sName, 'NSFX'),
+                'emails' => implode("\n", array_map(fn(int $nEmail): string => $this->text($nEmail), $this->children($nIndex, 'EMAIL'))),
+                'baptism_date' => $nBaptism === null ? '' : $this->field($nBaptism, 'DATE'),
+                'baptism_place' => $nBaptism === null ? '' : $this->field($nBaptism, 'PLAC'),
+                'religion' => $this->field($nIndex, 'RELI'),
                 'birth_surname' => '', 'sex' => $this->field($nIndex, 'SEX'),
                 'birth_date' => $oBirth === null ? '' : $this->field($oBirth, 'DATE'),
                 'birth_place' => $oBirth === null ? '' : $this->field($oBirth, 'PLAC'),
@@ -936,7 +985,7 @@ fn(array $oL): bool => in_array($oL['owner_type'], ['person','family','event'], 
             && (($oNode['tag'] === 'FILE' && $this->aNodes[$oNode['parent']]['tag'] === 'OBJE')
                 || ($oNode['tag'] === 'TRAN' && $this->aNodes[$oNode['parent']]['tag'] === 'FILE'))) {
             $sPath = $this->filePath($oNode['value']);
-            if ($sPath !== null && !array_key_exists($sPath, $this->aFiles)) {
+            if ($sPath !== null && self::resolveMediaPath($this->aFiles,$sPath)===null) {
                 throw new \InvalidArgumentException('Package does not contain the referenced file: ' . $sPath);
             }
         }

@@ -1,6 +1,8 @@
 {
   "pluralForm": "nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;",
   "translations": {
+    "Keep toolbars visible while scrolling": "Ponechať panely nástrojov viditeľné pri posúvaní",
+    "Applies to all trees and application windows. Turn off to scroll toolbars with the content.": "Platí pre všetky rodokmene a okná aplikácie. Vypnutím sa panely posúvajú spolu s obsahom.",
     "Marriage details": "Údaje pri sobáši",
     "Status and age at marriage": "Stav a vek pri sobáši",
     "e.g. Single, 28 years old": "napr. Slobodný, 28 rokov",

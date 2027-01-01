@@ -1,4 +1,5 @@
 <?php
+/* 2027-01-01 / 1.7.31 – oprava pokračování adres; a pole, b bool, n číslo, o objekt, s text. */
 declare(strict_types=1);
 
 namespace OCA\HcFamilyTree\Service;
@@ -62,9 +63,10 @@ final class GedcomEncoding {
 
         $nRepaired = 0;
         $nRawNotes = 0;
+        $nRawAddresses = 0;
         // Před opravou UTF-8 musí mít i neoznačený řádek poznámky správnou úroveň CONT.
         if ($bLegacyRepair && $sEncoding === 'UTF-8' && self::hasLegacyHeader($sInput, true)) {
-            [$sInput, $nRawNotes] = self::repairRawNoteLines($sInput);
+            [$sInput, $nRawNotes, $nRawAddresses] = self::repairRawNoteLines($sInput);
         }
         if ($bLegacyRepair && $sEncoding === 'UTF-8' && !mb_check_encoding($sInput, 'UTF-8')
             && self::hasLegacyHeader($sInput)) {
@@ -95,9 +97,9 @@ final class GedcomEncoding {
             throw new \InvalidArgumentException(self::ERROR);
         }
         if ($bLegacyRepair && $sEncoding !== 'UTF-8' && self::hasLegacyHeader($sText, true)) {
-            [$sText, $nRawNotes] = self::repairRawNoteLines($sText);
+            [$sText, $nRawNotes, $nRawAddresses] = self::repairRawNoteLines($sText);
         }
-        return [$sText, $sEncoding, $nRepaired, $nRawNotes, $nReplacement];
+        return [$sText, $sEncoding, $nRepaired, $nRawNotes, $nReplacement, $nRawAddresses];
     }
 
     /**
@@ -129,7 +131,7 @@ final class GedcomEncoding {
 
 
     /**
-     * @brief Převádí neoznačené neprázdné řádky uvnitř textu NOTE na CONT.
+     * @brief Převádí neoznačené neprázdné řádky uvnitř NOTE nebo ADR1–ADR3 na CONT.
      * Nepřijímá poškozené úrovně, značky ani volný text mimo poznámku.
      * @param string $sInput Pracovní kopie 5.5.x (může mít rozdělený UTF-8 znak).
      * @return array Pracovní kopie a počet vložených CONT.
@@ -141,25 +143,34 @@ final class GedcomEncoding {
         $aLines = preg_split('/(\r\n|\n|\r)/', $sInput, -1, PREG_SPLIT_DELIM_CAPTURE);
         $nNoteLevel = -1;
         $nCount = 0;
+        $nAddressCount = 0;
+        $bAddress = false;
+        $aTags = [];
         for ($nIndex = 0; $nIndex < count($aLines); $nIndex += 2) {
             $sLine = $aLines[$nIndex];
             if (preg_match('/^(\d+) (?:@[^@\s]+@ )?([A-Za-z0-9_]+)(?: (.*))?$/D', $sLine, $aMatch)) {
                 $nLevel = (int)$aMatch[1];
                 $sTag = $aMatch[2];
                 $sValue = $aMatch[3] ?? '';
-                if ($sTag === 'NOTE' && $nLevel < 100 && !preg_match('/^@[^@\s]+@$/D', $sValue)) {
+                foreach (array_keys($aTags) as $nOld) if ($nOld >= $nLevel) unset($aTags[$nOld]);
+                $aTags[$nLevel] = $sTag;
+                if (in_array($sTag, ['ADR1','ADR2','ADR3'], true) && ($aTags[$nLevel - 1] ?? '') === 'ADDR' && $nLevel < 100) {
                     $nNoteLevel = $nLevel;
+                    $bAddress = true;
+                } elseif ($sTag === 'NOTE' && $nLevel < 100 && !preg_match('/^@[^@\s]+@$/D', $sValue)) {
+                    $nNoteLevel = $nLevel;
+                    $bAddress = false;
                 } elseif ($nNoteLevel < 0 || $nLevel !== $nNoteLevel + 1 || !in_array($sTag, ['CONT','CONC'], true)) {
                     $nNoteLevel = -1;
                 }
             } elseif ($sLine !== '' && $nNoteLevel >= 0 && !preg_match('/^\s*\d+(?:\s|$)/D', $sLine)) {
                 $aLines[$nIndex] = ($nNoteLevel + 1) . ' CONT ' . $sLine;
-                $nCount++;
+                if ($bAddress) $nAddressCount++; else $nCount++;
             } elseif ($sLine !== '') {
                 $nNoteLevel = -1;
             }
         }
-        return [implode('', $aLines), $nCount];
+        return [implode('', $aLines), $nCount, $nAddressCount];
     }
 
     /**

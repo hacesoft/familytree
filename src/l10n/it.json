@@ -1,6 +1,8 @@
 {
   "pluralForm": "nplurals=2; plural=(n != 1);",
   "translations": {
+    "Keep toolbars visible while scrolling": "Mantieni visibili le barre degli strumenti durante lo scorrimento",
+    "Applies to all trees and application windows. Turn off to scroll toolbars with the content.": "Si applica a tutti gli alberi genealogici e alle finestre dell’applicazione. Disattiva questa opzione per far scorrere le barre degli strumenti insieme al contenuto.",
     "Marriage details": "Dati del matrimonio",
     "Status and age at marriage": "Stato civile ed età al matrimonio",
     "e.g. Single, 28 years old": "es. Celibe, 28 anni",

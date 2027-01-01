@@ -127,3 +127,7 @@ aby aplikace mohla v UI zobrazit informace společně. Pravidla bezpečného imp
 původních ID a auditování jsou nadále platná; JSON import **neslučuje ani nepřepisuje**
 staré poznámky nebo genealogická fakta.
 
+
+### Regresní testy MyHeritage (1.7.31)
+
+Vývojový RAW-SOURCE obsahuje přesné dvouúčelové syntetické reprodukce issue #9 a anonymizovaný fiktivní rodokmen v `tests/fixtures`. Testuje pracovní opravu ADR1, nezměněný originál, zobrazení adresy, delší slovní datum, náhled a převod do databázových polí. Starší velký syntetický vzorek zůstává v sadě. Spuštění na vývojovém stroji: `php tests/test_gedcom551.php` (PHP CLI, mbstring, zip) a `node tests/test_person_avatar.cjs`. Vývojový build testy automaticky vyžaduje, pokud je sada součástí zdrojů. Test náhledu s náhradním DB objektem nenahrazuje skutečný import do Nextcloudu. Archiv s několika GEDCOM soubory rozbalte a importujte každý samostatně.

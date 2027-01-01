@@ -1,4 +1,7 @@
 <?php
+/* 2027-01-01 / 1.7.35 – skutečný MIME, bezpečné přípony a historické soubory; a pole, b bool, n číslo, o objekt, s text. */
+/* 2027-01-01 / 1.7.34 – privátní přílohy a čitelné názvy exportu; a pole, b bool, n číslo, o objekt, s text. */
+/* 2026-12-31 / 1.7.30 – odebrané přílohy mimo výzkumný export; a pole, b bool, n číslo, s text. */
 /* 2026-12-31 / 1.7.29 – přemapování pracovních skupin deníku; a pole, n číslo, s text. */
 /* 2026-12-31 / 1.7.28 – oddělený výzkumný export a obnova pracovních metadat; a pole, b bool, n číslo, s text. */
 /* 2026-12-30 / 1.7.12 – přemapování volby zobrazení vazby při obnově zálohy; a pole, b bool, n číslo, o objekt, s text. */
@@ -150,7 +153,7 @@ public function __construct(private IDBConnection $oDb, private IRootFolder $oRo
             $nTree=(int)$aReview['tree_id'];$sKey=(string)$aReview['external_id'];
             $aData=json_decode((string)$aReview['payload_json'],true);
             $sHash=$aData['share_hash']??'';$aUids=$aData['person_uids']??[];
-            if(!is_string($sHash)||!preg_match('/^[a-f0-9]{64}$/D',$sHash)||!is_array($aUids)||!$aUids||!isset($aFiles[$nTree][$sKey]))continue;
+            if(!empty($aData['removed'])||!is_string($sHash)||!preg_match('/^[a-f0-9]{64}$/D',$sHash)||!is_array($aUids)||!$aUids||!isset($aFiles[$nTree][$sKey]))continue;
             $aIds=[];$bSafe=true;
             foreach($aUids as $sUid){
                 $nId=is_string($sUid)?($aByUid[$nTree][$sUid]??0):0;
@@ -276,6 +279,18 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
             @unlink($oTmp); throw new \RuntimeException('ZIP nelze sestavit.');
         }
         $oZipOpen = true;
+        // CZ: Jména souborů v ZIPu jsou pouze prezentační; obnovení používá sourcePath.
+        $aExportNames=[];$aOriginalNames=[];
+        foreach($aTables['hc_familytree_documents'] as $aDoc){
+            $aOriginalNames[$aDoc['tree_id']][ltrim((string)$aDoc['file_path'],'/')]=['',(string)($aDoc['title']??'attachment')];
+        }
+        foreach($aTables['hc_familytree_research'] as $aRow){
+            $aPayload=json_decode((string)($aRow['payload_json']??''),true);
+            if(($aRow['entity_type']??'')==='import_report'&&!empty($aPayload['backup_path']))
+                $aOriginalNames[$aRow['tree_id']][$aPayload['backup_path']]=[(string)($aPayload['original_filename']??''),'import-source'];
+            if(($aRow['media_path']??'')==='')continue;
+            $aOriginalNames[$aRow['tree_id']][ltrim($aRow['media_path'],'/')]=[(string)($aPayload['file_name']??''),(string)($aPayload['title']??'attachment')];
+        }
         try {
             foreach ($oStagedPaths as $nTreeId => $aPaths) foreach ($aPaths as $sPath) {
                 if (count($aFiles) >= NativeArchiveFormat::MAX_FILES) self::fail('Too many attachments; backup was not created.');
@@ -298,7 +313,8 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                 $nSize = strlen($oContents); $oTotalBytes += $nSize;
                 if ($nSize > NativeArchiveFormat::MAX_FILE_BYTES) self::fail('File exceeds the 48 MiB limit: ' . $sPath);
                 if ($oTotalBytes > NativeArchiveFormat::MAX_TOTAL_BYTES) self::fail('Total attachments exceed the complete backup limit.');
-                $sArchivePath = 'files/' . hash('sha256', $nTreeId . ':' . $sPath);
+                [$sOriginal,$sFallback]=$aOriginalNames[$nTreeId][$sPath]??['','attachment'];
+                $sArchivePath='files/'.ExportFilename::uniqueAttachment(ExportFilename::withMime(ExportFilename::attachment($sPath,$sOriginal,$sFallback),(new \finfo(FILEINFO_MIME_TYPE))->buffer($oContents)?:'application/octet-stream'),$aExportNames);
                 if (!$oZip->addFromString($sArchivePath, $oContents)) throw new \RuntimeException('Cannot add file to ZIP.');
                 $aFiles[] = ['treeId' => (int)$nTreeId, 'sourcePath' => $sPath, 'zipPath' => $sArchivePath,
                     'size' => $nSize, 'sha256' => hash('sha256', $oContents)];
@@ -367,7 +383,7 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                 $oSt = $oZip->statIndex($nI);
                 if (!$oSt) self::fail('Invalid ZIP entry.');
                 $sName = $oSt['name'];
-                if (!in_array($sName, ['manifest.json', 'data.json'], true) && !preg_match('~^files/[a-f0-9]{64}$~D', $sName)) self::fail('Disallowed file or path in the ZIP archive.');
+                if (!in_array($sName, ['manifest.json', 'data.json'], true) && !NativeArchiveFormat::safeZipFile($sName)) self::fail('Disallowed file or path in the ZIP archive.');
                 if (isset($oKnown[$sName]) || $oSt['size'] > NativeArchiveFormat::MAX_TOTAL_BYTES) self::fail('Duplicate or unsafe ZIP entry.');
                 $oKnown[$sName] = $oSt['size']; $oUncompressed += $oSt['size'];
                 if ($oUncompressed > NativeArchiveFormat::MAX_TOTAL_BYTES + NativeArchiveFormat::MAX_DATA_BYTES + 1048576) self::fail('Uncompressed content is too large.');
@@ -427,7 +443,7 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
         if (strlen($oApproved) !== 64 || !hash_equals(hash_file('sha256',$oArchive['path']), $oApproved)) self::fail('Backup has changed since preview. Verify it again.');
         $aTables = $oArchive['data']['tables'];
         $oMaps = []; $oRestored = []; $oFilesCreated = []; $oPathMaps = []; $oStableMaps=[];
-        $aRestoredAppCopies = [];
+        $aRestoredAppCopies = [];$aRegisteredTrees=[];$aRestorePaths=[];
         $oOwner = $this->oRootFolder->getUserFolder($sUid);
         $oZip = new \ZipArchive();
         if ($oZip->open($oArchive['path']) !== true) self::fail('Cannot reopen the archive.');
@@ -481,12 +497,10 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                     $this->oPhotoStorage->create($oDest, $sContent);
                     $oFilesCreated[] = $oDest;
                 } else {
-                    // CZ: zachovat původní soubor ve Files pro kompatibilitu,
-                    // ale sdílené čtení povolit jen z ověřené AppData kopie.
-                    $this->newFile($oOwner,$oDest,$sContent);
-                    $oFilesCreated[] = $oDest;
-                    $aRestoredAppCopies[] = [$oNewTree, $oDest];
+                    // CZ: Obnova nevytváří soubory v běžném uživatelském Files.
                     $this->oTreeMedia->storeCopy($oNewTree, $oDest, $sContent);
+                    $aRestoredAppCopies[] = [$oNewTree, $oDest];
+                    $aRestorePaths[$oNewTree][]=$oDest;
                 }
                 $oPathMaps[$oSourceTree][$oOriginal] = $oDest;
             }
@@ -548,6 +562,14 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                         }
                         $sPath=(string)($oRow['media_path']??'');
                         if ($sPath!=='') $oRow['media_path']=$oPathMaps[$oOldTree][ltrim($sPath,'/')];
+                        if(($oRow['entity_type']??'')==='import_report'){
+                            $aReport=json_decode((string)($oRow['payload_json']??''),true);
+                            $sBackup=(string)($aReport['backup_path']??'');
+                            if(isset($oPathMaps[$oOldTree][$sBackup])){
+                                $aReport['backup_path']=$oPathMaps[$oOldTree][$sBackup];
+                                $oRow['payload_json']=ResearchJournalService::json($aReport);
+                            }
+                        }
                     }
                     $oMaps[$sTable][$oOld]=$this->insert($sTable,$oRow);
                 }
@@ -625,6 +647,10 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
                 if (!empty($oTree['root'])) $this->update($oTree['treeId'],'hc_familytree_trees',[
                     'root_person_id'=>$oMaps['hc_familytree_people'][$oTree['root']]]);
             }
+            foreach($aRestorePaths as $nRestoredTree=>$aPaths){
+                $aRegisteredTrees[]=$nRestoredTree;
+                $this->oTreeMedia->rememberPaths((int)$nRestoredTree,$aPaths);
+            }
             $this->oDb->commit(); $oTransaction=false;
             return ['ok'=>true,'trees'=>array_map(static /**
  * @brief Zpracuje anonymní callback při importu, kontrole nebo převodu dat FamilyTree; vstupní data nepřepisuje bez volající operace.
@@ -632,7 +658,7 @@ function (int $nTreeId, string $sPath) use (&$oStagedPaths): void {
  * @return mixed Výsledek callbacku pro volající operaci.
  */
 fn($oT)=>['id'=>$oT['treeId']],$oRestored),
-                'people'=>count($aTables['hc_familytree_people']), 'files'=>count($oFilesCreated),
+                'people'=>count($aTables['hc_familytree_people']), 'files'=>count($oFilesCreated)+count($aRestoredAppCopies),
                 'sharesRestored'=>$bRestoreShares ? count($aTables['hc_familytree_shares']):0];
         } catch (\Throwable $oError) {
             if ($oTransaction) $this->oDb->rollBack();
@@ -641,6 +667,9 @@ fn($oT)=>['id'=>$oT['treeId']],$oRestored),
                     if (PhotoBinaryStorage::parts($sPath) !== null) $this->oPhotoStorage->deleteFile($sPath);
                     else $oOwner->get($sPath)->delete();
                 } catch (\Throwable) {}
+            }
+            foreach($aRegisteredTrees as $nRestoredTree){
+                try{$this->oTreeMedia->forgetRestoredPaths((int)$nRestoredTree);}catch(\Throwable){}
             }
             // CZ: neúspěšná obnova nesmí zanechat sdílené soubory v AppData.
             foreach (array_reverse($aRestoredAppCopies) as $aCopy) {

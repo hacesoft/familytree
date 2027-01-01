@@ -17,3 +17,7 @@ Preserve source IDs such as `Q0002` and original person references (`P0010`) for
 Same-looking Q identifiers from unrelated archives must not be silently merged. A person's
 historical Q is displayed in the unified Tasks view without mutating the original note.
 
+
+### MyHeritage regression tests (1.7.31)
+
+Developer RAW-SOURCE contains issue #9 synthetic fixtures and a sanitized fictional export in `tests/fixtures`. Run `php tests/test_gedcom551.php` with PHP CLI, mbstring and zip; run `node tests/test_person_avatar.cjs` for fallback portraits. Developer builds require the tests when present. Preview validation with a stub DB does not replace a real Nextcloud database import. Unpack multi-GEDCOM archives and validate each GEDCOM separately.

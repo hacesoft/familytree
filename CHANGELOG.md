@@ -1,3 +1,60 @@
+## 1.7.39 (2027-01-01)
+
+- Opravena shoda překladových katalogů JSON/JS; doplněny překlady pevných panelů ve všech 12 jazycích a povinná kontrola katalogů a názvů README.
+
+## 1.7.38 (2027-01-01)
+
+- Opravena čistá instalace: sloupec e-mailů používá TEXT; nedestruktivní migrace a regresní kontrola, limit importu 4096 znaků zachován.
+
+## 1.7.37 (2027-01-01)
+
+- Globální osobní volba pevných nástrojových panelů, výchozí zapnuto; sjednocené hlavičky oken a náhledy příloh na kartě osoby.
+
+## 1.7.36 (2027-01-01)
+
+- Lokální náhled první stránky PDF přes PDF.js bez iframe nebo externí služby.
+- ZIP příloh obsahuje jméno rodokmenu, rozsah a místní čas stažení; uvnitř je stejně pojmenovaný adresář.
+
+## 1.7.35 (2027-01-01)
+
+- PDF previews in the catalog, archive P/F/Q and attachment editor; MIME-based fallback.
+- GEDZIP import detects actual image/PDF content and resolves missing extensions only when unambiguous. Incorrect FORM metadata does not reject supported binary content.
+- Legacy restored files within the same tree are supported; missing media can be recovered from the original ZIP or another same-tree copy only when the original SHA-256 matches.
+- Correct image/PDF extensions on download without renaming stored files or changing archival references.
+- Journal window controls grouped on the right, import/export actions on the left.
+
+## 1.7.34 (2027-01-01)
+
+- Archive P/F/Q: related local image, text and PDF previews in a right-hand column, based on explicit record or shared source references.
+- Owner-only download of all local, non-removed attachments regardless of filters, with a privacy confirmation.
+- Human-readable original filenames in attachment and complete backup ZIPs with collision handling. Old backups remain supported; new readable backup ZIPs require 1.7.34 or later.
+- New imported and restored files use private AppData, and the original import archive is owner-only. Existing historical Files copies are not deleted.
+
+## 1.7.33 (2027-01-01)
+
+- Foster parents and foster children as separate directed relationships in quick relatives and person details, without adding biological parents.
+- Compact person profile with top navigation and guide icons, one action row, and unfilled basic fields hidden.
+- Additional family relationships and attachments expand when populated; optional per-account, tree, person and section browser memory.
+- Regression tests for relationships, profile and section memory.
+
+## 1.7.32 (2027-01-01)
+
+- The mourning ribbon now sits at the upper-left corner of the portrait or silhouette, rather than across the face. The display preference is unchanged.
+
+## 1.7.31 (2027-01-01)
+
+- GEDCOM 5.5.x: recover untagged ADR1–ADR3 continuations with a separate warning and project structured addresses; archive the original unchanged.
+- Allow event date text up to 255 characters with a non-destructive schema upgrade.
+- Name prefixes and suffixes, email addresses, baptism date and place, religion; living-person checkbox beside the portrait. Age- and sex-aware silhouettes, including historical children.
+- Regression tests for issue #9 (both synthetic reproductions, sanitized export, conversion and validation, existing large synthetic sample); run before developer builds.
+
+## 1.7.30 (2026-12-31)
+
+- Expand the research journal and document editor to available window size; remember the choice locally. Full-width catalogue with collapsible upload form and responsive cards.
+- The owner can download each displayed group of local files (including unassigned files) as a ZIP; the existing 256 MiB limit remains and partial archives are not returned.
+- Document detail includes image preview and zoom, PDF preview, editable working title, description, additional notes, and adding/removing people by ID or name.
+- Reversible removal from the catalogue and person lists, with a removed-files filter and restoration. Original files and citations are preserved; research-export approval is cleared.
+
 ## 1.7.29 (2026-12-31)
 
 - Archive, tasks, search log, evidence, proposals, history and file catalogue group records by the actual person IDs. A shared record appears once in its exact group and is found by filtering any associated person.

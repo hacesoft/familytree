@@ -1,3 +1,4 @@
+/* 2027-01-01 / 1.7.39 – překlady pevných panelů a shoda JSON/JS. */
 /* 2026-12-30 / 1.7.21 – výběr myší, překladová data bez proměnných. */
 /* 2026-12-29 / 1.7.8 – překlad údajů sňatku; bez lokálních proměnných. */
 /* 2026-12-29 / 1.7.7 – překlady adres; bez lokálních proměnných. */
@@ -29,6 +30,8 @@
 /* 2026-12-12 / 1.5.5 – překlady příloh deníku. */
 /* 2026-12-04 / 1.5.2 – lokalizace vzhledu tisku; překladová data bez typových proměnných. */
 OC.L10N.register("hc_familytree", {
+    "Keep toolbars visible while scrolling": "Mantieni visibili le barre degli strumenti durante lo scorrimento",
+    "Applies to all trees and application windows. Turn off to scroll toolbars with the content.": "Si applica a tutti gli alberi genealogici e alle finestre dell’applicazione. Disattiva questa opzione per far scorrere le barre degli strumenti insieme al contenuto.",
   "Marriage details": "Dati del matrimonio",
   "Status and age at marriage": "Stato civile ed età al matrimonio",
   "e.g. Single, 28 years old": "es. Celibe, 28 anni",

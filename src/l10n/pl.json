@@ -1,6 +1,8 @@
 {
   "pluralForm": "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);",
   "translations": {
+    "Keep toolbars visible while scrolling": "Zachowaj widoczność pasków narzędzi podczas przewijania",
+    "Applies to all trees and application windows. Turn off to scroll toolbars with the content.": "Dotyczy wszystkich drzew genealogicznych i okien aplikacji. Wyłącz tę opcję, aby paski narzędzi przewijały się wraz z zawartością.",
     "Marriage details": "Dane ślubu",
     "Status and age at marriage": "Stan cywilny i wiek przy ślubie",
     "e.g. Single, 28 years old": "np. Kawaler, 28 lat",

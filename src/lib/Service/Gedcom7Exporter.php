@@ -1,4 +1,5 @@
 <?php
+/* 2027-01-01 / 1.7.31 – export rozšířených údajů; a pole, b bool, n číslo, o objekt, s text. */
 declare(strict_types=1);
 /* 2026-12-29 / 1.7.8 – údaje o sňatku osoby a rodiny; a pole, s text, n číslo, o objekt. */
 /* 2026-12-29 / 1.7.7 – export bydliště RESI/ADDR; a pole, b bool, s text, o objekt. */
@@ -147,6 +148,11 @@ final class Gedcom7Exporter {
             $oGiven = trim((string)($oPerson['given_name'] ?? ''));
             $oSurname = trim((string)($oPerson['surname'] ?? ''));
             self::field($aLines, 1, 'NAME', $oGiven . ' /' . $oSurname . '/');
+            self::field($aLines, 2, 'NPFX', $oPerson['title_prefix'] ?? '');
+            self::field($aLines, 2, 'NSFX', $oPerson['title_suffix'] ?? '');
+            foreach (preg_split('/\R/u', (string)($oPerson['emails'] ?? '')) as $sEmail) self::field($aLines, 1, 'EMAIL', trim($sEmail));
+            self::field($aLines, 1, 'RELI', $oPerson['religion'] ?? '');
+            self::event($aLines, 'CHR', (string)($oPerson['baptism_date'] ?? ''), (string)($oPerson['baptism_place'] ?? ''));
             $oGender = strtolower((string)($oPerson['gender'] ?? ''));
             if ($oGender === 'male') $aLines[] = '1 SEX M';
             elseif ($oGender === 'female') $aLines[] = '1 SEX F';
@@ -162,6 +168,9 @@ final class Gedcom7Exporter {
             foreach ($aEvents as $oEvent) {
                 if ((int)($oEvent['person_id'] ?? 0) !== $nId) continue;
                 $sTag = strtoupper((string)($oEvent['type'] ?? ''));
+                if (in_array($sTag, ['CHR','BAPM'], true) && (string)($oEvent['event_date'] ?? '') === (string)($oPerson['baptism_date'] ?? '')
+                    && (string)($oEvent['place'] ?? '') === (string)($oPerson['baptism_place'] ?? '')
+                    && empty($oEvent['description'])) continue;
                 $bMarriageDetail = $sTag === 'MARRIAGE_DETAILS';
                 $bAddress = $sTag === 'RESIDENCE';
                 if ($bAddress) $sTag = 'RESI';

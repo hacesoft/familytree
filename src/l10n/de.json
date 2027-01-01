@@ -1,6 +1,8 @@
 {
   "pluralForm": "nplurals=2; plural=(n != 1);",
   "translations": {
+    "Keep toolbars visible while scrolling": "Symbolleisten beim Scrollen sichtbar halten",
+    "Applies to all trees and application windows. Turn off to scroll toolbars with the content.": "Gilt für alle Stammbäume und Anwendungsfenster. Deaktivieren, damit die Symbolleisten mit dem Inhalt scrollen.",
     "Marriage details": "Angaben zur Eheschließung",
     "Status and age at marriage": "Stand und Alter bei Eheschließung",
     "e.g. Single, 28 years old": "z. B. Ledig, 28 Jahre",

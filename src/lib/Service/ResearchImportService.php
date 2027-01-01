@@ -1,4 +1,7 @@
 <?php
+/* 2027-01-01 / 1.7.35 – skutečný MIME, bezpečné přípony a historické soubory; a pole, b bool, n číslo, o objekt, s text. */
+/* 2027-01-01 / 1.7.34 – privátní přílohy a čitelné názvy exportu; a pole, b bool, n číslo, o objekt, s text. */
+/* 2027-01-01 / 1.7.31 – validace delších dat a import osobních údajů; a pole, b bool, n číslo, o objekt, s text. */
 declare(strict_types=1);
 /* 2026-12-30 / 1.7.12 – ruční zobrazení archivní vazby s kontrolou rodičů a cyklů; a pole, b bool, n číslo, o objekt, s text. */
 /* 2026-12-29 / 1.7.8 – osobní údaje při sňatku; s text. */
@@ -40,7 +43,7 @@ final class ResearchImportService {
         'research_facts' => 'fact_id', 'notes' => 'note_id',
         'note_links' => 'note_link_id', 'families' => 'family_id',
     ];
-    private const IMAGES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    private const MEDIA = ['image/jpeg', 'image/png', 'image/gif', 'image/webp','application/pdf'];
 
     /**
  * @brief Inicializuje instanci a propojí předané závislosti.
@@ -217,6 +220,7 @@ public function __construct(
         return $aParsed + [
             'source' => $sSource,
             'filename' => $sExtension,
+            'original_filename' => basename(str_replace(chr(92),'/',(string)($aUploaded['name']??''))),
             'container' => $sContainer,
         ];
     }
@@ -367,7 +371,7 @@ fn(int $nCount): bool => $nCount > 2);
         foreach ($aData['events'] as $aR) {
             $oAssertRefs((string)($aR['person_id'] ?? ''), 'persons');
             if (!empty($aR['source_id'])) $oAssertRefs((string)$aR['source_id'], 'sources');
-            if (strlen((string)($aR['date_value'] ?? '')) > 32 || strlen((string)($aR['place'] ?? '')) > 255) throw new \InvalidArgumentException('Event date or place is too long.');
+            if (mb_strlen((string)($aR['date_value'] ?? ''), 'UTF-8') > 255 || mb_strlen((string)($aR['place'] ?? ''), 'UTF-8') > 255) throw new \InvalidArgumentException('Event date or place is too long.');
         }
         foreach ($aData['facts'] as $aR) {
             $oAssertRefs((string)($aR['subject_id'] ?? ''), ($aR['subject_type'] ?? '') === 'relationship' ? 'relationships' : 'persons');
@@ -421,11 +425,9 @@ fn(string $sType): string => match ($sType) {
             $sContent = $aMedia[$sPath];
             $oMime = is_string($sContent) ? (new \finfo(FILEINFO_MIME_TYPE))->buffer($sContent) : '';
             if (!is_string($sContent) || strlen($sContent) > 16 * 1024 * 1024
-                || !in_array($oMime, self::IMAGES, true)
-                || (!empty($aR['form']) && strtolower((string)$aR['form']) !== $oMime)
-                || !in_array(strtolower(pathinfo($sPath, PATHINFO_EXTENSION)), ['jpg','jpeg','png','gif','webp'], true)
+                || !in_array($oMime, self::MEDIA, true)
                 || (!empty($aR['sha256']) && !hash_equals(strtolower((string)$aR['sha256']), hash('sha256', $sContent)))) {
-                throw new \InvalidArgumentException('Image is invalid or its checksum does not match: ' . $sPath);
+                throw new \InvalidArgumentException('Media is invalid or its checksum does not match: ' . $sPath);
             }
             $oAvailable[] = $sPath;
         }
@@ -434,8 +436,8 @@ fn(string $sType): string => match ($sType) {
             foreach ($aR['target_person_ids'] ?? [] as $nId) $oAssertRefs((string)$nId, 'persons');
         }
         foreach ($aData['persons'] as $aP) {
-            foreach (['given_names','surname_best','birth_surname','sex','birth_date','death_date','birth_place','death_place','occupations'] as $sField) {
-                if (!is_string($aP[$sField] ?? '') || strlen((string)($aP[$sField] ?? '')) > 255) throw new \InvalidArgumentException('Person field is too long: ' . $sField);
+            foreach (['given_names','surname_best','birth_surname','sex','birth_date','death_date','birth_place','death_place','occupations','title_prefix','title_suffix','baptism_date','baptism_place','religion','emails'] as $sField) {
+                if (!is_string($aP[$sField] ?? '') || mb_strlen((string)($aP[$sField] ?? ''), 'UTF-8') > ($sField === 'emails' ? 4096 : 255)) throw new \InvalidArgumentException('Person field is too long: ' . $sField);
             }
         }
         if ($oMissing) throw new \InvalidArgumentException('Local media file is missing: ' . implode(', ', array_slice($oMissing, 0, 3)));
@@ -537,7 +539,7 @@ fn(array $aR): bool => str_contains(strtolower((string)$aR['verification_status'
         $oResult = $this->validate($oPackage['data'], $oPackage['media'], $this->existing($nTreeId, $sOrigin), $sMode, $nTreeId);
         return $this->inspectPeople($oPackage['data']['persons']) + [
             'origin' => $sOrigin, 'review' => $oPackage['review'], 'examples' => $oPackage['examples'],
-            'encoding' => $oPackage['encoding'], 'encodingRepairs' => $oPackage['encodingRepairs'], 'rawNoteRepairs' => $oPackage['rawNoteRepairs'], 'replacementChars' => $oPackage['replacementChars'],
+            'encoding' => $oPackage['encoding'], 'encodingRepairs' => $oPackage['encodingRepairs'], 'rawNoteRepairs' => $oPackage['rawNoteRepairs'], 'rawAddressRepairs' => $oPackage['rawAddressRepairs'] ?? 0, 'replacementChars' => $oPackage['replacementChars'],
             'program' => $oPackage['program'],
             'inputVersion' => $oPackage['inputVersion'],
             'localFiles' => $oPackage['localFiles'],
@@ -582,7 +584,8 @@ fn(array $aR): bool => str_contains(strtolower((string)$aR['verification_status'
             'birth_surname' => $aP['birth_surname'] ?? '', 'gender' => ['M'=>'male','F'=>'female'][$aP['sex'] ?? ''] ?? 'other',
             'birth_date' => $aP['birth_date'] ?? '', 'death_date' => $aP['death_date'] ?? '',
             'birth_place' => $aP['birth_place'] ?? '', 'death_place' => $aP['death_place'] ?? '',
-            'occupation' => $aP['occupations'] ?? '', 'notes' => $aP['notes'] ?? '',
+            'occupation' => $aP['occupations'] ?? '',
+            'title_prefix' => $aP['title_prefix'] ?? '', 'title_suffix' => $aP['title_suffix'] ?? '', 'baptism_date' => $aP['baptism_date'] ?? '', 'baptism_place' => $aP['baptism_place'] ?? '', 'religion' => $aP['religion'] ?? '', 'emails' => $aP['emails'] ?? '', 'notes' => $aP['notes'] ?? '',
             'is_living' => ($aP['living_status'] ?? '') === 'deceased' ? 0 : 1];
     }
 
@@ -596,8 +599,8 @@ fn(array $aR): bool => str_contains(strtolower((string)$aR['verification_status'
         $aFields = $this->personFields($aP) + ['photo_url' => ''];
         foreach ($aFields as $sKey => $sValue) {
             if ($sKey === 'is_living') continue;
-            $nLimit = $sKey === 'photo_url' ? 1024 : ($sKey === 'notes' ? 60000 : 255);
-            if (!is_string($sValue) || strlen($sValue) > $nLimit) throw new \InvalidArgumentException('Person field is too long: ' . $sKey);
+            $nLimit = $sKey === 'photo_url' ? 1024 : ($sKey === 'notes' ? 60000 : ($sKey === 'emails' ? 4096 : 255));
+            if (!is_string($sValue) || mb_strlen($sValue, 'UTF-8') > $nLimit) throw new \InvalidArgumentException('Person field is too long: ' . $sKey);
         }
         return $this->insert('hc_familytree_people', $aFields + ['tree_id' => $nTreeId,
             'created_at' => time(), 'updated_at' => time()]);
@@ -860,7 +863,7 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
         $aExisting = $this->existing($nTreeId, $sOrigin);
         $oPreview = $this->validate($aData, $oPackage['media'], $aExisting, $sMode, $nTreeId);
         try { $this->saveBackup($sOwnerUid, $nTreeId, $sOrigin, $oPackage['source'], $oPackage['filename']); }
-        catch (\Throwable) { throw new \InvalidArgumentException('Original GEDCOM/GEDZIP cannot be archived in Files. Import was not started.'); }
+        catch (\Throwable) { throw new \InvalidArgumentException('Original GEDCOM/GEDZIP cannot be archived. Import was not started.'); }
         $aWarnings = array_merge($oPackage['warnings'], $this->parentProjectionWarnings($aData['relationships'])); $oMediaStored = 0; $oMediaPaths = []; $aNewFiles = [];
         try {
             foreach ($aData['media'] as $aM) {
@@ -881,7 +884,7 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
                 if (count($aNewFiles) > $oBeforeFiles) $oMediaStored++;
             }
         } catch (\Throwable $oError) {
-            $this->removeStaged($sOwnerUid, $aNewFiles);
+            $this->removeStaged($nTreeId, $aNewFiles);
             throw new \InvalidArgumentException('Media cannot be saved safely: ' . $oError->getMessage());
         }
         $aPeople = []; $oCreated = array_fill_keys(array_keys(self::TYPES), 0);
@@ -1006,6 +1009,7 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
             'tree_relationships' => count($this->visibleRelations(
                 $this->rows('hc_familytree_relations', ['tree_id' => $nTreeId]), $this->records($nTreeId))),
             'media_stored' => $oMediaStored,
+            'original_filename' => $oPackage['original_filename']??'',
             'backup_path' => 'Rodokmen/Import/' . $nTreeId . '/' . $sOrigin . '-' . hash('sha256', $oPackage['source']) . '.' . $oPackage['filename']];
             $oOldReport = $this->existing($nTreeId, $sOrigin)['import_report']['last'] ?? null;
             if ($oOldReport) $this->update(self::TABLE, (int)$oOldReport['id'], ['payload_json' => $this->encode($oReport)]);
@@ -1013,7 +1017,7 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
             $this->oDb->commit();
         } catch (\Throwable $oError) {
             if ($oStarted) $this->oDb->rollBack();
-            $this->removeStaged($sOwnerUid, $aNewFiles); throw $oError;
+            $this->removeStaged($nTreeId, $aNewFiles); throw $oError;
         }
         return $oReport;
     }
@@ -1051,9 +1055,10 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
     private function saveBackup(string $sOwnerUid, int $nTreeId, string $sOrigin, string $sSource, string $sExtension): void {
-        $oFolder = $this->importFolder($sOwnerUid, $nTreeId);
         $sName = $sOrigin . '-' . hash('sha256', $sSource) . '.' . $sExtension;
-        if (!$oFolder->nodeExists($sName)) $oFolder->newFile($sName, $sSource);
+        $sPath='Rodokmen/Import/'.$nTreeId.'/'.$sName;
+        $this->oTreeMedia->storeCopy($nTreeId,$sPath,$sSource,true);
+        $this->oTreeMedia->rememberPath($nTreeId,$sPath);
     }
 
     /**
@@ -1066,19 +1071,15 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
  * @return string Výsledný text nebo přenosová reprezentace dat.
  */
     private function saveMedia(string $sOwnerUid, int $nTreeId, array $aM, string $sContent, array &$aNewFiles): string {
-        $oFolder = $this->folder($this->importFolder($sOwnerUid, $nTreeId), 'media');
-        $sExtension = strtolower(pathinfo($aM['file_name'], PATHINFO_EXTENSION));
-        if (!in_array($sExtension, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true)) {
-            throw new \InvalidArgumentException('Invalid image extension.');
-        }
-        $sName = substr(hash('sha256', $sContent), 0, 32) . '-' . basename($aM['file_name']);
+        $sMime=(new \finfo(FILEINFO_MIME_TYPE))->buffer($sContent);
+        $sExtension=match($sMime){
+            'image/jpeg'=>'jpg','image/png'=>'png','image/gif'=>'gif','image/webp'=>'webp','application/pdf'=>'pdf',
+            default=>throw new \InvalidArgumentException('Unsupported media format.')
+        };
+        $sName = hash('sha256', $sContent) . '.' . $sExtension;
         $sPath = 'Rodokmen/Import/' . $nTreeId . '/media/' . $sName;
-        if ($oFolder->nodeExists($sName)) {
-            if (hash('sha256', (string)$oFolder->get($sName)->getContent()) !== hash('sha256', $sContent)) {
-                throw new \RuntimeException('A file with the same name already exists with different contents.');
-            }
-        } else {
-            $oFolder->newFile($sName, $sContent);
+        if (!$this->oTreeMedia->has($nTreeId,$sPath)) {
+            $this->oTreeMedia->storeCopy($nTreeId,$sPath,$sContent);
             $aNewFiles[] = $sPath;
         }
         return $sPath;
@@ -1090,9 +1091,9 @@ fn(string $sStatus): bool => $sStatus !== 'challenged')) === 0 ? 'challenged' : 
  * @param array $aPaths Vstupní parametr „paths“ pro operaci removeStaged.
  * @return void Bez návratové hodnoty; případné změny jsou popsány účelem metody.
  */
-    private function removeStaged(string $sOwnerUid, array $aPaths): void {
+    private function removeStaged(int $nTreeId, array $aPaths): void {
         foreach ($aPaths as $sPath) try {
-            $this->oRootFolder->getUserFolder($sOwnerUid)->get($sPath)->delete();
+            $this->oTreeMedia->removeCopy($nTreeId,$sPath);
         } catch (\Throwable) { /* Retained outside the database and safe to retry. */ }
     }
 
@@ -1120,14 +1121,115 @@ function (array $aRow): array {
  * @param string $sOwnerUid Identifikátor příslušného záznamu.
  * @return Response HTTP odpověď předaná klientovi.
  */
+    /**
+     * @brief Načte historické médium pouze z vlastního stromu nebo z jeho privátní kopie.
+     * @param int $nTreeId ID stromu.
+     * @param string $sOwnerUid Vlastník stromu.
+     * @param string $sPath Cesta z databáze nebo ověřený kandidát.
+     */
+    private function readMediaPath(int $nTreeId,string $sOwnerUid,string $sPath):string {
+        $sPath=ltrim($sPath,'/');
+        if(!NativeArchiveFormat::safePath($sPath))throw new \RuntimeException('Unsafe media path.');
+        if($this->oTreeMedia->has($nTreeId,$sPath)){
+            if(str_starts_with($sPath,'Rodokmen/Import/'.$nTreeId.'/')&&preg_match('/\.(zip|gdz)$/i',$sPath))return $this->oTreeMedia->read($nTreeId,$sOwnerUid,$sPath);
+            return $this->oTreeMedia->readApproved($nTreeId,$sPath);
+        }
+        if(!str_starts_with($sPath,'Rodokmen/Import/'.$nTreeId.'/')&&
+            !str_starts_with($sPath,'Rodokmen/Obnova/'.$nTreeId.'/'))
+            throw new \RuntimeException('Media does not belong to this tree.');
+        return $this->oTreeMedia->read($nTreeId,$sOwnerUid,$sPath);
+    }
+
+    /**
+     * @brief Pokus o bezpečné nalezení ztracené přílohy; kandidát musí mít původní SHA-256.
+     * @return ?string Původní bajty pokud jsou stále dostupné, bez změny databáze.
+     */
+    private function recoverMedia(array $aRow,string $sOwnerUid,array $aPayload):?string {
+        $nTreeId=(int)$aRow['tree_id'];
+        $sHash=strtolower((string)($aPayload['sha256']??''));
+        if(!preg_match('/^[a-f0-9]{64}$/D',$sHash))return null;
+        $sFile=basename(str_replace(chr(92),'/',(string)($aPayload['file_name']??'')));
+        $sPrefix='Rodokmen/Import/'.$nTreeId.'/media/';
+        $aPaths=[];
+        if($sFile!==''&&$sFile!=='.'&&$sFile!=='..')$aPaths[]=$sPrefix.substr($sHash,0,32).'-'.$sFile;
+        foreach(['jpg','jpeg','png','gif','webp','pdf'] as $sExt){
+            $aPaths[]=$sPrefix.$sHash.'.'.$sExt;
+            if($sFile!==''&&pathinfo($sFile,PATHINFO_EXTENSION)==='')$aPaths[]=$sPrefix.substr($sHash,0,32).'-'.$sFile.'.'.$sExt;
+        }
+        foreach(array_unique($aPaths) as $sCandidate){
+            try{
+                $sBytes=$this->readMediaPath($nTreeId,$sOwnerUid,$sCandidate);
+                if(hash_equals($sHash,hash('sha256',$sBytes)))return $sBytes;
+            }catch(\Throwable){}
+        }
+        // CZ: tentýž snímek může být zároveň ručně připojeným dokumentem. Ověřit jeho bajty, ne pouze název.
+        try{
+            $nChecked=0;
+            foreach($this->rows('hc_familytree_documents',['tree_id'=>$nTreeId]) as $aDoc){
+                $sDocPath=(string)($aDoc['file_path']??'');
+                $sName=ExportFilename::attachment($sDocPath);
+                if($sFile===''||$sDocPath===''||strcasecmp(pathinfo($sName,PATHINFO_FILENAME),pathinfo($sFile,PATHINFO_FILENAME))!==0)continue;
+                if(++$nChecked>30)break;
+                try{
+                    $sBytes=$this->readMediaPath($nTreeId,$sOwnerUid,$sDocPath);
+                    if(hash_equals($sHash,hash('sha256',$sBytes)))return $sBytes;
+                }catch(\Throwable){}
+            }
+        }catch(\Throwable){}
+        // CZ: poslední možnost je původní ZIP stejného importu; nikdy nehledá v jiném stromu.
+        if(!class_exists(\ZipArchive::class))return null;
+        $sTmp=null;$oZip=null;$bOpen=false;
+        try{
+            $aReport=$this->rows(self::TABLE,['tree_id'=>$nTreeId,'origin_key'=>(string)($aRow['origin_key']??''),'entity_type'=>'import_report'])[0]??null;
+            $aInfo=json_decode((string)($aReport['payload_json']??''),true);
+            $sSource=(string)($aInfo['backup_path']??'');
+            if(!preg_match('/\.(gdz|zip)$/i',$sSource))return null;
+            $sArchive=$this->readMediaPath($nTreeId,$sOwnerUid,$sSource);
+            if(strlen($sArchive)>64*1024*1024)return null;
+            $sTmp=tempnam(sys_get_temp_dir(),'hc_ft_media_');
+            if($sTmp===false||file_put_contents($sTmp,$sArchive)===false)return null;
+            unset($sArchive);
+            $oZip=new \ZipArchive();
+            if($oZip->open($sTmp)!==true)return null;
+            $bOpen=true;
+            if($oZip->numFiles>3000)return null;
+            $nTotal=0;
+            for($nI=0;$nI<$oZip->numFiles;$nI++){
+                $aStat=$oZip->statIndex($nI);
+                if(!$aStat||($aStat['size']??0)<1||$aStat['size']>16*1024*1024)continue;
+                $sEntry=basename((string)$aStat['name']);
+                if(strcasecmp($sEntry,$sFile)!==0&&strcasecmp(pathinfo($sEntry,PATHINFO_FILENAME),pathinfo($sFile,PATHINFO_FILENAME))!==0)continue;
+                $nTotal+=(int)$aStat['size'];
+                if($nTotal>96*1024*1024)break;
+                $sBytes=$oZip->getFromIndex($nI,16*1024*1024+1);
+                if(is_string($sBytes)&&hash_equals($sHash,hash('sha256',$sBytes)))return $sBytes;
+            }
+        }catch(\Throwable){}finally{
+            if($bOpen)$oZip->close();
+            if(is_string($sTmp))@unlink($sTmp);
+        }
+        return null;
+    }
+
+    /** @brief Vrátí náhled podle skutečného MIME, nikoli přípony nebo titulku. */
     public function displayMedia(array $aRow, string $sOwnerUid): Response {
-        if ($aRow['entity_type'] !== 'media' || $aRow['media_path'] === '') return new JSONResponse(['error' => 'Image is missing.'], 404);
-        try { $sContent = $this->oTreeMedia->read((int)$aRow['tree_id'], $sOwnerUid, (string)$aRow['media_path']); }
-        catch (\Throwable) { return new JSONResponse(['error' => 'Image is missing.'], 404); }
-        if (strlen($sContent) > 16 * 1024 * 1024) return new JSONResponse(['error' => 'Image is missing.'], 404);
-        $oMime = (new \finfo(FILEINFO_MIME_TYPE))->buffer($sContent);
-        if (!in_array($oMime, self::IMAGES, true)) return new JSONResponse(['error' => 'Image is missing.'], 404);
-        return new DataDisplayResponse($sContent, 200, ['Content-Type' => $oMime,
-            'X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store']);
+        if (($aRow['entity_type']??'') !== 'media') return new JSONResponse(['error' => 'Attachment file is missing.'], 404);
+        $nTreeId=(int)$aRow['tree_id'];$sPath=(string)($aRow['media_path']??'');
+        $aPayload=json_decode((string)($aRow['payload_json']??''),true)?:[];
+        $sContent=null;
+        if($sPath!=='')try{$sContent=$this->readMediaPath($nTreeId,$sOwnerUid,$sPath);}catch(\Throwable){}
+        $sHash=strtolower((string)($aPayload['sha256']??''));
+        if($sContent!==null&&preg_match('/^[a-f0-9]{64}$/D',$sHash)&&!hash_equals($sHash,hash('sha256',$sContent)))$sContent=null;
+        if($sContent===null)$sContent=$this->recoverMedia($aRow,$sOwnerUid,$aPayload);
+        if($sContent===null)return new JSONResponse(['error'=>'Attachment file is missing.'],404);
+        if(strlen($sContent)>48*1024*1024)return new JSONResponse(['error'=>'Attachment exceeds the 48 MiB limit.'],413);
+        $sMime=(new \finfo(FILEINFO_MIME_TYPE))->buffer($sContent);
+        if(!in_array($sMime,self::MEDIA,true))return new JSONResponse(['error'=>'Unsupported media format.'],415);
+        $sName=ExportFilename::withMime(ExportFilename::attachment($sPath,(string)($aPayload['file_name']??''),(string)($aPayload['title']??'attachment')),$sMime);
+        return new DataDisplayResponse($sContent,200,[
+            'Content-Type'=>$sMime,
+            'Content-Disposition'=>str_replace('attachment;','inline;',ExportFilename::contentDisposition($sName)),
+            'X-Content-Type-Options'=>'nosniff','Cache-Control'=>'private, no-store'
+        ]);
     }
 }
